@@ -258,6 +258,11 @@ export const labNamespaces = {
     "courses/shared",
     "courses/gruparea-generatoarelor-electrice"
   ],
+  "puterea-electrica": [
+    "common",
+    "courses/shared",
+    "chapters/electricitate-magnetism-circuite"
+  ],
   "gruparea-rezistoarelor": [
     "common",
     "chapters/electricitate-magnetism-circuite",

@@ -903,6 +903,6 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const el = document.getElementById('pe-lesson');
-    if (el && !el.dataset.manual) PE.init(el);
+    if (el && !el.hasAttribute('data-manual')) PE.init(el);
   });
 })(window);

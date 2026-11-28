@@ -566,6 +566,17 @@
       }
     ]
   },
+  "puterea-electrica": {
+    "workspaces": [
+      {
+        "selector": ".pe-lab",
+        "scene": ".pe-stage",
+        "controls": ".pe-side",
+        "graphs": ".pe-charts",
+        "layout": "native"
+      }
+    ]
+  },
   "gruparea-rezistoarelor": {
     "react": true,
     "workspaces": [
