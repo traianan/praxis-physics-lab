@@ -94,28 +94,24 @@
     } else {
       const ys = cfg.sources.map((_, i) => yTop + i * 58);
       const yLast = ys[ys.length - 1];
-      wires += `<path class="pe-wire ${on ? '' : 'is-off'}" d="M${sw2},${yTop} H${xR} V${yBot} H${xL} V${yTop}"/>`;
-      // Fiecare bornă de polaritate intră într-un colector continuu, comun
-      // tuturor ramurilor; cele două colectoare rămân noduri distincte.
-      wires += `<path class="pe-wire" d="M${xBus},${yTop} H${sw1}"/>`;
-      flowPaths.push({ id: 'main', d: `M${xBus},${yTop} H${xR} V${yBot} H${xL} V${yTop}`, I: sol.I });
+      const yNode = Math.round((yTop + yLast) / 2);
+      const sourceX = 155;
+      // Conexiune stea: toate bornele din stânga converg într-un singur nod A,
+      // iar cele din dreapta într-un singur nod B. Punctele nu se repetă pe bare.
+      wires += `<path class="pe-wire ${on ? '' : 'is-off'}" d="M${sw2},${yTop} H${xR} V${yBot} H${xL} V${yNode}"/>`;
+      wires += `<path class="pe-wire" d="M${xBus},${yNode} V${yTop} H${sw1}"/>`;
+      flowPaths.push({ id: 'main', d: `M${xBus},${yNode} V${yTop} H${xR} V${yBot} H${xL} V${yNode}`, I: sol.I });
       ys.forEach((y, i) => {
-        const sourceX = 155;
-        wires += `<path class="pe-wire" d="M${xL},${y} H${sourceX - 22} M${sourceX + 22},${y} H${xBus}"/>`;
-        flowPaths.push({ id: 'b' + i, d: `M${xL},${y} H${xBus}`, I: sol.branches[i].I });
+        const d = `M${xL},${yNode} L${sourceX - 22},${y} H${sourceX + 22} L${xBus},${yNode}`;
+        wires += `<path class="pe-wire" d="${d}"/>`;
+        flowPaths.push({ id: 'b' + i, d, I: sol.branches[i].I });
       });
-      cfg.sources.forEach((s, i) => { parts += sourceG(i, s, 155, ys[i], opts.selected === i); });
-      parts += `<path class="pe-bus" data-common-node="A" aria-label="Nodul comun A al surselor grupate" d="M${xL},${yTop} V${yLast}"/><path class="pe-bus" data-common-node="B" aria-label="Nodul comun B al surselor grupate" d="M${xBus},${yTop} V${yLast}"/>`;
-      parts += `<text x="${xL - 10}" y="${yLast + 14}" text-anchor="end" class="pe-svg-node-label">A</text><text x="${xBus + 10}" y="${yLast + 14}" class="pe-svg-node-label">B</text>`;
+      cfg.sources.forEach((s, i) => { parts += sourceG(i, s, sourceX, ys[i], opts.selected === i); });
+      parts += `<circle cx="${xL}" cy="${yNode}" r="6.4" class="pe-node pe-node-junction" data-common-node="A" aria-label="Unicul nod comun A al bornelor din stânga"/><circle cx="${xBus}" cy="${yNode}" r="6.4" class="pe-node pe-node-junction" data-common-node="B" aria-label="Unicul nod comun B al bornelor din dreapta"/>`;
+      parts += `<text x="${xL - 10}" y="${yNode + 4}" text-anchor="end" class="pe-svg-node-label">A</text><text x="${xBus + 10}" y="${yNode + 4}" class="pe-svg-node-label">B</text>`;
       ys.forEach((y, i) => {
-        parts += `<circle cx="${xL}" cy="${y}" r="5.2" class="pe-node pe-node-junction"/><circle cx="${xBus}" cy="${y}" r="5.2" class="pe-node pe-node-junction"/>`;
-        const sourceX = 155;
-        const source = cfg.sources[i];
-        const leftPolarity = source.rev ? '+' : '−';
-        const rightPolarity = source.rev ? '−' : '+';
-        parts += `<circle cx="${sourceX - 22}" cy="${y}" r="3.8" class="pe-node pe-node-terminal" data-terminal-polarity="${leftPolarity}" aria-hidden="true"/><circle cx="${sourceX + 22}" cy="${y}" r="3.8" class="pe-node pe-node-terminal" data-terminal-polarity="${rightPolarity}" aria-hidden="true"/>`;
         const Ik = sol.branches[i].I;
-        parts += `<text x="${xBus + 8}" y="${y - 6}" class="pe-svg-small pe-svg-amp">I${i + 1}: ${fmt(Ik, 'A')}</text>`;
+        parts += `<text x="${sourceX + 28}" y="${y - 10}" class="pe-svg-small pe-svg-amp">I${i + 1}: ${fmt(Ik, 'A')}</text>`;
       });
       parts += `<text x="${xL + 4}" y="${yTop - 22}" class="pe-svg-small">Grupare paralel (Millman) · Eₑ = ${PE.sig(sol.Ee)} V · rₑ = ${PE.sig(sol.re)} Ω</text>`;
       if (!on && sol.branches.some((b) => Math.abs(b.I) > 1e-4)) {
