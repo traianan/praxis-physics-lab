@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="title desc">
+  <title id="title">Puterea electrică într-un circuit</title>
+  <desc id="desc">Sursă, consumator, curent electric și transfer de energie într-un circuit închis.</desc>
+  <rect width="720" height="360" rx="28" fill="#F7F5EE"/>
+  <rect x="28" y="28" width="664" height="304" rx="20" fill="#FFFEFA" stroke="#D9E0D8" stroke-width="2"/>
+  <path d="M170 108V78H550V108M550 252V282H170V252" fill="none" stroke="#17685A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M344 78H501" fill="none" stroke="#17685A" stroke-width="4" stroke-linecap="round"/>
+  <path d="m494 68 18 10-18 10" fill="none" stroke="#17685A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="91" y="115" width="158" height="130" rx="18" fill="#E7F1EF" stroke="#17685A" stroke-width="3"/>
+  <path d="M170 135v28m-17-14h34m-25 77v-24m-14 12h28" fill="none" stroke="#17685A" stroke-width="5" stroke-linecap="round"/>
+  <text x="170" y="192" text-anchor="middle" fill="#18332F" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="600">Sursă</text>
+  <text x="170" y="221" text-anchor="middle" fill="#586D63" font-family="Segoe UI,Arial,sans-serif" font-size="18">E, r</text>
+  <rect x="471" y="115" width="158" height="130" rx="18" fill="#F6EFD9" stroke="#B17B26" stroke-width="3"/>
+  <path d="M550 132v22m-25 38h50m-42 21 17-21 17 21m-34 20 17-20 17 20" fill="none" stroke="#B17B26" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="550" y="196" text-anchor="middle" fill="#18332F" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="600">Consumator</text>
+  <text x="550" y="225" text-anchor="middle" fill="#586D63" font-family="Segoe UI,Arial,sans-serif" font-size="18">U, I</text>
+  <rect x="293" y="244" width="134" height="58" rx="14" fill="#103F3B"/>
+  <text x="360" y="282" text-anchor="middle" fill="#FFFEFA" font-family="Segoe UI,Arial,sans-serif" font-size="26" font-weight="600">P = U · I</text>
+  <text x="360" y="318" text-anchor="middle" fill="#586D63" font-family="Segoe UI,Arial,sans-serif" font-size="16">Puterea electrică</text>
+</svg>

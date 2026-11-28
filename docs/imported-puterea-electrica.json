@@ -1,0 +1,23 @@
+{
+  "id": "puterea-electrica",
+  "archive": "puterea-electrica-offline.zip",
+  "sha256": "39e391fc72b7a0096f059e02160a1f0037dea88ab7b0f3ef7101384484ab6615",
+  "source": "sources/puterea-electrica",
+  "activities": [
+    "concepte-de-baza",
+    "efectul-joule",
+    "bilantul-puterilor",
+    "transfer-maxim",
+    "gruparea-surselor",
+    "calculator",
+    "aplicatii-practice",
+    "misiuni",
+    "grafice",
+    "jurnal-export",
+    "test-final",
+    "ghid-formule",
+    "dictionar"
+  ],
+  "preservedContent": "The complete archive assets are copied into the Web lesson. All seven modules, the simulator, mission system, charts, journal export, final test, guide, glossary and local fonts remain available.",
+  "boardWorkspace": ".pe-lab"
+}

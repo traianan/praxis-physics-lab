@@ -777,6 +777,27 @@ export const simulations = [
     "status": "available"
   },
   {
+    "id": "puterea-electrica",
+    "addedOn": "2026-11-28",
+    "addedOrder": 2,
+    "chapter": "electricitate-magnetism-circuite",
+    "title": "Puterea electrică",
+    "subtitle": "Energie, efect Joule, bilanțul puterilor, transfer maxim și randament",
+    "description": "Învață puterea electrică folosind teoria și un laborator cu surse reale, grafice, bilanțuri, misiuni, jurnal de măsurători, exemple și test final.",
+    "href": "./simulari/puterea-electrica/index.html",
+    "image": "./assets/puterea-electrica.svg",
+    "alt": "Circuit electric cu o sursă și un consumator, cu formula puterii P = U · I",
+    "tags": [
+      "Putere electrică",
+      "Efect Joule",
+      "Surse reale",
+      "Circuite",
+      "Touch"
+    ],
+    "keywords": "putere electrică putere Joule bilanț transfer maxim randament sursă reală t.e.m. circuit consumator",
+    "status": "available"
+  },
+  {
     "id": "gruparea-rezistoarelor",
     "addedOn": "2026-11-27",
     "addedOrder": 2,
