@@ -1,3 +1,4 @@
+import{createObsidianCanvas}from'./canvas-export.js';
 const svg=document.querySelector('#knowledge-graph'),world=document.querySelector('#graph-world'),search=document.querySelector('#graph-search'),chapterFilter=document.querySelector('#chapter-filter'),localButton=document.querySelector('#local-mode'),pathwayList=document.querySelector('#pathway-list');
 const NS='http://www.w3.org/2000/svg',reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const i18n=window.PraxisI18n;
@@ -29,6 +30,7 @@ async function loadGraph(){
  chapterFilter.replaceChildren(new Option('Toate capitolele',''));
  for(const chapter of graphData.chapters)chapterFilter.add(new Option(chapter.title,chapter.id));
  document.querySelector('#graph-count').textContent=i18n.tr('{lessons} lecții · {edges} conexiuni',{lessons:graphData.nodes.filter(n=>n.type==='lesson').length,edges:graphData.edges.length});
+ const exportButton=document.querySelector('#export-obsidian');exportButton.disabled=false;exportButton.textContent=`↓ ${i18n.tr('Exportă .canvas')}`;exportButton.title=i18n.tr('Descarcă harta completă ca fișier Canvas pentru Obsidian');document.querySelector('#export-help').textContent=i18n.tr('Descarcă o copie completă a hărții pentru Obsidian.');
  buildPathway();drawGraph();if(query){const match=findSearchMatch(query);if(match)selectNode(match.id);else showWelcome();}else showWelcome();i18n.apply(document);initialised=true;setStatus(i18n.tr('Graful a fost actualizat din catalog.'));
 }
 
@@ -175,6 +177,7 @@ search.addEventListener('input',()=>{query=search.value.trim();if(!graphData)ret
 chapterFilter.addEventListener('change',()=>{selectedId='';localOnly=false;localButton.setAttribute('aria-pressed','false');document.body.dataset.view='all';drawGraph();showWelcome();});
 localButton.addEventListener('click',()=>{if(!selectedId){const first=graphData.nodes.find(node=>node.type==='lesson');if(first)selectedId=first.id;}localOnly=!localOnly;localButton.setAttribute('aria-pressed',String(localOnly));document.body.dataset.view=localOnly?'local':'all';drawGraph();if(selectedId)selectNode(selectedId);});
 document.querySelector('#refresh-graph').addEventListener('click',async event=>{const button=event.currentTarget;button.disabled=true;button.textContent='↻ Se actualizează…';try{await loadGraph();}catch(error){setStatus(error.message);document.querySelector('#detail-copy').textContent=error.message;}finally{button.disabled=false;button.textContent='↻ Actualizează';}});
+document.querySelector('#export-obsidian').addEventListener('click',()=>{if(!graphData)return;try{const canvas=createObsidianCanvas(graphData,key=>i18n.tr(key)),blob=new Blob([JSON.stringify(canvas,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='praxis-harta-cunostintelor.canvas';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);setStatus(i18n.tr('Harta a fost exportată în format Canvas pentru Obsidian.'));}catch(error){setStatus(i18n.tr('Exportul hărții a eșuat: {message}',{message:error.message}));}});
 document.querySelector('#zoom-in').addEventListener('click',()=>zoomAt(1.2));document.querySelector('#zoom-out').addEventListener('click',()=>zoomAt(1/1.2));document.querySelector('#zoom-reset').addEventListener('click',resetView);
 svg.addEventListener('wheel',event=>{event.preventDefault();const rect=svg.getBoundingClientRect(),x=(event.clientX-rect.left)/rect.width*1440,y=(event.clientY-rect.top)/rect.height*900;zoomAt(event.deltaY<0?1.12:1/1.12,x,y);},{passive:false});
 svg.addEventListener('pointerdown',event=>{if(event.target.closest('.graph-node'))return;drag={x:event.clientX,y:event.clientY,viewX:view.x,viewY:view.y};svg.classList.add('dragging');svg.setPointerCapture(event.pointerId);});
