@@ -312,7 +312,7 @@
     "{lessons} lecții · {edges} conexiuni": "{lessons} lessons · {edges} connections",
     "Graful nu este disponibil": "Graph unavailable",
     "{message} Rulează mai întâi „npm run registry:generate”.": "{message} Run “npm run registry:generate” first.",
-    "Lecțiile, conceptele, mărimile fizice și legile sunt conectate. Trage pentru deplasare; folosește rotița pentru zoom.": "Lessons, concepts, physical quantities and laws are connected. Drag to move the graph; use the wheel to zoom.",
+    "Micșorează pentru a afișa capitolele, apoi conceptele și mărimile fizice. Trage pentru deplasare.": "Zoom out to reveal chapters, then concepts and physical quantities. Drag to move the graph.",
     "Lecțiile din jur împart concepte, mărimi fizice sau legi cu aceasta.": "Nearby lessons share concepts, physical quantities or laws with this one.",
     "{type}: {count} lecții sunt legate direct de acest element.": "{type}: {count} lessons are directly linked to this item.",
     "EXPLORARE": "EXPLORE",

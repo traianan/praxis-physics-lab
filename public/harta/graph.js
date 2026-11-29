@@ -1,7 +1,7 @@
 const svg=document.querySelector('#knowledge-graph'),world=document.querySelector('#graph-world'),search=document.querySelector('#graph-search'),chapterFilter=document.querySelector('#chapter-filter'),localButton=document.querySelector('#local-mode'),pathwayList=document.querySelector('#pathway-list');
 const NS='http://www.w3.org/2000/svg',reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const i18n=window.PraxisI18n;
-let graphData,points=new Map(),selectedId='',localOnly=false,query='',view={x:0,y:0,k:1},drag=null,initialised=false;
+let graphData,points=new Map(),selectedId='',localOnly=false,query='',view={x:0,y:0,k:1},drag=null,initialised=false,labelLayoutKey='';
 document.body.dataset.motion=reducedMotion?'reduced':'full';
 const svgEl=(tag,attrs={})=>{const el=document.createElementNS(NS,tag);for(const [key,value] of Object.entries(attrs))el.setAttribute(key,String(value));return el;};
 const fold=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -106,6 +106,21 @@ function applyHighlights(){
  const focus=Boolean(selectedId);
  world.querySelectorAll('.graph-node').forEach(node=>{const id=node.dataset.id;node.classList.toggle('is-dim',focus&&!neighbors.has(id));});
  world.querySelectorAll('.edge').forEach(edge=>{const [from,to]=edge.dataset.key.split('|');edge.classList.toggle('is-dim',focus&&!(neighbors.has(from)&&neighbors.has(to)));edge.classList.toggle('is-related',focus&&(from===selectedId||to===selectedId));});
+ updateGraphLabels(true);
+}
+
+function updateGraphLabels(force=false){
+ if(!graphData)return;
+ const nodes=[...world.querySelectorAll('.graph-node')],key=`${view.k}|${nodes.map(node=>node.dataset.id).join('|')}`;if(!force&&key===labelLayoutKey)return;labelLayoutKey=key;
+ const chapterLabels=view.k<=1.05,conceptLabels=view.k<=.72,physicalLabels=view.k<=.52,canvas=document.querySelector('.canvas-wrap').getBoundingClientRect(),canvasScale=Math.min(canvas.width/1440,canvas.height/900);
+ for(const node of nodes){const text=node.querySelector('text');if(text)text.style.fontSize=`${Math.min(64,Math.max(4,12/(view.k*canvasScale)))}px`;node.classList.remove('is-label-visible');}
+ const pinned=nodes.filter(node=>node.classList.contains('is-selected')||node.matches(':hover')||node.matches(':focus-within'));
+ const candidates=nodes.filter(node=>{const type=node.classList[1];return (type==='chapter'&&chapterLabels)||(type==='concept'&&conceptLabels)||(['quantity','law'].includes(type)&&physicalLabels);}).filter(node=>!pinned.includes(node));
+ const ordered=[...pinned,...candidates.sort((a,b)=>{const rank=node=>node.classList[1]==='chapter'?0:node.classList[1]==='concept'?1:2;return rank(a)-rank(b)||graphData.edges.filter(edge=>edge.source===b.dataset.id||edge.target===b.dataset.id).length-graphData.edges.filter(edge=>edge.source===a.dataset.id||edge.target===a.dataset.id).length;})],occupied=[];
+ for(const node of ordered){const text=node.querySelector('text');if(!text)continue;const rect=text.getBoundingClientRect(),pad=3,box={left:rect.left-pad,right:rect.right+pad,top:rect.top-pad,bottom:rect.bottom+pad};
+  const outside=box.left<canvas.left||box.right>canvas.right||box.top<canvas.top||box.bottom>canvas.bottom,overlap=occupied.some(other=>box.left<other.right&&box.right>other.left&&box.top<other.bottom&&box.bottom>other.top);
+  if(!outside&&(node.classList.contains('is-selected')||node.matches(':hover')||node.matches(':focus-within')||!overlap)){node.classList.add('is-label-visible');occupied.push(box);}
+ }
 }
 
 function updateBreadcrumb(){
@@ -128,7 +143,7 @@ function updateBreadcrumb(){
 function showWelcome(){
  updateBreadcrumb();
  document.querySelector('#graph-title').textContent=i18n.tr('Graf complet');
- document.querySelector('#graph-hint').textContent=i18n.tr('Lecțiile, conceptele, mărimile fizice și legile sunt conectate. Trage pentru deplasare; folosește rotița pentru zoom.');
+ document.querySelector('#graph-hint').textContent=i18n.tr('Micșorează pentru a afișa capitolele, apoi conceptele și mărimile fizice. Trage pentru deplasare.');
  document.querySelector('#detail-title').textContent='Alege un nod';
  document.querySelector('#detail-copy').textContent='Selectează o lecție din graf ca să vezi conceptele apropiate și să deschizi direct laboratorul.';
  document.querySelector('#detail-links').replaceChildren();
@@ -153,7 +168,7 @@ function selectNode(id){
 function focusLesson(id){localOnly=true;localButton.setAttribute('aria-pressed','true');document.body.dataset.view='local';search.value='';query='';chapterFilter.value='';drawGraph();selectNode(`lesson:${id}`);document.querySelector('.graph-panel').scrollIntoView({behavior:reducedMotion?'instant':'smooth',block:'start'});}
 
 document.querySelector('#graph-breadcrumb').addEventListener('click',event=>{const button=event.target.closest('[data-crumb]');if(!button)return;if(button.dataset.crumb==='root'){search.value='';query='';chapterFilter.value='';selectedId='';localOnly=false;localButton.setAttribute('aria-pressed','false');document.body.dataset.view='all';drawGraph();showWelcome();}else if(button.dataset.crumb==='chapter'){const chapter=graphData.nodes.find(node=>node.id===`chapter:${button.dataset.value}`);if(chapter)activateNode(chapter);}});
-function updateView(){world.setAttribute('transform',`translate(${view.x} ${view.y}) scale(${view.k})`);}
+function updateView(){world.setAttribute('transform',`translate(${view.x} ${view.y}) scale(${view.k})`);updateGraphLabels();}
 function zoomAt(factor,x=720,y=445){const next=Math.min(2.8,Math.max(.42,view.k*factor)),scale=next/view.k;view={k:next,x:x-(x-view.x)*scale,y:y-(y-view.y)*scale};updateView();}
 function resetView(){if(graphData)fitGraph(visibleNodes().visible);else{view={x:0,y:0,k:1};updateView();}}
 
