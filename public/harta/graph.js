@@ -112,7 +112,7 @@ function applyHighlights(){
 function updateGraphLabels(force=false){
  if(!graphData)return;
  const nodes=[...world.querySelectorAll('.graph-node')],key=`${view.k}|${nodes.map(node=>node.dataset.id).join('|')}`;if(!force&&key===labelLayoutKey)return;labelLayoutKey=key;
- const chapterLabels=view.k<=1.05,conceptLabels=view.k<=.72,physicalLabels=view.k<=.52,canvas=document.querySelector('.canvas-wrap').getBoundingClientRect(),canvasScale=Math.min(canvas.width/1440,canvas.height/900);
+ const chapterLabels=view.k>=1.05,conceptLabels=view.k>=1.4,physicalLabels=view.k>=1.7,canvas=document.querySelector('.canvas-wrap').getBoundingClientRect(),canvasScale=Math.min(canvas.width/1440,canvas.height/900);
  for(const node of nodes){const text=node.querySelector('text');if(text)text.style.fontSize=`${Math.min(64,Math.max(4,12/(view.k*canvasScale)))}px`;node.classList.remove('is-label-visible');}
  const pinned=nodes.filter(node=>node.classList.contains('is-selected')||node.matches(':hover')||node.matches(':focus-within'));
  const candidates=nodes.filter(node=>{const type=node.classList[1];return (type==='chapter'&&chapterLabels)||(type==='concept'&&conceptLabels)||(['quantity','law'].includes(type)&&physicalLabels);}).filter(node=>!pinned.includes(node));
@@ -143,7 +143,7 @@ function updateBreadcrumb(){
 function showWelcome(){
  updateBreadcrumb();
  document.querySelector('#graph-title').textContent=i18n.tr('Graf complet');
- document.querySelector('#graph-hint').textContent=i18n.tr('Micșorează pentru a afișa capitolele, apoi conceptele și mărimile fizice. Trage pentru deplasare.');
+ document.querySelector('#graph-hint').textContent=i18n.tr('Mărește pentru a afișa capitolele, apoi conceptele și mărimile fizice. Trage pentru deplasare.');
  document.querySelector('#detail-title').textContent='Alege un nod';
  document.querySelector('#detail-copy').textContent='Selectează o lecție din graf ca să vezi conceptele apropiate și să deschizi direct laboratorul.';
  document.querySelector('#detail-links').replaceChildren();
