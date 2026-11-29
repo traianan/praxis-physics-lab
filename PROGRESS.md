@@ -635,3 +635,4 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 - CI a semnalat fișiere generate neactualizate; regenerat catalogul ZIP offline, versiunea shell-ului offline și stilul comun de linkuri al paginii lecției înainte de integrarea în `main`.
 - A doua rulare CI a indicat faviconul comun lipsă din HTML-ul importat; importerul îl include acum împreună cu stilul de linkuri, astfel încât buildul să nu mai schimbe pagina după generare.
 - CI a mai găsit așteptări de catalog rămase la 53 de lecții și la vechea ordine a celor mai noi lecții; testul a fost actualizat pentru 54 și verificarea locală a catalogului trece.
+- Auditul accesibilității a identificat contrastul stării active comune; fundalul selectat folosește acum tonul deschis al design system-ului cu text verde închis (contrast calculat 5,81:1).

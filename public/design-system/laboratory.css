@@ -36,7 +36,7 @@ body[data-praxis-laboratory] #praxis-original :is(.eq,.formula,.formula-box,.fon
 body[data-praxis-laboratory] .praxis-course-tools{background:var(--praxis-color-primary-soft)}
 
 :root:not([data-board=true]) body[data-praxis-laboratory] button:not([data-praxis-sound]){border:1px solid var(--praxis-color-border)!important;background:var(--praxis-color-surface)!important;color:var(--praxis-color-primary)!important;font-family:var(--praxis-font-ui)!important;padding:8px 12px;box-shadow:none!important}
-:root:not([data-board=true]) body[data-praxis-laboratory] :is(button[aria-selected=true],button.active,button[aria-pressed=true],button[aria-current=step],button[aria-current=page],[role=tab][aria-selected=true]){background:var(--praxis-color-primary)!important;border-color:var(--praxis-color-primary)!important;color:#fff!important;box-shadow:0 1px 3px #115e4b38!important}
+:root:not([data-board=true]) body[data-praxis-laboratory] :is(button[aria-selected=true],button.active,button.primary,button[aria-pressed=true],button[aria-current=step],button[aria-current=page],[role=tab][aria-selected=true]){background:var(--praxis-color-primary-soft)!important;border-color:var(--praxis-color-primary)!important;color:var(--praxis-color-primary)!important;box-shadow:0 1px 3px #115e4b38!important}
 :root:not([data-board=true]) body[data-praxis-laboratory] :is(.icon-button,.icon-btn,.tool-button){padding:6px!important;min-width:var(--praxis-control-height)!important}
 
 :root:not([data-board=true]) body[data-praxis-laboratory] :is(.pb-text,.pb-steps,.pb-solution,.lesson-part-content,.text){font-family:var(--praxis-font-ui);font-size:var(--praxis-text-body);line-height:1.6}
