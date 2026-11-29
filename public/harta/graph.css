@@ -15,6 +15,14 @@ body[data-view="local"] .graph-node.is-dim,body[data-view="local"] .edge.is-dim{
 .panel-heading p,.path-intro,.pathway-group a,.update-note,.page-footer{font-size:12px}
 .graph-node text{font-size:12px}.graph-node.concept text{font-size:12px}
 .count-pill,.control-button,.search-field input,.filter-label select,.legend,.detail-copy,.detail-links a,.pathway-group summary{font-size:12px}
+@media(min-width:761px){
+ .pathway-list{display:block;align-content:initial;gap:0}
+ .pathway-group{margin-bottom:5px}
+ .detail-card{flex:0 0 clamp(190px,24vh,240px);min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#9eb7ad #f3f6f3}
+ .path-card{flex:1 1 0}
+ .pathway-list{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#9eb7ad #f3f6f3}
+}
+@media(max-width:760px){.pathway-list{display:block;align-content:initial;gap:0}.pathway-group{margin-bottom:5px}.detail-card{max-height:240px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#9eb7ad #f3f6f3}}
 .praxis-language{min-height:40px;padding:0 28px 0 10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font-size:12px;font-weight:650}
 .eyebrow,.step-number{font-size:12px}
 @media(max-width:760px){.page-footer{font-size:12px}.praxis-language{min-height:42px}}

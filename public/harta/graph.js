@@ -6,7 +6,6 @@ document.body.dataset.motion=reducedMotion?'reduced':'full';
 const svgEl=(tag,attrs={})=>{const el=document.createElementNS(NS,tag);for(const [key,value] of Object.entries(attrs))el.setAttribute(key,String(value));return el;};
 const fold=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const setStatus=text=>{document.querySelector('#graph-status').textContent=text;};
-const chapterColor=id=>graphData.chapters.find(c=>c.id===id)?.color||'#bc8843';
 const findSearchMatch=value=>{const term=fold(value),candidates=graphData.nodes.filter(n=>['lesson','concept','quantity','law'].includes(n.type));return candidates.find(n=>fold(n.label)===term)||candidates.find(n=>fold(n.label).startsWith(term))||candidates.find(n=>fold(n.label).includes(term));};
 
 async function loadGraph(){
@@ -74,7 +73,7 @@ function drawGraph(){
  const nodeLayer=svgEl('g',{class:'nodes'});
  visible.forEach(node=>{
   const p=points.get(node.id),size=node.type==='chapter'?12:node.type==='lesson'?7:5,labels={lesson:'Lecție',chapter:'Capitol',concept:'Concept',quantity:'Mărime fizică',law:'Lege'},group=svgEl('g',{class:`graph-node ${node.type}`,'data-id':node.id,tabindex:'0',role:'button','aria-label':`${i18n.tr(labels[node.type]||'Concept')}: ${node.label}`});
-  const circle=svgEl('circle',{cx:p.x,cy:p.y,r:size});if(node.type==='chapter')circle.style.fill=chapterColor(node.id.slice(8));
+  const circle=svgEl('circle',{cx:p.x,cy:p.y,r:size});
   const text=svgEl('text',{x:p.x,y:p.y-size-6,'text-anchor':'middle'});text.textContent=node.label;const tooltip=svgEl('title');tooltip.textContent=`${i18n.tr(labels[node.type]||'Concept')}: ${node.label}`;
   group.append(circle,text,tooltip);group.addEventListener('click',()=>activateNode(node));group.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();activateNode(node);}});
   if(selectedId===node.id)group.classList.add('is-selected');
