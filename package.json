@@ -58,7 +58,8 @@
     "import:generator-grouping": "node scripts/configure-generator-grouping.mjs && npm run registry:generate && node scripts/import-generator-grouping.mjs && node scripts/build-courses-offline.mjs --course=gruparea-generatoarelor-electrice",
     "import:work-power": "npm run registry:generate && node scripts/import-work-power.mjs",
     "import:guitar": "npm run registry:generate && npm run build --prefix chitara-acustica && node scripts/import-acoustic-guitar.mjs && node scripts/build-courses-offline.mjs --course=chitara-acustica-virtuala && npm run build",
-    "import:bohr": "node scripts/import-bohr.mjs && node scripts/generate-lab-registry.mjs"
+    "import:bohr": "node scripts/import-bohr.mjs && node scripts/generate-lab-registry.mjs",
+    "import:ac-circuits": "npm run registry:generate && node scripts/import-ac-circuits.mjs && node scripts/build-courses-offline.mjs --course=circuite-de-curent-alternativ"
   },
   "devDependencies": {
     "@xyflow/react": "^12.12.1",

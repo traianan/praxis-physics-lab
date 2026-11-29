@@ -2042,6 +2042,33 @@
           "bohr-postulates"
         ]
       }
+    },
+    {
+      "id": "lesson:circuite-de-curent-alternativ",
+      "type": "lesson",
+      "label": "Circuite de curent alternativ",
+      "href": "./simulari/circuite-de-curent-alternativ/index.html",
+      "chapter": "electricitate-magnetism-circuite",
+      "description": "Rezistor, bobină, condensator, impedanță, rezonanță și putere în curent alternativ — teorie, simulări, probleme și test",
+      "tags": [
+        "Curent alternativ",
+        "Circuite RLC",
+        "Rezonanță",
+        "Experimente"
+      ],
+      "semantics": {
+        "concepts": [
+          "electric-circuit",
+          "electric-current"
+        ],
+        "quantities": [
+          "current",
+          "voltage",
+          "frequency",
+          "power"
+        ],
+        "laws": []
+      }
     }
   ],
   "edges": [
@@ -3984,6 +4011,41 @@
       "source": "lesson:modelul-atomic-bohr",
       "target": "law:bohr-postulates",
       "type": "law"
+    },
+    {
+      "source": "lesson:circuite-de-curent-alternativ",
+      "target": "chapter:electricitate-magnetism-circuite",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:circuite-de-curent-alternativ",
+      "target": "concept:electric-circuit",
+      "type": "concept"
+    },
+    {
+      "source": "lesson:circuite-de-curent-alternativ",
+      "target": "concept:electric-current",
+      "type": "concept"
+    },
+    {
+      "source": "lesson:circuite-de-curent-alternativ",
+      "target": "quantity:current",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:circuite-de-curent-alternativ",
+      "target": "quantity:voltage",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:circuite-de-curent-alternativ",
+      "target": "quantity:frequency",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:circuite-de-curent-alternativ",
+      "target": "quantity:power",
+      "type": "quantity"
     }
   ],
   "pathway": [
@@ -4128,6 +4190,12 @@
           "title": "Gruparea rezistoarelor",
           "href": "./simulari/gruparea-rezistoarelor/index.html",
           "subtitle": "Legare în serie, paralel și mixtă, calculator echivalent, exemple practice și test interactiv — 7 module"
+        },
+        {
+          "id": "circuite-de-curent-alternativ",
+          "title": "Circuite de curent alternativ",
+          "href": "./simulari/circuite-de-curent-alternativ/index.html",
+          "subtitle": "Rezistor, bobină, condensator, impedanță, rezonanță și putere în curent alternativ — teorie, simulări, probleme și test"
         }
       ]
     },

@@ -24,6 +24,12 @@ __pycache__/
 !sources/figuri-chladni/
 !sources/functii-trigonometrice/
 !sources/functii-trigonometrice/**
+!sources/circuite-de-curent-alternativ/
+!sources/circuite-de-curent-alternativ/**
+sources/circuite-de-curent-alternativ/dist/
+sources/circuite-de-curent-alternativ/.env
+sources/circuite-de-curent-alternativ/.env.*
+!sources/circuite-de-curent-alternativ/.env.example
 !sources/interactii-atomice/
 !sources/legea-lui-coulomb/
 !sources/miscarea-circulara-uniforma/

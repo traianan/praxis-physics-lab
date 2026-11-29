@@ -168,6 +168,7 @@
     "conice": { "concepts": ["conic-section", "orbital-motion"], "quantities": ["angle", "position"] },
     "functii-trigonometrice": { "concepts": ["trigonometry", "function-graph", "oscillation"], "quantities": ["angle", "amplitude", "period"] },
     "chitara-acustica-virtuala": { "concepts": ["sound", "wave", "harmonic-sound", "fourier-analysis"], "quantities": ["frequency", "wavelength", "amplitude", "period"] },
-    "modelul-atomic-bohr": { "concepts": ["quantum-physics", "atomic-model", "photon"], "quantities": ["atomic-energy-level", "photon-energy", "wavelength-light"], "laws": ["bohr-postulates"] }
+    "modelul-atomic-bohr": { "concepts": ["quantum-physics", "atomic-model", "photon"], "quantities": ["atomic-energy-level", "photon-energy", "wavelength-light"], "laws": ["bohr-postulates"] },
+    "circuite-de-curent-alternativ": { "concepts": ["electric-circuit", "electric-current"], "quantities": ["current", "voltage", "frequency", "power"], "laws": [] }
   }
 }

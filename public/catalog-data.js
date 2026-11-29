@@ -1076,5 +1076,25 @@ export const simulations = [
     ],
     "keywords": "model atomic Bohr atom hidrogen orbite cuantificate nivele energie spectru emisii absorbtie serii Lyman Balmer Paschen Franck Hertz",
     "status": "available"
+  },
+  {
+    "id": "circuite-de-curent-alternativ",
+    "addedOn": "2026-11-29",
+    "addedOrder": 1,
+    "chapter": "electricitate-magnetism-circuite",
+    "title": "Circuite de curent alternativ",
+    "subtitle": "Rezistor, bobină, condensator, impedanță, rezonanță și putere în curent alternativ — teorie, simulări, probleme și test",
+    "description": "Explorează circuitele de curent alternativ prin simulări RLC, osciloscop, diagrame fazoriale, analiză de putere, probleme rezolvate și verificare interactivă.",
+    "href": "./simulari/circuite-de-curent-alternativ/index.html",
+    "image": "./assets/circuite-de-curent-alternativ.svg",
+    "alt": "Circuit RLC alimentat în curent alternativ și unde de tensiune și curent",
+    "tags": [
+      "Curent alternativ",
+      "Circuite RLC",
+      "Rezonanță",
+      "Experimente"
+    ],
+    "keywords": "curent alternativ c.a. circuit RLC rezistor bobina condensator impedanta reactanta rezonanta defazaj osciloscop fazori putere activa reactiva",
+    "status": "available"
   }
 ];

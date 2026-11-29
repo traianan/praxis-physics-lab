@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-11-27T18:51:05.936Z",
+  "builtAt": "2026-11-29T19:01:18.295Z",
   "courses": [
     {
       "id": "legea-lui-ohm",
@@ -533,6 +533,17 @@
       "id": "gruparea-rezistoarelor",
       "file": "public/simulari/gruparea-rezistoarelor/gruparea-rezistoarelor.zip",
       "sha256": "2dc4a0307d830874913f3ef7268002a7b97ad01d31a55417e7b4b3392e1be884",
+      "languages": [
+        "ro",
+        "en"
+      ],
+      "sharedDependencies": "inlined",
+      "localResources": true
+    },
+    {
+      "id": "circuite-de-curent-alternativ",
+      "file": "public/simulari/circuite-de-curent-alternativ/circuite-de-curent-alternativ.zip",
+      "sha256": "93b2b776ab67c3bf6895aa5c57273f26e6121f665d7ac8ed7c7a386e2c37a11e",
       "languages": [
         "ro",
         "en"

@@ -344,5 +344,10 @@ export const labNamespaces = {
     "common",
     "chapters/fenomene-cuantice",
     "courses/shared"
+  ],
+  "circuite-de-curent-alternativ": [
+    "common",
+    "chapters/electricitate-magnetism-circuite",
+    "courses/shared"
   ]
 };

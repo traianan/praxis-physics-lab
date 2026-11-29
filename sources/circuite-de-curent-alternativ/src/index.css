@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #F4F6F4;
+    color: #14201C;
+    overflow-x: hidden;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  html.dark body {
+    background-color: #0D1412;
+    color: #E8EFEA;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono, .tabular-nums {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom touch-friendly range slider matching Praxis Science Lab */
+input[type="range"].praxis-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 9999px;
+  background: #DDE4E0;
+  outline: none;
+  cursor: pointer;
+}
+
+html.dark input[type="range"].praxis-slider {
+  background: #273832;
+}
+
+input[type="range"].praxis-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  border: 2.5px solid #115E4B;
+  box-shadow: 0 1px 4px rgba(17, 94, 75, 0.25);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+html.dark input[type="range"].praxis-slider::-webkit-slider-thumb {
+  background: #1B2924;
+  border-color: #34D399;
+}
+
+input[type="range"].praxis-slider::-webkit-slider-thumb:hover,
+input[type="range"].praxis-slider:active::-webkit-slider-thumb {
+  transform: scale(1.1);
+  box-shadow: 0 2px 8px rgba(17, 94, 75, 0.35);
+}
+
+input[type="range"].praxis-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  border: 2.5px solid #115E4B;
+  box-shadow: 0 1px 4px rgba(17, 94, 75, 0.25);
+  cursor: pointer;
+}
+
+html.dark input[type="range"].praxis-slider::-moz-range-thumb {
+  background: #1B2924;
+  border-color: #34D399;
+}
+
+/* High-contrast / Whiteboard scaling mode */
+.board-mode {
+  font-size: 1.075rem;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

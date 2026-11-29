@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">Circuit RLC de curent alternativ</title>
+  <desc id="desc">Sursă alternativă conectată în serie la rezistor, bobină și condensator; dedesubt, undele tensiunii și curentului.</desc>
+  <rect width="640" height="360" rx="28" fill="#f3f8f5"/>
+  <g fill="none" stroke="#266d5a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M100 110h72m220 0h148v142H100v-66"/>
+    <path d="M100 110v18m0 70v54"/>
+    <path d="M100 145c-25 0-25 42 0 42s25-42 0-42Z" stroke-width="5"/>
+    <path d="m84 166 12-11 12 11-12 11Z" stroke-width="3"/>
+    <path d="M172 110v-14h18v28h26V96h26v28h26V96h26v28h18v-14h80"/>
+    <path d="M392 110v-26c0-16 34-16 34 0v52c0 16 34 16 34 0V84c0-16 34-16 34 0v26"/>
+    <path d="M494 110h46v38m0 62v42"/>
+    <path d="M526 148h28m-28 62h28"/>
+    <circle cx="100" cy="110" r="7" fill="#d99834" stroke="none"/>
+    <circle cx="540" cy="110" r="7" fill="#d99834" stroke="none"/>
+  </g>
+  <g font-family="system-ui,sans-serif" font-size="19" font-weight="700" fill="#163b31" text-anchor="middle">
+    <text x="100" y="220">u(t)</text><text x="235" y="80">R</text><text x="441" y="66">L</text><text x="540" y="238">C</text>
+    <text x="320" y="302">u și i pot avea un defazaj φ</text>
+  </g>
+  <path d="M150 330c20-20 40-20 60 0s40 20 60 0 40-20 60 0 40 20 60 0 40-20 60 0" fill="none" stroke="#3b82a0" stroke-width="4"/>
+  <path d="M150 338c20-20 40-20 60 0s40 20 60 0 40-20 60 0 40 20 60 0 40-20 60 0" fill="none" stroke="#bf7840" stroke-width="4" stroke-dasharray="9 7"/>
+</svg>

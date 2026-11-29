@@ -1,0 +1,8 @@
+{
+  "name": "Remix Circuite de curent alternativ",
+  "description": "Lecție interactivă și simulator de fizică pentru circuite de curent alternativ (RLC serie, paralel, rezonanță, putere, calculator de rezistență și impedanță echivalentă, test cu feedback audio și export CSV/JSON).",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -627,3 +627,8 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 - Repoziționat întrerupătorul K în serie pe firul pozitiv dintre sursă și nodul A; eticheta este mutată deasupra conductorului pentru a rămâne lizibilă. Chrome DevTools confirmă comutarea: K deschis → Iₜₒₜₐₗ=0 mA; K închis → Iₜₒₜₐₗ=150 mA, I₁=100 mA și I₂=50 mA.
 - Identificată cauza eșecurilor CI Validate application: buildul genera șase fișiere publice pentru registry, catalog, localizări și cache offline ale lecției, care lipseau din commit. Corecția le include pe toate.
 - După includerea registry-ului generat, CI a trecut driftul, dar a descoperit teste de catalog depășite, workspace React neconfigurat și antetul comun peste 100 KB. Manifestul, așteptările de catalog și generarea compactă a runtime-ului matematic au fost corectate.
+
+## Publicarea lecției Circuite de curent alternativ — 2026-11-29
+
+- Lecția, sursa și arhiva offline bilingvă sunt integrate în catalogul public și în registrul hărții conceptuale. Intrarea include simulările, conținutul teoretic, problemele, testul și referințele.
+- Buildul Vite al lecției și generarea arhivei offline au reușit. Buildul principal al proiectului a fost verificat înainte de publicare pe aceeași versiune a lecției.
