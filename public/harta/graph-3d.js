@@ -1,7 +1,7 @@
 const COLORS={lesson:'#408f7b',concept:'#8972b9',quantity:'#507e9c',law:'#bd694f'};
 
 export function createGraph3D(canvas,{onSelect=()=>{},onFocusNode=()=>{},reducedMotion=false}={}){
- const context=canvas.getContext('2d');let width=0,height=0,dpr=1,nodes=[],edges=[],points=new Map(),projected=[],selectedId='',hoveredId='',focusedId='',matchingIds=new Set(),relatedIds=new Set(),active=false,paused=reducedMotion,frame=0,animationTime=0,lastFrame=0,yaw=-.25,pitch=.12,zoom=1,fitScale=1,drag=null;
+ const context=canvas.getContext('2d');let width=0,height=0,dpr=1,nodes=[],edges=[],points=new Map(),projected=[],selectedId='',hoveredId='',focusedId='',matchingIds=new Set(),relatedIds=new Set(),active=false,paused=reducedMotion,frame=0,animationTime=0,lastFrame=0,yaw=-.25,pitch=.12,zoom=1,fitScale=1,panX=0,panY=0,drag=null;
  const hash=value=>{let h=2166136261;for(const char of String(value)){h^=char.charCodeAt(0);h=Math.imul(h,16777619);}return(h>>>0)/4294967295;};
  const radius=node=>node.type==='chapter'?9:node.type==='lesson'?5.8:4.6;
  function resize(){const rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;width=rect.width;height=rect.height;dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);context.setTransform(dpr,0,0,dpr,0,0);fitScaleForScene();render();}
@@ -15,7 +15,7 @@ export function createGraph3D(canvas,{onSelect=()=>{},onFocusNode=()=>{},reduced
   if(previousIds!==nextIds){fitScaleForScene();zoom=1;if(!nodes.some(node=>node.id===focusedId))focusedId='';}
   render();
  }
- function project(node){const point=points.get(node.id);if(!point)return null;const scale=fitScale*zoom,x=(point.x-720)*scale,y=(point.y-445)*scale,z=point.z*scale,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),rx=x*cy+z*sy,rz=-x*sy+z*cy,ry=y*cp-rz*sp,depth=y*sp+rz*cp,camera=Math.max(width,height)*1.25,perspective=Math.max(.48,Math.min(1.8,camera/(camera-depth)));return{x:width/2+rx*perspective,y:height/2+ry*perspective,depth,perspective,radius:radius(node)*(.62+perspective*.52)};}
+ function project(node){const point=points.get(node.id);if(!point)return null;const scale=fitScale*zoom,x=(point.x-720)*scale,y=(point.y-445)*scale,z=point.z*scale,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),rx=x*cy+z*sy,rz=-x*sy+z*cy,ry=y*cp-rz*sp,depth=y*sp+rz*cp,camera=Math.max(width,height)*1.25,perspective=Math.max(.48,Math.min(1.8,camera/(camera-depth)));return{x:width/2+panX+rx*perspective,y:height/2+panY+ry*perspective,depth,perspective,radius:radius(node)*(.62+perspective*.52)};}
  function render(){
   if(!context||!width||!height)return;context.clearRect(0,0,width,height);projected=nodes.map(node=>({node,...project(node)})).filter(item=>Number.isFinite(item.x)).sort((a,b)=>a.depth-b.depth);const screen=new Map(projected.map(item=>[item.node.id,item]));
   context.save();context.lineCap='round';context.setLineDash([2.5,7]);context.lineDashOffset=-animationTime*.018;
@@ -31,13 +31,14 @@ export function createGraph3D(canvas,{onSelect=()=>{},onFocusNode=()=>{},reduced
  function setActive(value){active=Boolean(value);if(active){requestAnimationFrame(()=>{resize();start();});}else if(frame){cancelAnimationFrame(frame);frame=0;lastFrame=0;}}
  function setPaused(value){paused=Boolean(value);lastFrame=0;if(frame){cancelAnimationFrame(frame);frame=0;}if(!paused)start();render();}
  function zoomBy(factor){zoom=Math.max(.55,Math.min(3.2,zoom*factor));render();}
- function reset(){yaw=-.25;pitch=.12;zoom=1;fitScaleForScene();render();}
+ function reset(){yaw=-.25;pitch=.12;zoom=1;panX=0;panY=0;fitScaleForScene();render();}
  function nearest(x,y){let best=null,bestDistance=Infinity;for(const item of projected){const distance=Math.hypot(item.x-x,item.y-y);if(distance<Math.max(12,item.radius+5)&&distance<bestDistance){best=item;bestDistance=distance;}}return best;}
- canvas.addEventListener('pointerdown',event=>{drag={x:event.clientX,y:event.clientY,yaw,pitch,moved:false};canvas.setPointerCapture(event.pointerId);});
- canvas.addEventListener('pointermove',event=>{const rect=canvas.getBoundingClientRect(),x=event.clientX-rect.left,y=event.clientY-rect.top;if(drag){const dx=event.clientX-drag.x,dy=event.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>3)drag.moved=true;yaw=drag.yaw+dx*.006;pitch=Math.max(-1.12,Math.min(1.12,drag.pitch+dy*.005));render();return;}const hit=nearest(x,y),next=hit?.node.id||'';if(next!==hoveredId){hoveredId=next;canvas.style.cursor=hit?'pointer':'grab';render();}});
- canvas.addEventListener('pointerup',event=>{if(!drag)return;const moved=drag.moved;drag=null;if(!moved){const rect=canvas.getBoundingClientRect(),hit=nearest(event.clientX-rect.left,event.clientY-rect.top);if(hit)onSelect(hit.node);}render();});
- canvas.addEventListener('pointercancel',()=>{drag=null;});
+ canvas.addEventListener('pointerdown',event=>{if(event.button!==0&&event.button!==1&&event.button!==2)return;event.preventDefault();const mode=event.button===1||event.button===2||(event.button===0&&event.shiftKey)?'pan':'rotate';drag={x:event.clientX,y:event.clientY,yaw,pitch,panX,panY,mode,moved:false};canvas.style.cursor=mode==='pan'?'move':'grabbing';canvas.setPointerCapture(event.pointerId);});
+ canvas.addEventListener('pointermove',event=>{const rect=canvas.getBoundingClientRect(),x=event.clientX-rect.left,y=event.clientY-rect.top;if(drag){const dx=event.clientX-drag.x,dy=event.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>3)drag.moved=true;if(drag.mode==='pan'){panX=drag.panX+dx;panY=drag.panY+dy;canvas.style.cursor='move';}else{yaw=drag.yaw+dx*.006;pitch=Math.max(-1.12,Math.min(1.12,drag.pitch+dy*.005));canvas.style.cursor='grabbing';}render();return;}const hit=nearest(x,y),next=hit?.node.id||'';if(next!==hoveredId){hoveredId=next;canvas.style.cursor=hit?'pointer':'grab';render();}});
+ canvas.addEventListener('pointerup',event=>{if(!drag)return;const {moved,mode}=drag;drag=null;const rect=canvas.getBoundingClientRect(),hit=nearest(event.clientX-rect.left,event.clientY-rect.top);canvas.style.cursor=hit?'pointer':'grab';if(!moved&&mode==='rotate'&&hit)onSelect(hit.node);render();});
+ canvas.addEventListener('pointercancel',()=>{drag=null;canvas.style.cursor='grab';});
  canvas.addEventListener('pointerleave',()=>{if(!drag&&hoveredId){hoveredId='';render();}});
+ canvas.addEventListener('contextmenu',event=>event.preventDefault());
  canvas.addEventListener('wheel',event=>{event.preventDefault();zoomBy(event.deltaY<0?1.12:1/1.12);},{passive:false});
  canvas.addEventListener('keydown',event=>{if(['ArrowLeft','ArrowUp','ArrowRight','ArrowDown'].includes(event.key)&&nodes.length){event.preventDefault();const current=nodes.findIndex(node=>node.id===focusedId),step=event.key==='ArrowLeft'||event.key==='ArrowUp'?-1:1,index=(current+step+nodes.length)%nodes.length;focusedId=nodes[index].id;onFocusNode(nodes[index]);render();}else if(event.key==='Enter'&&focusedId){const node=nodes.find(item=>item.id===focusedId);if(node)onSelect(node);}else if(event.key==='+'||event.key==='='){event.preventDefault();zoomBy(1.2);}else if(event.key==='-'){event.preventDefault();zoomBy(1/1.2);}});
  const observer=new ResizeObserver(resize);observer.observe(canvas);
