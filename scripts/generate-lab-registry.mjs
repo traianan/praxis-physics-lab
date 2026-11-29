@@ -1,4 +1,4 @@
-import {readFile,writeFile} from 'node:fs/promises';
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {readManifest,registryOutputs} from './lab-registry.mjs';
 const root=new URL('../',import.meta.url),manifest=await readManifest();
 for(const lab of manifest.labs)for(const ns of lab.locales){
@@ -11,6 +11,6 @@ for(const lab of manifest.labs)for(const ns of lab.locales){
 for(const [file,source]of Object.entries(registryOutputs(manifest))){
  if(process.argv.includes('--check')){
   if((await readFile(new URL(file,root),'utf8')).replaceAll('\r\n','\n')!==source)throw Error('Stale registry output: '+file+'; run npm run registry:generate');
- }else await writeFile(new URL(file,root),source);
+ }else{const output=new URL(file,root);await mkdir(new URL('.',output),{recursive:true});await writeFile(output,source);}
 }
 console.log(`Laboratory registry: ${manifest.labs.length} laboratories; ${process.argv.includes('--check')?'verified':'generated'}.`);

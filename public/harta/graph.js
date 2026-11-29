@@ -1,0 +1,132 @@
+const svg=document.querySelector('#knowledge-graph'),world=document.querySelector('#graph-world'),search=document.querySelector('#graph-search'),chapterFilter=document.querySelector('#chapter-filter'),localButton=document.querySelector('#local-mode'),pathwayList=document.querySelector('#pathway-list');
+const NS='http://www.w3.org/2000/svg',reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const i18n=window.PraxisI18n;
+let graphData,points=new Map(),selectedId='',localOnly=false,query='',view={x:0,y:0,k:1},drag=null,initialised=false;
+document.body.dataset.motion=reducedMotion?'reduced':'full';
+const svgEl=(tag,attrs={})=>{const el=document.createElementNS(NS,tag);for(const [key,value] of Object.entries(attrs))el.setAttribute(key,String(value));return el;};
+const fold=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const setStatus=text=>{document.querySelector('#graph-status').textContent=text;};
+const chapterColor=id=>graphData.chapters.find(c=>c.id===id)?.color||'#bc8843';
+
+async function loadGraph(){
+ const response=await fetch(`../knowledge-graph/data.json?refresh=${Date.now()}`,{cache:'no-store'});
+ if(!response.ok)throw new Error(`Nu am putut încărca datele (${response.status}).`);
+ const source=await response.json();
+ await i18n.init({baseUrl:'../locales/',namespaceList:['common',...source.chapters.map(chapter=>'chapters/'+chapter.id)]});
+ const catalog=await import('../catalog.js');catalog.localizeCatalog(namespace=>i18n.getNamespace(namespace));
+ const lessonById=new Map(catalog.simulations.map(lesson=>[lesson.id,lesson])),chapterById=new Map(catalog.chapters.map(chapter=>[chapter.id,chapter]));
+ graphData=structuredClone(source);
+ for(const chapter of graphData.chapters)chapter.title=chapterById.get(chapter.id)?.title||i18n.tr(chapter.title);
+ for(const node of graphData.nodes){
+  if(node.type==='lesson'){const lesson=lessonById.get(node.id.slice(7));if(lesson){node.label=lesson.title;node.description=lesson.subtitle||lesson.description;node.tags=lesson.tags||node.tags;}}
+  else if(node.type==='chapter')node.label=chapterById.get(node.id.slice(8))?.title||node.label;
+  else node.label=i18n.tr(node.label);
+ }
+ for(const group of graphData.pathway){const chapter=chapterById.get(group.id);if(chapter)group.title=chapter.title;group.lessons=group.lessons.map(lesson=>{const localized=lessonById.get(lesson.id);return localized?{...lesson,title:localized.title,subtitle:localized.subtitle||''}:lesson;});}
+ selectedId='';localOnly=false;localButton.setAttribute('aria-pressed','false');
+ if(!document.querySelector('.praxis-language'))document.querySelector('.intro-actions').append(i18n.createSelector());
+ i18n.apply(document);
+ chapterFilter.replaceChildren(new Option('Toate capitolele',''));
+ for(const chapter of graphData.chapters)chapterFilter.add(new Option(chapter.title,chapter.id));
+ document.querySelector('#graph-count').textContent=i18n.tr('{lessons} lecții · {edges} conexiuni',{lessons:graphData.nodes.filter(n=>n.type==='lesson').length,edges:graphData.edges.length});
+ buildPathway();drawGraph();showWelcome();i18n.apply(document);initialised=true;setStatus(i18n.tr('Graful a fost actualizat din catalog.'));
+}
+
+function buildPathway(){
+ pathwayList.replaceChildren();
+ for(const chapter of graphData.pathway){
+  const details=document.createElement('details');details.className='pathway-group';details.open=true;
+  const summary=document.createElement('summary');summary.textContent=chapter.title;details.append(summary);
+  const list=document.createElement('ol');
+  chapter.lessons.forEach((lesson,index)=>{const item=document.createElement('li'),link=document.createElement('a'),step=document.createElement('span');link.href=`../${lesson.href.replace(/^\.\//,'')}`;link.dataset.lessonId=lesson.id;step.className='step-number';step.textContent=String(index+1);link.append(step,document.createTextNode(lesson.title));link.addEventListener('click',event=>{event.preventDefault();focusLesson(lesson.id);});item.append(link);list.append(item);});
+  details.append(list);pathwayList.append(details);
+ }
+}
+
+function chapterLayout(){
+ const center={x:720,y:445},map=new Map(),chapters=graphData.chapters,n=chapters.length;
+ chapters.forEach((chapter,index)=>{const angle=(index/n)*Math.PI*2-Math.PI/2;map.set(`chapter:${chapter.id}`,{x:center.x+350*Math.cos(angle),y:center.y+230*Math.sin(angle)});});
+ for(const node of graphData.nodes.filter(n=>n.type==='lesson')){
+  const siblings=graphData.nodes.filter(other=>other.type==='lesson'&&other.chapter===node.chapter),index=siblings.findIndex(other=>other.id===node.id),total=Math.max(1,siblings.length),anchor=map.get(`chapter:${node.chapter}`),angle=(index/total)*Math.PI*2+(chapters.findIndex(c=>c.id===node.chapter)*.43),radius=125+Math.min(75,total*2);
+  map.set(node.id,{x:anchor.x+radius*Math.cos(angle),y:anchor.y+radius*Math.sin(angle)});
+ }
+ const tagNodes=graphData.nodes.filter(n=>n.type==='concept');
+ tagNodes.forEach((node,index)=>{const neighbors=graphData.edges.filter(e=>e.target===node.id).map(e=>map.get(e.source)).filter(Boolean);if(neighbors.length){map.set(node.id,{x:neighbors.reduce((a,p)=>a+p.x,0)/neighbors.length,y:neighbors.reduce((a,p)=>a+p.y,0)/neighbors.length});}else{const angle=index*2.4;map.set(node.id,{x:center.x+170*Math.cos(angle),y:center.y+120*Math.sin(angle)});}});
+ return map;
+}
+
+function visibleNodes(){
+ const chapter=chapterFilter.value,term=fold(query),lessonNodes=graphData.nodes.filter(n=>n.type==='lesson');
+ const matchingIds=new Set(lessonNodes.filter(n=>(!chapter||n.chapter===chapter)&&(!term||fold(`${n.label} ${n.description} ${(n.tags||[]).join(' ')}`).includes(term))).map(n=>n.id));
+ let allow=new Set();
+ if(localOnly&&selectedId){allow.add(selectedId);const neighbors=graphData.edges.filter(e=>e.source===selectedId||e.target===selectedId);for(const edge of neighbors){allow.add(edge.source);allow.add(edge.target);}}
+ else if(chapter||term){allow=new Set(matchingIds);for(const edge of graphData.edges){if(matchingIds.has(edge.source)){allow.add(edge.target);}}}
+ const visible=graphData.nodes.filter(n=>!allow.size||allow.has(n.id));return {visible,matchingIds};
+}
+
+function drawGraph(){
+ if(!graphData)return;world.replaceChildren();points=chapterLayout();
+ const {visible,matchingIds}=visibleNodes(),ids=new Set(visible.map(n=>n.id));
+ const edgeLayer=svgEl('g',{class:'edges'});
+ graphData.edges.filter(e=>ids.has(e.source)&&ids.has(e.target)).forEach((edge,index)=>{const a=points.get(edge.source),b=points.get(edge.target),line=svgEl('path',{class:`edge ${edge.type==='chapter'?'chapter':''}`,d:`M${a.x},${a.y} L${b.x},${b.y}`,'data-key':`${edge.source}|${edge.target}`,'style':`animation-delay:-${(index%24)/3}s`});edgeLayer.append(line);});
+ const nodeLayer=svgEl('g',{class:'nodes'});
+ visible.forEach(node=>{
+  const p=points.get(node.id),size=node.type==='chapter'?12:node.type==='lesson'?7:5,group=svgEl('g',{class:`graph-node ${node.type}`,'data-id':node.id,tabindex:'0',role:'button','aria-label':`${node.type==='lesson'?'Lecție':node.type==='chapter'?'Capitol':'Concept'}: ${node.label}`});
+  const circle=svgEl('circle',{cx:p.x,cy:p.y,r:size});if(node.type==='chapter')circle.style.fill=chapterColor(node.id.slice(8));
+  const text=svgEl('text',{x:p.x,y:p.y-size-6,'text-anchor':'middle'});text.textContent=node.label;
+  group.append(circle,text);group.addEventListener('click',()=>selectNode(node.id));group.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();selectNode(node.id);}});
+  if(selectedId===node.id)group.classList.add('is-selected');
+  if(query&&matchingIds.has(node.id))group.classList.add('is-match');
+  nodeLayer.append(group);
+ });
+ world.append(edgeLayer,nodeLayer);updateView();applyHighlights();
+}
+
+function applyHighlights(){
+ const neighbors=new Set([selectedId]);for(const edge of graphData.edges)if(edge.source===selectedId||edge.target===selectedId){neighbors.add(edge.source);neighbors.add(edge.target);}
+ const focus=Boolean(selectedId);
+ world.querySelectorAll('.graph-node').forEach(node=>{const id=node.dataset.id;node.classList.toggle('is-dim',focus&&!neighbors.has(id));});
+ world.querySelectorAll('.edge').forEach(edge=>{const [from,to]=edge.dataset.key.split('|');edge.classList.toggle('is-dim',focus&&!(neighbors.has(from)&&neighbors.has(to)));edge.classList.toggle('is-related',focus&&(from===selectedId||to===selectedId));});
+}
+
+function showWelcome(){
+ document.querySelector('#graph-title').textContent=i18n.tr('Graf complet');
+ document.querySelector('#graph-hint').textContent=i18n.tr('Lecțiile, temele și capitolele sunt conectate. Trage pentru deplasare; folosește rotița pentru zoom.');
+ document.querySelector('#detail-title').textContent='Alege un nod';
+ document.querySelector('#detail-copy').textContent='Selectează o lecție din graf ca să vezi conceptele apropiate și să deschizi direct laboratorul.';
+ document.querySelector('#detail-links').replaceChildren();
+}
+
+function selectNode(id){
+ const node=graphData.nodes.find(item=>item.id===id);if(!node)return;selectedId=id;
+ const title=document.querySelector('#detail-title'),copy=document.querySelector('#detail-copy'),links=document.querySelector('#detail-links');title.textContent=node.label;links.replaceChildren();
+ const typeLabel=i18n.tr(node.type==='lesson'?'Lecție':node.type==='chapter'?'Capitol':'Concept'),connected=graphData.edges.filter(e=>e.source===id||e.target===id).map(e=>graphData.nodes.find(n=>n.id===(e.source===id?e.target:e.source))).filter(Boolean);
+ copy.textContent=node.type==='lesson'?(node.description||i18n.tr('Lecție din biblioteca Praxis.')):node.type==='chapter'?i18n.tr('{count} lecții în acest capitol. Selectează un nod apropiat pentru a continua.',{count:connected.filter(n=>n.type==='lesson').length}):i18n.tr('Concept legat de {count} lecții. Selectează una pentru a o deschide.',{count:connected.filter(n=>n.type==='lesson').length});
+ const badge=document.createElement('span');badge.className='eyebrow';badge.textContent=typeLabel;links.append(badge);
+ if(node.type==='lesson'){const link=document.createElement('a');link.className='primary-link';link.href=`../${node.href.replace(/^\.\//,'')}`;link.textContent=i18n.tr('Deschide lecția →');links.append(link);}
+ for(const related of connected.filter(n=>n.type!=='lesson').slice(0,5)){const link=document.createElement('a');link.href='#';link.textContent=related.label;link.addEventListener('click',event=>{event.preventDefault();selectNode(related.id);});links.append(link);}
+ document.querySelectorAll('.pathway-group a').forEach(link=>link.setAttribute('aria-current',String(link.dataset.lessonId===node.id)));
+ document.querySelector('#graph-title').textContent=node.type==='lesson'?i18n.tr('Graf local · {lesson}',{lesson:node.label}):i18n.tr('Graf complet');
+ document.querySelector('#graph-hint').textContent=node.type==='lesson'?i18n.tr('Lecțiile din jur împart concepte sau teme cu aceasta.'):i18n.tr('Selectează un nod apropiat pentru a vedea relațiile sale.');
+ world.querySelectorAll('.graph-node').forEach(n=>n.classList.toggle('is-selected',n.dataset.id===id));applyHighlights();setStatus(i18n.tr('{type} selectat: {name}. {count} conexiuni.',{type:typeLabel,name:node.label,count:connected.length}));i18n.apply(links);
+}
+
+function focusLesson(id){localOnly=true;localButton.setAttribute('aria-pressed','true');document.body.dataset.view='local';search.value='';query='';chapterFilter.value='';drawGraph();selectNode(`lesson:${id}`);document.querySelector('.graph-panel').scrollIntoView({behavior:reducedMotion?'instant':'smooth',block:'start'});}
+function updateView(){world.setAttribute('transform',`translate(${view.x} ${view.y}) scale(${view.k})`);}
+function zoomAt(factor,x=720,y=445){const next=Math.min(2.8,Math.max(.42,view.k*factor)),scale=next/view.k;view={k:next,x:x-(x-view.x)*scale,y:y-(y-view.y)*scale};updateView();}
+function resetView(){view={x:0,y:0,k:1};updateView();}
+
+search.addEventListener('input',()=>{query=search.value.trim();selectedId='';if(query){localOnly=false;localButton.setAttribute('aria-pressed','false');document.body.dataset.view='all';}drawGraph();if(query){const match=graphData.nodes.find(n=>n.type==='lesson'&&fold(n.label).includes(fold(query)));if(match)selectNode(match.id);}else showWelcome();});
+chapterFilter.addEventListener('change',()=>{selectedId='';localOnly=false;localButton.setAttribute('aria-pressed','false');document.body.dataset.view='all';drawGraph();showWelcome();});
+localButton.addEventListener('click',()=>{if(!selectedId){const first=graphData.nodes.find(node=>node.type==='lesson');if(first)selectedId=first.id;}localOnly=!localOnly;localButton.setAttribute('aria-pressed',String(localOnly));document.body.dataset.view=localOnly?'local':'all';drawGraph();if(selectedId)selectNode(selectedId);});
+document.querySelector('#refresh-graph').addEventListener('click',async event=>{const button=event.currentTarget;button.disabled=true;button.textContent='↻ Se actualizează…';try{await loadGraph();}catch(error){setStatus(error.message);document.querySelector('#detail-copy').textContent=error.message;}finally{button.disabled=false;button.textContent='↻ Actualizează';}});
+document.querySelector('#zoom-in').addEventListener('click',()=>zoomAt(1.2));document.querySelector('#zoom-out').addEventListener('click',()=>zoomAt(1/1.2));document.querySelector('#zoom-reset').addEventListener('click',resetView);
+svg.addEventListener('wheel',event=>{event.preventDefault();const rect=svg.getBoundingClientRect(),x=(event.clientX-rect.left)/rect.width*1440,y=(event.clientY-rect.top)/rect.height*900;zoomAt(event.deltaY<0?1.12:1/1.12,x,y);},{passive:false});
+svg.addEventListener('pointerdown',event=>{if(event.target.closest('.graph-node'))return;drag={x:event.clientX,y:event.clientY,viewX:view.x,viewY:view.y};svg.classList.add('dragging');svg.setPointerCapture(event.pointerId);});
+svg.addEventListener('pointermove',event=>{if(!drag)return;const rect=svg.getBoundingClientRect();view.x=drag.viewX+(event.clientX-drag.x)*1440/rect.width;view.y=drag.viewY+(event.clientY-drag.y)*900/rect.height;updateView();});
+svg.addEventListener('pointerup',()=>{drag=null;svg.classList.remove('dragging');});
+document.querySelector('#path-toggle').addEventListener('click',event=>{const expanded=event.currentTarget.getAttribute('aria-expanded')==='true';event.currentTarget.setAttribute('aria-expanded',String(!expanded));event.currentTarget.textContent=expanded?'+':'−';event.currentTarget.setAttribute('aria-label',expanded?'Extinde traseul didactic':'Restrânge traseul didactic');pathwayList.hidden=expanded;});
+document.querySelector('#board-mode').addEventListener('click',event=>{const active=document.body.classList.toggle('board-mode');event.currentTarget.setAttribute('aria-pressed',String(active));event.currentTarget.textContent=active?'▣ Ieși din modul tablă':'▣ Mod tablă';resetView();});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&document.body.classList.contains('board-mode'))document.querySelector('#board-mode').click();});
+try{await loadGraph();}catch(error){document.querySelector('#graph-count').textContent=i18n.tr('Graful nu este disponibil');document.querySelector('#detail-copy').textContent=i18n.tr('{message} Rulează mai întâi „npm run registry:generate”.',{message:error.message});setStatus(error.message);}
+window.addEventListener('praxis-language-change',async()=>{const previous=selectedId;try{await loadGraph();if(previous)selectNode(previous);}catch(error){setStatus(error.message);}});

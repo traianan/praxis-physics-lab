@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <meta name="description" content="Explorează lecțiile de fizică și legăturile dintre concepte într-o hartă interactivă, animată și actualizată din catalogul Praxis.">
+  <title>Harta cunoștințelor · Praxis Science Lab</title>
+  <link rel="stylesheet" href="../design-system/tokens.css">
+  <link rel="stylesheet" href="./graph.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../?home=1" aria-label="Acasă — Praxis Science Lab"><span class="brand-symbol">p<span>·</span></span><span class="brand-name">praxis<small>SCIENCE LAB</small></span></a>
+    <span class="brand-divider" aria-hidden="true"></span><span class="product-name">Fizică interactivă</span>
+    <nav class="top-links" aria-label="Navigare principală"><a href="../?home=1">Bibliotecă</a><a href="../lectii/">Toate lecțiile</a><a class="active" href="./">Harta cunoștințelor</a></nav>
+  </header>
+  <main class="page-shell">
+    <section class="page-intro" aria-labelledby="page-title">
+      <div><p class="eyebrow">PRAXIS · FIZICĂ</p><h1 id="page-title">Harta cunoștințelor</h1><p class="lead">Urmărește legăturile dintre lecții, capitole și concepte. Selectează un nod pentru a explora în jurul lui.</p></div>
+      <div class="intro-actions"><span id="graph-count" class="count-pill" aria-live="polite">Se încarcă graful…</span><button id="refresh-graph" class="control-button" type="button" title="Reîncarcă datele actuale din catalog">↻ Actualizează</button><button id="board-mode" class="control-button board-button" type="button" aria-pressed="false">▣ Mod tablă</button></div>
+    </section>
+    <section class="workspace" aria-label="Explorare graf și traseu didactic">
+      <section class="graph-panel" aria-labelledby="graph-title">
+        <div class="panel-heading"><div><h2 id="graph-title">Graf complet</h2><p id="graph-hint">Lecțiile, temele și capitolele sunt conectate. Trage pentru deplasare; folosește rotița pentru zoom.</p></div><div class="graph-actions"><label class="search-field"><span aria-hidden="true">⌕</span><input id="graph-search" type="search" placeholder="Caută o lecție sau un concept" autocomplete="off" aria-label="Caută o lecție sau un concept"></label><label class="filter-label"><span class="sr-only">Filtrează după capitol</span><select id="chapter-filter"><option value="">Toate capitolele</option></select></label><button id="local-mode" class="control-button" type="button" aria-pressed="false">◎ Graf local</button></div></div>
+        <div id="graph-status" class="sr-only" aria-live="polite"></div>
+        <div class="canvas-wrap"><svg id="knowledge-graph" viewBox="0 0 1440 900" role="img" aria-labelledby="graph-svg-title graph-svg-desc"><title id="graph-svg-title">Graf interactiv al cunoștințelor de fizică</title><desc id="graph-svg-desc">Nodurile reprezintă lecții, concepte și capitole. Selectează un nod pentru detalii și conexiuni.</desc><g id="graph-world"></g></svg><div class="canvas-tools" role="group" aria-label="Controlul grafului"><button id="zoom-in" type="button" aria-label="Mărește graful">+</button><button id="zoom-out" type="button" aria-label="Micșorează graful">−</button><button id="zoom-reset" type="button" aria-label="Resetează poziția grafului">⤢</button></div><div class="legend" aria-label="Legendă"><span><i class="legend-dot lesson-dot"></i>Lecție</span><span><i class="legend-dot concept-dot"></i>Concept</span><span><i class="legend-dot chapter-dot"></i>Capitol</span></div></div>
+      </section>
+      <aside class="side-panel">
+        <section class="detail-card" aria-labelledby="detail-title"><p class="eyebrow">EXPLORARE</p><h2 id="detail-title">Alege un nod</h2><p id="detail-copy" class="detail-copy">Selectează o lecție din graf ca să vezi conceptele apropiate și să deschizi direct laboratorul.</p><div id="detail-links" class="detail-links"></div></section>
+        <section class="path-card" aria-labelledby="path-title"><div class="path-heading"><div><p class="eyebrow">ORDINE DE STUDIU</p><h2 id="path-title">Traseu didactic</h2></div><button id="path-toggle" class="icon-button" type="button" aria-expanded="true" aria-controls="pathway-list" aria-label="Restrânge traseul didactic">−</button></div><p class="path-intro">Explorează capitolele în ordinea lor și alege următoarea lecție.</p><div id="pathway-list" class="pathway-list"></div></section>
+        <p class="update-note">Harta se regenerează odată cu catalogul la compilare. Pentru schimbări publicate după încărcarea paginii, apasă „Actualizează”.</p>
+      </aside>
+    </section>
+    <footer class="page-footer"><a href="../?home=1">← Înapoi la bibliotecă</a><span>Construiește conexiuni. Continuă explorarea.</span></footer>
+  </main>
+  <script src="../shared/i18n.js"></script>
+  <script type="module" src="./graph.js"></script>
+</body>
+</html>

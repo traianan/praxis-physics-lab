@@ -1,0 +1,3317 @@
+{
+  "schemaVersion": 1,
+  "generatedFrom": "labs.manifest.json",
+  "chapters": [
+    {
+      "id": "miscare",
+      "title": "Mișcare",
+      "color": "#3879ac"
+    },
+    {
+      "id": "sunete-si-unde",
+      "title": "Sunete și unde",
+      "color": "#7762af"
+    },
+    {
+      "id": "lucru-energie-putere",
+      "title": "Lucru mecanic, energie și putere",
+      "color": "#b17b26"
+    },
+    {
+      "id": "caldura-termodinamica",
+      "title": "Căldură și termodinamică",
+      "color": "#c3674e"
+    },
+    {
+      "id": "fenomene-cuantice",
+      "title": "Fenomene cuantice",
+      "color": "#8261aa"
+    },
+    {
+      "id": "lumina-si-radiatii",
+      "title": "Lumină și radiații",
+      "color": "#177d70"
+    },
+    {
+      "id": "electricitate-magnetism-circuite",
+      "title": "Electricitate, magnetism și circuite",
+      "color": "#4d8290"
+    },
+    {
+      "id": "elemente-de-matematica",
+      "title": "Elemente de matematică",
+      "color": "#9a712e"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "chapter:miscare",
+      "type": "chapter",
+      "label": "Mișcare",
+      "color": "#3879ac"
+    },
+    {
+      "id": "chapter:sunete-si-unde",
+      "type": "chapter",
+      "label": "Sunete și unde",
+      "color": "#7762af"
+    },
+    {
+      "id": "chapter:lucru-energie-putere",
+      "type": "chapter",
+      "label": "Lucru mecanic, energie și putere",
+      "color": "#b17b26"
+    },
+    {
+      "id": "chapter:caldura-termodinamica",
+      "type": "chapter",
+      "label": "Căldură și termodinamică",
+      "color": "#c3674e"
+    },
+    {
+      "id": "chapter:fenomene-cuantice",
+      "type": "chapter",
+      "label": "Fenomene cuantice",
+      "color": "#8261aa"
+    },
+    {
+      "id": "chapter:lumina-si-radiatii",
+      "type": "chapter",
+      "label": "Lumină și radiații",
+      "color": "#177d70"
+    },
+    {
+      "id": "chapter:electricitate-magnetism-circuite",
+      "type": "chapter",
+      "label": "Electricitate, magnetism și circuite",
+      "color": "#4d8290"
+    },
+    {
+      "id": "chapter:elemente-de-matematica",
+      "type": "chapter",
+      "label": "Elemente de matematică",
+      "color": "#9a712e"
+    },
+    {
+      "id": "topic:miscare",
+      "type": "concept",
+      "label": "Mișcare și forțe",
+      "group": "miscare"
+    },
+    {
+      "id": "topic:energie",
+      "type": "concept",
+      "label": "Lucru și energie",
+      "group": "energie"
+    },
+    {
+      "id": "topic:unde",
+      "type": "concept",
+      "label": "Unde și oscilații",
+      "group": "unde"
+    },
+    {
+      "id": "topic:termodinamica",
+      "type": "concept",
+      "label": "Căldură și termodinamică",
+      "group": "termodinamica"
+    },
+    {
+      "id": "topic:electricitate",
+      "type": "concept",
+      "label": "Electricitate și circuite",
+      "group": "electricitate"
+    },
+    {
+      "id": "topic:lumina",
+      "type": "concept",
+      "label": "Lumină și optică",
+      "group": "lumina"
+    },
+    {
+      "id": "topic:cuantic",
+      "type": "concept",
+      "label": "Fizică cuantică",
+      "group": "cuantic"
+    },
+    {
+      "id": "topic:matematica",
+      "type": "concept",
+      "label": "Instrumente matematice",
+      "group": "matematica"
+    },
+    {
+      "id": "lesson:coarde-tuburi-sonore",
+      "type": "lesson",
+      "label": "Coarde și tuburi sonore",
+      "href": "./simulari/coarde-tuburi-sonore/index.html",
+      "chapter": "sunete-si-unde",
+      "description": "Unde staționare, armonice și timbru",
+      "tags": [
+        "Sunet",
+        "Acustică",
+        "Laborator",
+        "Touch"
+      ]
+    },
+    {
+      "id": "tag:sunet",
+      "type": "concept",
+      "label": "Sunet",
+      "group": "tag"
+    },
+    {
+      "id": "tag:acustica",
+      "type": "concept",
+      "label": "Acustică",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:fourier-instrumente",
+      "type": "lesson",
+      "label": "Analiza Fourier a instrumentelor",
+      "href": "./simulari/fourier-instrumente/index.html",
+      "chapter": "sunete-si-unde",
+      "description": "Fundamentală, armonice și timbru",
+      "tags": [
+        "Sunet",
+        "Fourier",
+        "Armonice",
+        "Offline"
+      ]
+    },
+    {
+      "id": "tag:fourier",
+      "type": "concept",
+      "label": "Fourier",
+      "group": "tag"
+    },
+    {
+      "id": "tag:armonice",
+      "type": "concept",
+      "label": "Armonice",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:legea-lui-ohm",
+      "type": "lesson",
+      "label": "Legile lui Ohm",
+      "href": "./simulari/legea-lui-ohm/index.html",
+      "chapter": "electricitate-magnetism-circuite",
+      "description": "Legea pe o porțiune și legea pentru întreg circuitul",
+      "tags": [
+        "Circuite",
+        "Legea lui Ohm",
+        "Experimente",
+        "Probleme"
+      ]
+    },
+    {
+      "id": "tag:circuite",
+      "type": "concept",
+      "label": "Circuite",
+      "group": "tag"
+    },
+    {
+      "id": "tag:legea-lui-ohm",
+      "type": "concept",
+      "label": "Legea lui Ohm",
+      "group": "tag"
+    },
+    {
+      "id": "tag:experimente",
+      "type": "concept",
+      "label": "Experimente",
+      "group": "tag"
+    },
+    {
+      "id": "tag:probleme",
+      "type": "concept",
+      "label": "Probleme",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:rezistenta-unui-fir",
+      "type": "lesson",
+      "label": "Rezistența unui fir",
+      "href": "./simulari/rezistenta-unui-fir/index.html",
+      "chapter": "electricitate-magnetism-circuite",
+      "description": "Material, geometrie, temperatură și legea lui Ohm",
+      "tags": [
+        "Circuite",
+        "Rezistivitate",
+        "Experimente",
+        "Offline"
+      ]
+    },
+    {
+      "id": "tag:rezistivitate",
+      "type": "concept",
+      "label": "Rezistivitate",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:condensatorul",
+      "type": "lesson",
+      "label": "Condensatorul",
+      "href": "./simulari/condensatorul/index.html",
+      "chapter": "electricitate-magnetism-circuite",
+      "description": "Capacitate, dielectric și circuite RC",
+      "tags": [
+        "Electrostatică",
+        "Circuite",
+        "Experimente",
+        "Offline"
+      ]
+    },
+    {
+      "id": "tag:electrostatica",
+      "type": "concept",
+      "label": "Electrostatică",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:legea-lui-coulomb",
+      "type": "lesson",
+      "label": "Legea lui Coulomb",
+      "href": "./simulari/legea-lui-coulomb/index.html",
+      "chapter": "electricitate-magnetism-circuite",
+      "description": "Sarcini electrice, forțe și distanță",
+      "tags": [
+        "Electrostatică",
+        "Forțe",
+        "Experimente",
+        "Offline"
+      ]
+    },
+    {
+      "id": "tag:forte",
+      "type": "concept",
+      "label": "Forțe",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:lucru-mecanic-putere",
+      "type": "lesson",
+      "label": "Lucrul mecanic. Puterea",
+      "href": "./simulari/lucru-mecanic-putere/index.html",
+      "chapter": "lucru-energie-putere",
+      "description": "Lucru mecanic, putere și randament",
+      "tags": [
+        "Mecanică",
+        "Lucru mecanic",
+        "Putere",
+        "Randament",
+        "Touch"
+      ]
+    },
+    {
+      "id": "tag:mecanica",
+      "type": "concept",
+      "label": "Mecanică",
+      "group": "tag"
+    },
+    {
+      "id": "tag:lucru-mecanic",
+      "type": "concept",
+      "label": "Lucru mecanic",
+      "group": "tag"
+    },
+    {
+      "id": "tag:putere",
+      "type": "concept",
+      "label": "Putere",
+      "group": "tag"
+    },
+    {
+      "id": "tag:randament",
+      "type": "concept",
+      "label": "Randament",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:legea-lui-hooke",
+      "type": "lesson",
+      "label": "Legea lui Hooke",
+      "href": "./simulari/legea-lui-hooke/index.html",
+      "chapter": "lucru-energie-putere",
+      "description": "De la deformare la lucru mecanic și energie",
+      "tags": [
+        "Elasticitate",
+        "Lucru mecanic",
+        "Energie"
+      ]
+    },
+    {
+      "id": "tag:elasticitate",
+      "type": "concept",
+      "label": "Elasticitate",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:pila-daniell",
+      "type": "lesson",
+      "label": "Pila Daniell",
+      "href": "./simulari/pila-daniell/index.html",
+      "chapter": "electricitate-magnetism-circuite",
+      "description": "Din reacție chimică în energie electrică",
+      "tags": [
+        "Circuite",
+        "Electrochimie",
+        "Energie"
+      ]
+    },
+    {
+      "id": "tag:electrochimie",
+      "type": "concept",
+      "label": "Electrochimie",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:laboratorul-electromagnetic-faraday",
+      "type": "lesson",
+      "label": "Laboratorul electromagnetic Faraday",
+      "href": "./simulari/laboratorul-electromagnetic-faraday/index.html",
+      "chapter": "electricitate-magnetism-circuite",
+      "description": "De la câmp magnetic la transfer de energie",
+      "tags": [
+        "Inducție",
+        "Magnetism",
+        "Transformator"
+      ]
+    },
+    {
+      "id": "tag:inductie",
+      "type": "concept",
+      "label": "Inducție",
+      "group": "tag"
+    },
+    {
+      "id": "tag:magnetism",
+      "type": "concept",
+      "label": "Magnetism",
+      "group": "tag"
+    },
+    {
+      "id": "tag:transformator",
+      "type": "concept",
+      "label": "Transformator",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:oglinzi-si-lentile",
+      "type": "lesson",
+      "label": "Oglinzi și lentile",
+      "href": "./simulari/oglinzi-si-lentile/index.html",
+      "chapter": "lumina-si-radiatii",
+      "description": "Laborator de optică geometrică",
+      "tags": [
+        "Optică geometrică",
+        "Touch",
+        "Mod tablă",
+        "Offline"
+      ]
+    },
+    {
+      "id": "tag:optica-geometrica",
+      "type": "concept",
+      "label": "Optică geometrică",
+      "group": "tag"
+    },
+    {
+      "id": "tag:mod-tabla",
+      "type": "concept",
+      "label": "Mod tablă",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:miscarea-rectilinie",
+      "type": "lesson",
+      "label": "Mișcarea rectilinie",
+      "href": "./simulari/miscarea-rectilinie/index.html",
+      "chapter": "miscare",
+      "description": "Cinematică: MRU și MRUV",
+      "tags": [
+        "MRU / MRUV",
+        "Probleme",
+        "Test",
+        "Offline"
+      ]
+    },
+    {
+      "id": "tag:mru-mruv",
+      "type": "concept",
+      "label": "MRU / MRUV",
+      "group": "tag"
+    },
+    {
+      "id": "tag:test",
+      "type": "concept",
+      "label": "Test",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:unde-mecanice",
+      "type": "lesson",
+      "label": "Unde mecanice",
+      "href": "./simulari/unde-mecanice/index.html",
+      "chapter": "sunete-si-unde",
+      "description": "Unde, sunet și experimente",
+      "tags": [
+        "Unde",
+        "Sunet",
+        "Experimente",
+        "Offline"
+      ]
+    },
+    {
+      "id": "lesson:calcul-vectorial",
+      "type": "lesson",
+      "label": "Calcul vectorial",
+      "href": "./simulari/calcul-vectorial/index.html",
+      "chapter": "miscare",
+      "description": "Instrumente matematice pentru fizică",
+      "tags": [
+        "Vectori",
+        "Figuri interactive",
+        "Calculator",
+        "Offline"
+      ]
+    },
+    {
+      "id": "tag:vectori",
+      "type": "concept",
+      "label": "Vectori",
+      "group": "tag"
+    },
+    {
+      "id": "tag:figuri-interactive",
+      "type": "concept",
+      "label": "Figuri interactive",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:viteza-si-acceleratia",
+      "type": "lesson",
+      "label": "Viteza și accelerația",
+      "href": "./simulari/viteza-si-acceleratia/index.html",
+      "chapter": "miscare",
+      "description": "Vectori, traiectorii și legi de mișcare",
+      "tags": [
+        "Cinematică",
+        "Vectori",
+        "Grafice",
+        "Offline"
+      ]
+    },
+    {
+      "id": "tag:cinematica",
+      "type": "concept",
+      "label": "Cinematică",
+      "group": "tag"
+    },
+    {
+      "id": "tag:grafice",
+      "type": "concept",
+      "label": "Grafice",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:miscarea-curbilinie-plana",
+      "type": "lesson",
+      "label": "Mișcarea curbilinie plană",
+      "href": "./simulari/miscarea-curbilinie-plana/index.html",
+      "chapter": "miscare",
+      "description": "Traiectorii, viteză și accelerație în plan",
+      "tags": [
+        "Cinematică",
+        "Traiectorii editabile",
+        "Vectori",
+        "Offline"
+      ]
+    },
+    {
+      "id": "tag:traiectorii-editabile",
+      "type": "concept",
+      "label": "Traiectorii editabile",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:notiuni-termodinamice",
+      "type": "lesson",
+      "label": "Noțiuni termodinamice de bază",
+      "href": "./simulari/notiuni-termodinamice/index.html",
+      "chapter": "caldura-termodinamica",
+      "description": "Molecule, temperatură, căldură și energie",
+      "tags": [
+        "Termodinamică",
+        "Simulări",
+        "Probleme",
+        "Offline"
+      ]
+    },
+    {
+      "id": "tag:simulari",
+      "type": "concept",
+      "label": "Simulări",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:calorimetrie",
+      "type": "lesson",
+      "label": "Calorimetrie",
+      "href": "./simulari/calorimetrie/index.html",
+      "chapter": "caldura-termodinamica",
+      "description": "Bilanț termic și experimente calorimetrice",
+      "tags": [
+        "Calorimetrie",
+        "Experimente",
+        "Test",
+        "Offline"
+      ]
+    },
+    {
+      "id": "tag:calorimetrie",
+      "type": "concept",
+      "label": "Calorimetrie",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:principiul-i-al-termodinamicii",
+      "type": "lesson",
+      "label": "Principiul I al termodinamicii",
+      "href": "./simulari/principiul-i-al-termodinamicii/index.html",
+      "chapter": "caldura-termodinamica",
+      "description": "Bilanț energetic și legile gazului ideal",
+      "tags": [
+        "Termodinamică",
+        "Gaz ideal",
+        "Calculatoare",
+        "Offline"
+      ]
+    },
+    {
+      "id": "tag:gaz-ideal",
+      "type": "concept",
+      "label": "Gaz ideal",
+      "group": "tag"
+    },
+    {
+      "id": "tag:calculatoare",
+      "type": "concept",
+      "label": "Calculatoare",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:interactii-atomice",
+      "type": "lesson",
+      "label": "Interacții atomice",
+      "href": "./simulari/interactii-atomice/index.html",
+      "chapter": "caldura-termodinamica",
+      "description": "Atracție, respingere și potențial Lennard-Jones",
+      "tags": [
+        "Termodinamică",
+        "Atomi",
+        "Forțe",
+        "Offline"
+      ]
+    },
+    {
+      "id": "tag:atomi",
+      "type": "concept",
+      "label": "Atomi",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:principiul-i-aplicatii",
+      "type": "lesson",
+      "label": "Aplicații ale principiului I al termodinamicii",
+      "href": "./simulari/principiul-i-aplicatii/index.html",
+      "chapter": "caldura-termodinamica",
+      "description": "Călduri molare și transformările gazului ideal",
+      "tags": [
+        "Termodinamică",
+        "Transformări",
+        "Test",
+        "Offline"
+      ]
+    },
+    {
+      "id": "tag:transformari",
+      "type": "concept",
+      "label": "Transformări",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:transformari-stare-agregare",
+      "type": "lesson",
+      "label": "Transformări de stare de agregare",
+      "href": "./simulari/transformari-stare-agregare/index.html",
+      "chapter": "caldura-termodinamica",
+      "description": "Topire, vaporizare, lichefiere și diagrama de faze",
+      "tags": [
+        "Termodinamică",
+        "Schimbări de fază",
+        "Test",
+        "Offline"
+      ]
+    },
+    {
+      "id": "tag:schimbari-de-faza",
+      "type": "concept",
+      "label": "Schimbări de fază",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:oscilator-mecanic",
+      "type": "lesson",
+      "label": "Oscilatorul mecanic",
+      "href": "./simulari/oscilator-mecanic/index.html",
+      "chapter": "sunete-si-unde",
+      "description": "Fenomene periodice și oscilații armonice",
+      "tags": [
+        "Oscilații",
+        "Pendule",
+        "Probleme",
+        "Offline"
+      ]
+    },
+    {
+      "id": "tag:oscilatii",
+      "type": "concept",
+      "label": "Oscilații",
+      "group": "tag"
+    },
+    {
+      "id": "tag:pendule",
+      "type": "concept",
+      "label": "Pendule",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:oscilatori-mecanici-cuplati",
+      "type": "lesson",
+      "label": "Oscilatori mecanici cuplați",
+      "href": "./simulari/oscilatori-mecanici-cuplati/index.html",
+      "chapter": "sunete-si-unde",
+      "description": "Rezonanță, transfer de energie și moduri normale",
+      "tags": [
+        "Oscilații",
+        "Rezonanță",
+        "Experimente",
+        "Offline"
+      ]
+    },
+    {
+      "id": "tag:rezonanta",
+      "type": "concept",
+      "label": "Rezonanță",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:compunerea-oscilatiilor",
+      "type": "lesson",
+      "label": "Compunerea oscilațiilor",
+      "href": "./simulari/compunerea-oscilatiilor/index.html",
+      "chapter": "sunete-si-unde",
+      "description": "Oscilații perpendiculare și figuri Lissajous",
+      "tags": [
+        "Oscilații",
+        "Lissajous",
+        "Experimente",
+        "Offline"
+      ]
+    },
+    {
+      "id": "tag:lissajous",
+      "type": "concept",
+      "label": "Lissajous",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:unde-seismice",
+      "type": "lesson",
+      "label": "Unde seismice",
+      "href": "./simulari/unde-seismice/index.html",
+      "chapter": "sunete-si-unde",
+      "description": "De la focar la seismogramă",
+      "tags": [
+        "Unde",
+        "Seismologie",
+        "Experimente"
+      ]
+    },
+    {
+      "id": "tag:seismologie",
+      "type": "concept",
+      "label": "Seismologie",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:reflexia-refractia",
+      "type": "lesson",
+      "label": "Reflexia și refracția undelor mecanice",
+      "href": "./simulari/reflexia-refractia/index.html",
+      "chapter": "sunete-si-unde",
+      "description": "Principiul lui Huygens, reflexie și refracție",
+      "tags": [
+        "Unde",
+        "Huygens",
+        "Experimente",
+        "Offline"
+      ]
+    },
+    {
+      "id": "tag:huygens",
+      "type": "concept",
+      "label": "Huygens",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:figuri-chladni",
+      "type": "lesson",
+      "label": "Figuri Chladni",
+      "href": "./simulari/figuri-chladni/index.html",
+      "chapter": "sunete-si-unde",
+      "description": "Noduri, rezonanță și vibrația unui disc",
+      "tags": [
+        "Oscilații",
+        "Rezonanță",
+        "Touch",
+        "Offline"
+      ]
+    },
+    {
+      "id": "lesson:miscarea-circulara-uniforma",
+      "type": "lesson",
+      "label": "Mișcarea circulară uniformă",
+      "href": "./simulari/miscarea-circulara-uniforma/index.html",
+      "chapter": "miscare",
+      "description": "Vectori, forțe și curbe supraînălțate",
+      "tags": [
+        "Cinematică",
+        "Dinamică",
+        "Touch",
+        "Offline"
+      ]
+    },
+    {
+      "id": "tag:dinamica",
+      "type": "concept",
+      "label": "Dinamică",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:principiile-mecanicii-newtoniene",
+      "type": "lesson",
+      "label": "Principiile mecanicii newtoniene",
+      "href": "./simulari/principiile-mecanicii-newtoniene/index.html",
+      "chapter": "miscare",
+      "description": "Forțe, inerție și interacțiuni prin contact",
+      "tags": [
+        "Dinamică",
+        "Experimente",
+        "Test",
+        "Offline"
+      ]
+    },
+    {
+      "id": "lesson:motoare-termice",
+      "type": "lesson",
+      "label": "Motoare termice",
+      "href": "./simulari/motoare-termice/index.html",
+      "chapter": "caldura-termodinamica",
+      "description": "Cicluri ideale, randament și motoare în patru timpi",
+      "tags": [
+        "Termodinamică",
+        "Motoare",
+        "Cicluri ideale",
+        "Offline"
+      ]
+    },
+    {
+      "id": "tag:motoare",
+      "type": "concept",
+      "label": "Motoare",
+      "group": "tag"
+    },
+    {
+      "id": "tag:cicluri-ideale",
+      "type": "concept",
+      "label": "Cicluri ideale",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:generator-electric",
+      "type": "lesson",
+      "label": "Generatorul electric",
+      "href": "./simulari/generator-electric/index.html",
+      "chapter": "electricitate-magnetism-circuite",
+      "description": "Inducție, curent alternativ și conversia energiei",
+      "tags": [
+        "Inducție",
+        "Curent alternativ",
+        "Energie"
+      ]
+    },
+    {
+      "id": "tag:curent-alternativ",
+      "type": "concept",
+      "label": "Curent alternativ",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:pendulul-gravitational",
+      "type": "lesson",
+      "label": "Pendulul gravitațional",
+      "href": "./simulari/pendulul-gravitational/index.html",
+      "chapter": "sunete-si-unde",
+      "description": "Oscilații, energie și măsurarea gravitației",
+      "tags": [
+        "Oscilații",
+        "Gravitație",
+        "Experimente",
+        "Offline"
+      ]
+    },
+    {
+      "id": "tag:gravitatie",
+      "type": "concept",
+      "label": "Gravitație",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:transformarea-politropa",
+      "type": "lesson",
+      "label": "Transformarea politropă",
+      "href": "./simulari/transformarea-politropa/index.html",
+      "chapter": "caldura-termodinamica",
+      "description": "Procese pVⁿ = constant și bilanț energetic",
+      "tags": [
+        "Termodinamică",
+        "Procese politrope",
+        "Calculator",
+        "Offline"
+      ]
+    },
+    {
+      "id": "tag:procese-politrope",
+      "type": "concept",
+      "label": "Procese politrope",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:interactiunea-gravitationala",
+      "type": "lesson",
+      "label": "Interacțiunea gravitațională",
+      "href": "./simulari/interactiunea-gravitationala/index.html",
+      "chapter": "miscare",
+      "description": "Gravitație, câmp și orbite circulare",
+      "tags": [
+        "Gravitație",
+        "Dinamică",
+        "Sateliți",
+        "Offline"
+      ]
+    },
+    {
+      "id": "tag:sateliti",
+      "type": "concept",
+      "label": "Sateliți",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:mecanica-cereasca",
+      "type": "lesson",
+      "label": "Mecanica cerească",
+      "href": "./simulari/mecanica-cereasca/index.html",
+      "chapter": "miscare",
+      "description": "De la arii egale la orbite și sateliți.",
+      "tags": [
+        "Kepler",
+        "Orbite",
+        "Sateliți"
+      ]
+    },
+    {
+      "id": "tag:kepler",
+      "type": "concept",
+      "label": "Kepler",
+      "group": "tag"
+    },
+    {
+      "id": "tag:orbite",
+      "type": "concept",
+      "label": "Orbite",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:retele-electrice",
+      "type": "lesson",
+      "label": "Rețele electrice",
+      "href": "./simulari/retele-electrice/index.html",
+      "chapter": "electricitate-magnetism-circuite",
+      "description": "Legile lui Kirchhoff, grupări de rezistoare și generatoare, tablou de circuite și instrumente de măsură.",
+      "tags": [
+        "Circuite",
+        "Kirchhoff",
+        "Experimente",
+        "Offline"
+      ]
+    },
+    {
+      "id": "tag:kirchhoff",
+      "type": "concept",
+      "label": "Kirchhoff",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:gruparea-generatoarelor-electrice",
+      "type": "lesson",
+      "label": "Gruparea generatoarelor electrice",
+      "href": "./simulari/gruparea-generatoarelor-electrice/index.html",
+      "chapter": "electricitate-magnetism-circuite",
+      "description": "Generatoare reale în serie, paralel, opoziție și grupare mixtă; calculator, aplicații, glosar și test interactiv.",
+      "tags": [
+        "Generatoare",
+        "Circuite",
+        "Experimente",
+        "Probleme"
+      ]
+    },
+    {
+      "id": "tag:generatoare",
+      "type": "concept",
+      "label": "Generatoare",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:puterea-electrica",
+      "type": "lesson",
+      "label": "Puterea electrică",
+      "href": "./simulari/puterea-electrica/index.html",
+      "chapter": "electricitate-magnetism-circuite",
+      "description": "Energie, efect Joule, bilanțul puterilor, transfer maxim și randament",
+      "tags": [
+        "Putere electrică",
+        "Efect Joule",
+        "Surse reale",
+        "Circuite",
+        "Touch"
+      ]
+    },
+    {
+      "id": "tag:putere-electrica",
+      "type": "concept",
+      "label": "Putere electrică",
+      "group": "tag"
+    },
+    {
+      "id": "tag:efect-joule",
+      "type": "concept",
+      "label": "Efect Joule",
+      "group": "tag"
+    },
+    {
+      "id": "tag:surse-reale",
+      "type": "concept",
+      "label": "Surse reale",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:gruparea-rezistoarelor",
+      "type": "lesson",
+      "label": "Gruparea rezistoarelor",
+      "href": "./simulari/gruparea-rezistoarelor/index.html",
+      "chapter": "electricitate-magnetism-circuite",
+      "description": "Legare în serie, paralel și mixtă, calculator echivalent, exemple practice și test interactiv — 7 module",
+      "tags": [
+        "Circuite",
+        "Rezistoare",
+        "Experimente",
+        "Probleme"
+      ]
+    },
+    {
+      "id": "tag:rezistoare",
+      "type": "concept",
+      "label": "Rezistoare",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:polarizarea-luminii",
+      "type": "lesson",
+      "label": "Polarizarea luminii",
+      "href": "./simulari/polarizarea-luminii/index.html",
+      "chapter": "lumina-si-radiatii",
+      "description": "Filtre, câmp electric și legea lui Malus",
+      "tags": [
+        "Polarizare",
+        "Malus",
+        "Experimente",
+        "Offline"
+      ]
+    },
+    {
+      "id": "tag:polarizare",
+      "type": "concept",
+      "label": "Polarizare",
+      "group": "tag"
+    },
+    {
+      "id": "tag:malus",
+      "type": "concept",
+      "label": "Malus",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:miscarea-in-camp-gravitational",
+      "type": "lesson",
+      "label": "Mișcarea în câmp gravitațional",
+      "href": "./simulari/miscarea-in-camp-gravitational/index.html",
+      "chapter": "miscare",
+      "description": "Cădere, aruncări și parabola de siguranță",
+      "tags": [
+        "Gravitație",
+        "Traiectorii",
+        "Experimente",
+        "Offline"
+      ]
+    },
+    {
+      "id": "tag:traiectorii",
+      "type": "concept",
+      "label": "Traiectorii",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:efectul-fotoelectric-extern",
+      "type": "lesson",
+      "label": "Efectul fotoelectric extern",
+      "href": "./simulari/efectul-fotoelectric-extern/index.html",
+      "chapter": "fenomene-cuantice",
+      "description": "Fotoni, prag și ecuația lui Einstein",
+      "tags": [
+        "Fotoni",
+        "Einstein",
+        "Experimente",
+        "Offline"
+      ]
+    },
+    {
+      "id": "tag:fotoni",
+      "type": "concept",
+      "label": "Fotoni",
+      "group": "tag"
+    },
+    {
+      "id": "tag:einstein",
+      "type": "concept",
+      "label": "Einstein",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:efectul-compton",
+      "type": "lesson",
+      "label": "Efectul Compton",
+      "href": "./simulari/efectul-compton/index.html",
+      "chapter": "fenomene-cuantice",
+      "description": "Împrăștierea fotonilor și reculul electronilor",
+      "tags": [
+        "Fotoni",
+        "Raze X",
+        "Experimente",
+        "Offline"
+      ]
+    },
+    {
+      "id": "tag:raze-x",
+      "type": "concept",
+      "label": "Raze X",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:dualismul-unda-corpuscul",
+      "type": "lesson",
+      "label": "Dualismul undă–corpuscul",
+      "href": "./simulari/dualismul-unda-corpuscul/index.html",
+      "chapter": "fenomene-cuantice",
+      "description": "De la foton la difracția electronilor",
+      "tags": [
+        "Fotoni",
+        "Difracție",
+        "de Broglie",
+        "Offline"
+      ]
+    },
+    {
+      "id": "tag:difractie",
+      "type": "concept",
+      "label": "Difracție",
+      "group": "tag"
+    },
+    {
+      "id": "tag:de-broglie",
+      "type": "concept",
+      "label": "de Broglie",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:masurarea-unghiurilor",
+      "type": "lesson",
+      "label": "Măsurarea unghiurilor",
+      "href": "./simulari/masurarea-unghiurilor/index.html",
+      "chapter": "elemente-de-matematica",
+      "description": "Grade, radiani și steradiani",
+      "tags": [
+        "Unghiuri",
+        "Radiani",
+        "Steradiani",
+        "Offline"
+      ]
+    },
+    {
+      "id": "tag:unghiuri",
+      "type": "concept",
+      "label": "Unghiuri",
+      "group": "tag"
+    },
+    {
+      "id": "tag:radiani",
+      "type": "concept",
+      "label": "Radiani",
+      "group": "tag"
+    },
+    {
+      "id": "tag:steradiani",
+      "type": "concept",
+      "label": "Steradiani",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:functia-gradul-intai",
+      "type": "lesson",
+      "label": "Funcția de gradul întâi",
+      "href": "./simulari/functia-gradul-intai/index.html",
+      "chapter": "elemente-de-matematica",
+      "description": "Pantă, ordonată și modele liniare",
+      "tags": [
+        "Matematică",
+        "Funcții",
+        "Grafice",
+        "Offline"
+      ]
+    },
+    {
+      "id": "tag:functii",
+      "type": "concept",
+      "label": "Funcții",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:functia-gradul-al-doilea",
+      "type": "lesson",
+      "label": "Funcția de gradul al doilea",
+      "href": "./simulari/functia-gradul-al-doilea/index.html",
+      "chapter": "elemente-de-matematica",
+      "description": "Parabolă, rădăcini și modele fizice",
+      "tags": [
+        "Matematică",
+        "Funcții",
+        "Grafice",
+        "Offline"
+      ]
+    },
+    {
+      "id": "lesson:marimi-fizice-unitati",
+      "type": "lesson",
+      "label": "Mărimi fizice și unități de măsură",
+      "href": "./simulari/marimi-fizice-unitati/index.html",
+      "chapter": "elemente-de-matematica",
+      "description": "Măsurare și unități SI",
+      "tags": [
+        "Mărimi fizice",
+        "Unități SI",
+        "Măsurare",
+        "Offline"
+      ]
+    },
+    {
+      "id": "tag:marimi-fizice",
+      "type": "concept",
+      "label": "Mărimi fizice",
+      "group": "tag"
+    },
+    {
+      "id": "tag:unitati-si",
+      "type": "concept",
+      "label": "Unități SI",
+      "group": "tag"
+    },
+    {
+      "id": "tag:masurare",
+      "type": "concept",
+      "label": "Măsurare",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:conice",
+      "type": "lesson",
+      "label": "Conicele",
+      "href": "./simulari/conice/index.html",
+      "chapter": "elemente-de-matematica",
+      "description": "Cerc, elipsă, parabolă și hiperbolă",
+      "tags": [
+        "Matematică",
+        "Geometrie analitică",
+        "Conice",
+        "Animații"
+      ]
+    },
+    {
+      "id": "tag:geometrie-analitica",
+      "type": "concept",
+      "label": "Geometrie analitică",
+      "group": "tag"
+    },
+    {
+      "id": "tag:conice",
+      "type": "concept",
+      "label": "Conice",
+      "group": "tag"
+    },
+    {
+      "id": "tag:animatii",
+      "type": "concept",
+      "label": "Animații",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:functii-trigonometrice",
+      "type": "lesson",
+      "label": "Funcții trigonometrice",
+      "href": "./simulari/functii-trigonometrice/index.html",
+      "chapter": "elemente-de-matematica",
+      "description": "Sinus, cosinus, tangentă și cotangentă",
+      "tags": [
+        "Matematică",
+        "Trigonometrie",
+        "Funcții",
+        "Grafice"
+      ]
+    },
+    {
+      "id": "tag:trigonometrie",
+      "type": "concept",
+      "label": "Trigonometrie",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:chitara-acustica-virtuala",
+      "type": "lesson",
+      "label": "Chitara acustică virtuală",
+      "href": "./simulari/chitara-acustica-virtuala/index.html",
+      "chapter": "sunete-si-unde",
+      "description": "Corzi vibrante, armonice, note muzicale și analiză Fourier",
+      "tags": [
+        "Coarde vibrante",
+        "Sunet",
+        "Armonice",
+        "Offline"
+      ]
+    },
+    {
+      "id": "tag:coarde-vibrante",
+      "type": "concept",
+      "label": "Coarde vibrante",
+      "group": "tag"
+    },
+    {
+      "id": "lesson:modelul-atomic-bohr",
+      "type": "lesson",
+      "label": "Modelul atomic Bohr",
+      "href": "./simulari/modelul-atomic-bohr/index.html",
+      "chapter": "fenomene-cuantice",
+      "description": "Postulate, orbite cuantificate și spectre atomice",
+      "tags": [
+        "Fizică atomică",
+        "Modelul Bohr",
+        "Spectre",
+        "Touch"
+      ]
+    },
+    {
+      "id": "tag:fizica-atomica",
+      "type": "concept",
+      "label": "Fizică atomică",
+      "group": "tag"
+    },
+    {
+      "id": "tag:modelul-bohr",
+      "type": "concept",
+      "label": "Modelul Bohr",
+      "group": "tag"
+    },
+    {
+      "id": "tag:spectre",
+      "type": "concept",
+      "label": "Spectre",
+      "group": "tag"
+    }
+  ],
+  "edges": [
+    {
+      "source": "lesson:coarde-tuburi-sonore",
+      "target": "chapter:sunete-si-unde",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:coarde-tuburi-sonore",
+      "target": "tag:sunet",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:coarde-tuburi-sonore",
+      "target": "tag:acustica",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:coarde-tuburi-sonore",
+      "target": "topic:unde",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:fourier-instrumente",
+      "target": "chapter:sunete-si-unde",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:fourier-instrumente",
+      "target": "tag:sunet",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:fourier-instrumente",
+      "target": "tag:fourier",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:fourier-instrumente",
+      "target": "tag:armonice",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:fourier-instrumente",
+      "target": "topic:unde",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:legea-lui-ohm",
+      "target": "chapter:electricitate-magnetism-circuite",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:legea-lui-ohm",
+      "target": "tag:circuite",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:legea-lui-ohm",
+      "target": "tag:legea-lui-ohm",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:legea-lui-ohm",
+      "target": "tag:experimente",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:legea-lui-ohm",
+      "target": "tag:probleme",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:legea-lui-ohm",
+      "target": "topic:electricitate",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:rezistenta-unui-fir",
+      "target": "chapter:electricitate-magnetism-circuite",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:rezistenta-unui-fir",
+      "target": "tag:circuite",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:rezistenta-unui-fir",
+      "target": "tag:rezistivitate",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:rezistenta-unui-fir",
+      "target": "tag:experimente",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:rezistenta-unui-fir",
+      "target": "topic:termodinamica",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:rezistenta-unui-fir",
+      "target": "topic:electricitate",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:rezistenta-unui-fir",
+      "target": "topic:matematica",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:condensatorul",
+      "target": "chapter:electricitate-magnetism-circuite",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:condensatorul",
+      "target": "tag:electrostatica",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:condensatorul",
+      "target": "tag:circuite",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:condensatorul",
+      "target": "tag:experimente",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:condensatorul",
+      "target": "topic:energie",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:condensatorul",
+      "target": "topic:electricitate",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:legea-lui-coulomb",
+      "target": "chapter:electricitate-magnetism-circuite",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:legea-lui-coulomb",
+      "target": "tag:electrostatica",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:legea-lui-coulomb",
+      "target": "tag:forte",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:legea-lui-coulomb",
+      "target": "tag:experimente",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:legea-lui-coulomb",
+      "target": "topic:miscare",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:legea-lui-coulomb",
+      "target": "topic:electricitate",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:legea-lui-coulomb",
+      "target": "topic:matematica",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:lucru-mecanic-putere",
+      "target": "chapter:lucru-energie-putere",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:lucru-mecanic-putere",
+      "target": "tag:mecanica",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:lucru-mecanic-putere",
+      "target": "tag:lucru-mecanic",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:lucru-mecanic-putere",
+      "target": "tag:putere",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:lucru-mecanic-putere",
+      "target": "tag:randament",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:lucru-mecanic-putere",
+      "target": "topic:miscare",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:lucru-mecanic-putere",
+      "target": "topic:energie",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:lucru-mecanic-putere",
+      "target": "topic:matematica",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:legea-lui-hooke",
+      "target": "chapter:lucru-energie-putere",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:legea-lui-hooke",
+      "target": "tag:elasticitate",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:legea-lui-hooke",
+      "target": "tag:lucru-mecanic",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:legea-lui-hooke",
+      "target": "topic:energie",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:legea-lui-hooke",
+      "target": "topic:miscare",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:legea-lui-hooke",
+      "target": "topic:energie",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:legea-lui-hooke",
+      "target": "topic:matematica",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:pila-daniell",
+      "target": "chapter:electricitate-magnetism-circuite",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:pila-daniell",
+      "target": "tag:circuite",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:pila-daniell",
+      "target": "tag:electrochimie",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:pila-daniell",
+      "target": "topic:energie",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:pila-daniell",
+      "target": "topic:energie",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:pila-daniell",
+      "target": "topic:electricitate",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:pila-daniell",
+      "target": "topic:matematica",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:laboratorul-electromagnetic-faraday",
+      "target": "chapter:electricitate-magnetism-circuite",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:laboratorul-electromagnetic-faraday",
+      "target": "tag:inductie",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:laboratorul-electromagnetic-faraday",
+      "target": "tag:magnetism",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:laboratorul-electromagnetic-faraday",
+      "target": "tag:transformator",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:laboratorul-electromagnetic-faraday",
+      "target": "topic:energie",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:laboratorul-electromagnetic-faraday",
+      "target": "topic:electricitate",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:laboratorul-electromagnetic-faraday",
+      "target": "topic:matematica",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:oglinzi-si-lentile",
+      "target": "chapter:lumina-si-radiatii",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:oglinzi-si-lentile",
+      "target": "tag:optica-geometrica",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:oglinzi-si-lentile",
+      "target": "tag:mod-tabla",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:oglinzi-si-lentile",
+      "target": "topic:lumina",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:miscarea-rectilinie",
+      "target": "chapter:miscare",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:miscarea-rectilinie",
+      "target": "tag:mru-mruv",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:miscarea-rectilinie",
+      "target": "tag:probleme",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:miscarea-rectilinie",
+      "target": "tag:test",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:miscarea-rectilinie",
+      "target": "topic:miscare",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:miscarea-rectilinie",
+      "target": "topic:matematica",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:unde-mecanice",
+      "target": "chapter:sunete-si-unde",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:unde-mecanice",
+      "target": "topic:unde",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:unde-mecanice",
+      "target": "tag:sunet",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:unde-mecanice",
+      "target": "tag:experimente",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:unde-mecanice",
+      "target": "topic:unde",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:calcul-vectorial",
+      "target": "chapter:miscare",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:calcul-vectorial",
+      "target": "tag:vectori",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:calcul-vectorial",
+      "target": "tag:figuri-interactive",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:calcul-vectorial",
+      "target": "topic:matematica",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:viteza-si-acceleratia",
+      "target": "chapter:miscare",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:viteza-si-acceleratia",
+      "target": "tag:cinematica",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:viteza-si-acceleratia",
+      "target": "tag:vectori",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:viteza-si-acceleratia",
+      "target": "tag:grafice",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:viteza-si-acceleratia",
+      "target": "topic:miscare",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:viteza-si-acceleratia",
+      "target": "topic:matematica",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:miscarea-curbilinie-plana",
+      "target": "chapter:miscare",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:miscarea-curbilinie-plana",
+      "target": "tag:cinematica",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:miscarea-curbilinie-plana",
+      "target": "tag:traiectorii-editabile",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:miscarea-curbilinie-plana",
+      "target": "tag:vectori",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:miscarea-curbilinie-plana",
+      "target": "topic:miscare",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:notiuni-termodinamice",
+      "target": "chapter:caldura-termodinamica",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:notiuni-termodinamice",
+      "target": "topic:termodinamica",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:notiuni-termodinamice",
+      "target": "tag:simulari",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:notiuni-termodinamice",
+      "target": "tag:probleme",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:notiuni-termodinamice",
+      "target": "topic:energie",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:notiuni-termodinamice",
+      "target": "topic:termodinamica",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:calorimetrie",
+      "target": "chapter:caldura-termodinamica",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:calorimetrie",
+      "target": "tag:calorimetrie",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:calorimetrie",
+      "target": "tag:experimente",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:calorimetrie",
+      "target": "tag:test",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:calorimetrie",
+      "target": "topic:termodinamica",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:principiul-i-al-termodinamicii",
+      "target": "chapter:caldura-termodinamica",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:principiul-i-al-termodinamicii",
+      "target": "topic:termodinamica",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:principiul-i-al-termodinamicii",
+      "target": "tag:gaz-ideal",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:principiul-i-al-termodinamicii",
+      "target": "tag:calculatoare",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:principiul-i-al-termodinamicii",
+      "target": "topic:energie",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:principiul-i-al-termodinamicii",
+      "target": "topic:termodinamica",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:principiul-i-al-termodinamicii",
+      "target": "topic:matematica",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:interactii-atomice",
+      "target": "chapter:caldura-termodinamica",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:interactii-atomice",
+      "target": "topic:termodinamica",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:interactii-atomice",
+      "target": "tag:atomi",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:interactii-atomice",
+      "target": "tag:forte",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:interactii-atomice",
+      "target": "topic:energie",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:interactii-atomice",
+      "target": "topic:cuantic",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:principiul-i-aplicatii",
+      "target": "chapter:caldura-termodinamica",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:principiul-i-aplicatii",
+      "target": "topic:termodinamica",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:principiul-i-aplicatii",
+      "target": "tag:transformari",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:principiul-i-aplicatii",
+      "target": "tag:test",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:principiul-i-aplicatii",
+      "target": "topic:energie",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:principiul-i-aplicatii",
+      "target": "topic:termodinamica",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:transformari-stare-agregare",
+      "target": "chapter:caldura-termodinamica",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:transformari-stare-agregare",
+      "target": "topic:termodinamica",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:transformari-stare-agregare",
+      "target": "tag:schimbari-de-faza",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:transformari-stare-agregare",
+      "target": "tag:test",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:transformari-stare-agregare",
+      "target": "topic:termodinamica",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:oscilator-mecanic",
+      "target": "chapter:sunete-si-unde",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:oscilator-mecanic",
+      "target": "tag:oscilatii",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:oscilator-mecanic",
+      "target": "tag:pendule",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:oscilator-mecanic",
+      "target": "tag:probleme",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:oscilator-mecanic",
+      "target": "topic:miscare",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:oscilator-mecanic",
+      "target": "topic:energie",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:oscilator-mecanic",
+      "target": "topic:unde",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:oscilatori-mecanici-cuplati",
+      "target": "chapter:sunete-si-unde",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:oscilatori-mecanici-cuplati",
+      "target": "tag:oscilatii",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:oscilatori-mecanici-cuplati",
+      "target": "tag:rezonanta",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:oscilatori-mecanici-cuplati",
+      "target": "tag:experimente",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:oscilatori-mecanici-cuplati",
+      "target": "topic:miscare",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:oscilatori-mecanici-cuplati",
+      "target": "topic:energie",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:oscilatori-mecanici-cuplati",
+      "target": "topic:unde",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:compunerea-oscilatiilor",
+      "target": "chapter:sunete-si-unde",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:compunerea-oscilatiilor",
+      "target": "tag:oscilatii",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:compunerea-oscilatiilor",
+      "target": "tag:lissajous",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:compunerea-oscilatiilor",
+      "target": "tag:experimente",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:compunerea-oscilatiilor",
+      "target": "topic:unde",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:unde-seismice",
+      "target": "chapter:sunete-si-unde",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:unde-seismice",
+      "target": "topic:unde",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:unde-seismice",
+      "target": "tag:seismologie",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:unde-seismice",
+      "target": "tag:experimente",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:unde-seismice",
+      "target": "topic:unde",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:reflexia-refractia",
+      "target": "chapter:sunete-si-unde",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:reflexia-refractia",
+      "target": "topic:unde",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:reflexia-refractia",
+      "target": "tag:huygens",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:reflexia-refractia",
+      "target": "tag:experimente",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:reflexia-refractia",
+      "target": "topic:unde",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:reflexia-refractia",
+      "target": "topic:lumina",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:figuri-chladni",
+      "target": "chapter:sunete-si-unde",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:figuri-chladni",
+      "target": "tag:oscilatii",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:figuri-chladni",
+      "target": "tag:rezonanta",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:figuri-chladni",
+      "target": "topic:unde",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:miscarea-circulara-uniforma",
+      "target": "chapter:miscare",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:miscarea-circulara-uniforma",
+      "target": "tag:cinematica",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:miscarea-circulara-uniforma",
+      "target": "tag:dinamica",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:miscarea-circulara-uniforma",
+      "target": "topic:miscare",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:miscarea-circulara-uniforma",
+      "target": "topic:unde",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:miscarea-circulara-uniforma",
+      "target": "topic:matematica",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:principiile-mecanicii-newtoniene",
+      "target": "chapter:miscare",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:principiile-mecanicii-newtoniene",
+      "target": "tag:dinamica",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:principiile-mecanicii-newtoniene",
+      "target": "tag:experimente",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:principiile-mecanicii-newtoniene",
+      "target": "tag:test",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:principiile-mecanicii-newtoniene",
+      "target": "topic:miscare",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:principiile-mecanicii-newtoniene",
+      "target": "topic:electricitate",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:motoare-termice",
+      "target": "chapter:caldura-termodinamica",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:motoare-termice",
+      "target": "topic:termodinamica",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:motoare-termice",
+      "target": "tag:motoare",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:motoare-termice",
+      "target": "tag:cicluri-ideale",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:motoare-termice",
+      "target": "topic:energie",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:motoare-termice",
+      "target": "topic:termodinamica",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:generator-electric",
+      "target": "chapter:electricitate-magnetism-circuite",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:generator-electric",
+      "target": "tag:inductie",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:generator-electric",
+      "target": "tag:curent-alternativ",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:generator-electric",
+      "target": "topic:energie",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:generator-electric",
+      "target": "topic:energie",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:generator-electric",
+      "target": "topic:electricitate",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:generator-electric",
+      "target": "topic:matematica",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:pendulul-gravitational",
+      "target": "chapter:sunete-si-unde",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:pendulul-gravitational",
+      "target": "tag:oscilatii",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:pendulul-gravitational",
+      "target": "tag:gravitatie",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:pendulul-gravitational",
+      "target": "tag:experimente",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:pendulul-gravitational",
+      "target": "topic:miscare",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:pendulul-gravitational",
+      "target": "topic:energie",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:pendulul-gravitational",
+      "target": "topic:unde",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:pendulul-gravitational",
+      "target": "topic:matematica",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:transformarea-politropa",
+      "target": "chapter:caldura-termodinamica",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:transformarea-politropa",
+      "target": "topic:termodinamica",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:transformarea-politropa",
+      "target": "tag:procese-politrope",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:transformarea-politropa",
+      "target": "topic:energie",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:transformarea-politropa",
+      "target": "topic:termodinamica",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:interactiunea-gravitationala",
+      "target": "chapter:miscare",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:interactiunea-gravitationala",
+      "target": "tag:gravitatie",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:interactiunea-gravitationala",
+      "target": "tag:dinamica",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:interactiunea-gravitationala",
+      "target": "tag:sateliti",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:interactiunea-gravitationala",
+      "target": "topic:miscare",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:mecanica-cereasca",
+      "target": "chapter:miscare",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:mecanica-cereasca",
+      "target": "tag:kepler",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:mecanica-cereasca",
+      "target": "tag:orbite",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:mecanica-cereasca",
+      "target": "tag:sateliti",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:mecanica-cereasca",
+      "target": "topic:miscare",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:retele-electrice",
+      "target": "chapter:electricitate-magnetism-circuite",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:retele-electrice",
+      "target": "tag:circuite",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:retele-electrice",
+      "target": "tag:kirchhoff",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:retele-electrice",
+      "target": "tag:experimente",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:retele-electrice",
+      "target": "topic:electricitate",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:gruparea-generatoarelor-electrice",
+      "target": "chapter:electricitate-magnetism-circuite",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:gruparea-generatoarelor-electrice",
+      "target": "tag:generatoare",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:gruparea-generatoarelor-electrice",
+      "target": "tag:circuite",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:gruparea-generatoarelor-electrice",
+      "target": "tag:experimente",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:gruparea-generatoarelor-electrice",
+      "target": "tag:probleme",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:gruparea-generatoarelor-electrice",
+      "target": "topic:electricitate",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:puterea-electrica",
+      "target": "chapter:electricitate-magnetism-circuite",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:puterea-electrica",
+      "target": "tag:putere-electrica",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:puterea-electrica",
+      "target": "tag:efect-joule",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:puterea-electrica",
+      "target": "tag:surse-reale",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:puterea-electrica",
+      "target": "tag:circuite",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:puterea-electrica",
+      "target": "topic:energie",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:puterea-electrica",
+      "target": "topic:electricitate",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:puterea-electrica",
+      "target": "topic:matematica",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:gruparea-rezistoarelor",
+      "target": "chapter:electricitate-magnetism-circuite",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:gruparea-rezistoarelor",
+      "target": "tag:circuite",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:gruparea-rezistoarelor",
+      "target": "tag:rezistoare",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:gruparea-rezistoarelor",
+      "target": "tag:experimente",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:gruparea-rezistoarelor",
+      "target": "tag:probleme",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:gruparea-rezistoarelor",
+      "target": "topic:electricitate",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:polarizarea-luminii",
+      "target": "chapter:lumina-si-radiatii",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:polarizarea-luminii",
+      "target": "tag:polarizare",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:polarizarea-luminii",
+      "target": "tag:malus",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:polarizarea-luminii",
+      "target": "tag:experimente",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:polarizarea-luminii",
+      "target": "topic:miscare",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:polarizarea-luminii",
+      "target": "topic:electricitate",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:polarizarea-luminii",
+      "target": "topic:lumina",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:miscarea-in-camp-gravitational",
+      "target": "chapter:miscare",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:miscarea-in-camp-gravitational",
+      "target": "tag:gravitatie",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:miscarea-in-camp-gravitational",
+      "target": "tag:traiectorii",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:miscarea-in-camp-gravitational",
+      "target": "tag:experimente",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:miscarea-in-camp-gravitational",
+      "target": "topic:miscare",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:miscarea-in-camp-gravitational",
+      "target": "topic:energie",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:efectul-fotoelectric-extern",
+      "target": "chapter:fenomene-cuantice",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:efectul-fotoelectric-extern",
+      "target": "tag:fotoni",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:efectul-fotoelectric-extern",
+      "target": "tag:einstein",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:efectul-fotoelectric-extern",
+      "target": "tag:experimente",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:efectul-fotoelectric-extern",
+      "target": "topic:unde",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:efectul-fotoelectric-extern",
+      "target": "topic:electricitate",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:efectul-fotoelectric-extern",
+      "target": "topic:lumina",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:efectul-fotoelectric-extern",
+      "target": "topic:cuantic",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:efectul-compton",
+      "target": "chapter:fenomene-cuantice",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:efectul-compton",
+      "target": "tag:fotoni",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:efectul-compton",
+      "target": "tag:raze-x",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:efectul-compton",
+      "target": "tag:experimente",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:efectul-compton",
+      "target": "topic:lumina",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:efectul-compton",
+      "target": "topic:cuantic",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:efectul-compton",
+      "target": "topic:matematica",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:dualismul-unda-corpuscul",
+      "target": "chapter:fenomene-cuantice",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:dualismul-unda-corpuscul",
+      "target": "tag:fotoni",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:dualismul-unda-corpuscul",
+      "target": "tag:difractie",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:dualismul-unda-corpuscul",
+      "target": "tag:de-broglie",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:dualismul-unda-corpuscul",
+      "target": "topic:unde",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:dualismul-unda-corpuscul",
+      "target": "topic:electricitate",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:dualismul-unda-corpuscul",
+      "target": "topic:cuantic",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:masurarea-unghiurilor",
+      "target": "chapter:elemente-de-matematica",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:masurarea-unghiurilor",
+      "target": "tag:unghiuri",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:masurarea-unghiurilor",
+      "target": "tag:radiani",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:masurarea-unghiurilor",
+      "target": "tag:steradiani",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:masurarea-unghiurilor",
+      "target": "topic:matematica",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:functia-gradul-intai",
+      "target": "chapter:elemente-de-matematica",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:functia-gradul-intai",
+      "target": "topic:matematica",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:functia-gradul-intai",
+      "target": "tag:functii",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:functia-gradul-intai",
+      "target": "tag:grafice",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:functia-gradul-intai",
+      "target": "topic:matematica",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:functia-gradul-al-doilea",
+      "target": "chapter:elemente-de-matematica",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:functia-gradul-al-doilea",
+      "target": "topic:matematica",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:functia-gradul-al-doilea",
+      "target": "tag:functii",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:functia-gradul-al-doilea",
+      "target": "tag:grafice",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:functia-gradul-al-doilea",
+      "target": "topic:miscare",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:functia-gradul-al-doilea",
+      "target": "topic:matematica",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:marimi-fizice-unitati",
+      "target": "chapter:elemente-de-matematica",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:marimi-fizice-unitati",
+      "target": "tag:marimi-fizice",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:marimi-fizice-unitati",
+      "target": "tag:unitati-si",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:marimi-fizice-unitati",
+      "target": "tag:masurare",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:marimi-fizice-unitati",
+      "target": "topic:matematica",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:conice",
+      "target": "chapter:elemente-de-matematica",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:conice",
+      "target": "topic:matematica",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:conice",
+      "target": "tag:geometrie-analitica",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:conice",
+      "target": "tag:conice",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:conice",
+      "target": "tag:animatii",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:conice",
+      "target": "topic:matematica",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:functii-trigonometrice",
+      "target": "chapter:elemente-de-matematica",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:functii-trigonometrice",
+      "target": "topic:matematica",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:functii-trigonometrice",
+      "target": "tag:trigonometrie",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:functii-trigonometrice",
+      "target": "tag:functii",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:functii-trigonometrice",
+      "target": "tag:grafice",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:functii-trigonometrice",
+      "target": "topic:unde",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:functii-trigonometrice",
+      "target": "topic:electricitate",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:functii-trigonometrice",
+      "target": "topic:matematica",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:chitara-acustica-virtuala",
+      "target": "chapter:sunete-si-unde",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:chitara-acustica-virtuala",
+      "target": "tag:coarde-vibrante",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:chitara-acustica-virtuala",
+      "target": "tag:sunet",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:chitara-acustica-virtuala",
+      "target": "tag:armonice",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:chitara-acustica-virtuala",
+      "target": "topic:unde",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:modelul-atomic-bohr",
+      "target": "chapter:fenomene-cuantice",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:modelul-atomic-bohr",
+      "target": "tag:fizica-atomica",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:modelul-atomic-bohr",
+      "target": "tag:modelul-bohr",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:modelul-atomic-bohr",
+      "target": "tag:spectre",
+      "type": "tag"
+    },
+    {
+      "source": "lesson:modelul-atomic-bohr",
+      "target": "topic:energie",
+      "type": "topic"
+    },
+    {
+      "source": "lesson:modelul-atomic-bohr",
+      "target": "topic:cuantic",
+      "type": "topic"
+    }
+  ],
+  "pathway": [
+    {
+      "id": "sunete-si-unde",
+      "title": "Sunete și unde",
+      "lessons": [
+        {
+          "id": "coarde-tuburi-sonore",
+          "title": "Coarde și tuburi sonore",
+          "href": "./simulari/coarde-tuburi-sonore/index.html",
+          "subtitle": "Unde staționare, armonice și timbru"
+        },
+        {
+          "id": "fourier-instrumente",
+          "title": "Analiza Fourier a instrumentelor",
+          "href": "./simulari/fourier-instrumente/index.html",
+          "subtitle": "Fundamentală, armonice și timbru"
+        },
+        {
+          "id": "unde-mecanice",
+          "title": "Unde mecanice",
+          "href": "./simulari/unde-mecanice/index.html",
+          "subtitle": "Unde, sunet și experimente"
+        },
+        {
+          "id": "oscilator-mecanic",
+          "title": "Oscilatorul mecanic",
+          "href": "./simulari/oscilator-mecanic/index.html",
+          "subtitle": "Fenomene periodice și oscilații armonice"
+        },
+        {
+          "id": "oscilatori-mecanici-cuplati",
+          "title": "Oscilatori mecanici cuplați",
+          "href": "./simulari/oscilatori-mecanici-cuplati/index.html",
+          "subtitle": "Rezonanță, transfer de energie și moduri normale"
+        },
+        {
+          "id": "compunerea-oscilatiilor",
+          "title": "Compunerea oscilațiilor",
+          "href": "./simulari/compunerea-oscilatiilor/index.html",
+          "subtitle": "Oscilații perpendiculare și figuri Lissajous"
+        },
+        {
+          "id": "unde-seismice",
+          "title": "Unde seismice",
+          "href": "./simulari/unde-seismice/index.html",
+          "subtitle": "De la focar la seismogramă"
+        },
+        {
+          "id": "reflexia-refractia",
+          "title": "Reflexia și refracția undelor mecanice",
+          "href": "./simulari/reflexia-refractia/index.html",
+          "subtitle": "Principiul lui Huygens, reflexie și refracție"
+        },
+        {
+          "id": "figuri-chladni",
+          "title": "Figuri Chladni",
+          "href": "./simulari/figuri-chladni/index.html",
+          "subtitle": "Noduri, rezonanță și vibrația unui disc"
+        },
+        {
+          "id": "pendulul-gravitational",
+          "title": "Pendulul gravitațional",
+          "href": "./simulari/pendulul-gravitational/index.html",
+          "subtitle": "Oscilații, energie și măsurarea gravitației"
+        },
+        {
+          "id": "chitara-acustica-virtuala",
+          "title": "Chitara acustică virtuală",
+          "href": "./simulari/chitara-acustica-virtuala/index.html",
+          "subtitle": "Corzi vibrante, armonice, note muzicale și analiză Fourier"
+        }
+      ]
+    },
+    {
+      "id": "electricitate-magnetism-circuite",
+      "title": "Electricitate, magnetism și circuite",
+      "lessons": [
+        {
+          "id": "legea-lui-ohm",
+          "title": "Legile lui Ohm",
+          "href": "./simulari/legea-lui-ohm/index.html",
+          "subtitle": "Legea pe o porțiune și legea pentru întreg circuitul"
+        },
+        {
+          "id": "rezistenta-unui-fir",
+          "title": "Rezistența unui fir",
+          "href": "./simulari/rezistenta-unui-fir/index.html",
+          "subtitle": "Material, geometrie, temperatură și legea lui Ohm"
+        },
+        {
+          "id": "condensatorul",
+          "title": "Condensatorul",
+          "href": "./simulari/condensatorul/index.html",
+          "subtitle": "Capacitate, dielectric și circuite RC"
+        },
+        {
+          "id": "legea-lui-coulomb",
+          "title": "Legea lui Coulomb",
+          "href": "./simulari/legea-lui-coulomb/index.html",
+          "subtitle": "Sarcini electrice, forțe și distanță"
+        },
+        {
+          "id": "pila-daniell",
+          "title": "Pila Daniell",
+          "href": "./simulari/pila-daniell/index.html",
+          "subtitle": "Din reacție chimică în energie electrică"
+        },
+        {
+          "id": "laboratorul-electromagnetic-faraday",
+          "title": "Laboratorul electromagnetic Faraday",
+          "href": "./simulari/laboratorul-electromagnetic-faraday/index.html",
+          "subtitle": "De la câmp magnetic la transfer de energie"
+        },
+        {
+          "id": "generator-electric",
+          "title": "Generatorul electric",
+          "href": "./simulari/generator-electric/index.html",
+          "subtitle": "Inducție, curent alternativ și conversia energiei"
+        },
+        {
+          "id": "retele-electrice",
+          "title": "Rețele electrice",
+          "href": "./simulari/retele-electrice/index.html",
+          "subtitle": ""
+        },
+        {
+          "id": "gruparea-generatoarelor-electrice",
+          "title": "Gruparea generatoarelor electrice",
+          "href": "./simulari/gruparea-generatoarelor-electrice/index.html",
+          "subtitle": "Generatoare reale în serie, paralel, opoziție și grupare mixtă; calculator, aplicații, glosar și test interactiv."
+        },
+        {
+          "id": "puterea-electrica",
+          "title": "Puterea electrică",
+          "href": "./simulari/puterea-electrica/index.html",
+          "subtitle": "Energie, efect Joule, bilanțul puterilor, transfer maxim și randament"
+        },
+        {
+          "id": "gruparea-rezistoarelor",
+          "title": "Gruparea rezistoarelor",
+          "href": "./simulari/gruparea-rezistoarelor/index.html",
+          "subtitle": "Legare în serie, paralel și mixtă, calculator echivalent, exemple practice și test interactiv — 7 module"
+        }
+      ]
+    },
+    {
+      "id": "lucru-energie-putere",
+      "title": "Lucru mecanic, energie și putere",
+      "lessons": [
+        {
+          "id": "lucru-mecanic-putere",
+          "title": "Lucrul mecanic. Puterea",
+          "href": "./simulari/lucru-mecanic-putere/index.html",
+          "subtitle": "Lucru mecanic, putere și randament"
+        },
+        {
+          "id": "legea-lui-hooke",
+          "title": "Legea lui Hooke",
+          "href": "./simulari/legea-lui-hooke/index.html",
+          "subtitle": "De la deformare la lucru mecanic și energie"
+        }
+      ]
+    },
+    {
+      "id": "lumina-si-radiatii",
+      "title": "Lumină și radiații",
+      "lessons": [
+        {
+          "id": "oglinzi-si-lentile",
+          "title": "Oglinzi și lentile",
+          "href": "./simulari/oglinzi-si-lentile/index.html",
+          "subtitle": "Laborator de optică geometrică"
+        },
+        {
+          "id": "polarizarea-luminii",
+          "title": "Polarizarea luminii",
+          "href": "./simulari/polarizarea-luminii/index.html",
+          "subtitle": "Filtre, câmp electric și legea lui Malus"
+        }
+      ]
+    },
+    {
+      "id": "miscare",
+      "title": "Mișcare",
+      "lessons": [
+        {
+          "id": "miscarea-rectilinie",
+          "title": "Mișcarea rectilinie",
+          "href": "./simulari/miscarea-rectilinie/index.html",
+          "subtitle": "Cinematică: MRU și MRUV"
+        },
+        {
+          "id": "calcul-vectorial",
+          "title": "Calcul vectorial",
+          "href": "./simulari/calcul-vectorial/index.html",
+          "subtitle": "Instrumente matematice pentru fizică"
+        },
+        {
+          "id": "viteza-si-acceleratia",
+          "title": "Viteza și accelerația",
+          "href": "./simulari/viteza-si-acceleratia/index.html",
+          "subtitle": "Vectori, traiectorii și legi de mișcare"
+        },
+        {
+          "id": "miscarea-curbilinie-plana",
+          "title": "Mișcarea curbilinie plană",
+          "href": "./simulari/miscarea-curbilinie-plana/index.html",
+          "subtitle": "Traiectorii, viteză și accelerație în plan"
+        },
+        {
+          "id": "miscarea-circulara-uniforma",
+          "title": "Mișcarea circulară uniformă",
+          "href": "./simulari/miscarea-circulara-uniforma/index.html",
+          "subtitle": "Vectori, forțe și curbe supraînălțate"
+        },
+        {
+          "id": "principiile-mecanicii-newtoniene",
+          "title": "Principiile mecanicii newtoniene",
+          "href": "./simulari/principiile-mecanicii-newtoniene/index.html",
+          "subtitle": "Forțe, inerție și interacțiuni prin contact"
+        },
+        {
+          "id": "interactiunea-gravitationala",
+          "title": "Interacțiunea gravitațională",
+          "href": "./simulari/interactiunea-gravitationala/index.html",
+          "subtitle": "Gravitație, câmp și orbite circulare"
+        },
+        {
+          "id": "mecanica-cereasca",
+          "title": "Mecanica cerească",
+          "href": "./simulari/mecanica-cereasca/index.html",
+          "subtitle": "De la arii egale la orbite și sateliți."
+        },
+        {
+          "id": "miscarea-in-camp-gravitational",
+          "title": "Mișcarea în câmp gravitațional",
+          "href": "./simulari/miscarea-in-camp-gravitational/index.html",
+          "subtitle": "Cădere, aruncări și parabola de siguranță"
+        }
+      ]
+    },
+    {
+      "id": "caldura-termodinamica",
+      "title": "Căldură și termodinamică",
+      "lessons": [
+        {
+          "id": "notiuni-termodinamice",
+          "title": "Noțiuni termodinamice de bază",
+          "href": "./simulari/notiuni-termodinamice/index.html",
+          "subtitle": "Molecule, temperatură, căldură și energie"
+        },
+        {
+          "id": "calorimetrie",
+          "title": "Calorimetrie",
+          "href": "./simulari/calorimetrie/index.html",
+          "subtitle": "Bilanț termic și experimente calorimetrice"
+        },
+        {
+          "id": "principiul-i-al-termodinamicii",
+          "title": "Principiul I al termodinamicii",
+          "href": "./simulari/principiul-i-al-termodinamicii/index.html",
+          "subtitle": "Bilanț energetic și legile gazului ideal"
+        },
+        {
+          "id": "interactii-atomice",
+          "title": "Interacții atomice",
+          "href": "./simulari/interactii-atomice/index.html",
+          "subtitle": "Atracție, respingere și potențial Lennard-Jones"
+        },
+        {
+          "id": "principiul-i-aplicatii",
+          "title": "Aplicații ale principiului I al termodinamicii",
+          "href": "./simulari/principiul-i-aplicatii/index.html",
+          "subtitle": "Călduri molare și transformările gazului ideal"
+        },
+        {
+          "id": "transformari-stare-agregare",
+          "title": "Transformări de stare de agregare",
+          "href": "./simulari/transformari-stare-agregare/index.html",
+          "subtitle": "Topire, vaporizare, lichefiere și diagrama de faze"
+        },
+        {
+          "id": "motoare-termice",
+          "title": "Motoare termice",
+          "href": "./simulari/motoare-termice/index.html",
+          "subtitle": "Cicluri ideale, randament și motoare în patru timpi"
+        },
+        {
+          "id": "transformarea-politropa",
+          "title": "Transformarea politropă",
+          "href": "./simulari/transformarea-politropa/index.html",
+          "subtitle": "Procese pVⁿ = constant și bilanț energetic"
+        }
+      ]
+    },
+    {
+      "id": "fenomene-cuantice",
+      "title": "Fenomene cuantice",
+      "lessons": [
+        {
+          "id": "efectul-fotoelectric-extern",
+          "title": "Efectul fotoelectric extern",
+          "href": "./simulari/efectul-fotoelectric-extern/index.html",
+          "subtitle": "Fotoni, prag și ecuația lui Einstein"
+        },
+        {
+          "id": "efectul-compton",
+          "title": "Efectul Compton",
+          "href": "./simulari/efectul-compton/index.html",
+          "subtitle": "Împrăștierea fotonilor și reculul electronilor"
+        },
+        {
+          "id": "dualismul-unda-corpuscul",
+          "title": "Dualismul undă–corpuscul",
+          "href": "./simulari/dualismul-unda-corpuscul/index.html",
+          "subtitle": "De la foton la difracția electronilor"
+        },
+        {
+          "id": "modelul-atomic-bohr",
+          "title": "Modelul atomic Bohr",
+          "href": "./simulari/modelul-atomic-bohr/index.html",
+          "subtitle": "Postulate, orbite cuantificate și spectre atomice"
+        }
+      ]
+    },
+    {
+      "id": "elemente-de-matematica",
+      "title": "Elemente de matematică",
+      "lessons": [
+        {
+          "id": "masurarea-unghiurilor",
+          "title": "Măsurarea unghiurilor",
+          "href": "./simulari/masurarea-unghiurilor/index.html",
+          "subtitle": "Grade, radiani și steradiani"
+        },
+        {
+          "id": "functia-gradul-intai",
+          "title": "Funcția de gradul întâi",
+          "href": "./simulari/functia-gradul-intai/index.html",
+          "subtitle": "Pantă, ordonată și modele liniare"
+        },
+        {
+          "id": "functia-gradul-al-doilea",
+          "title": "Funcția de gradul al doilea",
+          "href": "./simulari/functia-gradul-al-doilea/index.html",
+          "subtitle": "Parabolă, rădăcini și modele fizice"
+        },
+        {
+          "id": "marimi-fizice-unitati",
+          "title": "Mărimi fizice și unități de măsură",
+          "href": "./simulari/marimi-fizice-unitati/index.html",
+          "subtitle": "Măsurare și unități SI"
+        },
+        {
+          "id": "conice",
+          "title": "Conicele",
+          "href": "./simulari/conice/index.html",
+          "subtitle": "Cerc, elipsă, parabolă și hiperbolă"
+        },
+        {
+          "id": "functii-trigonometrice",
+          "title": "Funcții trigonometrice",
+          "href": "./simulari/functii-trigonometrice/index.html",
+          "subtitle": "Sinus, cosinus, tangentă și cotangentă"
+        }
+      ]
+    }
+  ]
+}
