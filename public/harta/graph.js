@@ -23,13 +23,13 @@ async function loadGraph(){
   else node.label=i18n.tr(node.label);
  }
  for(const group of graphData.pathway){const chapter=chapterById.get(group.id);if(chapter)group.title=chapter.title;group.lessons=group.lessons.map(lesson=>{const localized=lessonById.get(lesson.id);return localized?{...lesson,title:localized.title,subtitle:localized.subtitle||''}:lesson;});}
- selectedId='';localOnly=false;localButton.setAttribute('aria-pressed','false');
+ selectedId='';localOnly=false;query=search.value.trim();localButton.setAttribute('aria-pressed','false');
  if(!document.querySelector('.praxis-language'))document.querySelector('.intro-actions').append(i18n.createSelector());
  i18n.apply(document);
  chapterFilter.replaceChildren(new Option('Toate capitolele',''));
  for(const chapter of graphData.chapters)chapterFilter.add(new Option(chapter.title,chapter.id));
  document.querySelector('#graph-count').textContent=i18n.tr('{lessons} lecții · {edges} conexiuni',{lessons:graphData.nodes.filter(n=>n.type==='lesson').length,edges:graphData.edges.length});
- buildPathway();drawGraph();showWelcome();i18n.apply(document);initialised=true;setStatus(i18n.tr('Graful a fost actualizat din catalog.'));
+ buildPathway();drawGraph();if(query){const match=graphData.nodes.find(n=>['lesson','concept','quantity','law'].includes(n.type)&&fold(n.label).includes(fold(query)));if(match)selectNode(match.id);else showWelcome();}else showWelcome();i18n.apply(document);initialised=true;setStatus(i18n.tr('Graful a fost actualizat din catalog.'));
 }
 
 function buildPathway(){
@@ -135,7 +135,7 @@ function updateView(){world.setAttribute('transform',`translate(${view.x} ${view
 function zoomAt(factor,x=720,y=445){const next=Math.min(2.8,Math.max(.42,view.k*factor)),scale=next/view.k;view={k:next,x:x-(x-view.x)*scale,y:y-(y-view.y)*scale};updateView();}
 function resetView(){if(graphData)fitGraph(visibleNodes().visible);else{view={x:0,y:0,k:1};updateView();}}
 
-search.addEventListener('input',()=>{query=search.value.trim();selectedId='';if(query){localOnly=false;localButton.setAttribute('aria-pressed','false');document.body.dataset.view='all';}drawGraph();if(query){const match=graphData.nodes.find(n=>['lesson','concept','quantity','law'].includes(n.type)&&fold(n.label).includes(fold(query)));if(match)selectNode(match.id);}else showWelcome();});
+search.addEventListener('input',()=>{query=search.value.trim();if(!graphData)return;selectedId='';if(query){localOnly=false;localButton.setAttribute('aria-pressed','false');document.body.dataset.view='all';}drawGraph();if(query){const match=graphData.nodes.find(n=>['lesson','concept','quantity','law'].includes(n.type)&&fold(n.label).includes(fold(query)));if(match)selectNode(match.id);}else showWelcome();});
 chapterFilter.addEventListener('change',()=>{selectedId='';localOnly=false;localButton.setAttribute('aria-pressed','false');document.body.dataset.view='all';drawGraph();showWelcome();});
 localButton.addEventListener('click',()=>{if(!selectedId){const first=graphData.nodes.find(node=>node.type==='lesson');if(first)selectedId=first.id;}localOnly=!localOnly;localButton.setAttribute('aria-pressed',String(localOnly));document.body.dataset.view=localOnly?'local':'all';drawGraph();if(selectedId)selectNode(selectedId);});
 document.querySelector('#refresh-graph').addEventListener('click',async event=>{const button=event.currentTarget;button.disabled=true;button.textContent='↻ Se actualizează…';try{await loadGraph();}catch(error){setStatus(error.message);document.querySelector('#detail-copy').textContent=error.message;}finally{button.disabled=false;button.textContent='↻ Actualizează';}});
