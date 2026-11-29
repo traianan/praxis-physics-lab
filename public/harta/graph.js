@@ -81,7 +81,7 @@ function drawGraph(){
   if(query&&matchingIds.has(node.id))group.classList.add('is-match');
   nodeLayer.append(group);
  });
- world.append(edgeLayer,nodeLayer);fitGraph(visible);applyHighlights();
+ world.append(edgeLayer,nodeLayer);fitGraph(visible);applyHighlights();updateBreadcrumb();
 }
 
 function fitGraph(nodes){
@@ -108,7 +108,25 @@ function applyHighlights(){
  world.querySelectorAll('.edge').forEach(edge=>{const [from,to]=edge.dataset.key.split('|');edge.classList.toggle('is-dim',focus&&!(neighbors.has(from)&&neighbors.has(to)));edge.classList.toggle('is-related',focus&&(from===selectedId||to===selectedId));});
 }
 
+function updateBreadcrumb(){
+ if(!graphData)return;
+ const nav=document.querySelector('#graph-breadcrumb-nav'),list=document.querySelector('#graph-breadcrumb');list.replaceChildren();nav.setAttribute('aria-label',i18n.tr('Fir de navigare'));
+ const addCurrent=label=>{const item=document.createElement('li'),text=document.createElement('span');text.textContent=label;text.setAttribute('aria-current','page');item.append(text);list.append(item);};
+ const addButton=(label,kind,value='')=>{const item=document.createElement('li'),button=document.createElement('button');button.type='button';button.textContent=label;button.dataset.crumb=kind;if(value)button.dataset.value=value;item.append(button);list.append(item);};
+ addButton(i18n.tr('Hartă'),'root');
+ const selected=graphData.nodes.find(node=>node.id===selectedId);
+ if(selected?.type==='lesson'){
+  const chapter=graphData.chapters.find(item=>item.id===selected.chapter);if(chapter)addButton(chapter.title,'chapter',chapter.id);
+  addCurrent(selected.label);
+ }else if(selected?.type==='chapter')addCurrent(selected.label);
+ else if(selected){addCurrent(`${i18n.tr(selected.type==='quantity'?'Mărime fizică':selected.type==='law'?'Lege':'Concept')}: ${selected.label}`);}
+ else if(chapterFilter.value){const chapter=graphData.chapters.find(item=>item.id===chapterFilter.value);addCurrent(chapter?.title||chapterFilter.value);}
+ else if(query)addCurrent(`${i18n.tr('Căutare')}: ${search.value.trim()}`);
+ else addCurrent(i18n.tr('Graf complet'));
+}
+
 function showWelcome(){
+ updateBreadcrumb();
  document.querySelector('#graph-title').textContent=i18n.tr('Graf complet');
  document.querySelector('#graph-hint').textContent=i18n.tr('Lecțiile, conceptele, mărimile fizice și legile sunt conectate. Trage pentru deplasare; folosește rotița pentru zoom.');
  document.querySelector('#detail-title').textContent='Alege un nod';
@@ -118,6 +136,7 @@ function showWelcome(){
 
 function selectNode(id){
  const node=graphData.nodes.find(item=>item.id===id);if(!node)return;selectedId=id;
+ updateBreadcrumb();
  const title=document.querySelector('#detail-title'),copy=document.querySelector('#detail-copy'),links=document.querySelector('#detail-links');title.textContent=node.label;links.replaceChildren();
  const typeLabels={lesson:'Lecție',chapter:'Capitol',concept:'Concept',quantity:'Mărime fizică',law:'Lege'},typeLabel=i18n.tr(typeLabels[node.type]||'Concept'),connected=graphData.edges.filter(e=>e.source===id||e.target===id).map(e=>graphData.nodes.find(n=>n.id===(e.source===id?e.target:e.source))).filter(Boolean);
  copy.textContent=node.type==='lesson'?(node.description||i18n.tr('Lecție din biblioteca Praxis.')):node.type==='chapter'?i18n.tr('{count} lecții în acest capitol. Selectează un nod apropiat pentru a continua.',{count:connected.filter(n=>n.type==='lesson').length}):i18n.tr('{type}: {count} lecții sunt legate direct de acest element.',{type:typeLabel,count:connected.filter(n=>n.type==='lesson').length});
@@ -132,6 +151,8 @@ function selectNode(id){
 }
 
 function focusLesson(id){localOnly=true;localButton.setAttribute('aria-pressed','true');document.body.dataset.view='local';search.value='';query='';chapterFilter.value='';drawGraph();selectNode(`lesson:${id}`);document.querySelector('.graph-panel').scrollIntoView({behavior:reducedMotion?'instant':'smooth',block:'start'});}
+
+document.querySelector('#graph-breadcrumb').addEventListener('click',event=>{const button=event.target.closest('[data-crumb]');if(!button)return;if(button.dataset.crumb==='root'){search.value='';query='';chapterFilter.value='';selectedId='';localOnly=false;localButton.setAttribute('aria-pressed','false');document.body.dataset.view='all';drawGraph();showWelcome();}else if(button.dataset.crumb==='chapter'){const chapter=graphData.nodes.find(node=>node.id===`chapter:${button.dataset.value}`);if(chapter)activateNode(chapter);}});
 function updateView(){world.setAttribute('transform',`translate(${view.x} ${view.y}) scale(${view.k})`);}
 function zoomAt(factor,x=720,y=445){const next=Math.min(2.8,Math.max(.42,view.k*factor)),scale=next/view.k;view={k:next,x:x-(x-view.x)*scale,y:y-(y-view.y)*scale};updateView();}
 function resetView(){if(graphData)fitGraph(visibleNodes().visible);else{view={x:0,y:0,k:1};updateView();}}
