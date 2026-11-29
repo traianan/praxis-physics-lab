@@ -634,3 +634,4 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 - Buildul Vite al lecției și generarea arhivei offline au reușit. Buildul principal al proiectului a fost verificat înainte de publicare pe aceeași versiune a lecției.
 - CI a semnalat fișiere generate neactualizate; regenerat catalogul ZIP offline, versiunea shell-ului offline și stilul comun de linkuri al paginii lecției înainte de integrarea în `main`.
 - A doua rulare CI a indicat faviconul comun lipsă din HTML-ul importat; importerul îl include acum împreună cu stilul de linkuri, astfel încât buildul să nu mai schimbe pagina după generare.
+- CI a mai găsit așteptări de catalog rămase la 53 de lecții și la vechea ordine a celor mai noi lecții; testul a fost actualizat pentru 54 și verificarea locală a catalogului trece.
