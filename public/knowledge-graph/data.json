@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 1,
-  "generatedFrom": "labs.manifest.json",
+  "schemaVersion": 2,
+  "generatedFrom": "labs.manifest.json + scripts/knowledge-graph-metadata.json",
   "chapters": [
     {
       "id": "miscare",
@@ -44,6 +44,541 @@
     }
   ],
   "nodes": [
+    {
+      "id": "concept:mechanics",
+      "type": "concept",
+      "label": "Mecanică"
+    },
+    {
+      "id": "concept:kinematics",
+      "type": "concept",
+      "label": "Cinematică"
+    },
+    {
+      "id": "concept:dynamics",
+      "type": "concept",
+      "label": "Dinamică"
+    },
+    {
+      "id": "concept:inertia",
+      "type": "concept",
+      "label": "Inerție"
+    },
+    {
+      "id": "concept:interaction",
+      "type": "concept",
+      "label": "Interacțiune mecanică"
+    },
+    {
+      "id": "concept:gravity",
+      "type": "concept",
+      "label": "Gravitație"
+    },
+    {
+      "id": "concept:orbital-motion",
+      "type": "concept",
+      "label": "Mișcare orbitală"
+    },
+    {
+      "id": "concept:work-energy",
+      "type": "concept",
+      "label": "Lucru mecanic și energie"
+    },
+    {
+      "id": "concept:elasticity",
+      "type": "concept",
+      "label": "Elasticitate"
+    },
+    {
+      "id": "concept:oscillation",
+      "type": "concept",
+      "label": "Oscilație mecanică"
+    },
+    {
+      "id": "concept:resonance",
+      "type": "concept",
+      "label": "Rezonanță mecanică"
+    },
+    {
+      "id": "concept:wave",
+      "type": "concept",
+      "label": "Undă mecanică"
+    },
+    {
+      "id": "concept:sound",
+      "type": "concept",
+      "label": "Sunet"
+    },
+    {
+      "id": "concept:standing-wave",
+      "type": "concept",
+      "label": "Undă staționară"
+    },
+    {
+      "id": "concept:fourier-analysis",
+      "type": "concept",
+      "label": "Analiză Fourier"
+    },
+    {
+      "id": "concept:thermodynamics",
+      "type": "concept",
+      "label": "Termodinamică"
+    },
+    {
+      "id": "concept:ideal-gas",
+      "type": "concept",
+      "label": "Gaz ideal"
+    },
+    {
+      "id": "concept:thermal-process",
+      "type": "concept",
+      "label": "Transformare termodinamică"
+    },
+    {
+      "id": "concept:heat-transfer",
+      "type": "concept",
+      "label": "Transfer de căldură"
+    },
+    {
+      "id": "concept:phase-transition",
+      "type": "concept",
+      "label": "Schimbare de stare"
+    },
+    {
+      "id": "concept:heat-engine",
+      "type": "concept",
+      "label": "Motor termic"
+    },
+    {
+      "id": "concept:electrostatics",
+      "type": "concept",
+      "label": "Electrostatică"
+    },
+    {
+      "id": "concept:electric-field",
+      "type": "concept",
+      "label": "Câmp electric"
+    },
+    {
+      "id": "concept:electric-current",
+      "type": "concept",
+      "label": "Curent electric"
+    },
+    {
+      "id": "concept:electric-circuit",
+      "type": "concept",
+      "label": "Circuit electric"
+    },
+    {
+      "id": "concept:resistance",
+      "type": "concept",
+      "label": "Rezistență electrică"
+    },
+    {
+      "id": "concept:capacitance",
+      "type": "concept",
+      "label": "Capacitate electrică"
+    },
+    {
+      "id": "concept:electromagnetic-induction",
+      "type": "concept",
+      "label": "Inducție electromagnetică"
+    },
+    {
+      "id": "concept:electromotive-force",
+      "type": "concept",
+      "label": "Tensiune electromotoare"
+    },
+    {
+      "id": "concept:magnetism",
+      "type": "concept",
+      "label": "Magnetism"
+    },
+    {
+      "id": "concept:geometric-optics",
+      "type": "concept",
+      "label": "Optică geometrică"
+    },
+    {
+      "id": "concept:reflection",
+      "type": "concept",
+      "label": "Reflexie"
+    },
+    {
+      "id": "concept:refraction",
+      "type": "concept",
+      "label": "Refracție"
+    },
+    {
+      "id": "concept:polarization",
+      "type": "concept",
+      "label": "Polarizare"
+    },
+    {
+      "id": "concept:quantum-physics",
+      "type": "concept",
+      "label": "Fizică cuantică"
+    },
+    {
+      "id": "concept:photon",
+      "type": "concept",
+      "label": "Foton"
+    },
+    {
+      "id": "concept:atomic-model",
+      "type": "concept",
+      "label": "Model atomic"
+    },
+    {
+      "id": "concept:matter-wave",
+      "type": "concept",
+      "label": "Dualism undă–corpuscul"
+    },
+    {
+      "id": "concept:vector",
+      "type": "concept",
+      "label": "Vector"
+    },
+    {
+      "id": "concept:trigonometry",
+      "type": "concept",
+      "label": "Trigonometrie"
+    },
+    {
+      "id": "concept:function-graph",
+      "type": "concept",
+      "label": "Graficul funcției"
+    },
+    {
+      "id": "concept:measurement",
+      "type": "concept",
+      "label": "Măsurare fizică"
+    },
+    {
+      "id": "concept:unit-system",
+      "type": "concept",
+      "label": "Unități SI"
+    },
+    {
+      "id": "concept:conic-section",
+      "type": "concept",
+      "label": "Conică"
+    },
+    {
+      "id": "concept:harmonic-sound",
+      "type": "concept",
+      "label": "Armonice muzicale"
+    },
+    {
+      "id": "quantity:position",
+      "type": "quantity",
+      "label": "Poziție"
+    },
+    {
+      "id": "quantity:displacement",
+      "type": "quantity",
+      "label": "Deplasare"
+    },
+    {
+      "id": "quantity:time",
+      "type": "quantity",
+      "label": "Timp"
+    },
+    {
+      "id": "quantity:length",
+      "type": "quantity",
+      "label": "Lungime"
+    },
+    {
+      "id": "quantity:velocity",
+      "type": "quantity",
+      "label": "Viteză"
+    },
+    {
+      "id": "quantity:acceleration",
+      "type": "quantity",
+      "label": "Accelerație"
+    },
+    {
+      "id": "quantity:mass",
+      "type": "quantity",
+      "label": "Masă"
+    },
+    {
+      "id": "quantity:force",
+      "type": "quantity",
+      "label": "Forță"
+    },
+    {
+      "id": "quantity:momentum",
+      "type": "quantity",
+      "label": "Impuls mecanic"
+    },
+    {
+      "id": "quantity:work",
+      "type": "quantity",
+      "label": "Lucru mecanic"
+    },
+    {
+      "id": "quantity:energy",
+      "type": "quantity",
+      "label": "Energie"
+    },
+    {
+      "id": "quantity:power",
+      "type": "quantity",
+      "label": "Putere"
+    },
+    {
+      "id": "quantity:period",
+      "type": "quantity",
+      "label": "Perioadă"
+    },
+    {
+      "id": "quantity:frequency",
+      "type": "quantity",
+      "label": "Frecvență"
+    },
+    {
+      "id": "quantity:amplitude",
+      "type": "quantity",
+      "label": "Amplitudine"
+    },
+    {
+      "id": "quantity:wavelength",
+      "type": "quantity",
+      "label": "Lungime de undă"
+    },
+    {
+      "id": "quantity:sound-pressure",
+      "type": "quantity",
+      "label": "Presiune acustică"
+    },
+    {
+      "id": "quantity:temperature",
+      "type": "quantity",
+      "label": "Temperatură"
+    },
+    {
+      "id": "quantity:heat",
+      "type": "quantity",
+      "label": "Căldură"
+    },
+    {
+      "id": "quantity:internal-energy",
+      "type": "quantity",
+      "label": "Energie internă"
+    },
+    {
+      "id": "quantity:pressure",
+      "type": "quantity",
+      "label": "Presiune"
+    },
+    {
+      "id": "quantity:volume",
+      "type": "quantity",
+      "label": "Volum"
+    },
+    {
+      "id": "quantity:amount-of-substance",
+      "type": "quantity",
+      "label": "Cantitate de substanță"
+    },
+    {
+      "id": "quantity:specific-heat",
+      "type": "quantity",
+      "label": "Căldură specifică"
+    },
+    {
+      "id": "quantity:charge",
+      "type": "quantity",
+      "label": "Sarcină electrică"
+    },
+    {
+      "id": "quantity:electric-field-strength",
+      "type": "quantity",
+      "label": "Intensitatea câmpului electric"
+    },
+    {
+      "id": "quantity:current",
+      "type": "quantity",
+      "label": "Intensitatea curentului electric"
+    },
+    {
+      "id": "quantity:voltage",
+      "type": "quantity",
+      "label": "Tensiune electrică"
+    },
+    {
+      "id": "quantity:resistance-value",
+      "type": "quantity",
+      "label": "Rezistența electrică (R)"
+    },
+    {
+      "id": "quantity:capacitance-value",
+      "type": "quantity",
+      "label": "Capacitatea electrică (C)"
+    },
+    {
+      "id": "quantity:magnetic-flux",
+      "type": "quantity",
+      "label": "Flux magnetic"
+    },
+    {
+      "id": "quantity:emf",
+      "type": "quantity",
+      "label": "Tensiune electromotoare"
+    },
+    {
+      "id": "quantity:optical-power",
+      "type": "quantity",
+      "label": "Putere optică"
+    },
+    {
+      "id": "quantity:focal-length",
+      "type": "quantity",
+      "label": "Distanță focală"
+    },
+    {
+      "id": "quantity:light-intensity",
+      "type": "quantity",
+      "label": "Intensitate luminoasă"
+    },
+    {
+      "id": "quantity:photon-energy",
+      "type": "quantity",
+      "label": "Energie a fotonului"
+    },
+    {
+      "id": "quantity:wavelength-light",
+      "type": "quantity",
+      "label": "Lungime de undă (lumină)"
+    },
+    {
+      "id": "quantity:angle",
+      "type": "quantity",
+      "label": "Unghi"
+    },
+    {
+      "id": "quantity:vector-components",
+      "type": "quantity",
+      "label": "Componente vectoriale"
+    },
+    {
+      "id": "quantity:physical-dimension",
+      "type": "quantity",
+      "label": "Dimensiune fizică"
+    },
+    {
+      "id": "quantity:uncertainty",
+      "type": "quantity",
+      "label": "Incertitudine de măsurare"
+    },
+    {
+      "id": "quantity:angular-velocity",
+      "type": "quantity",
+      "label": "Viteză unghiulară"
+    },
+    {
+      "id": "quantity:centripetal-acceleration",
+      "type": "quantity",
+      "label": "Accelerație centripetă"
+    },
+    {
+      "id": "quantity:gravitational-field",
+      "type": "quantity",
+      "label": "Intensitatea câmpului gravitațional"
+    },
+    {
+      "id": "quantity:orbital-period",
+      "type": "quantity",
+      "label": "Perioadă orbitală"
+    },
+    {
+      "id": "quantity:angular-momentum",
+      "type": "quantity",
+      "label": "Moment cinetic"
+    },
+    {
+      "id": "quantity:specific-latent-heat",
+      "type": "quantity",
+      "label": "Căldură latentă specifică"
+    },
+    {
+      "id": "quantity:refractive-index",
+      "type": "quantity",
+      "label": "Indice de refracție"
+    },
+    {
+      "id": "quantity:photoelectric-work",
+      "type": "quantity",
+      "label": "Lucru de extracție"
+    },
+    {
+      "id": "quantity:de-broglie-wavelength",
+      "type": "quantity",
+      "label": "Lungime de undă de Broglie"
+    },
+    {
+      "id": "quantity:atomic-energy-level",
+      "type": "quantity",
+      "label": "Energie a nivelului atomic"
+    },
+    {
+      "id": "law:newton-laws",
+      "type": "law",
+      "label": "Legile mișcării ale lui Newton"
+    },
+    {
+      "id": "law:hooke-law",
+      "type": "law",
+      "label": "Legea lui Hooke"
+    },
+    {
+      "id": "law:ohm-law",
+      "type": "law",
+      "label": "Legea lui Ohm"
+    },
+    {
+      "id": "law:coulomb-law",
+      "type": "law",
+      "label": "Legea lui Coulomb"
+    },
+    {
+      "id": "law:faraday-law",
+      "type": "law",
+      "label": "Legea inducției Faraday"
+    },
+    {
+      "id": "law:first-law-thermodynamics",
+      "type": "law",
+      "label": "Primul principiu al termodinamicii"
+    },
+    {
+      "id": "law:snell-law",
+      "type": "law",
+      "label": "Legea refracției Snell–Descartes"
+    },
+    {
+      "id": "law:malus-law",
+      "type": "law",
+      "label": "Legea lui Malus"
+    },
+    {
+      "id": "law:photoelectric-equation",
+      "type": "law",
+      "label": "Ecuația fotoelectrică a lui Einstein"
+    },
+    {
+      "id": "law:compton-relation",
+      "type": "law",
+      "label": "Relația deplasării Compton"
+    },
+    {
+      "id": "law:bohr-postulates",
+      "type": "law",
+      "label": "Postulatele lui Bohr"
+    },
     {
       "id": "chapter:miscare",
       "type": "chapter",
@@ -93,54 +628,6 @@
       "color": "#9a712e"
     },
     {
-      "id": "topic:miscare",
-      "type": "concept",
-      "label": "Mișcare și forțe",
-      "group": "miscare"
-    },
-    {
-      "id": "topic:energie",
-      "type": "concept",
-      "label": "Lucru și energie",
-      "group": "energie"
-    },
-    {
-      "id": "topic:unde",
-      "type": "concept",
-      "label": "Unde și oscilații",
-      "group": "unde"
-    },
-    {
-      "id": "topic:termodinamica",
-      "type": "concept",
-      "label": "Căldură și termodinamică",
-      "group": "termodinamica"
-    },
-    {
-      "id": "topic:electricitate",
-      "type": "concept",
-      "label": "Electricitate și circuite",
-      "group": "electricitate"
-    },
-    {
-      "id": "topic:lumina",
-      "type": "concept",
-      "label": "Lumină și optică",
-      "group": "lumina"
-    },
-    {
-      "id": "topic:cuantic",
-      "type": "concept",
-      "label": "Fizică cuantică",
-      "group": "cuantic"
-    },
-    {
-      "id": "topic:matematica",
-      "type": "concept",
-      "label": "Instrumente matematice",
-      "group": "matematica"
-    },
-    {
       "id": "lesson:coarde-tuburi-sonore",
       "type": "lesson",
       "label": "Coarde și tuburi sonore",
@@ -152,19 +639,19 @@
         "Acustică",
         "Laborator",
         "Touch"
-      ]
-    },
-    {
-      "id": "tag:sunet",
-      "type": "concept",
-      "label": "Sunet",
-      "group": "tag"
-    },
-    {
-      "id": "tag:acustica",
-      "type": "concept",
-      "label": "Acustică",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "wave",
+          "sound",
+          "standing-wave"
+        ],
+        "quantities": [
+          "frequency",
+          "wavelength",
+          "period"
+        ]
+      }
     },
     {
       "id": "lesson:fourier-instrumente",
@@ -178,19 +665,18 @@
         "Fourier",
         "Armonice",
         "Offline"
-      ]
-    },
-    {
-      "id": "tag:fourier",
-      "type": "concept",
-      "label": "Fourier",
-      "group": "tag"
-    },
-    {
-      "id": "tag:armonice",
-      "type": "concept",
-      "label": "Armonice",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "sound",
+          "fourier-analysis",
+          "harmonic-sound"
+        ],
+        "quantities": [
+          "frequency",
+          "sound-pressure"
+        ]
+      }
     },
     {
       "id": "lesson:legea-lui-ohm",
@@ -204,31 +690,22 @@
         "Legea lui Ohm",
         "Experimente",
         "Probleme"
-      ]
-    },
-    {
-      "id": "tag:circuite",
-      "type": "concept",
-      "label": "Circuite",
-      "group": "tag"
-    },
-    {
-      "id": "tag:legea-lui-ohm",
-      "type": "concept",
-      "label": "Legea lui Ohm",
-      "group": "tag"
-    },
-    {
-      "id": "tag:experimente",
-      "type": "concept",
-      "label": "Experimente",
-      "group": "tag"
-    },
-    {
-      "id": "tag:probleme",
-      "type": "concept",
-      "label": "Probleme",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "electric-current",
+          "electric-circuit",
+          "resistance"
+        ],
+        "quantities": [
+          "current",
+          "voltage",
+          "resistance-value"
+        ],
+        "laws": [
+          "ohm-law"
+        ]
+      }
     },
     {
       "id": "lesson:rezistenta-unui-fir",
@@ -242,13 +719,19 @@
         "Rezistivitate",
         "Experimente",
         "Offline"
-      ]
-    },
-    {
-      "id": "tag:rezistivitate",
-      "type": "concept",
-      "label": "Rezistivitate",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "electric-current",
+          "electric-circuit",
+          "resistance"
+        ],
+        "quantities": [
+          "current",
+          "voltage",
+          "resistance-value"
+        ]
+      }
     },
     {
       "id": "lesson:condensatorul",
@@ -262,13 +745,19 @@
         "Circuite",
         "Experimente",
         "Offline"
-      ]
-    },
-    {
-      "id": "tag:electrostatica",
-      "type": "concept",
-      "label": "Electrostatică",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "electrostatics",
+          "electric-field",
+          "capacitance"
+        ],
+        "quantities": [
+          "charge",
+          "voltage",
+          "capacitance-value"
+        ]
+      }
     },
     {
       "id": "lesson:legea-lui-coulomb",
@@ -282,13 +771,21 @@
         "Forțe",
         "Experimente",
         "Offline"
-      ]
-    },
-    {
-      "id": "tag:forte",
-      "type": "concept",
-      "label": "Forțe",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "electrostatics",
+          "electric-field"
+        ],
+        "quantities": [
+          "charge",
+          "force",
+          "electric-field-strength"
+        ],
+        "laws": [
+          "coulomb-law"
+        ]
+      }
     },
     {
       "id": "lesson:lucru-mecanic-putere",
@@ -303,31 +800,20 @@
         "Putere",
         "Randament",
         "Touch"
-      ]
-    },
-    {
-      "id": "tag:mecanica",
-      "type": "concept",
-      "label": "Mecanică",
-      "group": "tag"
-    },
-    {
-      "id": "tag:lucru-mecanic",
-      "type": "concept",
-      "label": "Lucru mecanic",
-      "group": "tag"
-    },
-    {
-      "id": "tag:putere",
-      "type": "concept",
-      "label": "Putere",
-      "group": "tag"
-    },
-    {
-      "id": "tag:randament",
-      "type": "concept",
-      "label": "Randament",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "work-energy",
+          "mechanics"
+        ],
+        "quantities": [
+          "force",
+          "displacement",
+          "work",
+          "energy",
+          "power"
+        ]
+      }
     },
     {
       "id": "lesson:legea-lui-hooke",
@@ -340,13 +826,22 @@
         "Elasticitate",
         "Lucru mecanic",
         "Energie"
-      ]
-    },
-    {
-      "id": "tag:elasticitate",
-      "type": "concept",
-      "label": "Elasticitate",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "elasticity",
+          "oscillation"
+        ],
+        "quantities": [
+          "force",
+          "displacement",
+          "mass",
+          "period"
+        ],
+        "laws": [
+          "hooke-law"
+        ]
+      }
     },
     {
       "id": "lesson:pila-daniell",
@@ -359,13 +854,19 @@
         "Circuite",
         "Electrochimie",
         "Energie"
-      ]
-    },
-    {
-      "id": "tag:electrochimie",
-      "type": "concept",
-      "label": "Electrochimie",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "electric-current",
+          "electric-circuit",
+          "electromotive-force"
+        ],
+        "quantities": [
+          "voltage",
+          "current",
+          "emf"
+        ]
+      }
     },
     {
       "id": "lesson:laboratorul-electromagnetic-faraday",
@@ -378,25 +879,22 @@
         "Inducție",
         "Magnetism",
         "Transformator"
-      ]
-    },
-    {
-      "id": "tag:inductie",
-      "type": "concept",
-      "label": "Inducție",
-      "group": "tag"
-    },
-    {
-      "id": "tag:magnetism",
-      "type": "concept",
-      "label": "Magnetism",
-      "group": "tag"
-    },
-    {
-      "id": "tag:transformator",
-      "type": "concept",
-      "label": "Transformator",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "electromagnetic-induction",
+          "magnetism",
+          "electric-circuit"
+        ],
+        "quantities": [
+          "magnetic-flux",
+          "emf",
+          "current"
+        ],
+        "laws": [
+          "faraday-law"
+        ]
+      }
     },
     {
       "id": "lesson:oglinzi-si-lentile",
@@ -410,19 +908,20 @@
         "Touch",
         "Mod tablă",
         "Offline"
-      ]
-    },
-    {
-      "id": "tag:optica-geometrica",
-      "type": "concept",
-      "label": "Optică geometrică",
-      "group": "tag"
-    },
-    {
-      "id": "tag:mod-tabla",
-      "type": "concept",
-      "label": "Mod tablă",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "geometric-optics",
+          "reflection",
+          "refraction"
+        ],
+        "quantities": [
+          "focal-length",
+          "optical-power",
+          "angle",
+          "refractive-index"
+        ]
+      }
     },
     {
       "id": "lesson:miscarea-rectilinie",
@@ -436,19 +935,20 @@
         "Probleme",
         "Test",
         "Offline"
-      ]
-    },
-    {
-      "id": "tag:mru-mruv",
-      "type": "concept",
-      "label": "MRU / MRUV",
-      "group": "tag"
-    },
-    {
-      "id": "tag:test",
-      "type": "concept",
-      "label": "Test",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "kinematics",
+          "mechanics"
+        ],
+        "quantities": [
+          "position",
+          "displacement",
+          "time",
+          "velocity",
+          "acceleration"
+        ]
+      }
     },
     {
       "id": "lesson:unde-mecanice",
@@ -462,7 +962,20 @@
         "Sunet",
         "Experimente",
         "Offline"
-      ]
+      ],
+      "semantics": {
+        "concepts": [
+          "wave",
+          "sound",
+          "oscillation"
+        ],
+        "quantities": [
+          "frequency",
+          "wavelength",
+          "amplitude",
+          "period"
+        ]
+      }
     },
     {
       "id": "lesson:calcul-vectorial",
@@ -476,19 +989,19 @@
         "Figuri interactive",
         "Calculator",
         "Offline"
-      ]
-    },
-    {
-      "id": "tag:vectori",
-      "type": "concept",
-      "label": "Vectori",
-      "group": "tag"
-    },
-    {
-      "id": "tag:figuri-interactive",
-      "type": "concept",
-      "label": "Figuri interactive",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "vector",
+          "kinematics"
+        ],
+        "quantities": [
+          "displacement",
+          "velocity",
+          "force",
+          "vector-components"
+        ]
+      }
     },
     {
       "id": "lesson:viteza-si-acceleratia",
@@ -502,19 +1015,19 @@
         "Vectori",
         "Grafice",
         "Offline"
-      ]
-    },
-    {
-      "id": "tag:cinematica",
-      "type": "concept",
-      "label": "Cinematică",
-      "group": "tag"
-    },
-    {
-      "id": "tag:grafice",
-      "type": "concept",
-      "label": "Grafice",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "kinematics",
+          "mechanics"
+        ],
+        "quantities": [
+          "velocity",
+          "acceleration",
+          "time",
+          "position"
+        ]
+      }
     },
     {
       "id": "lesson:miscarea-curbilinie-plana",
@@ -528,13 +1041,19 @@
         "Traiectorii editabile",
         "Vectori",
         "Offline"
-      ]
-    },
-    {
-      "id": "tag:traiectorii-editabile",
-      "type": "concept",
-      "label": "Traiectorii editabile",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "kinematics",
+          "vector"
+        ],
+        "quantities": [
+          "position",
+          "velocity",
+          "acceleration",
+          "vector-components"
+        ]
+      }
     },
     {
       "id": "lesson:notiuni-termodinamice",
@@ -548,13 +1067,20 @@
         "Simulări",
         "Probleme",
         "Offline"
-      ]
-    },
-    {
-      "id": "tag:simulari",
-      "type": "concept",
-      "label": "Simulări",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "thermodynamics",
+          "ideal-gas"
+        ],
+        "quantities": [
+          "temperature",
+          "pressure",
+          "volume",
+          "amount-of-substance",
+          "internal-energy"
+        ]
+      }
     },
     {
       "id": "lesson:calorimetrie",
@@ -568,13 +1094,19 @@
         "Experimente",
         "Test",
         "Offline"
-      ]
-    },
-    {
-      "id": "tag:calorimetrie",
-      "type": "concept",
-      "label": "Calorimetrie",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "thermodynamics",
+          "heat-transfer"
+        ],
+        "quantities": [
+          "temperature",
+          "heat",
+          "mass",
+          "specific-heat"
+        ]
+      }
     },
     {
       "id": "lesson:principiul-i-al-termodinamicii",
@@ -588,19 +1120,23 @@
         "Gaz ideal",
         "Calculatoare",
         "Offline"
-      ]
-    },
-    {
-      "id": "tag:gaz-ideal",
-      "type": "concept",
-      "label": "Gaz ideal",
-      "group": "tag"
-    },
-    {
-      "id": "tag:calculatoare",
-      "type": "concept",
-      "label": "Calculatoare",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "thermodynamics",
+          "ideal-gas",
+          "thermal-process"
+        ],
+        "quantities": [
+          "heat",
+          "work",
+          "internal-energy",
+          "temperature"
+        ],
+        "laws": [
+          "first-law-thermodynamics"
+        ]
+      }
     },
     {
       "id": "lesson:interactii-atomice",
@@ -614,13 +1150,19 @@
         "Atomi",
         "Forțe",
         "Offline"
-      ]
-    },
-    {
-      "id": "tag:atomi",
-      "type": "concept",
-      "label": "Atomi",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "quantum-physics",
+          "atomic-model",
+          "electrostatics"
+        ],
+        "quantities": [
+          "charge",
+          "force",
+          "atomic-energy-level"
+        ]
+      }
     },
     {
       "id": "lesson:principiul-i-aplicatii",
@@ -634,13 +1176,24 @@
         "Transformări",
         "Test",
         "Offline"
-      ]
-    },
-    {
-      "id": "tag:transformari",
-      "type": "concept",
-      "label": "Transformări",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "thermodynamics",
+          "ideal-gas",
+          "thermal-process"
+        ],
+        "quantities": [
+          "heat",
+          "work",
+          "internal-energy",
+          "pressure",
+          "volume"
+        ],
+        "laws": [
+          "first-law-thermodynamics"
+        ]
+      }
     },
     {
       "id": "lesson:transformari-stare-agregare",
@@ -654,13 +1207,20 @@
         "Schimbări de fază",
         "Test",
         "Offline"
-      ]
-    },
-    {
-      "id": "tag:schimbari-de-faza",
-      "type": "concept",
-      "label": "Schimbări de fază",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "thermodynamics",
+          "phase-transition",
+          "heat-transfer"
+        ],
+        "quantities": [
+          "temperature",
+          "heat",
+          "mass",
+          "specific-latent-heat"
+        ]
+      }
     },
     {
       "id": "lesson:oscilator-mecanic",
@@ -674,19 +1234,21 @@
         "Pendule",
         "Probleme",
         "Offline"
-      ]
-    },
-    {
-      "id": "tag:oscilatii",
-      "type": "concept",
-      "label": "Oscilații",
-      "group": "tag"
-    },
-    {
-      "id": "tag:pendule",
-      "type": "concept",
-      "label": "Pendule",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "oscillation",
+          "resonance",
+          "mechanics"
+        ],
+        "quantities": [
+          "mass",
+          "force",
+          "period",
+          "frequency",
+          "amplitude"
+        ]
+      }
     },
     {
       "id": "lesson:oscilatori-mecanici-cuplati",
@@ -700,13 +1262,19 @@
         "Rezonanță",
         "Experimente",
         "Offline"
-      ]
-    },
-    {
-      "id": "tag:rezonanta",
-      "type": "concept",
-      "label": "Rezonanță",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "oscillation",
+          "resonance",
+          "interaction"
+        ],
+        "quantities": [
+          "period",
+          "frequency",
+          "amplitude"
+        ]
+      }
     },
     {
       "id": "lesson:compunerea-oscilatiilor",
@@ -720,13 +1288,19 @@
         "Lissajous",
         "Experimente",
         "Offline"
-      ]
-    },
-    {
-      "id": "tag:lissajous",
-      "type": "concept",
-      "label": "Lissajous",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "oscillation",
+          "wave",
+          "resonance"
+        ],
+        "quantities": [
+          "frequency",
+          "amplitude",
+          "period"
+        ]
+      }
     },
     {
       "id": "lesson:unde-seismice",
@@ -739,13 +1313,20 @@
         "Unde",
         "Seismologie",
         "Experimente"
-      ]
-    },
-    {
-      "id": "tag:seismologie",
-      "type": "concept",
-      "label": "Seismologie",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "wave",
+          "oscillation",
+          "mechanics"
+        ],
+        "quantities": [
+          "frequency",
+          "wavelength",
+          "amplitude",
+          "velocity"
+        ]
+      }
     },
     {
       "id": "lesson:reflexia-refractia",
@@ -759,13 +1340,20 @@
         "Huygens",
         "Experimente",
         "Offline"
-      ]
-    },
-    {
-      "id": "tag:huygens",
-      "type": "concept",
-      "label": "Huygens",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "wave",
+          "reflection",
+          "refraction"
+        ],
+        "quantities": [
+          "frequency",
+          "wavelength",
+          "velocity",
+          "angle"
+        ]
+      }
     },
     {
       "id": "lesson:figuri-chladni",
@@ -779,7 +1367,18 @@
         "Rezonanță",
         "Touch",
         "Offline"
-      ]
+      ],
+      "semantics": {
+        "concepts": [
+          "standing-wave",
+          "oscillation",
+          "resonance"
+        ],
+        "quantities": [
+          "frequency",
+          "amplitude"
+        ]
+      }
     },
     {
       "id": "lesson:miscarea-circulara-uniforma",
@@ -793,13 +1392,20 @@
         "Dinamică",
         "Touch",
         "Offline"
-      ]
-    },
-    {
-      "id": "tag:dinamica",
-      "type": "concept",
-      "label": "Dinamică",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "kinematics",
+          "mechanics"
+        ],
+        "quantities": [
+          "velocity",
+          "acceleration",
+          "angular-velocity",
+          "centripetal-acceleration",
+          "period"
+        ]
+      }
     },
     {
       "id": "lesson:principiile-mecanicii-newtoniene",
@@ -813,7 +1419,24 @@
         "Experimente",
         "Test",
         "Offline"
-      ]
+      ],
+      "semantics": {
+        "concepts": [
+          "mechanics",
+          "dynamics",
+          "inertia",
+          "interaction"
+        ],
+        "quantities": [
+          "force",
+          "mass",
+          "acceleration",
+          "momentum"
+        ],
+        "laws": [
+          "newton-laws"
+        ]
+      }
     },
     {
       "id": "lesson:motoare-termice",
@@ -827,19 +1450,23 @@
         "Motoare",
         "Cicluri ideale",
         "Offline"
-      ]
-    },
-    {
-      "id": "tag:motoare",
-      "type": "concept",
-      "label": "Motoare",
-      "group": "tag"
-    },
-    {
-      "id": "tag:cicluri-ideale",
-      "type": "concept",
-      "label": "Cicluri ideale",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "thermodynamics",
+          "heat-engine",
+          "thermal-process"
+        ],
+        "quantities": [
+          "heat",
+          "work",
+          "energy",
+          "temperature"
+        ],
+        "laws": [
+          "first-law-thermodynamics"
+        ]
+      }
     },
     {
       "id": "lesson:generator-electric",
@@ -852,13 +1479,23 @@
         "Inducție",
         "Curent alternativ",
         "Energie"
-      ]
-    },
-    {
-      "id": "tag:curent-alternativ",
-      "type": "concept",
-      "label": "Curent alternativ",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "electromagnetic-induction",
+          "electric-current",
+          "electric-circuit"
+        ],
+        "quantities": [
+          "emf",
+          "voltage",
+          "current",
+          "magnetic-flux"
+        ],
+        "laws": [
+          "faraday-law"
+        ]
+      }
     },
     {
       "id": "lesson:pendulul-gravitational",
@@ -872,13 +1509,20 @@
         "Gravitație",
         "Experimente",
         "Offline"
-      ]
-    },
-    {
-      "id": "tag:gravitatie",
-      "type": "concept",
-      "label": "Gravitație",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "oscillation",
+          "gravity",
+          "mechanics"
+        ],
+        "quantities": [
+          "period",
+          "frequency",
+          "acceleration",
+          "length"
+        ]
+      }
     },
     {
       "id": "lesson:transformarea-politropa",
@@ -892,13 +1536,20 @@
         "Procese politrope",
         "Calculator",
         "Offline"
-      ]
-    },
-    {
-      "id": "tag:procese-politrope",
-      "type": "concept",
-      "label": "Procese politrope",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "thermodynamics",
+          "ideal-gas",
+          "thermal-process"
+        ],
+        "quantities": [
+          "pressure",
+          "volume",
+          "temperature",
+          "work"
+        ]
+      }
     },
     {
       "id": "lesson:interactiunea-gravitationala",
@@ -912,13 +1563,19 @@
         "Dinamică",
         "Sateliți",
         "Offline"
-      ]
-    },
-    {
-      "id": "tag:sateliti",
-      "type": "concept",
-      "label": "Sateliți",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "gravity",
+          "interaction",
+          "mechanics"
+        ],
+        "quantities": [
+          "mass",
+          "force",
+          "gravitational-field"
+        ]
+      }
     },
     {
       "id": "lesson:mecanica-cereasca",
@@ -931,19 +1588,21 @@
         "Kepler",
         "Orbite",
         "Sateliți"
-      ]
-    },
-    {
-      "id": "tag:kepler",
-      "type": "concept",
-      "label": "Kepler",
-      "group": "tag"
-    },
-    {
-      "id": "tag:orbite",
-      "type": "concept",
-      "label": "Orbite",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "gravity",
+          "orbital-motion",
+          "mechanics"
+        ],
+        "quantities": [
+          "mass",
+          "force",
+          "velocity",
+          "orbital-period",
+          "angular-momentum"
+        ]
+      }
     },
     {
       "id": "lesson:retele-electrice",
@@ -957,13 +1616,19 @@
         "Kirchhoff",
         "Experimente",
         "Offline"
-      ]
-    },
-    {
-      "id": "tag:kirchhoff",
-      "type": "concept",
-      "label": "Kirchhoff",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "electric-circuit",
+          "electric-current",
+          "resistance"
+        ],
+        "quantities": [
+          "current",
+          "voltage",
+          "resistance-value"
+        ]
+      }
     },
     {
       "id": "lesson:gruparea-generatoarelor-electrice",
@@ -977,13 +1642,19 @@
         "Circuite",
         "Experimente",
         "Probleme"
-      ]
-    },
-    {
-      "id": "tag:generatoare",
-      "type": "concept",
-      "label": "Generatoare",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "electric-circuit",
+          "electromotive-force",
+          "electric-current"
+        ],
+        "quantities": [
+          "emf",
+          "voltage",
+          "current"
+        ]
+      }
     },
     {
       "id": "lesson:puterea-electrica",
@@ -998,25 +1669,19 @@
         "Surse reale",
         "Circuite",
         "Touch"
-      ]
-    },
-    {
-      "id": "tag:putere-electrica",
-      "type": "concept",
-      "label": "Putere electrică",
-      "group": "tag"
-    },
-    {
-      "id": "tag:efect-joule",
-      "type": "concept",
-      "label": "Efect Joule",
-      "group": "tag"
-    },
-    {
-      "id": "tag:surse-reale",
-      "type": "concept",
-      "label": "Surse reale",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "electric-circuit",
+          "electric-current"
+        ],
+        "quantities": [
+          "current",
+          "voltage",
+          "power",
+          "energy"
+        ]
+      }
     },
     {
       "id": "lesson:gruparea-rezistoarelor",
@@ -1030,13 +1695,18 @@
         "Rezistoare",
         "Experimente",
         "Probleme"
-      ]
-    },
-    {
-      "id": "tag:rezistoare",
-      "type": "concept",
-      "label": "Rezistoare",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "electric-circuit",
+          "resistance"
+        ],
+        "quantities": [
+          "current",
+          "voltage",
+          "resistance-value"
+        ]
+      }
     },
     {
       "id": "lesson:polarizarea-luminii",
@@ -1050,19 +1720,20 @@
         "Malus",
         "Experimente",
         "Offline"
-      ]
-    },
-    {
-      "id": "tag:polarizare",
-      "type": "concept",
-      "label": "Polarizare",
-      "group": "tag"
-    },
-    {
-      "id": "tag:malus",
-      "type": "concept",
-      "label": "Malus",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "geometric-optics",
+          "polarization"
+        ],
+        "quantities": [
+          "light-intensity",
+          "angle"
+        ],
+        "laws": [
+          "malus-law"
+        ]
+      }
     },
     {
       "id": "lesson:miscarea-in-camp-gravitational",
@@ -1076,13 +1747,20 @@
         "Traiectorii",
         "Experimente",
         "Offline"
-      ]
-    },
-    {
-      "id": "tag:traiectorii",
-      "type": "concept",
-      "label": "Traiectorii",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "kinematics",
+          "gravity",
+          "orbital-motion"
+        ],
+        "quantities": [
+          "position",
+          "velocity",
+          "acceleration",
+          "gravitational-field"
+        ]
+      }
     },
     {
       "id": "lesson:efectul-fotoelectric-extern",
@@ -1096,19 +1774,21 @@
         "Einstein",
         "Experimente",
         "Offline"
-      ]
-    },
-    {
-      "id": "tag:fotoni",
-      "type": "concept",
-      "label": "Fotoni",
-      "group": "tag"
-    },
-    {
-      "id": "tag:einstein",
-      "type": "concept",
-      "label": "Einstein",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "quantum-physics",
+          "photon"
+        ],
+        "quantities": [
+          "photon-energy",
+          "frequency",
+          "photoelectric-work"
+        ],
+        "laws": [
+          "photoelectric-equation"
+        ]
+      }
     },
     {
       "id": "lesson:efectul-compton",
@@ -1122,13 +1802,20 @@
         "Raze X",
         "Experimente",
         "Offline"
-      ]
-    },
-    {
-      "id": "tag:raze-x",
-      "type": "concept",
-      "label": "Raze X",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "quantum-physics",
+          "photon"
+        ],
+        "quantities": [
+          "photon-energy",
+          "wavelength-light"
+        ],
+        "laws": [
+          "compton-relation"
+        ]
+      }
     },
     {
       "id": "lesson:dualismul-unda-corpuscul",
@@ -1142,19 +1829,19 @@
         "Difracție",
         "de Broglie",
         "Offline"
-      ]
-    },
-    {
-      "id": "tag:difractie",
-      "type": "concept",
-      "label": "Difracție",
-      "group": "tag"
-    },
-    {
-      "id": "tag:de-broglie",
-      "type": "concept",
-      "label": "de Broglie",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "quantum-physics",
+          "photon",
+          "matter-wave"
+        ],
+        "quantities": [
+          "photon-energy",
+          "wavelength-light",
+          "de-broglie-wavelength"
+        ]
+      }
     },
     {
       "id": "lesson:masurarea-unghiurilor",
@@ -1168,25 +1855,17 @@
         "Radiani",
         "Steradiani",
         "Offline"
-      ]
-    },
-    {
-      "id": "tag:unghiuri",
-      "type": "concept",
-      "label": "Unghiuri",
-      "group": "tag"
-    },
-    {
-      "id": "tag:radiani",
-      "type": "concept",
-      "label": "Radiani",
-      "group": "tag"
-    },
-    {
-      "id": "tag:steradiani",
-      "type": "concept",
-      "label": "Steradiani",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "measurement",
+          "unit-system",
+          "trigonometry"
+        ],
+        "quantities": [
+          "angle"
+        ]
+      }
     },
     {
       "id": "lesson:functia-gradul-intai",
@@ -1200,13 +1879,13 @@
         "Funcții",
         "Grafice",
         "Offline"
-      ]
-    },
-    {
-      "id": "tag:functii",
-      "type": "concept",
-      "label": "Funcții",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "function-graph"
+        ],
+        "quantities": []
+      }
     },
     {
       "id": "lesson:functia-gradul-al-doilea",
@@ -1220,7 +1899,18 @@
         "Funcții",
         "Grafice",
         "Offline"
-      ]
+      ],
+      "semantics": {
+        "concepts": [
+          "function-graph",
+          "conic-section",
+          "kinematics"
+        ],
+        "quantities": [
+          "position",
+          "time"
+        ]
+      }
     },
     {
       "id": "lesson:marimi-fizice-unitati",
@@ -1234,25 +1924,17 @@
         "Unități SI",
         "Măsurare",
         "Offline"
-      ]
-    },
-    {
-      "id": "tag:marimi-fizice",
-      "type": "concept",
-      "label": "Mărimi fizice",
-      "group": "tag"
-    },
-    {
-      "id": "tag:unitati-si",
-      "type": "concept",
-      "label": "Unități SI",
-      "group": "tag"
-    },
-    {
-      "id": "tag:masurare",
-      "type": "concept",
-      "label": "Măsurare",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "measurement",
+          "unit-system"
+        ],
+        "quantities": [
+          "physical-dimension",
+          "uncertainty"
+        ]
+      }
     },
     {
       "id": "lesson:conice",
@@ -1266,25 +1948,17 @@
         "Geometrie analitică",
         "Conice",
         "Animații"
-      ]
-    },
-    {
-      "id": "tag:geometrie-analitica",
-      "type": "concept",
-      "label": "Geometrie analitică",
-      "group": "tag"
-    },
-    {
-      "id": "tag:conice",
-      "type": "concept",
-      "label": "Conice",
-      "group": "tag"
-    },
-    {
-      "id": "tag:animatii",
-      "type": "concept",
-      "label": "Animații",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "conic-section",
+          "orbital-motion"
+        ],
+        "quantities": [
+          "angle",
+          "position"
+        ]
+      }
     },
     {
       "id": "lesson:functii-trigonometrice",
@@ -1298,13 +1972,19 @@
         "Trigonometrie",
         "Funcții",
         "Grafice"
-      ]
-    },
-    {
-      "id": "tag:trigonometrie",
-      "type": "concept",
-      "label": "Trigonometrie",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "trigonometry",
+          "function-graph",
+          "oscillation"
+        ],
+        "quantities": [
+          "angle",
+          "amplitude",
+          "period"
+        ]
+      }
     },
     {
       "id": "lesson:chitara-acustica-virtuala",
@@ -1318,13 +1998,21 @@
         "Sunet",
         "Armonice",
         "Offline"
-      ]
-    },
-    {
-      "id": "tag:coarde-vibrante",
-      "type": "concept",
-      "label": "Coarde vibrante",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "sound",
+          "wave",
+          "harmonic-sound",
+          "fourier-analysis"
+        ],
+        "quantities": [
+          "frequency",
+          "wavelength",
+          "amplitude",
+          "period"
+        ]
+      }
     },
     {
       "id": "lesson:modelul-atomic-bohr",
@@ -1338,25 +2026,22 @@
         "Modelul Bohr",
         "Spectre",
         "Touch"
-      ]
-    },
-    {
-      "id": "tag:fizica-atomica",
-      "type": "concept",
-      "label": "Fizică atomică",
-      "group": "tag"
-    },
-    {
-      "id": "tag:modelul-bohr",
-      "type": "concept",
-      "label": "Modelul Bohr",
-      "group": "tag"
-    },
-    {
-      "id": "tag:spectre",
-      "type": "concept",
-      "label": "Spectre",
-      "group": "tag"
+      ],
+      "semantics": {
+        "concepts": [
+          "quantum-physics",
+          "atomic-model",
+          "photon"
+        ],
+        "quantities": [
+          "atomic-energy-level",
+          "photon-energy",
+          "wavelength-light"
+        ],
+        "laws": [
+          "bohr-postulates"
+        ]
+      }
     }
   ],
   "edges": [
@@ -1367,18 +2052,33 @@
     },
     {
       "source": "lesson:coarde-tuburi-sonore",
-      "target": "tag:sunet",
-      "type": "tag"
+      "target": "concept:wave",
+      "type": "concept"
     },
     {
       "source": "lesson:coarde-tuburi-sonore",
-      "target": "tag:acustica",
-      "type": "tag"
+      "target": "concept:sound",
+      "type": "concept"
     },
     {
       "source": "lesson:coarde-tuburi-sonore",
-      "target": "topic:unde",
-      "type": "topic"
+      "target": "concept:standing-wave",
+      "type": "concept"
+    },
+    {
+      "source": "lesson:coarde-tuburi-sonore",
+      "target": "quantity:frequency",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:coarde-tuburi-sonore",
+      "target": "quantity:wavelength",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:coarde-tuburi-sonore",
+      "target": "quantity:period",
+      "type": "quantity"
     },
     {
       "source": "lesson:fourier-instrumente",
@@ -1387,23 +2087,28 @@
     },
     {
       "source": "lesson:fourier-instrumente",
-      "target": "tag:sunet",
-      "type": "tag"
+      "target": "concept:sound",
+      "type": "concept"
     },
     {
       "source": "lesson:fourier-instrumente",
-      "target": "tag:fourier",
-      "type": "tag"
+      "target": "concept:fourier-analysis",
+      "type": "concept"
     },
     {
       "source": "lesson:fourier-instrumente",
-      "target": "tag:armonice",
-      "type": "tag"
+      "target": "concept:harmonic-sound",
+      "type": "concept"
     },
     {
       "source": "lesson:fourier-instrumente",
-      "target": "topic:unde",
-      "type": "topic"
+      "target": "quantity:frequency",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:fourier-instrumente",
+      "target": "quantity:sound-pressure",
+      "type": "quantity"
     },
     {
       "source": "lesson:legea-lui-ohm",
@@ -1412,28 +2117,38 @@
     },
     {
       "source": "lesson:legea-lui-ohm",
-      "target": "tag:circuite",
-      "type": "tag"
+      "target": "concept:electric-current",
+      "type": "concept"
     },
     {
       "source": "lesson:legea-lui-ohm",
-      "target": "tag:legea-lui-ohm",
-      "type": "tag"
+      "target": "concept:electric-circuit",
+      "type": "concept"
     },
     {
       "source": "lesson:legea-lui-ohm",
-      "target": "tag:experimente",
-      "type": "tag"
+      "target": "concept:resistance",
+      "type": "concept"
     },
     {
       "source": "lesson:legea-lui-ohm",
-      "target": "tag:probleme",
-      "type": "tag"
+      "target": "quantity:current",
+      "type": "quantity"
     },
     {
       "source": "lesson:legea-lui-ohm",
-      "target": "topic:electricitate",
-      "type": "topic"
+      "target": "quantity:voltage",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:legea-lui-ohm",
+      "target": "quantity:resistance-value",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:legea-lui-ohm",
+      "target": "law:ohm-law",
+      "type": "law"
     },
     {
       "source": "lesson:rezistenta-unui-fir",
@@ -1442,33 +2157,33 @@
     },
     {
       "source": "lesson:rezistenta-unui-fir",
-      "target": "tag:circuite",
-      "type": "tag"
+      "target": "concept:electric-current",
+      "type": "concept"
     },
     {
       "source": "lesson:rezistenta-unui-fir",
-      "target": "tag:rezistivitate",
-      "type": "tag"
+      "target": "concept:electric-circuit",
+      "type": "concept"
     },
     {
       "source": "lesson:rezistenta-unui-fir",
-      "target": "tag:experimente",
-      "type": "tag"
+      "target": "concept:resistance",
+      "type": "concept"
     },
     {
       "source": "lesson:rezistenta-unui-fir",
-      "target": "topic:termodinamica",
-      "type": "topic"
+      "target": "quantity:current",
+      "type": "quantity"
     },
     {
       "source": "lesson:rezistenta-unui-fir",
-      "target": "topic:electricitate",
-      "type": "topic"
+      "target": "quantity:voltage",
+      "type": "quantity"
     },
     {
       "source": "lesson:rezistenta-unui-fir",
-      "target": "topic:matematica",
-      "type": "topic"
+      "target": "quantity:resistance-value",
+      "type": "quantity"
     },
     {
       "source": "lesson:condensatorul",
@@ -1477,28 +2192,33 @@
     },
     {
       "source": "lesson:condensatorul",
-      "target": "tag:electrostatica",
-      "type": "tag"
+      "target": "concept:electrostatics",
+      "type": "concept"
     },
     {
       "source": "lesson:condensatorul",
-      "target": "tag:circuite",
-      "type": "tag"
+      "target": "concept:electric-field",
+      "type": "concept"
     },
     {
       "source": "lesson:condensatorul",
-      "target": "tag:experimente",
-      "type": "tag"
+      "target": "concept:capacitance",
+      "type": "concept"
     },
     {
       "source": "lesson:condensatorul",
-      "target": "topic:energie",
-      "type": "topic"
+      "target": "quantity:charge",
+      "type": "quantity"
     },
     {
       "source": "lesson:condensatorul",
-      "target": "topic:electricitate",
-      "type": "topic"
+      "target": "quantity:voltage",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:condensatorul",
+      "target": "quantity:capacitance-value",
+      "type": "quantity"
     },
     {
       "source": "lesson:legea-lui-coulomb",
@@ -1507,33 +2227,33 @@
     },
     {
       "source": "lesson:legea-lui-coulomb",
-      "target": "tag:electrostatica",
-      "type": "tag"
+      "target": "concept:electrostatics",
+      "type": "concept"
     },
     {
       "source": "lesson:legea-lui-coulomb",
-      "target": "tag:forte",
-      "type": "tag"
+      "target": "concept:electric-field",
+      "type": "concept"
     },
     {
       "source": "lesson:legea-lui-coulomb",
-      "target": "tag:experimente",
-      "type": "tag"
+      "target": "quantity:charge",
+      "type": "quantity"
     },
     {
       "source": "lesson:legea-lui-coulomb",
-      "target": "topic:miscare",
-      "type": "topic"
+      "target": "quantity:force",
+      "type": "quantity"
     },
     {
       "source": "lesson:legea-lui-coulomb",
-      "target": "topic:electricitate",
-      "type": "topic"
+      "target": "quantity:electric-field-strength",
+      "type": "quantity"
     },
     {
       "source": "lesson:legea-lui-coulomb",
-      "target": "topic:matematica",
-      "type": "topic"
+      "target": "law:coulomb-law",
+      "type": "law"
     },
     {
       "source": "lesson:lucru-mecanic-putere",
@@ -1542,38 +2262,38 @@
     },
     {
       "source": "lesson:lucru-mecanic-putere",
-      "target": "tag:mecanica",
-      "type": "tag"
+      "target": "concept:work-energy",
+      "type": "concept"
     },
     {
       "source": "lesson:lucru-mecanic-putere",
-      "target": "tag:lucru-mecanic",
-      "type": "tag"
+      "target": "concept:mechanics",
+      "type": "concept"
     },
     {
       "source": "lesson:lucru-mecanic-putere",
-      "target": "tag:putere",
-      "type": "tag"
+      "target": "quantity:force",
+      "type": "quantity"
     },
     {
       "source": "lesson:lucru-mecanic-putere",
-      "target": "tag:randament",
-      "type": "tag"
+      "target": "quantity:displacement",
+      "type": "quantity"
     },
     {
       "source": "lesson:lucru-mecanic-putere",
-      "target": "topic:miscare",
-      "type": "topic"
+      "target": "quantity:work",
+      "type": "quantity"
     },
     {
       "source": "lesson:lucru-mecanic-putere",
-      "target": "topic:energie",
-      "type": "topic"
+      "target": "quantity:energy",
+      "type": "quantity"
     },
     {
       "source": "lesson:lucru-mecanic-putere",
-      "target": "topic:matematica",
-      "type": "topic"
+      "target": "quantity:power",
+      "type": "quantity"
     },
     {
       "source": "lesson:legea-lui-hooke",
@@ -1582,33 +2302,38 @@
     },
     {
       "source": "lesson:legea-lui-hooke",
-      "target": "tag:elasticitate",
-      "type": "tag"
+      "target": "concept:elasticity",
+      "type": "concept"
     },
     {
       "source": "lesson:legea-lui-hooke",
-      "target": "tag:lucru-mecanic",
-      "type": "tag"
+      "target": "concept:oscillation",
+      "type": "concept"
     },
     {
       "source": "lesson:legea-lui-hooke",
-      "target": "topic:energie",
-      "type": "tag"
+      "target": "quantity:force",
+      "type": "quantity"
     },
     {
       "source": "lesson:legea-lui-hooke",
-      "target": "topic:miscare",
-      "type": "topic"
+      "target": "quantity:displacement",
+      "type": "quantity"
     },
     {
       "source": "lesson:legea-lui-hooke",
-      "target": "topic:energie",
-      "type": "topic"
+      "target": "quantity:mass",
+      "type": "quantity"
     },
     {
       "source": "lesson:legea-lui-hooke",
-      "target": "topic:matematica",
-      "type": "topic"
+      "target": "quantity:period",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:legea-lui-hooke",
+      "target": "law:hooke-law",
+      "type": "law"
     },
     {
       "source": "lesson:pila-daniell",
@@ -1617,33 +2342,33 @@
     },
     {
       "source": "lesson:pila-daniell",
-      "target": "tag:circuite",
-      "type": "tag"
+      "target": "concept:electric-current",
+      "type": "concept"
     },
     {
       "source": "lesson:pila-daniell",
-      "target": "tag:electrochimie",
-      "type": "tag"
+      "target": "concept:electric-circuit",
+      "type": "concept"
     },
     {
       "source": "lesson:pila-daniell",
-      "target": "topic:energie",
-      "type": "tag"
+      "target": "concept:electromotive-force",
+      "type": "concept"
     },
     {
       "source": "lesson:pila-daniell",
-      "target": "topic:energie",
-      "type": "topic"
+      "target": "quantity:voltage",
+      "type": "quantity"
     },
     {
       "source": "lesson:pila-daniell",
-      "target": "topic:electricitate",
-      "type": "topic"
+      "target": "quantity:current",
+      "type": "quantity"
     },
     {
       "source": "lesson:pila-daniell",
-      "target": "topic:matematica",
-      "type": "topic"
+      "target": "quantity:emf",
+      "type": "quantity"
     },
     {
       "source": "lesson:laboratorul-electromagnetic-faraday",
@@ -1652,33 +2377,38 @@
     },
     {
       "source": "lesson:laboratorul-electromagnetic-faraday",
-      "target": "tag:inductie",
-      "type": "tag"
+      "target": "concept:electromagnetic-induction",
+      "type": "concept"
     },
     {
       "source": "lesson:laboratorul-electromagnetic-faraday",
-      "target": "tag:magnetism",
-      "type": "tag"
+      "target": "concept:magnetism",
+      "type": "concept"
     },
     {
       "source": "lesson:laboratorul-electromagnetic-faraday",
-      "target": "tag:transformator",
-      "type": "tag"
+      "target": "concept:electric-circuit",
+      "type": "concept"
     },
     {
       "source": "lesson:laboratorul-electromagnetic-faraday",
-      "target": "topic:energie",
-      "type": "topic"
+      "target": "quantity:magnetic-flux",
+      "type": "quantity"
     },
     {
       "source": "lesson:laboratorul-electromagnetic-faraday",
-      "target": "topic:electricitate",
-      "type": "topic"
+      "target": "quantity:emf",
+      "type": "quantity"
     },
     {
       "source": "lesson:laboratorul-electromagnetic-faraday",
-      "target": "topic:matematica",
-      "type": "topic"
+      "target": "quantity:current",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:laboratorul-electromagnetic-faraday",
+      "target": "law:faraday-law",
+      "type": "law"
     },
     {
       "source": "lesson:oglinzi-si-lentile",
@@ -1687,18 +2417,38 @@
     },
     {
       "source": "lesson:oglinzi-si-lentile",
-      "target": "tag:optica-geometrica",
-      "type": "tag"
+      "target": "concept:geometric-optics",
+      "type": "concept"
     },
     {
       "source": "lesson:oglinzi-si-lentile",
-      "target": "tag:mod-tabla",
-      "type": "tag"
+      "target": "concept:reflection",
+      "type": "concept"
     },
     {
       "source": "lesson:oglinzi-si-lentile",
-      "target": "topic:lumina",
-      "type": "topic"
+      "target": "concept:refraction",
+      "type": "concept"
+    },
+    {
+      "source": "lesson:oglinzi-si-lentile",
+      "target": "quantity:focal-length",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:oglinzi-si-lentile",
+      "target": "quantity:optical-power",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:oglinzi-si-lentile",
+      "target": "quantity:angle",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:oglinzi-si-lentile",
+      "target": "quantity:refractive-index",
+      "type": "quantity"
     },
     {
       "source": "lesson:miscarea-rectilinie",
@@ -1707,28 +2457,38 @@
     },
     {
       "source": "lesson:miscarea-rectilinie",
-      "target": "tag:mru-mruv",
-      "type": "tag"
+      "target": "concept:kinematics",
+      "type": "concept"
     },
     {
       "source": "lesson:miscarea-rectilinie",
-      "target": "tag:probleme",
-      "type": "tag"
+      "target": "concept:mechanics",
+      "type": "concept"
     },
     {
       "source": "lesson:miscarea-rectilinie",
-      "target": "tag:test",
-      "type": "tag"
+      "target": "quantity:position",
+      "type": "quantity"
     },
     {
       "source": "lesson:miscarea-rectilinie",
-      "target": "topic:miscare",
-      "type": "topic"
+      "target": "quantity:displacement",
+      "type": "quantity"
     },
     {
       "source": "lesson:miscarea-rectilinie",
-      "target": "topic:matematica",
-      "type": "topic"
+      "target": "quantity:time",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:miscarea-rectilinie",
+      "target": "quantity:velocity",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:miscarea-rectilinie",
+      "target": "quantity:acceleration",
+      "type": "quantity"
     },
     {
       "source": "lesson:unde-mecanice",
@@ -1737,23 +2497,38 @@
     },
     {
       "source": "lesson:unde-mecanice",
-      "target": "topic:unde",
-      "type": "tag"
+      "target": "concept:wave",
+      "type": "concept"
     },
     {
       "source": "lesson:unde-mecanice",
-      "target": "tag:sunet",
-      "type": "tag"
+      "target": "concept:sound",
+      "type": "concept"
     },
     {
       "source": "lesson:unde-mecanice",
-      "target": "tag:experimente",
-      "type": "tag"
+      "target": "concept:oscillation",
+      "type": "concept"
     },
     {
       "source": "lesson:unde-mecanice",
-      "target": "topic:unde",
-      "type": "topic"
+      "target": "quantity:frequency",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:unde-mecanice",
+      "target": "quantity:wavelength",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:unde-mecanice",
+      "target": "quantity:amplitude",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:unde-mecanice",
+      "target": "quantity:period",
+      "type": "quantity"
     },
     {
       "source": "lesson:calcul-vectorial",
@@ -1762,18 +2537,33 @@
     },
     {
       "source": "lesson:calcul-vectorial",
-      "target": "tag:vectori",
-      "type": "tag"
+      "target": "concept:vector",
+      "type": "concept"
     },
     {
       "source": "lesson:calcul-vectorial",
-      "target": "tag:figuri-interactive",
-      "type": "tag"
+      "target": "concept:kinematics",
+      "type": "concept"
     },
     {
       "source": "lesson:calcul-vectorial",
-      "target": "topic:matematica",
-      "type": "topic"
+      "target": "quantity:displacement",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:calcul-vectorial",
+      "target": "quantity:velocity",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:calcul-vectorial",
+      "target": "quantity:force",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:calcul-vectorial",
+      "target": "quantity:vector-components",
+      "type": "quantity"
     },
     {
       "source": "lesson:viteza-si-acceleratia",
@@ -1782,28 +2572,33 @@
     },
     {
       "source": "lesson:viteza-si-acceleratia",
-      "target": "tag:cinematica",
-      "type": "tag"
+      "target": "concept:kinematics",
+      "type": "concept"
     },
     {
       "source": "lesson:viteza-si-acceleratia",
-      "target": "tag:vectori",
-      "type": "tag"
+      "target": "concept:mechanics",
+      "type": "concept"
     },
     {
       "source": "lesson:viteza-si-acceleratia",
-      "target": "tag:grafice",
-      "type": "tag"
+      "target": "quantity:velocity",
+      "type": "quantity"
     },
     {
       "source": "lesson:viteza-si-acceleratia",
-      "target": "topic:miscare",
-      "type": "topic"
+      "target": "quantity:acceleration",
+      "type": "quantity"
     },
     {
       "source": "lesson:viteza-si-acceleratia",
-      "target": "topic:matematica",
-      "type": "topic"
+      "target": "quantity:time",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:viteza-si-acceleratia",
+      "target": "quantity:position",
+      "type": "quantity"
     },
     {
       "source": "lesson:miscarea-curbilinie-plana",
@@ -1812,23 +2607,33 @@
     },
     {
       "source": "lesson:miscarea-curbilinie-plana",
-      "target": "tag:cinematica",
-      "type": "tag"
+      "target": "concept:kinematics",
+      "type": "concept"
     },
     {
       "source": "lesson:miscarea-curbilinie-plana",
-      "target": "tag:traiectorii-editabile",
-      "type": "tag"
+      "target": "concept:vector",
+      "type": "concept"
     },
     {
       "source": "lesson:miscarea-curbilinie-plana",
-      "target": "tag:vectori",
-      "type": "tag"
+      "target": "quantity:position",
+      "type": "quantity"
     },
     {
       "source": "lesson:miscarea-curbilinie-plana",
-      "target": "topic:miscare",
-      "type": "topic"
+      "target": "quantity:velocity",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:miscarea-curbilinie-plana",
+      "target": "quantity:acceleration",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:miscarea-curbilinie-plana",
+      "target": "quantity:vector-components",
+      "type": "quantity"
     },
     {
       "source": "lesson:notiuni-termodinamice",
@@ -1837,28 +2642,38 @@
     },
     {
       "source": "lesson:notiuni-termodinamice",
-      "target": "topic:termodinamica",
-      "type": "tag"
+      "target": "concept:thermodynamics",
+      "type": "concept"
     },
     {
       "source": "lesson:notiuni-termodinamice",
-      "target": "tag:simulari",
-      "type": "tag"
+      "target": "concept:ideal-gas",
+      "type": "concept"
     },
     {
       "source": "lesson:notiuni-termodinamice",
-      "target": "tag:probleme",
-      "type": "tag"
+      "target": "quantity:temperature",
+      "type": "quantity"
     },
     {
       "source": "lesson:notiuni-termodinamice",
-      "target": "topic:energie",
-      "type": "topic"
+      "target": "quantity:pressure",
+      "type": "quantity"
     },
     {
       "source": "lesson:notiuni-termodinamice",
-      "target": "topic:termodinamica",
-      "type": "topic"
+      "target": "quantity:volume",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:notiuni-termodinamice",
+      "target": "quantity:amount-of-substance",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:notiuni-termodinamice",
+      "target": "quantity:internal-energy",
+      "type": "quantity"
     },
     {
       "source": "lesson:calorimetrie",
@@ -1867,23 +2682,33 @@
     },
     {
       "source": "lesson:calorimetrie",
-      "target": "tag:calorimetrie",
-      "type": "tag"
+      "target": "concept:thermodynamics",
+      "type": "concept"
     },
     {
       "source": "lesson:calorimetrie",
-      "target": "tag:experimente",
-      "type": "tag"
+      "target": "concept:heat-transfer",
+      "type": "concept"
     },
     {
       "source": "lesson:calorimetrie",
-      "target": "tag:test",
-      "type": "tag"
+      "target": "quantity:temperature",
+      "type": "quantity"
     },
     {
       "source": "lesson:calorimetrie",
-      "target": "topic:termodinamica",
-      "type": "topic"
+      "target": "quantity:heat",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:calorimetrie",
+      "target": "quantity:mass",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:calorimetrie",
+      "target": "quantity:specific-heat",
+      "type": "quantity"
     },
     {
       "source": "lesson:principiul-i-al-termodinamicii",
@@ -1892,33 +2717,43 @@
     },
     {
       "source": "lesson:principiul-i-al-termodinamicii",
-      "target": "topic:termodinamica",
-      "type": "tag"
+      "target": "concept:thermodynamics",
+      "type": "concept"
     },
     {
       "source": "lesson:principiul-i-al-termodinamicii",
-      "target": "tag:gaz-ideal",
-      "type": "tag"
+      "target": "concept:ideal-gas",
+      "type": "concept"
     },
     {
       "source": "lesson:principiul-i-al-termodinamicii",
-      "target": "tag:calculatoare",
-      "type": "tag"
+      "target": "concept:thermal-process",
+      "type": "concept"
     },
     {
       "source": "lesson:principiul-i-al-termodinamicii",
-      "target": "topic:energie",
-      "type": "topic"
+      "target": "quantity:heat",
+      "type": "quantity"
     },
     {
       "source": "lesson:principiul-i-al-termodinamicii",
-      "target": "topic:termodinamica",
-      "type": "topic"
+      "target": "quantity:work",
+      "type": "quantity"
     },
     {
       "source": "lesson:principiul-i-al-termodinamicii",
-      "target": "topic:matematica",
-      "type": "topic"
+      "target": "quantity:internal-energy",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:principiul-i-al-termodinamicii",
+      "target": "quantity:temperature",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:principiul-i-al-termodinamicii",
+      "target": "law:first-law-thermodynamics",
+      "type": "law"
     },
     {
       "source": "lesson:interactii-atomice",
@@ -1927,28 +2762,33 @@
     },
     {
       "source": "lesson:interactii-atomice",
-      "target": "topic:termodinamica",
-      "type": "tag"
+      "target": "concept:quantum-physics",
+      "type": "concept"
     },
     {
       "source": "lesson:interactii-atomice",
-      "target": "tag:atomi",
-      "type": "tag"
+      "target": "concept:atomic-model",
+      "type": "concept"
     },
     {
       "source": "lesson:interactii-atomice",
-      "target": "tag:forte",
-      "type": "tag"
+      "target": "concept:electrostatics",
+      "type": "concept"
     },
     {
       "source": "lesson:interactii-atomice",
-      "target": "topic:energie",
-      "type": "topic"
+      "target": "quantity:charge",
+      "type": "quantity"
     },
     {
       "source": "lesson:interactii-atomice",
-      "target": "topic:cuantic",
-      "type": "topic"
+      "target": "quantity:force",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:interactii-atomice",
+      "target": "quantity:atomic-energy-level",
+      "type": "quantity"
     },
     {
       "source": "lesson:principiul-i-aplicatii",
@@ -1957,28 +2797,48 @@
     },
     {
       "source": "lesson:principiul-i-aplicatii",
-      "target": "topic:termodinamica",
-      "type": "tag"
+      "target": "concept:thermodynamics",
+      "type": "concept"
     },
     {
       "source": "lesson:principiul-i-aplicatii",
-      "target": "tag:transformari",
-      "type": "tag"
+      "target": "concept:ideal-gas",
+      "type": "concept"
     },
     {
       "source": "lesson:principiul-i-aplicatii",
-      "target": "tag:test",
-      "type": "tag"
+      "target": "concept:thermal-process",
+      "type": "concept"
     },
     {
       "source": "lesson:principiul-i-aplicatii",
-      "target": "topic:energie",
-      "type": "topic"
+      "target": "quantity:heat",
+      "type": "quantity"
     },
     {
       "source": "lesson:principiul-i-aplicatii",
-      "target": "topic:termodinamica",
-      "type": "topic"
+      "target": "quantity:work",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:principiul-i-aplicatii",
+      "target": "quantity:internal-energy",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:principiul-i-aplicatii",
+      "target": "quantity:pressure",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:principiul-i-aplicatii",
+      "target": "quantity:volume",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:principiul-i-aplicatii",
+      "target": "law:first-law-thermodynamics",
+      "type": "law"
     },
     {
       "source": "lesson:transformari-stare-agregare",
@@ -1987,23 +2847,38 @@
     },
     {
       "source": "lesson:transformari-stare-agregare",
-      "target": "topic:termodinamica",
-      "type": "tag"
+      "target": "concept:thermodynamics",
+      "type": "concept"
     },
     {
       "source": "lesson:transformari-stare-agregare",
-      "target": "tag:schimbari-de-faza",
-      "type": "tag"
+      "target": "concept:phase-transition",
+      "type": "concept"
     },
     {
       "source": "lesson:transformari-stare-agregare",
-      "target": "tag:test",
-      "type": "tag"
+      "target": "concept:heat-transfer",
+      "type": "concept"
     },
     {
       "source": "lesson:transformari-stare-agregare",
-      "target": "topic:termodinamica",
-      "type": "topic"
+      "target": "quantity:temperature",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:transformari-stare-agregare",
+      "target": "quantity:heat",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:transformari-stare-agregare",
+      "target": "quantity:mass",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:transformari-stare-agregare",
+      "target": "quantity:specific-latent-heat",
+      "type": "quantity"
     },
     {
       "source": "lesson:oscilator-mecanic",
@@ -2012,33 +2887,43 @@
     },
     {
       "source": "lesson:oscilator-mecanic",
-      "target": "tag:oscilatii",
-      "type": "tag"
+      "target": "concept:oscillation",
+      "type": "concept"
     },
     {
       "source": "lesson:oscilator-mecanic",
-      "target": "tag:pendule",
-      "type": "tag"
+      "target": "concept:resonance",
+      "type": "concept"
     },
     {
       "source": "lesson:oscilator-mecanic",
-      "target": "tag:probleme",
-      "type": "tag"
+      "target": "concept:mechanics",
+      "type": "concept"
     },
     {
       "source": "lesson:oscilator-mecanic",
-      "target": "topic:miscare",
-      "type": "topic"
+      "target": "quantity:mass",
+      "type": "quantity"
     },
     {
       "source": "lesson:oscilator-mecanic",
-      "target": "topic:energie",
-      "type": "topic"
+      "target": "quantity:force",
+      "type": "quantity"
     },
     {
       "source": "lesson:oscilator-mecanic",
-      "target": "topic:unde",
-      "type": "topic"
+      "target": "quantity:period",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:oscilator-mecanic",
+      "target": "quantity:frequency",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:oscilator-mecanic",
+      "target": "quantity:amplitude",
+      "type": "quantity"
     },
     {
       "source": "lesson:oscilatori-mecanici-cuplati",
@@ -2047,33 +2932,33 @@
     },
     {
       "source": "lesson:oscilatori-mecanici-cuplati",
-      "target": "tag:oscilatii",
-      "type": "tag"
+      "target": "concept:oscillation",
+      "type": "concept"
     },
     {
       "source": "lesson:oscilatori-mecanici-cuplati",
-      "target": "tag:rezonanta",
-      "type": "tag"
+      "target": "concept:resonance",
+      "type": "concept"
     },
     {
       "source": "lesson:oscilatori-mecanici-cuplati",
-      "target": "tag:experimente",
-      "type": "tag"
+      "target": "concept:interaction",
+      "type": "concept"
     },
     {
       "source": "lesson:oscilatori-mecanici-cuplati",
-      "target": "topic:miscare",
-      "type": "topic"
+      "target": "quantity:period",
+      "type": "quantity"
     },
     {
       "source": "lesson:oscilatori-mecanici-cuplati",
-      "target": "topic:energie",
-      "type": "topic"
+      "target": "quantity:frequency",
+      "type": "quantity"
     },
     {
       "source": "lesson:oscilatori-mecanici-cuplati",
-      "target": "topic:unde",
-      "type": "topic"
+      "target": "quantity:amplitude",
+      "type": "quantity"
     },
     {
       "source": "lesson:compunerea-oscilatiilor",
@@ -2082,23 +2967,33 @@
     },
     {
       "source": "lesson:compunerea-oscilatiilor",
-      "target": "tag:oscilatii",
-      "type": "tag"
+      "target": "concept:oscillation",
+      "type": "concept"
     },
     {
       "source": "lesson:compunerea-oscilatiilor",
-      "target": "tag:lissajous",
-      "type": "tag"
+      "target": "concept:wave",
+      "type": "concept"
     },
     {
       "source": "lesson:compunerea-oscilatiilor",
-      "target": "tag:experimente",
-      "type": "tag"
+      "target": "concept:resonance",
+      "type": "concept"
     },
     {
       "source": "lesson:compunerea-oscilatiilor",
-      "target": "topic:unde",
-      "type": "topic"
+      "target": "quantity:frequency",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:compunerea-oscilatiilor",
+      "target": "quantity:amplitude",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:compunerea-oscilatiilor",
+      "target": "quantity:period",
+      "type": "quantity"
     },
     {
       "source": "lesson:unde-seismice",
@@ -2107,23 +3002,38 @@
     },
     {
       "source": "lesson:unde-seismice",
-      "target": "topic:unde",
-      "type": "tag"
+      "target": "concept:wave",
+      "type": "concept"
     },
     {
       "source": "lesson:unde-seismice",
-      "target": "tag:seismologie",
-      "type": "tag"
+      "target": "concept:oscillation",
+      "type": "concept"
     },
     {
       "source": "lesson:unde-seismice",
-      "target": "tag:experimente",
-      "type": "tag"
+      "target": "concept:mechanics",
+      "type": "concept"
     },
     {
       "source": "lesson:unde-seismice",
-      "target": "topic:unde",
-      "type": "topic"
+      "target": "quantity:frequency",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:unde-seismice",
+      "target": "quantity:wavelength",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:unde-seismice",
+      "target": "quantity:amplitude",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:unde-seismice",
+      "target": "quantity:velocity",
+      "type": "quantity"
     },
     {
       "source": "lesson:reflexia-refractia",
@@ -2132,28 +3042,38 @@
     },
     {
       "source": "lesson:reflexia-refractia",
-      "target": "topic:unde",
-      "type": "tag"
+      "target": "concept:wave",
+      "type": "concept"
     },
     {
       "source": "lesson:reflexia-refractia",
-      "target": "tag:huygens",
-      "type": "tag"
+      "target": "concept:reflection",
+      "type": "concept"
     },
     {
       "source": "lesson:reflexia-refractia",
-      "target": "tag:experimente",
-      "type": "tag"
+      "target": "concept:refraction",
+      "type": "concept"
     },
     {
       "source": "lesson:reflexia-refractia",
-      "target": "topic:unde",
-      "type": "topic"
+      "target": "quantity:frequency",
+      "type": "quantity"
     },
     {
       "source": "lesson:reflexia-refractia",
-      "target": "topic:lumina",
-      "type": "topic"
+      "target": "quantity:wavelength",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:reflexia-refractia",
+      "target": "quantity:velocity",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:reflexia-refractia",
+      "target": "quantity:angle",
+      "type": "quantity"
     },
     {
       "source": "lesson:figuri-chladni",
@@ -2162,18 +3082,28 @@
     },
     {
       "source": "lesson:figuri-chladni",
-      "target": "tag:oscilatii",
-      "type": "tag"
+      "target": "concept:standing-wave",
+      "type": "concept"
     },
     {
       "source": "lesson:figuri-chladni",
-      "target": "tag:rezonanta",
-      "type": "tag"
+      "target": "concept:oscillation",
+      "type": "concept"
     },
     {
       "source": "lesson:figuri-chladni",
-      "target": "topic:unde",
-      "type": "topic"
+      "target": "concept:resonance",
+      "type": "concept"
+    },
+    {
+      "source": "lesson:figuri-chladni",
+      "target": "quantity:frequency",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:figuri-chladni",
+      "target": "quantity:amplitude",
+      "type": "quantity"
     },
     {
       "source": "lesson:miscarea-circulara-uniforma",
@@ -2182,28 +3112,38 @@
     },
     {
       "source": "lesson:miscarea-circulara-uniforma",
-      "target": "tag:cinematica",
-      "type": "tag"
+      "target": "concept:kinematics",
+      "type": "concept"
     },
     {
       "source": "lesson:miscarea-circulara-uniforma",
-      "target": "tag:dinamica",
-      "type": "tag"
+      "target": "concept:mechanics",
+      "type": "concept"
     },
     {
       "source": "lesson:miscarea-circulara-uniforma",
-      "target": "topic:miscare",
-      "type": "topic"
+      "target": "quantity:velocity",
+      "type": "quantity"
     },
     {
       "source": "lesson:miscarea-circulara-uniforma",
-      "target": "topic:unde",
-      "type": "topic"
+      "target": "quantity:acceleration",
+      "type": "quantity"
     },
     {
       "source": "lesson:miscarea-circulara-uniforma",
-      "target": "topic:matematica",
-      "type": "topic"
+      "target": "quantity:angular-velocity",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:miscarea-circulara-uniforma",
+      "target": "quantity:centripetal-acceleration",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:miscarea-circulara-uniforma",
+      "target": "quantity:period",
+      "type": "quantity"
     },
     {
       "source": "lesson:principiile-mecanicii-newtoniene",
@@ -2212,28 +3152,48 @@
     },
     {
       "source": "lesson:principiile-mecanicii-newtoniene",
-      "target": "tag:dinamica",
-      "type": "tag"
+      "target": "concept:mechanics",
+      "type": "concept"
     },
     {
       "source": "lesson:principiile-mecanicii-newtoniene",
-      "target": "tag:experimente",
-      "type": "tag"
+      "target": "concept:dynamics",
+      "type": "concept"
     },
     {
       "source": "lesson:principiile-mecanicii-newtoniene",
-      "target": "tag:test",
-      "type": "tag"
+      "target": "concept:inertia",
+      "type": "concept"
     },
     {
       "source": "lesson:principiile-mecanicii-newtoniene",
-      "target": "topic:miscare",
-      "type": "topic"
+      "target": "concept:interaction",
+      "type": "concept"
     },
     {
       "source": "lesson:principiile-mecanicii-newtoniene",
-      "target": "topic:electricitate",
-      "type": "topic"
+      "target": "quantity:force",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:principiile-mecanicii-newtoniene",
+      "target": "quantity:mass",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:principiile-mecanicii-newtoniene",
+      "target": "quantity:acceleration",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:principiile-mecanicii-newtoniene",
+      "target": "quantity:momentum",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:principiile-mecanicii-newtoniene",
+      "target": "law:newton-laws",
+      "type": "law"
     },
     {
       "source": "lesson:motoare-termice",
@@ -2242,28 +3202,43 @@
     },
     {
       "source": "lesson:motoare-termice",
-      "target": "topic:termodinamica",
-      "type": "tag"
+      "target": "concept:thermodynamics",
+      "type": "concept"
     },
     {
       "source": "lesson:motoare-termice",
-      "target": "tag:motoare",
-      "type": "tag"
+      "target": "concept:heat-engine",
+      "type": "concept"
     },
     {
       "source": "lesson:motoare-termice",
-      "target": "tag:cicluri-ideale",
-      "type": "tag"
+      "target": "concept:thermal-process",
+      "type": "concept"
     },
     {
       "source": "lesson:motoare-termice",
-      "target": "topic:energie",
-      "type": "topic"
+      "target": "quantity:heat",
+      "type": "quantity"
     },
     {
       "source": "lesson:motoare-termice",
-      "target": "topic:termodinamica",
-      "type": "topic"
+      "target": "quantity:work",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:motoare-termice",
+      "target": "quantity:energy",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:motoare-termice",
+      "target": "quantity:temperature",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:motoare-termice",
+      "target": "law:first-law-thermodynamics",
+      "type": "law"
     },
     {
       "source": "lesson:generator-electric",
@@ -2272,33 +3247,43 @@
     },
     {
       "source": "lesson:generator-electric",
-      "target": "tag:inductie",
-      "type": "tag"
+      "target": "concept:electromagnetic-induction",
+      "type": "concept"
     },
     {
       "source": "lesson:generator-electric",
-      "target": "tag:curent-alternativ",
-      "type": "tag"
+      "target": "concept:electric-current",
+      "type": "concept"
     },
     {
       "source": "lesson:generator-electric",
-      "target": "topic:energie",
-      "type": "tag"
+      "target": "concept:electric-circuit",
+      "type": "concept"
     },
     {
       "source": "lesson:generator-electric",
-      "target": "topic:energie",
-      "type": "topic"
+      "target": "quantity:emf",
+      "type": "quantity"
     },
     {
       "source": "lesson:generator-electric",
-      "target": "topic:electricitate",
-      "type": "topic"
+      "target": "quantity:voltage",
+      "type": "quantity"
     },
     {
       "source": "lesson:generator-electric",
-      "target": "topic:matematica",
-      "type": "topic"
+      "target": "quantity:current",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:generator-electric",
+      "target": "quantity:magnetic-flux",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:generator-electric",
+      "target": "law:faraday-law",
+      "type": "law"
     },
     {
       "source": "lesson:pendulul-gravitational",
@@ -2307,38 +3292,38 @@
     },
     {
       "source": "lesson:pendulul-gravitational",
-      "target": "tag:oscilatii",
-      "type": "tag"
+      "target": "concept:oscillation",
+      "type": "concept"
     },
     {
       "source": "lesson:pendulul-gravitational",
-      "target": "tag:gravitatie",
-      "type": "tag"
+      "target": "concept:gravity",
+      "type": "concept"
     },
     {
       "source": "lesson:pendulul-gravitational",
-      "target": "tag:experimente",
-      "type": "tag"
+      "target": "concept:mechanics",
+      "type": "concept"
     },
     {
       "source": "lesson:pendulul-gravitational",
-      "target": "topic:miscare",
-      "type": "topic"
+      "target": "quantity:period",
+      "type": "quantity"
     },
     {
       "source": "lesson:pendulul-gravitational",
-      "target": "topic:energie",
-      "type": "topic"
+      "target": "quantity:frequency",
+      "type": "quantity"
     },
     {
       "source": "lesson:pendulul-gravitational",
-      "target": "topic:unde",
-      "type": "topic"
+      "target": "quantity:acceleration",
+      "type": "quantity"
     },
     {
       "source": "lesson:pendulul-gravitational",
-      "target": "topic:matematica",
-      "type": "topic"
+      "target": "quantity:length",
+      "type": "quantity"
     },
     {
       "source": "lesson:transformarea-politropa",
@@ -2347,23 +3332,38 @@
     },
     {
       "source": "lesson:transformarea-politropa",
-      "target": "topic:termodinamica",
-      "type": "tag"
+      "target": "concept:thermodynamics",
+      "type": "concept"
     },
     {
       "source": "lesson:transformarea-politropa",
-      "target": "tag:procese-politrope",
-      "type": "tag"
+      "target": "concept:ideal-gas",
+      "type": "concept"
     },
     {
       "source": "lesson:transformarea-politropa",
-      "target": "topic:energie",
-      "type": "topic"
+      "target": "concept:thermal-process",
+      "type": "concept"
     },
     {
       "source": "lesson:transformarea-politropa",
-      "target": "topic:termodinamica",
-      "type": "topic"
+      "target": "quantity:pressure",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:transformarea-politropa",
+      "target": "quantity:volume",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:transformarea-politropa",
+      "target": "quantity:temperature",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:transformarea-politropa",
+      "target": "quantity:work",
+      "type": "quantity"
     },
     {
       "source": "lesson:interactiunea-gravitationala",
@@ -2372,23 +3372,33 @@
     },
     {
       "source": "lesson:interactiunea-gravitationala",
-      "target": "tag:gravitatie",
-      "type": "tag"
+      "target": "concept:gravity",
+      "type": "concept"
     },
     {
       "source": "lesson:interactiunea-gravitationala",
-      "target": "tag:dinamica",
-      "type": "tag"
+      "target": "concept:interaction",
+      "type": "concept"
     },
     {
       "source": "lesson:interactiunea-gravitationala",
-      "target": "tag:sateliti",
-      "type": "tag"
+      "target": "concept:mechanics",
+      "type": "concept"
     },
     {
       "source": "lesson:interactiunea-gravitationala",
-      "target": "topic:miscare",
-      "type": "topic"
+      "target": "quantity:mass",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:interactiunea-gravitationala",
+      "target": "quantity:force",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:interactiunea-gravitationala",
+      "target": "quantity:gravitational-field",
+      "type": "quantity"
     },
     {
       "source": "lesson:mecanica-cereasca",
@@ -2397,23 +3407,43 @@
     },
     {
       "source": "lesson:mecanica-cereasca",
-      "target": "tag:kepler",
-      "type": "tag"
+      "target": "concept:gravity",
+      "type": "concept"
     },
     {
       "source": "lesson:mecanica-cereasca",
-      "target": "tag:orbite",
-      "type": "tag"
+      "target": "concept:orbital-motion",
+      "type": "concept"
     },
     {
       "source": "lesson:mecanica-cereasca",
-      "target": "tag:sateliti",
-      "type": "tag"
+      "target": "concept:mechanics",
+      "type": "concept"
     },
     {
       "source": "lesson:mecanica-cereasca",
-      "target": "topic:miscare",
-      "type": "topic"
+      "target": "quantity:mass",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:mecanica-cereasca",
+      "target": "quantity:force",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:mecanica-cereasca",
+      "target": "quantity:velocity",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:mecanica-cereasca",
+      "target": "quantity:orbital-period",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:mecanica-cereasca",
+      "target": "quantity:angular-momentum",
+      "type": "quantity"
     },
     {
       "source": "lesson:retele-electrice",
@@ -2422,23 +3452,33 @@
     },
     {
       "source": "lesson:retele-electrice",
-      "target": "tag:circuite",
-      "type": "tag"
+      "target": "concept:electric-circuit",
+      "type": "concept"
     },
     {
       "source": "lesson:retele-electrice",
-      "target": "tag:kirchhoff",
-      "type": "tag"
+      "target": "concept:electric-current",
+      "type": "concept"
     },
     {
       "source": "lesson:retele-electrice",
-      "target": "tag:experimente",
-      "type": "tag"
+      "target": "concept:resistance",
+      "type": "concept"
     },
     {
       "source": "lesson:retele-electrice",
-      "target": "topic:electricitate",
-      "type": "topic"
+      "target": "quantity:current",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:retele-electrice",
+      "target": "quantity:voltage",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:retele-electrice",
+      "target": "quantity:resistance-value",
+      "type": "quantity"
     },
     {
       "source": "lesson:gruparea-generatoarelor-electrice",
@@ -2447,28 +3487,33 @@
     },
     {
       "source": "lesson:gruparea-generatoarelor-electrice",
-      "target": "tag:generatoare",
-      "type": "tag"
+      "target": "concept:electric-circuit",
+      "type": "concept"
     },
     {
       "source": "lesson:gruparea-generatoarelor-electrice",
-      "target": "tag:circuite",
-      "type": "tag"
+      "target": "concept:electromotive-force",
+      "type": "concept"
     },
     {
       "source": "lesson:gruparea-generatoarelor-electrice",
-      "target": "tag:experimente",
-      "type": "tag"
+      "target": "concept:electric-current",
+      "type": "concept"
     },
     {
       "source": "lesson:gruparea-generatoarelor-electrice",
-      "target": "tag:probleme",
-      "type": "tag"
+      "target": "quantity:emf",
+      "type": "quantity"
     },
     {
       "source": "lesson:gruparea-generatoarelor-electrice",
-      "target": "topic:electricitate",
-      "type": "topic"
+      "target": "quantity:voltage",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:gruparea-generatoarelor-electrice",
+      "target": "quantity:current",
+      "type": "quantity"
     },
     {
       "source": "lesson:puterea-electrica",
@@ -2477,38 +3522,33 @@
     },
     {
       "source": "lesson:puterea-electrica",
-      "target": "tag:putere-electrica",
-      "type": "tag"
+      "target": "concept:electric-circuit",
+      "type": "concept"
     },
     {
       "source": "lesson:puterea-electrica",
-      "target": "tag:efect-joule",
-      "type": "tag"
+      "target": "concept:electric-current",
+      "type": "concept"
     },
     {
       "source": "lesson:puterea-electrica",
-      "target": "tag:surse-reale",
-      "type": "tag"
+      "target": "quantity:current",
+      "type": "quantity"
     },
     {
       "source": "lesson:puterea-electrica",
-      "target": "tag:circuite",
-      "type": "tag"
+      "target": "quantity:voltage",
+      "type": "quantity"
     },
     {
       "source": "lesson:puterea-electrica",
-      "target": "topic:energie",
-      "type": "topic"
+      "target": "quantity:power",
+      "type": "quantity"
     },
     {
       "source": "lesson:puterea-electrica",
-      "target": "topic:electricitate",
-      "type": "topic"
-    },
-    {
-      "source": "lesson:puterea-electrica",
-      "target": "topic:matematica",
-      "type": "topic"
+      "target": "quantity:energy",
+      "type": "quantity"
     },
     {
       "source": "lesson:gruparea-rezistoarelor",
@@ -2517,28 +3557,28 @@
     },
     {
       "source": "lesson:gruparea-rezistoarelor",
-      "target": "tag:circuite",
-      "type": "tag"
+      "target": "concept:electric-circuit",
+      "type": "concept"
     },
     {
       "source": "lesson:gruparea-rezistoarelor",
-      "target": "tag:rezistoare",
-      "type": "tag"
+      "target": "concept:resistance",
+      "type": "concept"
     },
     {
       "source": "lesson:gruparea-rezistoarelor",
-      "target": "tag:experimente",
-      "type": "tag"
+      "target": "quantity:current",
+      "type": "quantity"
     },
     {
       "source": "lesson:gruparea-rezistoarelor",
-      "target": "tag:probleme",
-      "type": "tag"
+      "target": "quantity:voltage",
+      "type": "quantity"
     },
     {
       "source": "lesson:gruparea-rezistoarelor",
-      "target": "topic:electricitate",
-      "type": "topic"
+      "target": "quantity:resistance-value",
+      "type": "quantity"
     },
     {
       "source": "lesson:polarizarea-luminii",
@@ -2547,33 +3587,28 @@
     },
     {
       "source": "lesson:polarizarea-luminii",
-      "target": "tag:polarizare",
-      "type": "tag"
+      "target": "concept:geometric-optics",
+      "type": "concept"
     },
     {
       "source": "lesson:polarizarea-luminii",
-      "target": "tag:malus",
-      "type": "tag"
+      "target": "concept:polarization",
+      "type": "concept"
     },
     {
       "source": "lesson:polarizarea-luminii",
-      "target": "tag:experimente",
-      "type": "tag"
+      "target": "quantity:light-intensity",
+      "type": "quantity"
     },
     {
       "source": "lesson:polarizarea-luminii",
-      "target": "topic:miscare",
-      "type": "topic"
+      "target": "quantity:angle",
+      "type": "quantity"
     },
     {
       "source": "lesson:polarizarea-luminii",
-      "target": "topic:electricitate",
-      "type": "topic"
-    },
-    {
-      "source": "lesson:polarizarea-luminii",
-      "target": "topic:lumina",
-      "type": "topic"
+      "target": "law:malus-law",
+      "type": "law"
     },
     {
       "source": "lesson:miscarea-in-camp-gravitational",
@@ -2582,28 +3617,38 @@
     },
     {
       "source": "lesson:miscarea-in-camp-gravitational",
-      "target": "tag:gravitatie",
-      "type": "tag"
+      "target": "concept:kinematics",
+      "type": "concept"
     },
     {
       "source": "lesson:miscarea-in-camp-gravitational",
-      "target": "tag:traiectorii",
-      "type": "tag"
+      "target": "concept:gravity",
+      "type": "concept"
     },
     {
       "source": "lesson:miscarea-in-camp-gravitational",
-      "target": "tag:experimente",
-      "type": "tag"
+      "target": "concept:orbital-motion",
+      "type": "concept"
     },
     {
       "source": "lesson:miscarea-in-camp-gravitational",
-      "target": "topic:miscare",
-      "type": "topic"
+      "target": "quantity:position",
+      "type": "quantity"
     },
     {
       "source": "lesson:miscarea-in-camp-gravitational",
-      "target": "topic:energie",
-      "type": "topic"
+      "target": "quantity:velocity",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:miscarea-in-camp-gravitational",
+      "target": "quantity:acceleration",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:miscarea-in-camp-gravitational",
+      "target": "quantity:gravitational-field",
+      "type": "quantity"
     },
     {
       "source": "lesson:efectul-fotoelectric-extern",
@@ -2612,38 +3657,33 @@
     },
     {
       "source": "lesson:efectul-fotoelectric-extern",
-      "target": "tag:fotoni",
-      "type": "tag"
+      "target": "concept:quantum-physics",
+      "type": "concept"
     },
     {
       "source": "lesson:efectul-fotoelectric-extern",
-      "target": "tag:einstein",
-      "type": "tag"
+      "target": "concept:photon",
+      "type": "concept"
     },
     {
       "source": "lesson:efectul-fotoelectric-extern",
-      "target": "tag:experimente",
-      "type": "tag"
+      "target": "quantity:photon-energy",
+      "type": "quantity"
     },
     {
       "source": "lesson:efectul-fotoelectric-extern",
-      "target": "topic:unde",
-      "type": "topic"
+      "target": "quantity:frequency",
+      "type": "quantity"
     },
     {
       "source": "lesson:efectul-fotoelectric-extern",
-      "target": "topic:electricitate",
-      "type": "topic"
+      "target": "quantity:photoelectric-work",
+      "type": "quantity"
     },
     {
       "source": "lesson:efectul-fotoelectric-extern",
-      "target": "topic:lumina",
-      "type": "topic"
-    },
-    {
-      "source": "lesson:efectul-fotoelectric-extern",
-      "target": "topic:cuantic",
-      "type": "topic"
+      "target": "law:photoelectric-equation",
+      "type": "law"
     },
     {
       "source": "lesson:efectul-compton",
@@ -2652,33 +3692,28 @@
     },
     {
       "source": "lesson:efectul-compton",
-      "target": "tag:fotoni",
-      "type": "tag"
+      "target": "concept:quantum-physics",
+      "type": "concept"
     },
     {
       "source": "lesson:efectul-compton",
-      "target": "tag:raze-x",
-      "type": "tag"
+      "target": "concept:photon",
+      "type": "concept"
     },
     {
       "source": "lesson:efectul-compton",
-      "target": "tag:experimente",
-      "type": "tag"
+      "target": "quantity:photon-energy",
+      "type": "quantity"
     },
     {
       "source": "lesson:efectul-compton",
-      "target": "topic:lumina",
-      "type": "topic"
+      "target": "quantity:wavelength-light",
+      "type": "quantity"
     },
     {
       "source": "lesson:efectul-compton",
-      "target": "topic:cuantic",
-      "type": "topic"
-    },
-    {
-      "source": "lesson:efectul-compton",
-      "target": "topic:matematica",
-      "type": "topic"
+      "target": "law:compton-relation",
+      "type": "law"
     },
     {
       "source": "lesson:dualismul-unda-corpuscul",
@@ -2687,33 +3722,33 @@
     },
     {
       "source": "lesson:dualismul-unda-corpuscul",
-      "target": "tag:fotoni",
-      "type": "tag"
+      "target": "concept:quantum-physics",
+      "type": "concept"
     },
     {
       "source": "lesson:dualismul-unda-corpuscul",
-      "target": "tag:difractie",
-      "type": "tag"
+      "target": "concept:photon",
+      "type": "concept"
     },
     {
       "source": "lesson:dualismul-unda-corpuscul",
-      "target": "tag:de-broglie",
-      "type": "tag"
+      "target": "concept:matter-wave",
+      "type": "concept"
     },
     {
       "source": "lesson:dualismul-unda-corpuscul",
-      "target": "topic:unde",
-      "type": "topic"
+      "target": "quantity:photon-energy",
+      "type": "quantity"
     },
     {
       "source": "lesson:dualismul-unda-corpuscul",
-      "target": "topic:electricitate",
-      "type": "topic"
+      "target": "quantity:wavelength-light",
+      "type": "quantity"
     },
     {
       "source": "lesson:dualismul-unda-corpuscul",
-      "target": "topic:cuantic",
-      "type": "topic"
+      "target": "quantity:de-broglie-wavelength",
+      "type": "quantity"
     },
     {
       "source": "lesson:masurarea-unghiurilor",
@@ -2722,23 +3757,23 @@
     },
     {
       "source": "lesson:masurarea-unghiurilor",
-      "target": "tag:unghiuri",
-      "type": "tag"
+      "target": "concept:measurement",
+      "type": "concept"
     },
     {
       "source": "lesson:masurarea-unghiurilor",
-      "target": "tag:radiani",
-      "type": "tag"
+      "target": "concept:unit-system",
+      "type": "concept"
     },
     {
       "source": "lesson:masurarea-unghiurilor",
-      "target": "tag:steradiani",
-      "type": "tag"
+      "target": "concept:trigonometry",
+      "type": "concept"
     },
     {
       "source": "lesson:masurarea-unghiurilor",
-      "target": "topic:matematica",
-      "type": "topic"
+      "target": "quantity:angle",
+      "type": "quantity"
     },
     {
       "source": "lesson:functia-gradul-intai",
@@ -2747,23 +3782,8 @@
     },
     {
       "source": "lesson:functia-gradul-intai",
-      "target": "topic:matematica",
-      "type": "tag"
-    },
-    {
-      "source": "lesson:functia-gradul-intai",
-      "target": "tag:functii",
-      "type": "tag"
-    },
-    {
-      "source": "lesson:functia-gradul-intai",
-      "target": "tag:grafice",
-      "type": "tag"
-    },
-    {
-      "source": "lesson:functia-gradul-intai",
-      "target": "topic:matematica",
-      "type": "topic"
+      "target": "concept:function-graph",
+      "type": "concept"
     },
     {
       "source": "lesson:functia-gradul-al-doilea",
@@ -2772,28 +3792,28 @@
     },
     {
       "source": "lesson:functia-gradul-al-doilea",
-      "target": "topic:matematica",
-      "type": "tag"
+      "target": "concept:function-graph",
+      "type": "concept"
     },
     {
       "source": "lesson:functia-gradul-al-doilea",
-      "target": "tag:functii",
-      "type": "tag"
+      "target": "concept:conic-section",
+      "type": "concept"
     },
     {
       "source": "lesson:functia-gradul-al-doilea",
-      "target": "tag:grafice",
-      "type": "tag"
+      "target": "concept:kinematics",
+      "type": "concept"
     },
     {
       "source": "lesson:functia-gradul-al-doilea",
-      "target": "topic:miscare",
-      "type": "topic"
+      "target": "quantity:position",
+      "type": "quantity"
     },
     {
       "source": "lesson:functia-gradul-al-doilea",
-      "target": "topic:matematica",
-      "type": "topic"
+      "target": "quantity:time",
+      "type": "quantity"
     },
     {
       "source": "lesson:marimi-fizice-unitati",
@@ -2802,23 +3822,23 @@
     },
     {
       "source": "lesson:marimi-fizice-unitati",
-      "target": "tag:marimi-fizice",
-      "type": "tag"
+      "target": "concept:measurement",
+      "type": "concept"
     },
     {
       "source": "lesson:marimi-fizice-unitati",
-      "target": "tag:unitati-si",
-      "type": "tag"
+      "target": "concept:unit-system",
+      "type": "concept"
     },
     {
       "source": "lesson:marimi-fizice-unitati",
-      "target": "tag:masurare",
-      "type": "tag"
+      "target": "quantity:physical-dimension",
+      "type": "quantity"
     },
     {
       "source": "lesson:marimi-fizice-unitati",
-      "target": "topic:matematica",
-      "type": "topic"
+      "target": "quantity:uncertainty",
+      "type": "quantity"
     },
     {
       "source": "lesson:conice",
@@ -2827,28 +3847,23 @@
     },
     {
       "source": "lesson:conice",
-      "target": "topic:matematica",
-      "type": "tag"
+      "target": "concept:conic-section",
+      "type": "concept"
     },
     {
       "source": "lesson:conice",
-      "target": "tag:geometrie-analitica",
-      "type": "tag"
+      "target": "concept:orbital-motion",
+      "type": "concept"
     },
     {
       "source": "lesson:conice",
-      "target": "tag:conice",
-      "type": "tag"
+      "target": "quantity:angle",
+      "type": "quantity"
     },
     {
       "source": "lesson:conice",
-      "target": "tag:animatii",
-      "type": "tag"
-    },
-    {
-      "source": "lesson:conice",
-      "target": "topic:matematica",
-      "type": "topic"
+      "target": "quantity:position",
+      "type": "quantity"
     },
     {
       "source": "lesson:functii-trigonometrice",
@@ -2857,38 +3872,33 @@
     },
     {
       "source": "lesson:functii-trigonometrice",
-      "target": "topic:matematica",
-      "type": "tag"
+      "target": "concept:trigonometry",
+      "type": "concept"
     },
     {
       "source": "lesson:functii-trigonometrice",
-      "target": "tag:trigonometrie",
-      "type": "tag"
+      "target": "concept:function-graph",
+      "type": "concept"
     },
     {
       "source": "lesson:functii-trigonometrice",
-      "target": "tag:functii",
-      "type": "tag"
+      "target": "concept:oscillation",
+      "type": "concept"
     },
     {
       "source": "lesson:functii-trigonometrice",
-      "target": "tag:grafice",
-      "type": "tag"
+      "target": "quantity:angle",
+      "type": "quantity"
     },
     {
       "source": "lesson:functii-trigonometrice",
-      "target": "topic:unde",
-      "type": "topic"
+      "target": "quantity:amplitude",
+      "type": "quantity"
     },
     {
       "source": "lesson:functii-trigonometrice",
-      "target": "topic:electricitate",
-      "type": "topic"
-    },
-    {
-      "source": "lesson:functii-trigonometrice",
-      "target": "topic:matematica",
-      "type": "topic"
+      "target": "quantity:period",
+      "type": "quantity"
     },
     {
       "source": "lesson:chitara-acustica-virtuala",
@@ -2897,23 +3907,43 @@
     },
     {
       "source": "lesson:chitara-acustica-virtuala",
-      "target": "tag:coarde-vibrante",
-      "type": "tag"
+      "target": "concept:sound",
+      "type": "concept"
     },
     {
       "source": "lesson:chitara-acustica-virtuala",
-      "target": "tag:sunet",
-      "type": "tag"
+      "target": "concept:wave",
+      "type": "concept"
     },
     {
       "source": "lesson:chitara-acustica-virtuala",
-      "target": "tag:armonice",
-      "type": "tag"
+      "target": "concept:harmonic-sound",
+      "type": "concept"
     },
     {
       "source": "lesson:chitara-acustica-virtuala",
-      "target": "topic:unde",
-      "type": "topic"
+      "target": "concept:fourier-analysis",
+      "type": "concept"
+    },
+    {
+      "source": "lesson:chitara-acustica-virtuala",
+      "target": "quantity:frequency",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:chitara-acustica-virtuala",
+      "target": "quantity:wavelength",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:chitara-acustica-virtuala",
+      "target": "quantity:amplitude",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:chitara-acustica-virtuala",
+      "target": "quantity:period",
+      "type": "quantity"
     },
     {
       "source": "lesson:modelul-atomic-bohr",
@@ -2922,28 +3952,38 @@
     },
     {
       "source": "lesson:modelul-atomic-bohr",
-      "target": "tag:fizica-atomica",
-      "type": "tag"
+      "target": "concept:quantum-physics",
+      "type": "concept"
     },
     {
       "source": "lesson:modelul-atomic-bohr",
-      "target": "tag:modelul-bohr",
-      "type": "tag"
+      "target": "concept:atomic-model",
+      "type": "concept"
     },
     {
       "source": "lesson:modelul-atomic-bohr",
-      "target": "tag:spectre",
-      "type": "tag"
+      "target": "concept:photon",
+      "type": "concept"
     },
     {
       "source": "lesson:modelul-atomic-bohr",
-      "target": "topic:energie",
-      "type": "topic"
+      "target": "quantity:atomic-energy-level",
+      "type": "quantity"
     },
     {
       "source": "lesson:modelul-atomic-bohr",
-      "target": "topic:cuantic",
-      "type": "topic"
+      "target": "quantity:photon-energy",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:modelul-atomic-bohr",
+      "target": "quantity:wavelength-light",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:modelul-atomic-bohr",
+      "target": "law:bohr-postulates",
+      "type": "law"
     }
   ],
   "pathway": [

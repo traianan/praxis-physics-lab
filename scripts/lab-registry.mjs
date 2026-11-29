@@ -1,4 +1,5 @@
 import {readFile,stat} from 'node:fs/promises';
+import graphMetadata from './knowledge-graph-metadata.json' with {type:'json'};
 const root=new URL('../',import.meta.url);
 const slug=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export function validateManifest(manifest){
@@ -48,42 +49,35 @@ export function registryOutputs(manifest){
  };
 }
 
-const ignoreTag=/^(laborator(?:iu)?|simulare|simulatie|lectie|fizica|physics|touch|interactiv|interactive|experiment|practice|online|offline|calcul(?:ator)?)$/i;
-const topics=[
- {id:'miscare',label:'Mișcare și forțe',terms:['miscare','viteza','accelerat','forta','newton','pendul','circular','curbilin','rectil','gravit','orbita','mecanica']},
- {id:'energie',label:'Lucru și energie',terms:['lucru mecanic','energie','putere','randament','conservare']},
- {id:'unde',label:'Unde și oscilații',terms:['unda','oscil','frecventa','amplitudine','rezonanta','armonice','sunet','coarde','chladni','seismic','acustic','fourier']},
- {id:'termodinamica',label:'Căldură și termodinamică',terms:['termic','termodinam','calor','temperatura','caldura','gaz ideal','politrop','carnot','agregare','motor']},
- {id:'electricitate',label:'Electricitate și circuite',terms:['electric','curent','tensiune','ohm','rezistor','rezistenta','condensator','coulomb','faraday','inductie','generator','daniell','circuit','magnet']},
- {id:'lumina',label:'Lumină și optică',terms:['lumina','optic','reflex','refract','oglinda','lentila','polariz','radiat','fotoelectric','compton']},
- {id:'cuantic',label:'Fizică cuantică',terms:['cuantic','atomic','bohr','foton','corpuscul','dualism','interactii atomice']},
- {id:'matematica',label:'Instrumente matematice',terms:['matematic','vector','unghi','trigonom','functie','conice','grafic','marimi fizice','unitati']}
-];
-function fold(value){return String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[–—]/g,'-').trim();}
 function buildKnowledgeGraph(manifest){
- const nodes=[],edges=[],concepts=new Map(),chapterById=new Map(manifest.chapters.map(chapter=>[chapter.id,chapter]));
+ const nodes=[],edges=[],chapterById=new Map(manifest.chapters.map(chapter=>[chapter.id,chapter]));
  const edgeKeys=new Set();
  const connect=(source,target,type)=>{const key=[source,target,type].join('|');if(!edgeKeys.has(key)){edgeKeys.add(key);edges.push({source,target,type});}};
+ const lessonIds=new Set(manifest.labs.map(({metadata})=>metadata.id));
+ const semanticTypes=['concepts','quantities','laws'];
+ const vocabularyTypes={concepts:'concept',quantities:'quantity',laws:'law'};
+ const lessonMetadata=graphMetadata.lessons;
+ if(graphMetadata.schemaVersion!==1||Object.keys(lessonMetadata).length!==lessonIds.size||Object.keys(lessonMetadata).some(id=>!lessonIds.has(id)))throw Error('Knowledge graph metadata must map every catalog lesson exactly once.');
+ for(const key of semanticTypes)for(const [id,label] of Object.entries(graphMetadata.vocabulary[key]||{}))nodes.push({id:`${vocabularyTypes[key]}:${id}`,type:vocabularyTypes[key],label});
+ for(const lab of manifest.labs){
+  const semantics=lessonMetadata[lab.metadata.id];
+  if(!semantics||semanticTypes.some(key=>!Array.isArray(semantics[key]||[])))throw Error('Incomplete knowledge graph metadata: '+lab.metadata.id);
+  for(const key of semanticTypes){
+   if(new Set(semantics[key]||[]).size!==(semantics[key]||[]).length)throw Error(`Duplicate ${key} reference: ${lab.metadata.id}`);
+   for(const id of semantics[key]||[])if(!graphMetadata.vocabulary[key]?.[id])throw Error(`Unknown ${key} '${id}' in knowledge graph metadata: ${lab.metadata.id}`);
+  }
+ }
  for(const chapter of manifest.chapters)nodes.push({id:`chapter:${chapter.id}`,type:'chapter',label:chapter.title,color:chapter.color});
- for(const topic of topics){nodes.push({id:`topic:${topic.id}`,type:'concept',label:topic.label,group:topic.id});concepts.set(topic.id,`topic:${topic.id}`);}
- const getTagConcept=tag=>{
-  const key=fold(tag).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-  if(ignoreTag.test(fold(tag))||!key)return null;
-  const id=`tag:${key}`;
-  if(!concepts.has(key)){concepts.set(key,id);nodes.push({id,type:'concept',label:String(tag).trim(),group:'tag'});}
-  return concepts.get(key);
- };
  const pathway=[];
  for(const {metadata:lab} of manifest.labs){
-  nodes.push({id:`lesson:${lab.id}`,type:'lesson',label:lab.title,href:lab.href,chapter:lab.chapter,description:lab.subtitle||lab.description,tags:lab.tags});
+  const lessonId=`lesson:${lab.id}`,semantics=lessonMetadata[lab.id];
+  nodes.push({id:lessonId,type:'lesson',label:lab.title,href:lab.href,chapter:lab.chapter,description:lab.subtitle||lab.description,tags:lab.tags,semantics});
   connect(`lesson:${lab.id}`,`chapter:${lab.chapter}`,'chapter');
-  for(const tag of lab.tags){const concept=getTagConcept(tag);if(concept)connect(`lesson:${lab.id}`,concept,'tag');}
-  const text=fold([lab.title,lab.subtitle,lab.description,lab.keywords].join(' '));
-  for(const topic of topics)if(topic.terms.some(term=>text.includes(fold(term))))connect(`lesson:${lab.id}`,`topic:${topic.id}`,'topic');
+  for(const key of semanticTypes)for(const id of semantics[key]||[])connect(lessonId,`${vocabularyTypes[key]}:${id}`,vocabularyTypes[key]);
   const chapter=chapterById.get(lab.chapter);
   let group=pathway.find(item=>item.id===lab.chapter);
   if(!group){group={id:lab.chapter,title:chapter.title,lessons:[]};pathway.push(group);}
   group.lessons.push({id:lab.id,title:lab.title,href:lab.href,subtitle:lab.subtitle||''});
  }
- return {schemaVersion:1,generatedFrom:'labs.manifest.json',chapters:manifest.chapters.map(({id,title,color})=>({id,title,color})),nodes,edges,pathway};
+ return {schemaVersion:2,generatedFrom:'labs.manifest.json + scripts/knowledge-graph-metadata.json',chapters:manifest.chapters.map(({id,title,color})=>({id,title,color})),nodes,edges,pathway};
 }
