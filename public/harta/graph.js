@@ -1,12 +1,15 @@
 import{createObsidianCanvas}from'./canvas-export.js';
+import{createGraph3D}from'./graph-3d.js';
 const svg=document.querySelector('#knowledge-graph'),world=document.querySelector('#graph-world'),search=document.querySelector('#graph-search'),chapterFilter=document.querySelector('#chapter-filter'),localButton=document.querySelector('#local-mode'),pathwayList=document.querySelector('#pathway-list');
 const NS='http://www.w3.org/2000/svg',reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const i18n=window.PraxisI18n;
-let graphData,points=new Map(),selectedId='',localOnly=false,query='',view={x:0,y:0,k:1},drag=null,initialised=false,labelLayoutKey='';
+let graphData,points=new Map(),selectedId='',localOnly=false,query='',view={x:0,y:0,k:1},drag=null,initialised=false,labelLayoutKey='',graphDimension='2d';
 document.body.dataset.motion=reducedMotion?'reduced':'full';
 const svgEl=(tag,attrs={})=>{const el=document.createElementNS(NS,tag);for(const [key,value] of Object.entries(attrs))el.setAttribute(key,String(value));return el;};
 const fold=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const setStatus=text=>{document.querySelector('#graph-status').textContent=text;};
+const canvas3d=document.querySelector('#knowledge-graph-3d'),dimensionToggle=document.querySelector('#dimension-toggle'),animationToggle=document.querySelector('#animation-toggle');
+const graph3d=createGraph3D(canvas3d,{reducedMotion,onSelect:activateNode,onFocusNode:node=>setStatus(`${node.label}. ${i18n.tr('Apasă Enter pentru a selecta.')}`)});
 const findSearchMatch=value=>{const term=fold(value),candidates=graphData.nodes.filter(n=>['lesson','concept','quantity','law'].includes(n.type));return candidates.find(n=>fold(n.label)===term)||candidates.find(n=>fold(n.label).startsWith(term))||candidates.find(n=>fold(n.label).includes(term));};
 
 async function loadGraph(){
@@ -31,7 +34,7 @@ async function loadGraph(){
  for(const chapter of graphData.chapters)chapterFilter.add(new Option(chapter.title,chapter.id));
  document.querySelector('#graph-count').textContent=i18n.tr('{lessons} lecții · {edges} conexiuni',{lessons:graphData.nodes.filter(n=>n.type==='lesson').length,edges:graphData.edges.length});
  const exportButton=document.querySelector('#export-obsidian');exportButton.disabled=false;exportButton.textContent=`↓ ${i18n.tr('Exportă .canvas')}`;exportButton.title=i18n.tr('Descarcă harta completă ca fișier Canvas pentru Obsidian');
- buildPathway();drawGraph();if(query){const match=findSearchMatch(query);if(match)selectNode(match.id);else showWelcome();}else showWelcome();i18n.apply(document);initialised=true;setStatus(i18n.tr('Graful a fost actualizat din catalog.'));
+ buildPathway();drawGraph();if(query){const match=findSearchMatch(query);if(match)selectNode(match.id);else showWelcome();}else showWelcome();i18n.apply(document);updateDimensionControls();initialised=true;setStatus(i18n.tr('Graful a fost actualizat din catalog.'));
 }
 
 function buildPathway(){
@@ -70,6 +73,8 @@ function visibleNodes(){
 function drawGraph(){
  if(!graphData)return;world.replaceChildren();points=chapterLayout();
  const {visible,matchingIds}=visibleNodes(),ids=new Set(visible.map(n=>n.id));
+ if(graphDimension==='3d'){svg.hidden=true;canvas3d.hidden=false;graph3d.setData({nodes:visible,edges:graphData.edges.filter(edge=>ids.has(edge.source)&&ids.has(edge.target)),points,chapters:graphData.chapters,selectedId,matchingIds});updateBreadcrumb();return;}
+ svg.hidden=false;canvas3d.hidden=true;
  const edgeLayer=svgEl('g',{class:'edges'});
  graphData.edges.filter(e=>ids.has(e.source)&&ids.has(e.target)).forEach((edge,index)=>{const a=points.get(edge.source),b=points.get(edge.target),line=svgEl('path',{class:`edge ${edge.type==='chapter'?'chapter':''}`,d:`M${a.x},${a.y} L${b.x},${b.y}`,'data-key':`${edge.source}|${edge.target}`,'style':`animation-delay:-${(index%24)/3}s`});edgeLayer.append(line);});
  const nodeLayer=svgEl('g',{class:'nodes'});
@@ -107,7 +112,7 @@ function applyHighlights(){
  const focus=Boolean(selectedId);
  world.querySelectorAll('.graph-node').forEach(node=>{const id=node.dataset.id;node.classList.toggle('is-dim',focus&&!neighbors.has(id));});
  world.querySelectorAll('.edge').forEach(edge=>{const [from,to]=edge.dataset.key.split('|');edge.classList.toggle('is-dim',focus&&!(neighbors.has(from)&&neighbors.has(to)));edge.classList.toggle('is-related',focus&&(from===selectedId||to===selectedId));});
- updateGraphLabels(true);
+ updateGraphLabels(true);if(graphDimension==='3d')graph3d.setSelection(selectedId);
 }
 
 function updateGraphLabels(force=false){
@@ -169,13 +174,17 @@ function selectNode(id){
 function focusLesson(id){localOnly=true;localButton.setAttribute('aria-pressed','true');document.body.dataset.view='local';search.value='';query='';chapterFilter.value='';drawGraph();selectNode(`lesson:${id}`);document.querySelector('.graph-panel').scrollIntoView({behavior:reducedMotion?'instant':'smooth',block:'start'});}
 
 document.querySelector('#graph-breadcrumb').addEventListener('click',event=>{const button=event.target.closest('[data-crumb]');if(!button)return;if(button.dataset.crumb==='root'){search.value='';query='';chapterFilter.value='';selectedId='';localOnly=false;localButton.setAttribute('aria-pressed','false');document.body.dataset.view='all';drawGraph();showWelcome();}else if(button.dataset.crumb==='chapter'){const chapter=graphData.nodes.find(node=>node.id===`chapter:${button.dataset.value}`);if(chapter)activateNode(chapter);}});
-function updateView(){world.setAttribute('transform',`translate(${view.x} ${view.y}) scale(${view.k})`);updateGraphLabels();}
-function zoomAt(factor,x=720,y=445){const next=Math.min(2.8,Math.max(.42,view.k*factor)),scale=next/view.k;view={k:next,x:x-(x-view.x)*scale,y:y-(y-view.y)*scale};updateView();}
-function resetView(){if(graphData)fitGraph(visibleNodes().visible);else{view={x:0,y:0,k:1};updateView();}}
+function updateView(){if(graphDimension==='3d')return;world.setAttribute('transform',`translate(${view.x} ${view.y}) scale(${view.k})`);updateGraphLabels();}
+function zoomAt(factor,x=720,y=445){if(graphDimension==='3d'){graph3d.zoomBy(factor);return;}const next=Math.min(2.8,Math.max(.42,view.k*factor)),scale=next/view.k;view={k:next,x:x-(x-view.x)*scale,y:y-(y-view.y)*scale};updateView();}
+function resetView(){if(graphDimension==='3d'){graph3d.reset();return;}if(graphData)fitGraph(visibleNodes().visible);else{view={x:0,y:0,k:1};updateView();}}
+function updateDimensionControls(){const nextDimension=graphDimension==='3d'?'2d':'3d',targetLabel=i18n.tr(`Comută la vizualizarea ${nextDimension.toUpperCase()}`);dimensionToggle.textContent=nextDimension.toUpperCase();dimensionToggle.setAttribute('aria-label',targetLabel);dimensionToggle.title=targetLabel;dimensionToggle.setAttribute('aria-pressed',String(graphDimension==='3d'));animationToggle.hidden=graphDimension!=='3d';const animationLabel=i18n.tr(graph3d.paused?'Reia animația':'Pauză animație');animationToggle.textContent=animationLabel;animationToggle.setAttribute('aria-label',animationLabel);animationToggle.title=animationLabel;animationToggle.setAttribute('aria-pressed',String(graph3d.paused));}
+function setGraphDimension(value){if(value===graphDimension)return;graphDimension=value;document.body.dataset.graphDimension=graphDimension;updateDimensionControls();graph3d.setActive(graphDimension==='3d');drawGraph();setStatus(i18n.tr(graphDimension==='3d'?'Vizualizarea 3D este activă. Trage harta pentru a o roti.':'Vizualizarea 2D este activă.'));}
 
 search.addEventListener('input',()=>{query=search.value.trim();if(!graphData)return;selectedId='';if(query){localOnly=false;localButton.setAttribute('aria-pressed','false');document.body.dataset.view='all';}drawGraph();if(query){const match=findSearchMatch(query);if(match)selectNode(match.id);}else showWelcome();});
 chapterFilter.addEventListener('change',()=>{selectedId='';localOnly=false;localButton.setAttribute('aria-pressed','false');document.body.dataset.view='all';drawGraph();showWelcome();});
 localButton.addEventListener('click',()=>{if(!selectedId){const first=graphData.nodes.find(node=>node.type==='lesson');if(first)selectedId=first.id;}localOnly=!localOnly;localButton.setAttribute('aria-pressed',String(localOnly));document.body.dataset.view=localOnly?'local':'all';drawGraph();if(selectedId)selectNode(selectedId);});
+dimensionToggle.addEventListener('click',()=>setGraphDimension(graphDimension==='3d'?'2d':'3d'));
+animationToggle.addEventListener('click',()=>{graph3d.setPaused(!graph3d.paused);updateDimensionControls();});
 document.querySelector('#refresh-graph').addEventListener('click',async event=>{const button=event.currentTarget;button.disabled=true;button.textContent='↻ Se actualizează…';try{await loadGraph();}catch(error){setStatus(error.message);document.querySelector('#detail-copy').textContent=error.message;}finally{button.disabled=false;button.textContent='↻ Actualizează';}});
 document.querySelector('#export-obsidian').addEventListener('click',()=>{if(!graphData)return;try{const canvas=createObsidianCanvas(graphData,key=>i18n.tr(key)),blob=new Blob([JSON.stringify(canvas,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='praxis-harta-cunostintelor.canvas';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);setStatus(i18n.tr('Harta a fost exportată în format Canvas pentru Obsidian.'));}catch(error){setStatus(i18n.tr('Exportul hărții a eșuat: {message}',{message:error.message}));}});
 document.querySelector('#zoom-in').addEventListener('click',()=>zoomAt(1.2));document.querySelector('#zoom-out').addEventListener('click',()=>zoomAt(1/1.2));document.querySelector('#zoom-reset').addEventListener('click',resetView);
