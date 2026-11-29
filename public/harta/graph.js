@@ -30,7 +30,7 @@ async function loadGraph(){
  chapterFilter.replaceChildren(new Option('Toate capitolele',''));
  for(const chapter of graphData.chapters)chapterFilter.add(new Option(chapter.title,chapter.id));
  document.querySelector('#graph-count').textContent=i18n.tr('{lessons} lecții · {edges} conexiuni',{lessons:graphData.nodes.filter(n=>n.type==='lesson').length,edges:graphData.edges.length});
- const exportButton=document.querySelector('#export-obsidian');exportButton.disabled=false;exportButton.textContent=`↓ ${i18n.tr('Exportă .canvas')}`;exportButton.title=i18n.tr('Descarcă harta completă ca fișier Canvas pentru Obsidian');document.querySelector('#export-help').textContent=i18n.tr('Descarcă o copie completă a hărții pentru Obsidian.');
+ const exportButton=document.querySelector('#export-obsidian');exportButton.disabled=false;exportButton.textContent=`↓ ${i18n.tr('Exportă .canvas')}`;exportButton.title=i18n.tr('Descarcă harta completă ca fișier Canvas pentru Obsidian');
  buildPathway();drawGraph();if(query){const match=findSearchMatch(query);if(match)selectNode(match.id);else showWelcome();}else showWelcome();i18n.apply(document);initialised=true;setStatus(i18n.tr('Graful a fost actualizat din catalog.'));
 }
 

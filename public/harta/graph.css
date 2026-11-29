@@ -15,8 +15,11 @@ body[data-view="local"] .graph-node.is-dim,body[data-view="local"] .edge.is-dim{
 .panel-heading p,.path-intro,.pathway-group a,.update-note,.page-footer{font-size:12px}
 .graph-node text{font-size:12px}.graph-node.concept text{font-size:12px}
 .count-pill,.control-button,.search-field input,.filter-label select,.legend,.detail-copy,.detail-links a,.pathway-group summary{font-size:12px}
-.export-help{flex:0 1 190px;max-width:190px;color:var(--muted);font-size:12px;line-height:1.35}
-@media(max-width:760px){.export-help{flex-basis:100%;max-width:260px}}
+.export-help{flex:1 0 100%;max-width:460px;color:var(--muted);font-size:13px;line-height:1.45;text-align:right}
+.export-help summary{display:inline-flex;align-items:center;min-height:32px;color:var(--teal);cursor:pointer;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.export-guide-copy{margin-top:6px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);text-align:left}
+.export-guide-copy p{margin:0 0 8px}.export-guide-copy p:last-child{margin-bottom:0}
+@media(max-width:760px){.export-help{flex-basis:100%;max-width:100%;text-align:left}.export-guide-copy{max-width:440px}}
 @media(min-width:761px){
  .pathway-list{display:block;align-content:initial;gap:0}
  .pathway-group{margin-bottom:5px}
