@@ -4,6 +4,8 @@ import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { labNamespaces } from './lab-registry.mjs';
+import { withFavicon } from './favicon.mjs';
+import { withLinkPresentation } from './link-presentation.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const id = 'circuite-de-curent-alternativ';
@@ -51,6 +53,7 @@ html = html
   .replace('<body ', `<body data-praxis-course="${id}" data-praxis-laboratory="true" `)
   .replace('<div id="root">', '<div id="praxis-original"><div id="root">')
   .replace('</body>', `<a hidden data-offline-download href="${id}.zip" download>Offline (ZIP)</a></div><script type="module">await new Promise(resolve=>{if(document.querySelector('#root [role="tablist"]'))return resolve();const observer=new MutationObserver(()=>{if(document.querySelector('#root [role="tablist"]')){observer.disconnect();resolve();}});observer.observe(document.getElementById('root'),{childList:true,subtree:true});setTimeout(()=>{observer.disconnect();resolve();},5000);});const script=document.createElement('script');script.src='../../shared/course.js';script.dataset.course='${id}';script.dataset.title='Circuite de curent alternativ';script.dataset.subtitle='Rezistor, bobină, condensator, impedanță, rezonanță și putere în curent alternativ — teorie, simulări, probleme și test';document.body.append(script);</script></body>`);
+html = withFavicon(withLinkPresentation(html));
 html = html.replace(/[ \t]+$/gm, '');
 await writeFile(path.join(target, 'index.html'), html, 'utf8');
 await writeFile(path.join(target, 'integration.css'), `
