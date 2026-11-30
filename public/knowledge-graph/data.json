@@ -270,6 +270,16 @@
       "label": "Armonice muzicale"
     },
     {
+      "id": "concept:electromagnetic-oscillation",
+      "type": "concept",
+      "label": "Oscilație electromagnetică"
+    },
+    {
+      "id": "concept:electrical-resonance",
+      "type": "concept",
+      "label": "Rezonanță electrică"
+    },
+    {
       "id": "quantity:position",
       "type": "quantity",
       "label": "Poziție"
@@ -525,6 +535,11 @@
       "label": "Energie a nivelului atomic"
     },
     {
+      "id": "quantity:inductance",
+      "type": "quantity",
+      "label": "Inductanță electrică"
+    },
+    {
       "id": "law:newton-laws",
       "type": "law",
       "label": "Legile mișcării ale lui Newton"
@@ -578,6 +593,11 @@
       "id": "law:bohr-postulates",
       "type": "law",
       "label": "Postulatele lui Bohr"
+    },
+    {
+      "id": "law:thomson-formula",
+      "type": "law",
+      "label": "Formula lui Thomson"
     },
     {
       "id": "chapter:miscare",
@@ -2044,21 +2064,6 @@
       }
     },
     {
-      "id": "concept:electromagnetic-oscillation",
-      "type": "concept",
-      "label": "Oscilație electromagnetică"
-    },
-    {
-      "id": "quantity:inductance",
-      "type": "quantity",
-      "label": "Inductanță electrică"
-    },
-    {
-      "id": "law:thomson-formula",
-      "type": "law",
-      "label": "Formula lui Thomson"
-    },
-    {
       "id": "lesson:circuitul-oscilant",
       "type": "lesson",
       "label": "Circuitul oscilant",
@@ -2093,11 +2098,6 @@
           "thomson-formula"
         ]
       }
-    },
-    {
-      "id": "concept:electrical-resonance",
-      "type": "concept",
-      "label": "Rezonanță electrică"
     }
   ],
   "edges": [
@@ -4115,11 +4115,6 @@
       "source": "lesson:circuitul-oscilant",
       "target": "law:thomson-formula",
       "type": "law"
-    },
-    {
-      "source": "lesson:circuitul-oscilant",
-      "target": "concept:electrical-resonance",
-      "type": "concept"
     }
   ],
   "pathway": [

@@ -814,5 +814,16 @@
         "layout": "reading"
       }
     ]
+  },
+  "circuitul-oscilant": {
+    "workspaces": [
+      {
+        "selector": "#tab-experiment .lab-grid",
+        "scene": ".stage",
+        "controls": ".controls",
+        "graphs": ".plots",
+        "layout": "native"
+      }
+    ]
   }
 }
