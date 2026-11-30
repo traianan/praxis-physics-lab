@@ -1,1 +1,1 @@
-const VERSION = "520ad4c6746a214891d2d549efceb4676201d010ca977efbe75ebb680cdc28e1";
+const VERSION = "2e520c952bb45a551903aba526b70f3cacb38f0d5d606c73ce0dc4d41ddeed63";
