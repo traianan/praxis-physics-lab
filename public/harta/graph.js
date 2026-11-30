@@ -99,8 +99,20 @@ function visibleNodes(){
  const visible=graphData.nodes.filter(node=>enabledTypes.has(node.type)&&(!allow.size||allow.has(node.id)));return {visible,matchingIds};
 }
 
-function addChapterHulls(nodes,layer){
- for(const chapter of graphData.chapters){const members=nodes.filter(node=>node.type==='lesson'&&node.chapter===chapter.id).map(node=>points.get(node.id)).filter(Boolean);if(members.length<2)continue;const x=members.reduce((sum,p)=>sum+p.x,0)/members.length,y=members.reduce((sum,p)=>sum+p.y,0)/members.length,rx=Math.max(55,...members.map(p=>Math.abs(p.x-x)))+52,ry=Math.max(42,...members.map(p=>Math.abs(p.y-y)))+38,hull=svgEl('ellipse',{class:'chapter-hull','data-chapter':chapter.id,cx:x,cy:y,rx,ry,'aria-label':chapter.title,role:'button',tabindex:'-1'});hull.addEventListener('click',()=>activateNode(graphData.nodes.find(node=>node.id===`chapter:${chapter.id}`)));layer.append(hull);}
+function addChapterHulls(nodes,layer,labelLayer){
+ for(const chapter of graphData.chapters){
+  const members=nodes.filter(node=>node.type==='lesson'&&node.chapter===chapter.id).map(node=>points.get(node.id)).filter(Boolean);
+  if(!members.length)continue;
+  if(members.length<2){
+   if(chapterFilter.value&&chapter.id!==chapterFilter.value){const p=members[0],label=svgEl('text',{class:'chapter-hull-label chapter-hull-label-single','data-chapter':chapter.id,'data-base-x':p.x,'data-base-y':p.y-28,x:p.x,y:p.y-28,'text-anchor':'middle'});label.textContent=chapter.title;labelLayer.append(label);}
+   continue;
+  }
+  const x=members.reduce((sum,p)=>sum+p.x,0)/members.length,y=members.reduce((sum,p)=>sum+p.y,0)/members.length,rx=Math.max(55,...members.map(p=>Math.abs(p.x-x)))+52,ry=Math.max(42,...members.map(p=>Math.abs(p.y-y)))+38;
+  const hull=svgEl('ellipse',{class:'chapter-hull','data-chapter':chapter.id,cx:x,cy:y,rx,ry,'aria-label':chapter.title,role:'button',tabindex:'-1'});
+  hull.addEventListener('click',()=>activateNode(graphData.nodes.find(node=>node.id===`chapter:${chapter.id}`)));
+  layer.append(hull);
+  if(chapterFilter.value&&chapter.id!==chapterFilter.value){const label=svgEl('text',{class:'chapter-hull-label','data-chapter':chapter.id,'data-base-x':x,'data-base-y':y-ry-9,x,y:y-ry-9,'text-anchor':'middle'});label.textContent=chapter.title;labelLayer.append(label);}
+ }
 }
 
 function makeNodeShape(node,p,size){
@@ -115,7 +127,7 @@ function drawGraph(){
  const {visible,matchingIds}=visibleNodes(),ids=new Set(visible.map(n=>n.id));
  if(graphDimension==='3d'){svg.hidden=true;canvas3d.hidden=false;graph3d.setData({nodes:visible,edges:graphData.edges.filter(edge=>ids.has(edge.source)&&ids.has(edge.target)),points,chapters:graphData.chapters,selectedId,matchingIds});updateBreadcrumb();return;}
  svg.hidden=false;canvas3d.hidden=true;
- const hullLayer=svgEl('g',{class:'chapter-hulls'});addChapterHulls(visible,hullLayer);
+ const hullLayer=svgEl('g',{class:'chapter-hulls'}),hullLabelLayer=svgEl('g',{class:'chapter-hull-labels','aria-hidden':'true'});addChapterHulls(visible,hullLayer,hullLabelLayer);
  const edgeLayer=svgEl('g',{class:'edges'});
  graphData.edges.filter(e=>ids.has(e.source)&&ids.has(e.target)).forEach((edge,index)=>{const a=points.get(edge.source),b=points.get(edge.target),line=svgEl('path',{class:`edge ${edge.type==='chapter'?'chapter':''} ${pathEdges.has(`${edge.source}|${edge.target}`)||pathEdges.has(`${edge.target}|${edge.source}`)?'is-pathway':''}`,d:`M${a.x},${a.y} L${b.x},${b.y}`,'data-key':`${edge.source}|${edge.target}`,'data-type':edge.type,'style':`animation-delay:-${(index%24)/3}s`});line.addEventListener('pointerenter',()=>setStatus(`${graphData.nodes.find(node=>node.id===edge.source)?.label} — ${i18n.tr(({chapter:'Apartenență la capitol',concept:'Concept comun',quantity:'Mărime comună',law:'Lege comună'})[edge.type]||'Conexiune')} — ${graphData.nodes.find(node=>node.id===edge.target)?.label}`));edgeLayer.append(line);});
  const nodeLayer=svgEl('g',{class:'nodes'});
@@ -129,7 +141,7 @@ function drawGraph(){
   if(query&&matchingIds.has(node.id))group.classList.add('is-match');
   nodeLayer.append(group);
  });
- world.append(hullLayer,edgeLayer,nodeLayer);if(showPathway)world.querySelectorAll('.edge').forEach(edge=>edge.classList.toggle('is-pathway',pathEdges.has(edge.dataset.key)||pathEdges.has(edge.dataset.key.split('|').reverse().join('|'))));fitGraph(visible);applyHighlights();updateBreadcrumb();
+ world.append(hullLayer,edgeLayer,nodeLayer,hullLabelLayer);if(showPathway)world.querySelectorAll('.edge').forEach(edge=>edge.classList.toggle('is-pathway',pathEdges.has(edge.dataset.key)||pathEdges.has(edge.dataset.key.split('|').reverse().join('|'))));fitGraph(visible);applyHighlights();updateBreadcrumb();
 }
 
 function focusAdjacentNode(current,key,nodes){
@@ -142,7 +154,7 @@ function fitGraph(nodes){
  const padX=115,padY=54,minX=Math.min(...coords.map(p=>p.x))-padX,maxX=Math.max(...coords.map(p=>p.x))+padX,minY=Math.min(...coords.map(p=>p.y))-padY,maxY=Math.max(...coords.map(p=>p.y))+padY;
  const width=maxX-minX,height=maxY-minY,maxScale=localOnly?2.7:chapterFilter.value||query?1.65:1;
  const k=Math.min(1440/width,900/height,maxScale),x=(1440-width*k)/2-minX*k,y=(900-height*k)/2-minY*k;
- view={x,y,k};world.style.transition=reducedMotion?'none':'transform 420ms cubic-bezier(.16,1,.3,1)';updateView();setTimeout(()=>{world.style.transition='';},450);
+ view={x,y,k};world.style.transition=reducedMotion?'none':'transform 420ms cubic-bezier(.16,1,.3,1)';updateView();setTimeout(()=>{world.style.transition='';updateGraphLabels(true);},450);
 }
 
 function activateNode(node){
@@ -157,7 +169,7 @@ function activateNode(node){
 function applyHighlights(){
  const neighbors=new Set([selectedId]);for(const edge of graphData.edges)if(edge.source===selectedId||edge.target===selectedId){neighbors.add(edge.source);neighbors.add(edge.target);}
  const focus=Boolean(selectedId);
- world.querySelectorAll('.graph-node').forEach(node=>{const id=node.dataset.id;node.classList.toggle('is-dim',focus&&!neighbors.has(id));});
+ world.querySelectorAll('.graph-node').forEach(node=>{const id=node.dataset.id,dim=focus&&!neighbors.has(id),chapterContext=Boolean(chapterFilter.value&&dim&&node.classList.contains('lesson'));node.classList.toggle('is-dim',dim);node.classList.toggle('is-chapter-context',chapterContext);});
  world.querySelectorAll('.edge').forEach(edge=>{const [from,to]=edge.dataset.key.split('|');edge.classList.toggle('is-dim',focus&&!(neighbors.has(from)&&neighbors.has(to)));edge.classList.toggle('is-related',focus&&(from===selectedId||to===selectedId));});
  updateGraphLabels(true);if(graphDimension==='3d')graph3d.setSelection(selectedId);
 }
@@ -165,13 +177,14 @@ function applyHighlights(){
 function updateGraphLabels(force=false){
  if(!graphData)return;
  const nodes=[...world.querySelectorAll('.graph-node')],key=`${view.k}|${chapterFilter.value}|${localOnly}|${query}|${nodes.map(node=>node.dataset.id).join('|')}`;if(!force&&key===labelLayoutKey)return;labelLayoutKey=key;
- const chapterLabels=true,lessonView=Boolean(chapterFilter.value||localOnly||query),conceptLabels=view.k>=1.4&&!lessonView,physicalLabels=view.k>=1.7&&!lessonView,lessonLabels=view.k>=(lessonView?1.1:2.25),canvas=document.querySelector('.canvas-wrap').getBoundingClientRect(),canvasScale=Math.min(canvas.width/1440,canvas.height/900);
+ const chapterLabels=true,lessonView=Boolean(chapterFilter.value||localOnly||query),conceptLabels=view.k>=1.4&&!lessonView,physicalLabels=view.k>=1.7&&!lessonView,lessonLabels=view.k>=(lessonView?1.1:2.25),canvas=document.querySelector('.canvas-wrap').getBoundingClientRect(),canvasScale=Math.min(canvas.width/1440,canvas.height/900),hullLabels=[...world.querySelectorAll('.chapter-hull-label')],hullLabelScale=Math.max(.01,canvasScale*view.k);
+ for(const label of hullLabels){label.setAttribute('x',label.dataset.baseX);label.setAttribute('y',label.dataset.baseY);const rect=label.getBoundingClientRect();let dx=rect.left<canvas.left+8?(canvas.left+8-rect.left)/hullLabelScale:rect.right>canvas.right-8?(canvas.right-8-rect.right)/hullLabelScale:0,dy=rect.top<canvas.top+8?(canvas.top+8-rect.top)/hullLabelScale:rect.bottom>canvas.bottom-8?(canvas.bottom-8-rect.bottom)/hullLabelScale:0;if(dx)label.setAttribute('x',String(Number(label.dataset.baseX)+dx));if(dy)label.setAttribute('y',String(Number(label.dataset.baseY)+dy));}
  const labelSize=lessonView&&canvas.width<600?9:12;
  for(const node of nodes){const text=node.querySelector('text');if(text){const p=points.get(node.dataset.id),size=node.classList.contains('chapter')?12:node.classList.contains('lesson')?7:5;text.style.fontSize=`${Math.min(64,Math.max(4,labelSize/(view.k*canvasScale)))}px`;text.setAttribute('x',p.x);text.setAttribute('y',p.y-size-6);text.setAttribute('text-anchor','middle');}node.classList.remove('is-label-visible');node.classList.toggle('chapter-label-suppressed',Boolean(chapterFilter.value&&node.classList.contains('chapter')));}
  const pinned=nodes.filter(node=>!(chapterFilter.value&&node.classList.contains('chapter'))&&(node.classList.contains('is-selected')||node.matches(':hover')||node.matches(':focus-within')));
  const candidates=nodes.filter(node=>{const type=node.classList[1];return !(chapterFilter.value&&type==='chapter')&&((type==='lesson'&&lessonLabels)||(type==='chapter'&&chapterLabels)||(type==='concept'&&conceptLabels)||(['quantity','law'].includes(type)&&physicalLabels));}).filter(node=>!pinned.includes(node));
- const ordered=[...pinned,...candidates.sort((a,b)=>{const rank=node=>node.classList[1]==='lesson'?0:node.classList[1]==='chapter'?1:node.classList[1]==='concept'?2:3;return rank(a)-rank(b)||graphData.edges.filter(edge=>edge.source===b.dataset.id||edge.target===b.dataset.id).length-graphData.edges.filter(edge=>edge.source===a.dataset.id||edge.target===a.dataset.id).length;})],occupied=[];
- for(const node of ordered){const text=node.querySelector('text');if(!text)continue;const p=points.get(node.dataset.id),size=node.classList.contains('chapter')?12:node.classList.contains('lesson')?7:5,original={x:p.x,y:p.y-size-6,anchor:'middle'},positions=node.classList.contains('lesson')&&lessonView?[original,{x:p.x,y:p.y+size+30,anchor:'middle'},{x:p.x-size-30,y:p.y+4,anchor:'end'},{x:p.x+size+30,y:p.y+4,anchor:'start'},{x:p.x,y:p.y-size-38,anchor:'middle'},{x:p.x-size-55,y:p.y+4,anchor:'end'},{x:p.x+size+55,y:p.y+4,anchor:'start'}]:[original];let placed=null;
+ const ordered=[...pinned,...candidates.sort((a,b)=>{const rank=node=>node.classList.contains('is-chapter-context')?0:node.classList[1]==='lesson'?1:node.classList[1]==='chapter'?2:node.classList[1]==='concept'?3:4;return rank(a)-rank(b)||graphData.edges.filter(edge=>edge.source===b.dataset.id||edge.target===b.dataset.id).length-graphData.edges.filter(edge=>edge.source===a.dataset.id||edge.target===a.dataset.id).length;})],occupied=hullLabels.map(label=>{const rect=label.getBoundingClientRect();return{left:rect.left-4,right:rect.right+4,top:rect.top-4,bottom:rect.bottom+4};});
+ for(const node of ordered){const text=node.querySelector('text');if(!text)continue;const p=points.get(node.dataset.id),size=node.classList.contains('chapter')?12:node.classList.contains('lesson')?7:5,original={x:p.x,y:p.y-size-6,anchor:'middle'},positions=node.classList.contains('lesson')&&lessonView?[original,{x:p.x,y:p.y+size+30,anchor:'middle'},{x:p.x-size-30,y:p.y+4,anchor:'end'},{x:p.x+size+30,y:p.y+4,anchor:'start'},{x:p.x,y:p.y-size-38,anchor:'middle'},{x:p.x-size-55,y:p.y+4,anchor:'end'},{x:p.x+size+55,y:p.y+4,anchor:'start'},{x:p.x,y:p.y-size-62,anchor:'middle'},{x:p.x,y:p.y+size+58,anchor:'middle'},{x:p.x-size-82,y:p.y+4,anchor:'end'},{x:p.x+size+82,y:p.y+4,anchor:'start'},{x:p.x-size-48,y:p.y-size-22,anchor:'end'},{x:p.x+size+48,y:p.y-size-22,anchor:'start'},{x:p.x-size-48,y:p.y+size+22,anchor:'end'},{x:p.x+size+48,y:p.y+size+22,anchor:'start'},{x:p.x,y:p.y-size-92,anchor:'middle'},{x:p.x,y:p.y+size+90,anchor:'middle'},{x:p.x-size-120,y:p.y+4,anchor:'end'},{x:p.x+size+120,y:p.y+4,anchor:'start'},{x:p.x-size-84,y:p.y-size-34,anchor:'end'},{x:p.x+size+84,y:p.y-size-34,anchor:'start'},{x:p.x-size-84,y:p.y+size+34,anchor:'end'},{x:p.x+size+84,y:p.y+size+34,anchor:'start'}]:[original];let placed=null;
   for(const position of positions){text.setAttribute('x',position.x);text.setAttribute('y',position.y);text.setAttribute('text-anchor',position.anchor);const rect=text.getBoundingClientRect(),pad=3,box={left:rect.left-pad,right:rect.right+pad,top:rect.top-pad,bottom:rect.bottom+pad};
    const outside=box.left<canvas.left||box.right>canvas.right||box.top<canvas.top||box.bottom>canvas.bottom,overlap=occupied.some(other=>box.left<other.right&&box.right>other.left&&box.top<other.bottom&&box.bottom>other.top);
    if(!outside&&!overlap){placed=box;break;}

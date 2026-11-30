@@ -52,7 +52,8 @@ const sharedHead = [
 ].join('');
 html = html.replace('</head>', `${sharedHead}</head>`);
 const bootstrap = `<script src="../../shared/course.js" data-course="${id}" data-title="Chitara acustică virtuală" data-subtitle="Corzi vibrante, armonice, note muzicale și analiză Fourier — opt module și instrumente audio interactive"></script>`;
-html = html.replace('</body>', `${bootstrap}</body>`);
+const keyboardScrollRegions = '<script src="../../shared/focus-scroll-regions.js"></script>';
+html = html.replace('</body>', `${bootstrap}${keyboardScrollRegions}</body>`);
 html = withFavicon(html);
 
 const integrationCSS = `

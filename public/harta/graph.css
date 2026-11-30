@@ -57,3 +57,10 @@ body.privacy-pending{padding-bottom:0!important}body.privacy-pending .privacy-ba
 @media(max-width:760px){.panel-heading{overflow:visible}.search-wrap{min-width:0}.graph-actions{position:relative}.canvas-tools{right:8px;top:8px}.canvas-tools button{min-width:44px;width:44px;height:44px}}
 
 #detail-links a.primary-link[href],#detail-links a.primary-link[href]:visited,#detail-links a.primary-link[href]:hover,#detail-links a.primary-link[href]:active{color:#fff!important;background-color:#216e61!important;border-color:#216e61!important}
+
+/* In a chapter view, keep lessons from connected chapters readable while their nodes stay visually secondary. */
+.graph-node.is-dim.is-chapter-context{opacity:1}
+.graph-node.is-dim.is-chapter-context .node-shape{opacity:.28}
+.graph-node.is-dim.is-chapter-context.is-label-visible text,.graph-node.is-dim.is-chapter-context:hover text,.graph-node.is-dim.is-chapter-context:focus text{opacity:1!important}
+.chapter-hull-label{fill:var(--ink);font-family:inherit;font-size:13px;font-weight:750;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.chapter-hull-label-single{font-size:11px;fill:#216e61}
