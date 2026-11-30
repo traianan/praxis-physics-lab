@@ -344,7 +344,7 @@
     app.cfg.sources.forEach((s, i) => {
       const card = h(`<div class="pe-src" data-card="${i}">
         <div class="pe-src-head"><b>G${i + 1}</b>
-          <button type="button" class="pe-src-select" data-select aria-pressed="${app.selected === i}" aria-label="Selectează sursa G${i + 1} pentru editare">${app.selected === i ? 'Activă' : 'Alege'}</button>
+          <button type="button" class="pe-src-select" data-select aria-pressed="${app.selected === i}" aria-label="${app.selected === i ? 'Activă' : 'Alege'} — Selectează sursa G${i + 1} pentru editare">${app.selected === i ? 'Activă' : 'Alege'}</button>
           <div class="pe-actions">
             <button class="pe-icon-btn" data-rev aria-pressed="${s.rev}" title="Inversează polaritatea (opoziție)" aria-label="Inversează polaritatea sursei G${i + 1}">${icon('swap')}</button>
             <button class="pe-icon-btn" data-del title="Elimină sursa" aria-label="Elimină sursa G${i + 1}" ${app.cfg.sources.length < 2 ? 'disabled style="opacity:.4"' : ''}>${icon('trash')}</button>

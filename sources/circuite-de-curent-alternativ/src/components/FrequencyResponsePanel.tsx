@@ -492,7 +492,7 @@ export const FrequencyResponsePanel: React.FC<FrequencyResponsePanelProps> = ({
               {usePeakAmplitude ? 'Im(ν)' : 'I(ν)'}
             </span>
             {showImpedanceOverlay && (
-              <span className="inline-flex items-center gap-1.5 font-semibold text-[#0284C7] dark:text-[#38BDF8] shrink-0">
+              <span className="inline-flex items-center gap-1.5 font-semibold text-[#0369A1] dark:text-[#38BDF8] shrink-0">
                 <span className="w-3 h-0.5 bg-[#0284C7] dark:bg-[#38BDF8] border-b border-dashed inline-block" />
                 Z(ν)
               </span>
@@ -517,7 +517,7 @@ export const FrequencyResponsePanel: React.FC<FrequencyResponsePanelProps> = ({
               </strong>
             </span>
             <span>
-              Z = <strong className="text-[#0284C7] dark:text-[#38BDF8]">{formatOhm(inspectedMetrics.impedance, unitSystem)}</strong>
+              Z = <strong className="text-[#0369A1] dark:text-[#38BDF8]">{formatOhm(inspectedMetrics.impedance, unitSystem)}</strong>
             </span>
           </div>
         </div>

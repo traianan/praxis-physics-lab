@@ -118,7 +118,7 @@ const ParamSliderControl: React.FC<ParamSliderProps> = ({
       <div className="flex items-center justify-between gap-2 h-[32px]">
         <div className="min-w-0 flex-1 flex flex-col justify-center overflow-hidden">
           <label className="text-xs font-medium text-[#3C4E47] dark:text-[#C4D3CC] truncate block">
-            {label} <span className="text-[#6B7E77] dark:text-[#8CA098]">({unit})</span>
+            {label} <span className="text-[#556860] dark:text-[#8CA098]">({unit})</span>
           </label>
           {secondaryText && (
             <div className="text-[10px] font-mono text-[#115E4B] dark:text-[#34D399] tabular-nums truncate">
@@ -951,7 +951,7 @@ export const ExperimentTab: React.FC<ExperimentTabProps> = ({
             <div className="rounded-xl border border-[#E2E8E5] dark:border-[#263832] bg-[#FAFBF9] dark:bg-[#192622] p-3 min-h-[86px] min-w-0 flex flex-col justify-between gap-1">
               <div className="text-[11px] font-semibold text-[#115E4B] dark:text-[#34D399] flex items-center justify-between gap-1">
                 <span className="shrink-0">Z</span>
-                <span className="text-[#6B7E77] dark:text-[#8CA098] font-normal break-words">
+                <span className="text-[#556860] dark:text-[#8CA098] font-normal break-words">
                   {lang === 'ro' ? 'Impedanță' : 'Impedance'}
                 </span>
               </div>
@@ -963,7 +963,7 @@ export const ExperimentTab: React.FC<ExperimentTabProps> = ({
             <div className="rounded-xl border border-[#E2E8E5] dark:border-[#263832] bg-[#FAFBF9] dark:bg-[#192622] p-3 min-h-[86px] min-w-0 flex flex-col justify-between gap-1">
               <div className="text-[11px] font-semibold text-[#B45309] dark:text-[#FBBF24] flex items-center justify-between gap-1">
                 <span className="shrink-0">I</span>
-                <span className="text-[#6B7E77] dark:text-[#8CA098] font-normal break-words">
+                <span className="text-[#556860] dark:text-[#8CA098] font-normal break-words">
                   {lang === 'ro' ? 'Efectiv' : 'RMS'}
                 </span>
               </div>
@@ -973,9 +973,9 @@ export const ExperimentTab: React.FC<ExperimentTabProps> = ({
             </div>
 
             <div className="rounded-xl border border-[#E2E8E5] dark:border-[#263832] bg-[#FAFBF9] dark:bg-[#192622] p-3 min-h-[86px] min-w-0 flex flex-col justify-between gap-1">
-              <div className="text-[11px] font-semibold text-[#0284C7] dark:text-[#38BDF8] flex items-center justify-between gap-1">
+              <div className="text-[11px] font-semibold text-[#0369A1] dark:text-[#38BDF8] flex items-center justify-between gap-1">
                 <span className="shrink-0">φ</span>
-                <span className="text-[#6B7E77] dark:text-[#8CA098] font-normal break-words">
+                <span className="text-[#556860] dark:text-[#8CA098] font-normal break-words">
                   {lang === 'ro' ? 'Defazaj' : 'Phase'}
                 </span>
               </div>
@@ -994,7 +994,7 @@ export const ExperimentTab: React.FC<ExperimentTabProps> = ({
             <div className="rounded-xl border border-[#E2E8E5] dark:border-[#263832] bg-[#FAFBF9] dark:bg-[#192622] p-3 min-h-[86px] min-w-0 flex flex-col justify-between gap-1">
               <div className="text-[11px] font-semibold text-[#7C3AED] dark:text-[#C084FC] flex items-center justify-between gap-1">
                 <span className="shrink-0">P · cos φ</span>
-                <span className="text-[#6B7E77] dark:text-[#8CA098] font-normal break-words">
+                <span className="text-[#556860] dark:text-[#8CA098] font-normal break-words">
                   {lang === 'ro' ? 'Putere' : 'Power'}
                 </span>
               </div>
@@ -1044,7 +1044,7 @@ export const ExperimentTab: React.FC<ExperimentTabProps> = ({
             <div className="rounded-xl border border-[#E2E8E5] dark:border-[#263832] bg-[#FAFBF9] dark:bg-[#192622] p-2.5 min-h-[102px] flex flex-col justify-start gap-1">
               <div className="flex items-center justify-between gap-1 text-[11px] text-[#4C5E57] dark:text-[#C4D3CC]">
                 <span className="font-semibold break-words">R, XL, XC (ν)</span>
-                <span className="font-mono tabular-nums text-[#0284C7] dark:text-[#38BDF8] whitespace-nowrap shrink-0">
+                <span className="font-mono tabular-nums text-[#0369A1] dark:text-[#38BDF8] whitespace-nowrap shrink-0">
                   XL={metrics.xl.toFixed(0)}Ω
                 </span>
               </div>
@@ -1473,7 +1473,7 @@ export const ExperimentTab: React.FC<ExperimentTabProps> = ({
                         ? 'Notează aici observațiile tale (ex. la ν = ν₀ defazajul φ devine 0°, iar curentul atinge maximul...)'
                         : 'Write your observations here (e.g., at ν = ν₀ phase shift φ reaches 0° and current peaks...)'
                     }
-                    className="w-full rounded-xl border border-[#D4DDD8] dark:border-[#2A3C35] bg-white dark:bg-[#101917] px-3 py-2 text-xs sm:text-sm text-[#14201C] dark:text-[#E8EFEA] placeholder:text-[#8A9B94] dark:placeholder:text-[#6B7E77] leading-relaxed focus:outline-2 focus:outline-[#115E4B] dark:focus:outline-[#34D399] resize-y"
+                    className="w-full rounded-xl border border-[#D4DDD8] dark:border-[#2A3C35] bg-white dark:bg-[#101917] px-3 py-2 text-xs sm:text-sm text-[#14201C] dark:text-[#E8EFEA] placeholder:text-[#8A9B94] dark:placeholder:text-[#556860] leading-relaxed focus:outline-2 focus:outline-[#115E4B] dark:focus:outline-[#34D399] resize-y"
                   />
                 </div>
               </div>
@@ -1685,7 +1685,7 @@ export const ExperimentTab: React.FC<ExperimentTabProps> = ({
               </span>
               <span className="shrink-0">
                 φ ={' '}
-                <strong className="text-[#0284C7] dark:text-[#38BDF8]">
+                <strong className="text-[#0369A1] dark:text-[#38BDF8]">
                   {metrics.phaseDeg >= 0 ? '+' : ''}
                   {metrics.phaseDeg.toFixed(1)}°
                 </strong>

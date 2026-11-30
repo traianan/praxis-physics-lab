@@ -330,7 +330,7 @@ export const EquivalentCalculator: React.FC<EquivalentCalculatorProps> = ({ onAp
           </div>
           <div className="rounded-xl bg-[#FCFBF8] border border-[#E4E2D8] p-3.5">
             <div className="text-xs font-medium text-[#4E5D56]">Tensiune borne (U)</div>
-            <div className="text-xl font-extrabold font-mono tabular-nums text-[#0284C7] mt-1">
+            <div className="text-xl font-extrabold font-mono tabular-nums text-[#0369A1] mt-1">
               {metrics.terminalVoltage.toFixed(2)} V
             </div>
           </div>

@@ -53,5 +53,5 @@ const runtime = [
 // which also creates the green lesson-title banner that this page does not use.
 html = html.replace('</head>', `${styles}\n${runtime}\n</head>`);
 html = html.replace('<body ', '<body data-praxis-course="modelul-atomic-bohr" data-praxis-laboratory="true" ');
-html = html.replace('</body>', '<script>window.PraxisBohrI18nReady.then(()=>window.PraxisCourseLocalization.start(document.querySelector("#root")));</script></body>');
+html = html.replace('</body>', '<script>window.PraxisBohrI18nReady.then(()=>window.PraxisCourseLocalization.start(document.querySelector("#root")));</script><script>(()=>{const root=document.querySelector("#root");if(!root)return;const fix=()=>{const main=root.querySelector("main"),heading=document.querySelector(".praxis-lab-accessible-title");if(main&&heading&&!main.contains(heading))main.prepend(heading);const labels=window.PraxisI18n?.language==="en"?["Lower energy level (n)","Upper energy level (m)"]:["Nivel inferior (n)","Nivel superior (m)"];root.querySelectorAll("input.lab-slider[type=range]").forEach((input,index)=>{if(labels[index])input.setAttribute("aria-label",labels[index])})};fix();new MutationObserver(fix).observe(root,{childList:true,subtree:true});window.addEventListener("praxis-language-change",fix)})();</script></body>');
 await writeFile(outputIndex, html, 'utf8');

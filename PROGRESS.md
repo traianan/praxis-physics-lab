@@ -636,3 +636,9 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 - A doua rulare CI a indicat faviconul comun lipsă din HTML-ul importat; importerul îl include acum împreună cu stilul de linkuri, astfel încât buildul să nu mai schimbe pagina după generare.
 - CI a mai găsit așteptări de catalog rămase la 53 de lecții și la vechea ordine a celor mai noi lecții; testul a fost actualizat pentru 54 și verificarea locală a catalogului trece.
 - Auditul accesibilității a identificat contrastul stării active comune; fundalul selectat folosește acum tonul deschis al design system-ului cu text verde închis (contrast calculat 5,81:1).
+
+## Remedieri Axe din workflow-ul de validare — 2026-11-30
+
+- Corectate încălcările Axe pentru Harta conceptelor și șapte simulări: SVG-urile interactive nu mai au rol `img`, taburile tutorialului au semantica potrivită, titlurile respectă ordinea, controalele dinamice au nume accesibile, iar culorile textului trec contrastul. În Bohr, titlul injectat este mutat în regiunea principală și sliderele primesc etichete RO/EN. Rolul principal al wrapperului comun se elimină când aplicația React adaugă propriul `<main>`.
+- Regenerate cele șase arhive offline publicate pentru lecțiile afectate. Puterea electrică și Bohr sunt distribuite numai online.
+- Verificare: build standard și registru reușite; 491 fișiere JavaScript verificate; `check-ci` are 503 teste trecute, 7 omise și testul server blocat de accesul loopback (`EACCES` sandbox). Testele istorice care cer surse originale lipsă nu pot rula în worktree-ul curat. Auditul Axe din GitHub Actions este verificarea finală.

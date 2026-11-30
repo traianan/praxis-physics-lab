@@ -225,7 +225,7 @@ export const CircuitDiagram: React.FC<CircuitDiagramProps> = ({
         <svg
           viewBox={`0 0 680 ${svgHeight}`}
           className="w-full h-auto select-none touch-manipulation"
-          role="img"
+          role="group"
           aria-label="Schema interactivă a circuitului cu generatoare electrice"
         >
           {/* Subtle technical grid */}
@@ -551,7 +551,7 @@ export const CircuitDiagram: React.FC<CircuitDiagramProps> = ({
                 onClick={onToggleSwitch}
                 className="cursor-pointer"
                 role="button"
-                aria-label={switchClosed ? 'Deschide întrerupătorul K' : 'Închide întrerupătorul K'}
+                aria-label={switchClosed ? 'K: ÎNCHIS. Deschide întrerupătorul.' : 'K: DESCHIS. Închide întrerupătorul.'}
               >
                 <rect x={-38} y={-28} width={76} height={42} rx={8} fill="transparent" />
                 {/* Clear wire behind switch */}

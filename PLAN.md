@@ -40,3 +40,9 @@ Finalizat: graficele au explorare dedicată, valori și proprietăți specifice 
 3. Verifică formulele, buildul și testele catalogului înainte de publicare.
 
 Finalizat: lecția a fost importată în aplicație și arhiva offline; vectorii și animațiile verificate, layoutul adaptat pentru tablă și touch.
+
+# Accessibility CI follow-up — 2026-11-30
+
+1. Reproduce the remaining Axe findings from the failing GitHub run and map each selector to its source or generated public asset.
+2. Fix the semantic, naming, and contrast causes across the affected labs; regenerate public bundles and offline packages where a source is available.
+3. Run focused static checks and the complete CI accessibility audit, then publish only the scoped fixes if the workflow passes.

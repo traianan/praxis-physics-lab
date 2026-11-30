@@ -404,7 +404,7 @@ export const SpectrumAnalysisPanel: React.FC<SpectrumAnalysisPanelProps> = ({
                 <span className="w-2.5 h-2.5 rounded-xs bg-[#F59E0B] inline-block" />{' '}
                 {lang === 'ro' ? 'Impare' : 'Odd'}
               </span>
-              <span className="inline-flex items-center gap-1 font-semibold text-[#0284C7] dark:text-[#38BDF8] shrink-0">
+              <span className="inline-flex items-center gap-1 font-semibold text-[#0369A1] dark:text-[#38BDF8] shrink-0">
                 <span className="w-2.5 h-2.5 rounded-xs bg-[#0284C7] inline-block" />{' '}
                 {lang === 'ro' ? 'Pare / DC' : 'Even / DC'}
               </span>
@@ -426,7 +426,7 @@ export const SpectrumAnalysisPanel: React.FC<SpectrumAnalysisPanelProps> = ({
             <div className="rounded-xl border border-[#A7F3D0] dark:border-[#1E5643] bg-white dark:bg-[#141F1C] p-2.5 min-h-[78px] min-w-0 flex flex-col justify-between gap-1">
               <div className="text-[11px] font-semibold text-[#0F766E] dark:text-[#34D399] flex flex-wrap items-center justify-between gap-1">
                 <span>I₁ (1ν)</span>
-                <span className="font-normal text-[#6B7E77] dark:text-[#8CA098]">
+                <span className="font-normal text-[#556860] dark:text-[#8CA098]">
                   {lang === 'ro' ? 'Fundam.' : 'Fund.'}
                 </span>
               </div>
@@ -438,7 +438,7 @@ export const SpectrumAnalysisPanel: React.FC<SpectrumAnalysisPanelProps> = ({
             <div className="rounded-xl border border-[#F2DFB8] dark:border-[#523F1A] bg-white dark:bg-[#141F1C] p-2.5 min-h-[78px] min-w-0 flex flex-col justify-between gap-1">
               <div className="text-[11px] font-semibold text-[#B45309] dark:text-[#FBBF24] flex flex-wrap items-center justify-between gap-1">
                 <span>THD</span>
-                <span className="font-normal text-[#6B7E77] dark:text-[#8CA098]">
+                <span className="font-normal text-[#556860] dark:text-[#8CA098]">
                   {lang === 'ro' ? 'Distorsiune' : 'Distortion'}
                 </span>
               </div>
@@ -450,7 +450,7 @@ export const SpectrumAnalysisPanel: React.FC<SpectrumAnalysisPanelProps> = ({
             <div className="rounded-xl border border-[#DDD6FE] dark:border-[#4C1D95] bg-white dark:bg-[#141F1C] p-2.5 min-h-[78px] min-w-0 flex flex-col justify-between gap-1">
               <div className="text-[11px] font-semibold text-[#7C3AED] dark:text-[#C084FC] flex flex-wrap items-center justify-between gap-1">
                 <span>PF real</span>
-                <span className="font-normal text-[#6B7E77] dark:text-[#8CA098]">
+                <span className="font-normal text-[#556860] dark:text-[#8CA098]">
                   cos φ₁·kd
                 </span>
               </div>

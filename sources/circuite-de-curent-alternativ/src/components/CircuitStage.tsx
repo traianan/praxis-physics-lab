@@ -872,10 +872,10 @@ export const CircuitStage: React.FC<CircuitStageProps> = ({
 
               <div className="w-full min-h-7 py-1.5 border-t border-[#EDF1EE] dark:border-[#243630] flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] text-[#556860] dark:text-[#98ABA3] shrink-0">
                 <span>
-                  XL = <strong className="font-mono text-[#0284C7] dark:text-[#38BDF8]">{formatOhm(metrics.xl, unitSystem)}</strong>
+                  XL = <strong className="font-mono text-[#0369A1] dark:text-[#38BDF8]">{formatOhm(metrics.xl, unitSystem)}</strong>
                 </span>
                 <span>
-                  XC = <strong className="font-mono text-[#D97706] dark:text-[#FBBF24]">{formatOhm(metrics.xc, unitSystem)}</strong>
+                  XC = <strong className="font-mono text-[#B45309] dark:text-[#FBBF24]">{formatOhm(metrics.xc, unitSystem)}</strong>
                 </span>
                 <span className="shrink-0">
                   Q = <strong className="font-mono text-[#115E4B] dark:text-[#34D399]">{metrics.qualityFactor.toFixed(2)}</strong>
@@ -895,12 +895,12 @@ export const CircuitStage: React.FC<CircuitStageProps> = ({
               <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#0F766E] dark:text-[#34D399] shrink-0">
                 <span className="w-3 h-0.5 bg-[#0F766E] dark:bg-[#34D399] inline-block" /> u(t)
               </span>
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#D97706] dark:text-[#FBBF24] shrink-0">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#B45309] dark:text-[#FBBF24] shrink-0">
                 <span className="w-3 h-0.5 bg-[#D97706] dark:bg-[#FBBF24] inline-block" /> i(t)
               </span>
               {showElementTraces && params.topology === 'rlc-series' && (
                 <>
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#0284C7] dark:text-[#38BDF8] shrink-0">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#0369A1] dark:text-[#38BDF8] shrink-0">
                     <span className="w-3 h-0.5 bg-[#0284C7] dark:bg-[#38BDF8] inline-block" /> uL(t)
                   </span>
                   <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#9333EA] dark:text-[#C084FC] shrink-0">

@@ -446,10 +446,10 @@ export const GuidedTour: React.FC<GuidedTourProps> = ({
 
         {/* Title & Explanation */}
         <div className="space-y-1.5">
-          <h3 className="font-display font-bold text-base text-[#14201C] dark:text-[#E8EFEA] flex items-center gap-2">
+          <h2 className="font-display font-bold text-base text-[#14201C] dark:text-[#E8EFEA] flex items-center gap-2">
             {renderStepIcon(currentStep.icon)}
             <span>{lang === 'ro' ? currentStep.titleRo : currentStep.titleEn}</span>
-          </h3>
+          </h2>
           <p className="text-xs sm:text-[13px] text-[#3C4E47] dark:text-[#C4D3CC] leading-relaxed">
             {lang === 'ro' ? currentStep.descriptionRo : currentStep.descriptionEn}
           </p>
@@ -462,7 +462,7 @@ export const GuidedTour: React.FC<GuidedTourProps> = ({
 
         {/* Step Dots + Controls */}
         <div className="pt-2 border-t border-[#ECEFEA] dark:border-[#243630] flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5" role="tablist" aria-label="Pași tutorial">
+          <div className="flex items-center gap-1.5" role="group" aria-label="Pași tutorial">
             {steps.map((s, idx) => (
               <button
                 key={s.id}

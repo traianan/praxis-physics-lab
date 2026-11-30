@@ -499,7 +499,7 @@ export default function App() {
                   {darkMode ? (
                     <Moon className="w-4 h-4 text-[#34D399]" />
                   ) : (
-                    <Sun className="w-4 h-4 text-[#D97706]" />
+                    <Sun className="w-4 h-4 text-[#B45309]" />
                   )}
                   <div>
                     <span className="font-medium text-[#14201C] dark:text-[#E8EFEA] block">

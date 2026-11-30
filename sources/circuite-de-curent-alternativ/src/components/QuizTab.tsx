@@ -284,7 +284,7 @@ export const QuizTab: React.FC<QuizTabProps> = ({
                         }
                       }}
                       placeholder={lang === 'ro' ? 'Introdu valoarea...' : 'Enter value...'}
-                      className="w-44 px-3.5 py-2.5 rounded-xl border border-[#D4DDD8] dark:border-[#2A3C35] bg-[#FAFBF9] dark:bg-[#192622] text-[#14201C] dark:text-[#E8EFEA] placeholder:text-[#8A9B94] dark:placeholder:text-[#6B7E77] font-mono text-sm font-semibold focus:outline-2 focus:outline-[#115E4B] dark:focus:outline-[#34D399] disabled:opacity-75"
+                      className="w-44 px-3.5 py-2.5 rounded-xl border border-[#D4DDD8] dark:border-[#2A3C35] bg-[#FAFBF9] dark:bg-[#192622] text-[#14201C] dark:text-[#E8EFEA] placeholder:text-[#8A9B94] dark:placeholder:text-[#556860] font-mono text-sm font-semibold focus:outline-2 focus:outline-[#115E4B] dark:focus:outline-[#34D399] disabled:opacity-75"
                     />
                     {q.unit && (
                       <span className="font-mono text-sm font-semibold text-[#4C5E57] dark:text-[#C4D3CC]">
@@ -402,7 +402,7 @@ export const QuizTab: React.FC<QuizTabProps> = ({
                 href="https://www.walter-fendt.de/html5/phro/accircuit_ro.htm"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#0284C7] dark:text-[#38BDF8] hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#0369A1] dark:text-[#38BDF8] hover:underline"
               >
                 <span>Walter Fendt (Circuit c.a.)</span>
                 <ExternalLink className="w-3 h-3" />

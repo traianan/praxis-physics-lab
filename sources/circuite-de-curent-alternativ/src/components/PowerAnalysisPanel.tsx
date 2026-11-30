@@ -416,7 +416,7 @@ export const PowerAnalysisPanel: React.FC<PowerAnalysisPanelProps> = ({
             <span
               className={`inline-flex items-center gap-1.5 ${
                 Q >= 0
-                  ? 'text-[#0284C7] dark:text-[#38BDF8]'
+                  ? 'text-[#0369A1] dark:text-[#38BDF8]'
                   : 'text-[#B45309] dark:text-[#FBBF24]'
               }`}
             >
@@ -439,7 +439,7 @@ export const PowerAnalysisPanel: React.FC<PowerAnalysisPanelProps> = ({
             <div className="rounded-xl border border-[#DDD6FE] dark:border-[#4C1D95] bg-white dark:bg-[#141F1C] p-2.5 min-h-[78px] min-w-0 flex flex-col justify-between gap-1">
               <div className="text-[11px] font-semibold text-[#7C3AED] dark:text-[#C084FC] flex flex-wrap items-center justify-between gap-1">
                 <span>S = U·I</span>
-                <span className="font-normal text-[#6B7E77] dark:text-[#8CA098]">
+                <span className="font-normal text-[#556860] dark:text-[#8CA098]">
                   {lang === 'ro' ? 'Aparentă' : 'Apparent'}
                 </span>
               </div>
@@ -451,7 +451,7 @@ export const PowerAnalysisPanel: React.FC<PowerAnalysisPanelProps> = ({
             <div className="rounded-xl border border-[#A7F3D0] dark:border-[#1E5643] bg-white dark:bg-[#141F1C] p-2.5 min-h-[78px] min-w-0 flex flex-col justify-between gap-1">
               <div className="text-[11px] font-semibold text-[#0F766E] dark:text-[#34D399] flex flex-wrap items-center justify-between gap-1">
                 <span>P = S·cos φ</span>
-                <span className="font-normal text-[#6B7E77] dark:text-[#8CA098]">
+                <span className="font-normal text-[#556860] dark:text-[#8CA098]">
                   {lang === 'ro' ? 'Activă' : 'Active'}
                 </span>
               </div>
@@ -464,12 +464,12 @@ export const PowerAnalysisPanel: React.FC<PowerAnalysisPanelProps> = ({
               <div
                 className={`text-[11px] font-semibold flex flex-wrap items-center justify-between gap-1 ${
                   Q >= 0
-                    ? 'text-[#0284C7] dark:text-[#38BDF8]'
+                    ? 'text-[#0369A1] dark:text-[#38BDF8]'
                     : 'text-[#B45309] dark:text-[#FBBF24]'
                 }`}
               >
                 <span>Q = S·sin φ</span>
-                <span className="font-normal text-[#6B7E77] dark:text-[#8CA098]">
+                <span className="font-normal text-[#556860] dark:text-[#8CA098]">
                   {lang === 'ro' ? 'Reactivă' : 'Reactive'}
                 </span>
               </div>
@@ -535,7 +535,7 @@ export const PowerAnalysisPanel: React.FC<PowerAnalysisPanelProps> = ({
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span>Q = U · I · sin φ:</span>
-              <strong className={`shrink-0 ${Q >= 0 ? 'text-[#0284C7] dark:text-[#38BDF8]' : 'text-[#B45309] dark:text-[#FBBF24]'}`}>
+              <strong className={`shrink-0 ${Q >= 0 ? 'text-[#0369A1] dark:text-[#38BDF8]' : 'text-[#B45309] dark:text-[#FBBF24]'}`}>
                 {Q > 0 ? '+' : ''}
                 {formatUnitValue(Q, 'VAR', unitSystem)}
               </strong>

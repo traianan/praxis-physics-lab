@@ -70,7 +70,7 @@ export const ToastContainer: React.FC<ToastContainerProps> = ({
                     ? 'bg-[#D1FAE5] dark:bg-[#154A3A] text-[#047857] dark:text-[#34D399]'
                     : isMeasurement
                     ? 'bg-[#E8F3EE] dark:bg-[#15362C] text-[#115E4B] dark:text-[#34D399]'
-                    : 'bg-[#E0F2FE] dark:bg-[#0F2C3D] text-[#0284C7] dark:text-[#38BDF8]'
+                    : 'bg-[#E0F2FE] dark:bg-[#0F2C3D] text-[#0369A1] dark:text-[#38BDF8]'
                 }`}
               >
                 {isResonance ? (

@@ -4,7 +4,7 @@
  function mountCourse(){
  const id=script.dataset.course,title=script.dataset.title;
  const original=document.getElementById('praxis-original'),i18n=window.PraxisI18n;
- if(!document.querySelector('main,[role=main]'))original.setAttribute('role','main');
+ if(!document.querySelector('main,[role=main]')){original.setAttribute('role','main');const observer=new MutationObserver(()=>{if(original.querySelector('main')){original.removeAttribute('role');observer.disconnect();}});observer.observe(original,{childList:true,subtree:true});}
  if(document.documentElement.dataset.praxisStandalone==='true')original.querySelectorAll('a[href$=".zip"]').forEach(link=>link.hidden=true);
  let returnUrl=new URL('../../',location.href);
  try{const saved=JSON.parse(sessionStorage.getItem('praxis-library-return')||'null'),candidate=new URL(saved?.url||'./',returnUrl);if(candidate.origin===returnUrl.origin&&candidate.pathname.startsWith(returnUrl.pathname))returnUrl=candidate;}catch{}

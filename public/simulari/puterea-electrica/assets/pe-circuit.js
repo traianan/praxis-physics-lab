@@ -156,7 +156,7 @@
 
     const dirTxt = opts.electron ? 'sens electroni (− → +)' : 'sens convențional (+ → −)';
     const svg = `
-      <svg viewBox="0 0 ${G.W} ${G.H}" role="img" aria-label="Schema circuitului: ${n} surse în ${cfg.mode}, rezistor R = ${PE.sig(cfg.R)} ohmi, întrerupător ${on ? 'închis' : 'deschis'}. Curent ${fmt(sol.I, 'A')}, tensiune ${fmt(sol.U, 'V')}, putere utilă ${fmt(sol.Pu, 'W')}.">
+      <svg viewBox="0 0 ${G.W} ${G.H}" role="group" aria-label="Schema circuitului: ${n} surse în ${cfg.mode}, rezistor R = ${PE.sig(cfg.R)} ohmi, întrerupător ${on ? 'închis' : 'deschis'}. Curent ${fmt(sol.I, 'A')}, tensiune ${fmt(sol.U, 'V')}, putere utilă ${fmt(sol.Pu, 'W')}.">
         ${wires}
         ${flowSvg}
         ${parts}

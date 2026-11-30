@@ -747,7 +747,7 @@ export const PhasorVectorPanel: React.FC<PhasorVectorPanelProps> = ({
               {isParallel ? 'Curent I, IR' : 'Curent I'}
             </span>
             {showPhasorL && (
-              <span className="inline-flex items-center gap-1.5 text-[#0284C7] dark:text-[#38BDF8]">
+              <span className="inline-flex items-center gap-1.5 text-[#0369A1] dark:text-[#38BDF8]">
                 <span className="w-3 h-0.5 bg-[#0284C7] dark:bg-[#38BDF8] inline-block" />{' '}
                 {isParallel ? 'IL' : 'UL'}
               </span>
@@ -798,7 +798,7 @@ export const PhasorVectorPanel: React.FC<PhasorVectorPanelProps> = ({
                   <strong className="shrink-0">{metrics.uR.toFixed(2)} V</strong>
                 </div>
                 <div className="flex flex-wrap justify-between gap-x-2 gap-y-0.5">
-                  <span className="text-[#0284C7] dark:text-[#38BDF8] break-words">UL (+π/2 înaintea lui I):</span>
+                  <span className="text-[#0369A1] dark:text-[#38BDF8] break-words">UL (+π/2 înaintea lui I):</span>
                   <strong className="shrink-0">{metrics.uL.toFixed(2)} V</strong>
                 </div>
                 <div className="flex flex-wrap justify-between gap-x-2 gap-y-0.5">
@@ -821,7 +821,7 @@ export const PhasorVectorPanel: React.FC<PhasorVectorPanelProps> = ({
                   <strong className="shrink-0">{formatCurrent(metrics.iC, unitSystem)}</strong>
                 </div>
                 <div className="flex flex-wrap justify-between gap-x-2 gap-y-0.5">
-                  <span className="text-[#0284C7] dark:text-[#38BDF8] break-words">IL (−π/2 în urma lui Ub):</span>
+                  <span className="text-[#0369A1] dark:text-[#38BDF8] break-words">IL (−π/2 în urma lui Ub):</span>
                   <strong className="shrink-0">{formatCurrent(metrics.iL, unitSystem)}</strong>
                 </div>
                 <div className="flex flex-wrap justify-between gap-x-2 gap-y-0.5 pt-1.5 border-t border-[#ECEFEA] dark:border-[#243630] text-[#B45309] dark:text-[#FBBF24]">

@@ -652,7 +652,7 @@ export const DualOscilloscope: React.FC<DualOscilloscopeProps> = ({
               <span className="text-[11px] text-[#5A6C65] dark:text-[#98ABA3] block break-words">
                 {lang === 'ro' ? 'Defazaj Δφ (Δt)' : 'Phase Δφ'}
               </span>
-              <strong className="font-mono text-xs text-[#0284C7] dark:text-[#38BDF8] tabular-nums break-words leading-snug">
+              <strong className="font-mono text-xs text-[#0369A1] dark:text-[#38BDF8] tabular-nums break-words leading-snug">
                 {metrics.phaseDeg >= 0 ? '+' : ''}
                 {metrics.phaseDeg.toFixed(1)}° (
                 {formatPeriod((Math.abs(metrics.phaseRad) / metrics.omega) * 1000, unitSystem)})

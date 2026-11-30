@@ -50,7 +50,13 @@
   }
 
   const theory = root.querySelector('.theory-main');
-  const theoryCards = theory ? [...theory.querySelectorAll(':scope > article.card')] : [];
+  const theoryCards = theory ? [...theory.querySelectorAll(':scope > article.card')].map(card => {
+    const panel = document.createElement('div');
+    for (const attribute of card.attributes) panel.setAttribute(attribute.name, attribute.value);
+    panel.append(...card.childNodes);
+    card.replaceWith(panel);
+    return panel;
+  }) : [];
   const theoryTitles = ['Sunet și unde', 'Coarda fixată', 'Legea coardei', 'Tuburi deschise și închise', 'Armonice și timbru', 'Serii Fourier', 'Aplicații sonore', 'Fișă de formule', 'Verifică rapid'];
   theoryCards.forEach((card, index) => { card.dataset.screenTitle = theoryTitles[index] || card.querySelector('h2')?.textContent.trim(); });
   tabsFor(theory, theoryCards, 'Ecranele teoriei', 'theory-screen');

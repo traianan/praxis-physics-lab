@@ -466,7 +466,7 @@ export const ProblemsTab: React.FC<ProblemsTabProps> = ({ lang, onLaunchPreset }
                 </div>
                 <div className="bg-white dark:bg-[#141F1C] p-2.5 rounded-lg border border-[#E2E8E5] dark:border-[#263832]">
                   <span className="text-[11px] text-[#5A6C65] dark:text-[#98ABA3] block">Defazaj φ</span>
-                  <strong className="font-mono text-sm text-[#0284C7] dark:text-[#38BDF8]">
+                  <strong className="font-mono text-sm text-[#0369A1] dark:text-[#38BDF8]">
                     {impMetrics.phaseDeg.toFixed(1)}°
                   </strong>
                 </div>

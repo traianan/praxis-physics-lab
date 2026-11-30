@@ -81,5 +81,6 @@ html body a[href]:is(.button.primary,.btn.primary,.tab.active,.tab[aria-selected
 </style></head>
   <body data-praxis-course="modelul-atomic-bohr" data-praxis-laboratory="true" class="bg-[#F1F5F2] text-[#18221E] antialiased selection:bg-[#0F4D3F] selection:text-white">
     <div id="root"></div>
-  <script>window.PraxisBohrI18nReady.then(()=>window.PraxisCourseLocalization.start(document.querySelector("#root")));</script></body>
+  <script>window.PraxisBohrI18nReady.then(()=>window.PraxisCourseLocalization.start(document.querySelector("#root")));</script>
+  <script>(()=>{const root=document.querySelector("#root");if(!root)return;const fix=()=>{const main=root.querySelector("main"),heading=document.querySelector(".praxis-lab-accessible-title");if(main&&heading&&!main.contains(heading))main.prepend(heading);const labels=window.PraxisI18n?.language==="en"?["Lower energy level (n)","Upper energy level (m)"]:["Nivel inferior (n)","Nivel superior (m)"];root.querySelectorAll("input.lab-slider[type=range]").forEach((input,index)=>{if(labels[index])input.setAttribute("aria-label",labels[index])})};fix();new MutationObserver(fix).observe(root,{childList:true,subtree:true});window.addEventListener("praxis-language-change",fix)})();</script></body>
 </html>

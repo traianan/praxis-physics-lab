@@ -304,7 +304,7 @@ export const TheoryTab: React.FC<TheoryTabProps> = ({ lang, onLaunchPreset, onNa
                 <div className="rounded-xl border border-[#E2E8E5] dark:border-[#263832] bg-[#FAFBF9] dark:bg-[#192622] p-3.5 font-mono text-xs sm:text-sm space-y-1.5 text-[#14201C] dark:text-[#E8EFEA]">
                   <div>i(t) = Im · sin(ωt) ⇒ u(t) = Um · sin(ωt + π/2)</div>
                   <div>Um = ω · L · Im</div>
-                  <div className="text-[#0284C7] dark:text-[#38BDF8] font-semibold">Reactanța inductivă: XL = ω · L = 2πνL [Ω]</div>
+                  <div className="text-[#0369A1] dark:text-[#38BDF8] font-semibold">Reactanța inductivă: XL = ω · L = 2πνL [Ω]</div>
                 </div>
                 <p className="text-xs text-[#5A6C65] dark:text-[#98ABA3]">
                   {lang === 'ro'
@@ -538,7 +538,7 @@ export const TheoryTab: React.FC<TheoryTabProps> = ({ lang, onLaunchPreset, onNa
                     1 / Z = √[ (1/R)² + (1/XC − 1/XL)² ]
                   </div>
                   <div>tg φ = (IL − IC) / IR = R · (1/XL − 1/XC)</div>
-                  <div className="text-[#0284C7] dark:text-[#38BDF8] font-semibold">
+                  <div className="text-[#0369A1] dark:text-[#38BDF8] font-semibold">
                     La rezonanța intensităților (XL = XC): ν₀ = 1/(2π√LC), curentul total este MINIM: Irez = U / R
                   </div>
                 </div>
@@ -635,7 +635,7 @@ export const TheoryTab: React.FC<TheoryTabProps> = ({ lang, onLaunchPreset, onNa
                 </p>
                 <div className="rounded-xl border border-[#E2E8E5] dark:border-[#263832] bg-[#FAFBF9] dark:bg-[#192622] p-3.5 font-mono text-xs sm:text-sm space-y-1.5 text-[#14201C] dark:text-[#E8EFEA]">
                   <div className="text-[#0F766E] dark:text-[#34D399] font-semibold">Puterea activă: P = U · I · cos φ [W]</div>
-                  <div className="text-[#D97706] dark:text-[#FBBF24] font-semibold">Puterea reactivă: Pr = U · I · sin φ [VAR]</div>
+                  <div className="text-[#B45309] dark:text-[#FBBF24] font-semibold">Puterea reactivă: Pr = U · I · sin φ [VAR]</div>
                   <div className="text-[#7C3AED] dark:text-[#C084FC] font-semibold">Puterea aparentă: Pa = U · I = √(P² + Pr²) [VA]</div>
                   <div>Factor de putere: cos φ = P / Pa</div>
                 </div>

@@ -411,7 +411,7 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
 
         {/* Main Navigation Tabs + Preferences Button */}
-        <div className="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div role="region" aria-label={lang === 'ro' ? 'Selectorul secțiunilor lecției' : 'Lesson section selector'} className="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div
             role="tablist"
             aria-label={lang === 'ro' ? 'Secțiuni lecție' : 'Lesson sections'}
