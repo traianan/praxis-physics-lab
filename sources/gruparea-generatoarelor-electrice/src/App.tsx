@@ -612,7 +612,7 @@ export default function App() {
                                 }}
                                 className={`min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
                                   circuitState.flowMode === 'electrons'
-                                    ? 'bg-white text-[#0284C7] shadow-xs'
+                                    ? 'bg-white text-[#0369A1] shadow-xs'
                                     : 'text-[#4E5D56]'
                                 }`}
                               >
@@ -630,7 +630,7 @@ export default function App() {
                               <div className="text-lg font-extrabold font-mono tabular-nums text-[#17231E] mt-1">
                                 {metrics.equivalentEmf.toFixed(1)} V
                               </div>
-                              <div className="text-xs font-mono tabular-nums text-[#0284C7] font-semibold">
+                              <div className="text-xs font-mono tabular-nums text-[#0369A1] font-semibold">
                                 U = {metrics.terminalVoltage.toFixed(2)} V
                               </div>
                             </div>
@@ -748,7 +748,7 @@ export default function App() {
                                       <td className="py-2 px-2">{row.equivalentEmf} V</td>
                                       <td className="py-2 px-2">{row.equivalentInternalR} Ω</td>
                                       <td className="py-2 px-2">{row.loadResistance} Ω</td>
-                                      <td className="py-2 px-2 text-[#0284C7]">{row.terminalVoltage} V</td>
+                                      <td className="py-2 px-2 text-[#0369A1]">{row.terminalVoltage} V</td>
                                       <td className="py-2 px-2 text-[#C2410C]">{row.loadCurrent} A</td>
                                       <td className="py-2 pl-2">{row.efficiency}%</td>
                                     </tr>
