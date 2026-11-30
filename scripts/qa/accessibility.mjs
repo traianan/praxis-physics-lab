@@ -35,7 +35,8 @@ async function worker(){
     const label=language==='en'?'Skip to content':'Sari la conținut';
     if(await skip.textContent()!==label)throw new Error('Skip link missing translation: '+language);
     await page.keyboard.press('Enter');
-    if(!await skip.evaluate(link=>document.activeElement?.id===link.hash.slice(1)))throw new Error('Skip link did not focus the main content');
+    const focused=await skip.evaluate(link=>document.activeElement?.id===link.hash.slice(1));
+    if(!focused){const state=await skip.evaluate(link=>JSON.stringify({href:link.href,hash:link.hash,activeTag:document.activeElement?.tagName,activeId:document.activeElement?.id,targetTag:document.getElementById(link.hash.slice(1))?.tagName,targetTabIndex:document.getElementById(link.hash.slice(1))?.tabIndex}));throw new Error('Skip link did not focus the main content: '+state);}
     await page.evaluate(()=>document.activeElement?.blur());
    }
    console.log(language,route,'ready');
