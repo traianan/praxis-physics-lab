@@ -352,5 +352,11 @@ export const labNamespaces = {
     "common",
     "chapters/electricitate-magnetism-circuite",
     "courses/shared"
+  ],
+  "circuitul-oscilant": [
+    "common",
+    "chapters/electricitate-magnetism-circuite",
+    "courses/shared",
+    "courses/circuitul-oscilant/ui"
   ]
 };
