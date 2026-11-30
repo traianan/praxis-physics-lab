@@ -970,20 +970,20 @@
   :where(#praxis-original) .border-\[\#223931\] {
     border-color: #223931;
   }
-  :where(#praxis-original) .border-\[\#b85d2b\] {
-    border-color: #b85d2b;
+  :where(#praxis-original) .border-\[\#A95427\] {
+    border-color: #A95427;
   }
-  :where(#praxis-original) .border-\[\#b85d2b\]\/30 {
-    border-color: #b85d2b4d;
+  :where(#praxis-original) .border-\[\#A95427\]\/30 {
+    border-color: #A954274d;
   }
-  :where(#praxis-original) .border-\[\#b85d2b\]\/35 {
-    border-color: #b85d2b59;
+  :where(#praxis-original) .border-\[\#A95427\]\/35 {
+    border-color: #A9542759;
   }
-  :where(#praxis-original) .border-\[\#b85d2b\]\/40 {
-    border-color: #b85d2b66;
+  :where(#praxis-original) .border-\[\#A95427\]\/40 {
+    border-color: #A9542766;
   }
-  :where(#praxis-original) .border-\[\#b85d2b\]\/45 {
-    border-color: #b85d2b73;
+  :where(#praxis-original) .border-\[\#A95427\]\/45 {
+    border-color: #A9542773;
   }
   :where(#praxis-original) .border-\[\#c8dad1\] {
     border-color: #c8dad1;
@@ -1036,8 +1036,8 @@
   :where(#praxis-original) .bg-\[\#53665f\]\/50 {
     background-color: #53665f80;
   }
-  :where(#praxis-original) .bg-\[\#b85d2b\] {
-    background-color: #b85d2b;
+  :where(#praxis-original) .bg-\[\#A95427\] {
+    background-color: #A95427;
   }
   :where(#praxis-original) .bg-\[\#d9ebe4\] {
     background-color: #d9ebe4;
@@ -1353,8 +1353,8 @@
   :where(#praxis-original) .text-\[\#b4c7bf\] {
     color: #b4c7bf;
   }
-  :where(#praxis-original) .text-\[\#b85d2b\] {
-    color: #b85d2b;
+  :where(#praxis-original) .text-\[\#A95427\] {
+    color: #A95427;
   }
   :where(#praxis-original) .text-\[\#cbd7d0\] {
     color: #cbd7d0;
@@ -1394,8 +1394,8 @@
   :where(#praxis-original) .accent-\[\#0d4a3e\] {
     accent-color: #0d4a3e;
   }
-  :where(#praxis-original) .accent-\[\#b85d2b\] {
-    accent-color: #b85d2b;
+  :where(#praxis-original) .accent-\[\#A95427\] {
+    accent-color: #A95427;
   }
   :where(#praxis-original) .opacity-70 {
     opacity: .7;
@@ -1461,8 +1461,8 @@
   :where(#praxis-original) .ring-\[\#0d4a3e\] {
     --tw-ring-color:#0d4a3e;
   }
-  :where(#praxis-original) .ring-\[\#b85d2b\] {
-    --tw-ring-color:#b85d2b;
+  :where(#praxis-original) .ring-\[\#A95427\] {
+    --tw-ring-color:#A95427;
   }
   :where(#praxis-original) .ring-offset-1 {
     --tw-ring-offset-width:1px;
@@ -1578,8 +1578,8 @@
     :where(#praxis-original) .hover\:text-\[\#13221d\]:hover {
       color: #13221d;
     }
-    :where(#praxis-original) .hover\:text-\[\#b85d2b\]:hover {
-      color: #b85d2b;
+    :where(#praxis-original) .hover\:text-\[\#A95427\]:hover {
+      color: #A95427;
     }
     :where(#praxis-original) .hover\:underline:hover {
       text-decoration-line: underline;
@@ -1708,7 +1708,7 @@
   --lab-border:#d8e2dc;
   --lab-forest:#0d4a3e;
   --lab-forest-hover:#09382f;
-  --lab-copper:#b85d2b;
+  --lab-copper:#A95427;
   --lab-ink:#13221d;
   --lab-ink-muted:#53665f;
 }

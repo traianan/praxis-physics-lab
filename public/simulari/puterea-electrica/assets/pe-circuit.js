@@ -34,7 +34,7 @@
 
   function sourceG(i, s, cx, cy, sel) {
     return `
-      <g class="pe-src-g ${s.rev ? 'is-rev' : ''} ${sel ? 'is-sel' : ''}" data-src="${i}" tabindex="0" role="button" aria-label="Sursa G${i + 1}: E ${PE.sig(s.E)} volți, r ${PE.sig(s.r)} ohmi. Apasă pentru a o selecta.">
+      <g class="pe-src-g ${s.rev ? 'is-rev' : ''} ${sel ? 'is-sel' : ''}" data-src="${i}" tabindex="0" role="button" aria-label="G${i + 1}: ${PE.sig(s.E)} V, r = ${PE.sig(s.r)} Ω — Selectează sursa G${i + 1} pentru editare.">
         <rect x="${cx - 22}" y="${cy - 14}" width="44" height="28" rx="5" class="pe-src-hit" fill="transparent" pointer-events="all"/><rect x="${cx - 12}" y="${cy - 14}" width="24" height="28" rx="5" class="pe-src-box"/>
         ${battery(cx, cy, s.rev)}
         <text x="${cx}" y="${cy + 25}" text-anchor="middle" class="pe-svg-label" font-size="8.5" font-weight="600">G${i + 1}: ${PE.sig(s.E)} V${s.rev ? ' ⇄' : ''}</text>

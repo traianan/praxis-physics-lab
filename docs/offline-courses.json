@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-11-30T08:56:26.184Z",
+  "builtAt": "2026-11-30T09:05:40.161Z",
   "courses": [
     {
       "id": "legea-lui-ohm",
@@ -508,17 +508,6 @@
       "localResources": true
     },
     {
-      "id": "gruparea-generatoarelor-electrice",
-      "file": "public/simulari/gruparea-generatoarelor-electrice/gruparea-generatoarelor-electrice.zip",
-      "sha256": "3e0c1ae6accb00082fc8888452588cc56636b76b8a5241f1841604ba2c7e830d",
-      "languages": [
-        "ro",
-        "en"
-      ],
-      "sharedDependencies": "inlined",
-      "localResources": true
-    },
-    {
       "id": "gruparea-rezistoarelor",
       "file": "public/simulari/gruparea-rezistoarelor/gruparea-rezistoarelor.zip",
       "sha256": "0c1ac5c271a14d1423e184b1cb6cc54dcdfb57885069748fb20a998b14b43c1d",
@@ -541,9 +530,9 @@
       "localResources": true
     },
     {
-      "id": "chitara-acustica-virtuala",
-      "file": "public/simulari/chitara-acustica-virtuala/chitara-acustica-virtuala.zip",
-      "sha256": "3778cabdde96055f966a7708d4bb0c89c0057d8944eaafa364b5ebee292126f2",
+      "id": "circuite-de-curent-alternativ",
+      "file": "public/simulari/circuite-de-curent-alternativ/circuite-de-curent-alternativ.zip",
+      "sha256": "b93e421847c89e710dca8aa67d596b5baaecbdededab22e48c52eb283ae09825",
       "languages": [
         "ro",
         "en"
@@ -552,9 +541,20 @@
       "localResources": true
     },
     {
-      "id": "circuite-de-curent-alternativ",
-      "file": "public/simulari/circuite-de-curent-alternativ/circuite-de-curent-alternativ.zip",
-      "sha256": "b93e421847c89e710dca8aa67d596b5baaecbdededab22e48c52eb283ae09825",
+      "id": "chitara-acustica-virtuala",
+      "file": "public/simulari/chitara-acustica-virtuala/chitara-acustica-virtuala.zip",
+      "sha256": "bf28ba959706a49442758091499794ff8d2cd67a00321daefccdc08ee25f90f2",
+      "languages": [
+        "ro",
+        "en"
+      ],
+      "sharedDependencies": "inlined",
+      "localResources": true
+    },
+    {
+      "id": "gruparea-generatoarelor-electrice",
+      "file": "public/simulari/gruparea-generatoarelor-electrice/gruparea-generatoarelor-electrice.zip",
+      "sha256": "fa3608740fa6ff8a7f8b4479eb2fdcadc8e7178527f5458d4027b2797afbc458",
       "languages": [
         "ro",
         "en"

@@ -209,7 +209,7 @@
         <div class="pe-panel" data-labpanel="circuit">
           <div class="pe-panel-head">
             <div>
-              <h3>${icon('flask')}Schema circuitului și măsurători în timp real</h3>
+              <h2>${icon('flask')}Schema circuitului și măsurători în timp real</h2>
               <p>Apasă pe întrerupătorul K direct pe schemă sau modifică parametrii surselor din panou. Apasă pe o sursă pentru a o selecta.</p>
             </div>
             <div class="pe-seg" role="group" aria-label="Sensul curentului" style="min-width:230px">
