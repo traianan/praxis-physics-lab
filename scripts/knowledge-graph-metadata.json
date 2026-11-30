@@ -46,7 +46,9 @@
       "measurement": "Măsurare fizică",
       "unit-system": "Unități SI",
       "conic-section": "Conică",
-      "harmonic-sound": "Armonice muzicale"
+      "harmonic-sound": "Armonice muzicale",
+      "electromagnetic-oscillation": "Oscilație electromagnetică",
+      "electrical-resonance": "Rezonanță electrică"
     },
     "quantities": {
       "position": "Poziție",
@@ -99,7 +101,8 @@
       "refractive-index": "Indice de refracție",
       "photoelectric-work": "Lucru de extracție",
       "de-broglie-wavelength": "Lungime de undă de Broglie",
-      "atomic-energy-level": "Energie a nivelului atomic"
+      "atomic-energy-level": "Energie a nivelului atomic",
+      "inductance": "Inductanță electrică"
     },
     "laws": {
       "newton-laws": "Legile mișcării ale lui Newton",
@@ -112,63 +115,723 @@
       "malus-law": "Legea lui Malus",
       "photoelectric-equation": "Ecuația fotoelectrică a lui Einstein",
       "compton-relation": "Relația deplasării Compton",
-      "bohr-postulates": "Postulatele lui Bohr"
+      "bohr-postulates": "Postulatele lui Bohr",
+      "thomson-formula": "Formula lui Thomson"
     }
   },
   "lessons": {
-    "coarde-tuburi-sonore": { "concepts": ["wave", "sound", "standing-wave"], "quantities": ["frequency", "wavelength", "period"] },
-    "fourier-instrumente": { "concepts": ["sound", "fourier-analysis", "harmonic-sound"], "quantities": ["frequency", "sound-pressure"] },
-    "legea-lui-ohm": { "concepts": ["electric-current", "electric-circuit", "resistance"], "quantities": ["current", "voltage", "resistance-value"], "laws": ["ohm-law"] },
-    "rezistenta-unui-fir": { "concepts": ["electric-current", "electric-circuit", "resistance"], "quantities": ["current", "voltage", "resistance-value"] },
-    "condensatorul": { "concepts": ["electrostatics", "electric-field", "capacitance"], "quantities": ["charge", "voltage", "capacitance-value"] },
-    "legea-lui-coulomb": { "concepts": ["electrostatics", "electric-field"], "quantities": ["charge", "force", "electric-field-strength"], "laws": ["coulomb-law"] },
-    "lucru-mecanic-putere": { "concepts": ["work-energy", "mechanics"], "quantities": ["force", "displacement", "work", "energy", "power"] },
-    "legea-lui-hooke": { "concepts": ["elasticity", "oscillation"], "quantities": ["force", "displacement", "mass", "period"], "laws": ["hooke-law"] },
-    "pila-daniell": { "concepts": ["electric-current", "electric-circuit", "electromotive-force"], "quantities": ["voltage", "current", "emf"] },
-    "laboratorul-electromagnetic-faraday": { "concepts": ["electromagnetic-induction", "magnetism", "electric-circuit"], "quantities": ["magnetic-flux", "emf", "current"], "laws": ["faraday-law"] },
-    "oglinzi-si-lentile": { "concepts": ["geometric-optics", "reflection", "refraction"], "quantities": ["focal-length", "optical-power", "angle", "refractive-index"] },
-    "miscarea-rectilinie": { "concepts": ["kinematics", "mechanics"], "quantities": ["position", "displacement", "time", "velocity", "acceleration"] },
-    "unde-mecanice": { "concepts": ["wave", "sound", "oscillation"], "quantities": ["frequency", "wavelength", "amplitude", "period"] },
-    "calcul-vectorial": { "concepts": ["vector", "kinematics"], "quantities": ["displacement", "velocity", "force", "vector-components"] },
-    "viteza-si-acceleratia": { "concepts": ["kinematics", "mechanics"], "quantities": ["velocity", "acceleration", "time", "position"] },
-    "miscarea-curbilinie-plana": { "concepts": ["kinematics", "vector"], "quantities": ["position", "velocity", "acceleration", "vector-components"] },
-    "notiuni-termodinamice": { "concepts": ["thermodynamics", "ideal-gas"], "quantities": ["temperature", "pressure", "volume", "amount-of-substance", "internal-energy"] },
-    "calorimetrie": { "concepts": ["thermodynamics", "heat-transfer"], "quantities": ["temperature", "heat", "mass", "specific-heat"] },
-    "principiul-i-al-termodinamicii": { "concepts": ["thermodynamics", "ideal-gas", "thermal-process"], "quantities": ["heat", "work", "internal-energy", "temperature"], "laws": ["first-law-thermodynamics"] },
-    "interactii-atomice": { "concepts": ["quantum-physics", "atomic-model", "electrostatics"], "quantities": ["charge", "force", "atomic-energy-level"] },
-    "principiul-i-aplicatii": { "concepts": ["thermodynamics", "ideal-gas", "thermal-process"], "quantities": ["heat", "work", "internal-energy", "pressure", "volume"], "laws": ["first-law-thermodynamics"] },
-    "transformari-stare-agregare": { "concepts": ["thermodynamics", "phase-transition", "heat-transfer"], "quantities": ["temperature", "heat", "mass", "specific-latent-heat"] },
-    "oscilator-mecanic": { "concepts": ["oscillation", "resonance", "mechanics"], "quantities": ["mass", "force", "period", "frequency", "amplitude"] },
-    "oscilatori-mecanici-cuplati": { "concepts": ["oscillation", "resonance", "interaction"], "quantities": ["period", "frequency", "amplitude"] },
-    "compunerea-oscilatiilor": { "concepts": ["oscillation", "wave", "resonance"], "quantities": ["frequency", "amplitude", "period"] },
-    "unde-seismice": { "concepts": ["wave", "oscillation", "mechanics"], "quantities": ["frequency", "wavelength", "amplitude", "velocity"] },
-    "reflexia-refractia": { "concepts": ["wave", "reflection", "refraction"], "quantities": ["frequency", "wavelength", "velocity", "angle"] },
-    "figuri-chladni": { "concepts": ["standing-wave", "oscillation", "resonance"], "quantities": ["frequency", "amplitude"] },
-    "miscarea-circulara-uniforma": { "concepts": ["kinematics", "mechanics"], "quantities": ["velocity", "acceleration", "angular-velocity", "centripetal-acceleration", "period"] },
-    "principiile-mecanicii-newtoniene": { "concepts": ["mechanics", "dynamics", "inertia", "interaction"], "quantities": ["force", "mass", "acceleration", "momentum"], "laws": ["newton-laws"] },
-    "motoare-termice": { "concepts": ["thermodynamics", "heat-engine", "thermal-process"], "quantities": ["heat", "work", "energy", "temperature"], "laws": ["first-law-thermodynamics"] },
-    "generator-electric": { "concepts": ["electromagnetic-induction", "electric-current", "electric-circuit"], "quantities": ["emf", "voltage", "current", "magnetic-flux"], "laws": ["faraday-law"] },
-    "pendulul-gravitational": { "concepts": ["oscillation", "gravity", "mechanics"], "quantities": ["period", "frequency", "acceleration", "length"] },
-    "transformarea-politropa": { "concepts": ["thermodynamics", "ideal-gas", "thermal-process"], "quantities": ["pressure", "volume", "temperature", "work"] },
-    "interactiunea-gravitationala": { "concepts": ["gravity", "interaction", "mechanics"], "quantities": ["mass", "force", "gravitational-field"] },
-    "mecanica-cereasca": { "concepts": ["gravity", "orbital-motion", "mechanics"], "quantities": ["mass", "force", "velocity", "orbital-period", "angular-momentum"] },
-    "retele-electrice": { "concepts": ["electric-circuit", "electric-current", "resistance"], "quantities": ["current", "voltage", "resistance-value"] },
-    "gruparea-generatoarelor-electrice": { "concepts": ["electric-circuit", "electromotive-force", "electric-current"], "quantities": ["emf", "voltage", "current"] },
-    "puterea-electrica": { "concepts": ["electric-circuit", "electric-current"], "quantities": ["current", "voltage", "power", "energy"] },
-    "gruparea-rezistoarelor": { "concepts": ["electric-circuit", "resistance"], "quantities": ["current", "voltage", "resistance-value"] },
-    "polarizarea-luminii": { "concepts": ["geometric-optics", "polarization"], "quantities": ["light-intensity", "angle"], "laws": ["malus-law"] },
-    "miscarea-in-camp-gravitational": { "concepts": ["kinematics", "gravity", "orbital-motion"], "quantities": ["position", "velocity", "acceleration", "gravitational-field"] },
-    "efectul-fotoelectric-extern": { "concepts": ["quantum-physics", "photon"], "quantities": ["photon-energy", "frequency", "photoelectric-work"], "laws": ["photoelectric-equation"] },
-    "efectul-compton": { "concepts": ["quantum-physics", "photon"], "quantities": ["photon-energy", "wavelength-light"], "laws": ["compton-relation"] },
-    "dualismul-unda-corpuscul": { "concepts": ["quantum-physics", "photon", "matter-wave"], "quantities": ["photon-energy", "wavelength-light", "de-broglie-wavelength"] },
-    "masurarea-unghiurilor": { "concepts": ["measurement", "unit-system", "trigonometry"], "quantities": ["angle"] },
-    "functia-gradul-intai": { "concepts": ["function-graph"], "quantities": [] },
-    "functia-gradul-al-doilea": { "concepts": ["function-graph", "conic-section", "kinematics"], "quantities": ["position", "time"] },
-    "marimi-fizice-unitati": { "concepts": ["measurement", "unit-system"], "quantities": ["physical-dimension", "uncertainty"] },
-    "conice": { "concepts": ["conic-section", "orbital-motion"], "quantities": ["angle", "position"] },
-    "functii-trigonometrice": { "concepts": ["trigonometry", "function-graph", "oscillation"], "quantities": ["angle", "amplitude", "period"] },
-    "chitara-acustica-virtuala": { "concepts": ["sound", "wave", "harmonic-sound", "fourier-analysis"], "quantities": ["frequency", "wavelength", "amplitude", "period"] },
-    "modelul-atomic-bohr": { "concepts": ["quantum-physics", "atomic-model", "photon"], "quantities": ["atomic-energy-level", "photon-energy", "wavelength-light"], "laws": ["bohr-postulates"] },
-    "circuite-de-curent-alternativ": { "concepts": ["electric-circuit", "electric-current"], "quantities": ["current", "voltage", "frequency", "power"], "laws": [] }
+    "coarde-tuburi-sonore": {
+      "concepts": [
+        "wave",
+        "sound",
+        "standing-wave"
+      ],
+      "quantities": [
+        "frequency",
+        "wavelength",
+        "period"
+      ]
+    },
+    "fourier-instrumente": {
+      "concepts": [
+        "sound",
+        "fourier-analysis",
+        "harmonic-sound"
+      ],
+      "quantities": [
+        "frequency",
+        "sound-pressure"
+      ]
+    },
+    "legea-lui-ohm": {
+      "concepts": [
+        "electric-current",
+        "electric-circuit",
+        "resistance"
+      ],
+      "quantities": [
+        "current",
+        "voltage",
+        "resistance-value"
+      ],
+      "laws": [
+        "ohm-law"
+      ]
+    },
+    "rezistenta-unui-fir": {
+      "concepts": [
+        "electric-current",
+        "electric-circuit",
+        "resistance"
+      ],
+      "quantities": [
+        "current",
+        "voltage",
+        "resistance-value"
+      ]
+    },
+    "condensatorul": {
+      "concepts": [
+        "electrostatics",
+        "electric-field",
+        "capacitance"
+      ],
+      "quantities": [
+        "charge",
+        "voltage",
+        "capacitance-value"
+      ]
+    },
+    "legea-lui-coulomb": {
+      "concepts": [
+        "electrostatics",
+        "electric-field"
+      ],
+      "quantities": [
+        "charge",
+        "force",
+        "electric-field-strength"
+      ],
+      "laws": [
+        "coulomb-law"
+      ]
+    },
+    "lucru-mecanic-putere": {
+      "concepts": [
+        "work-energy",
+        "mechanics"
+      ],
+      "quantities": [
+        "force",
+        "displacement",
+        "work",
+        "energy",
+        "power"
+      ]
+    },
+    "legea-lui-hooke": {
+      "concepts": [
+        "elasticity",
+        "oscillation"
+      ],
+      "quantities": [
+        "force",
+        "displacement",
+        "mass",
+        "period"
+      ],
+      "laws": [
+        "hooke-law"
+      ]
+    },
+    "pila-daniell": {
+      "concepts": [
+        "electric-current",
+        "electric-circuit",
+        "electromotive-force"
+      ],
+      "quantities": [
+        "voltage",
+        "current",
+        "emf"
+      ]
+    },
+    "laboratorul-electromagnetic-faraday": {
+      "concepts": [
+        "electromagnetic-induction",
+        "magnetism",
+        "electric-circuit"
+      ],
+      "quantities": [
+        "magnetic-flux",
+        "emf",
+        "current"
+      ],
+      "laws": [
+        "faraday-law"
+      ]
+    },
+    "oglinzi-si-lentile": {
+      "concepts": [
+        "geometric-optics",
+        "reflection",
+        "refraction"
+      ],
+      "quantities": [
+        "focal-length",
+        "optical-power",
+        "angle",
+        "refractive-index"
+      ]
+    },
+    "miscarea-rectilinie": {
+      "concepts": [
+        "kinematics",
+        "mechanics"
+      ],
+      "quantities": [
+        "position",
+        "displacement",
+        "time",
+        "velocity",
+        "acceleration"
+      ]
+    },
+    "unde-mecanice": {
+      "concepts": [
+        "wave",
+        "sound",
+        "oscillation"
+      ],
+      "quantities": [
+        "frequency",
+        "wavelength",
+        "amplitude",
+        "period"
+      ]
+    },
+    "calcul-vectorial": {
+      "concepts": [
+        "vector",
+        "kinematics"
+      ],
+      "quantities": [
+        "displacement",
+        "velocity",
+        "force",
+        "vector-components"
+      ]
+    },
+    "viteza-si-acceleratia": {
+      "concepts": [
+        "kinematics",
+        "mechanics"
+      ],
+      "quantities": [
+        "velocity",
+        "acceleration",
+        "time",
+        "position"
+      ]
+    },
+    "miscarea-curbilinie-plana": {
+      "concepts": [
+        "kinematics",
+        "vector"
+      ],
+      "quantities": [
+        "position",
+        "velocity",
+        "acceleration",
+        "vector-components"
+      ]
+    },
+    "notiuni-termodinamice": {
+      "concepts": [
+        "thermodynamics",
+        "ideal-gas"
+      ],
+      "quantities": [
+        "temperature",
+        "pressure",
+        "volume",
+        "amount-of-substance",
+        "internal-energy"
+      ]
+    },
+    "calorimetrie": {
+      "concepts": [
+        "thermodynamics",
+        "heat-transfer"
+      ],
+      "quantities": [
+        "temperature",
+        "heat",
+        "mass",
+        "specific-heat"
+      ]
+    },
+    "principiul-i-al-termodinamicii": {
+      "concepts": [
+        "thermodynamics",
+        "ideal-gas",
+        "thermal-process"
+      ],
+      "quantities": [
+        "heat",
+        "work",
+        "internal-energy",
+        "temperature"
+      ],
+      "laws": [
+        "first-law-thermodynamics"
+      ]
+    },
+    "interactii-atomice": {
+      "concepts": [
+        "quantum-physics",
+        "atomic-model",
+        "electrostatics"
+      ],
+      "quantities": [
+        "charge",
+        "force",
+        "atomic-energy-level"
+      ]
+    },
+    "principiul-i-aplicatii": {
+      "concepts": [
+        "thermodynamics",
+        "ideal-gas",
+        "thermal-process"
+      ],
+      "quantities": [
+        "heat",
+        "work",
+        "internal-energy",
+        "pressure",
+        "volume"
+      ],
+      "laws": [
+        "first-law-thermodynamics"
+      ]
+    },
+    "transformari-stare-agregare": {
+      "concepts": [
+        "thermodynamics",
+        "phase-transition",
+        "heat-transfer"
+      ],
+      "quantities": [
+        "temperature",
+        "heat",
+        "mass",
+        "specific-latent-heat"
+      ]
+    },
+    "oscilator-mecanic": {
+      "concepts": [
+        "oscillation",
+        "resonance",
+        "mechanics"
+      ],
+      "quantities": [
+        "mass",
+        "force",
+        "period",
+        "frequency",
+        "amplitude"
+      ]
+    },
+    "oscilatori-mecanici-cuplati": {
+      "concepts": [
+        "oscillation",
+        "resonance",
+        "interaction"
+      ],
+      "quantities": [
+        "period",
+        "frequency",
+        "amplitude"
+      ]
+    },
+    "compunerea-oscilatiilor": {
+      "concepts": [
+        "oscillation",
+        "wave",
+        "resonance"
+      ],
+      "quantities": [
+        "frequency",
+        "amplitude",
+        "period"
+      ]
+    },
+    "unde-seismice": {
+      "concepts": [
+        "wave",
+        "oscillation",
+        "mechanics"
+      ],
+      "quantities": [
+        "frequency",
+        "wavelength",
+        "amplitude",
+        "velocity"
+      ]
+    },
+    "reflexia-refractia": {
+      "concepts": [
+        "wave",
+        "reflection",
+        "refraction"
+      ],
+      "quantities": [
+        "frequency",
+        "wavelength",
+        "velocity",
+        "angle"
+      ]
+    },
+    "figuri-chladni": {
+      "concepts": [
+        "standing-wave",
+        "oscillation",
+        "resonance"
+      ],
+      "quantities": [
+        "frequency",
+        "amplitude"
+      ]
+    },
+    "miscarea-circulara-uniforma": {
+      "concepts": [
+        "kinematics",
+        "mechanics"
+      ],
+      "quantities": [
+        "velocity",
+        "acceleration",
+        "angular-velocity",
+        "centripetal-acceleration",
+        "period"
+      ]
+    },
+    "principiile-mecanicii-newtoniene": {
+      "concepts": [
+        "mechanics",
+        "dynamics",
+        "inertia",
+        "interaction"
+      ],
+      "quantities": [
+        "force",
+        "mass",
+        "acceleration",
+        "momentum"
+      ],
+      "laws": [
+        "newton-laws"
+      ]
+    },
+    "motoare-termice": {
+      "concepts": [
+        "thermodynamics",
+        "heat-engine",
+        "thermal-process"
+      ],
+      "quantities": [
+        "heat",
+        "work",
+        "energy",
+        "temperature"
+      ],
+      "laws": [
+        "first-law-thermodynamics"
+      ]
+    },
+    "generator-electric": {
+      "concepts": [
+        "electromagnetic-induction",
+        "electric-current",
+        "electric-circuit"
+      ],
+      "quantities": [
+        "emf",
+        "voltage",
+        "current",
+        "magnetic-flux"
+      ],
+      "laws": [
+        "faraday-law"
+      ]
+    },
+    "pendulul-gravitational": {
+      "concepts": [
+        "oscillation",
+        "gravity",
+        "mechanics"
+      ],
+      "quantities": [
+        "period",
+        "frequency",
+        "acceleration",
+        "length"
+      ]
+    },
+    "transformarea-politropa": {
+      "concepts": [
+        "thermodynamics",
+        "ideal-gas",
+        "thermal-process"
+      ],
+      "quantities": [
+        "pressure",
+        "volume",
+        "temperature",
+        "work"
+      ]
+    },
+    "interactiunea-gravitationala": {
+      "concepts": [
+        "gravity",
+        "interaction",
+        "mechanics"
+      ],
+      "quantities": [
+        "mass",
+        "force",
+        "gravitational-field"
+      ]
+    },
+    "mecanica-cereasca": {
+      "concepts": [
+        "gravity",
+        "orbital-motion",
+        "mechanics"
+      ],
+      "quantities": [
+        "mass",
+        "force",
+        "velocity",
+        "orbital-period",
+        "angular-momentum"
+      ]
+    },
+    "retele-electrice": {
+      "concepts": [
+        "electric-circuit",
+        "electric-current",
+        "resistance"
+      ],
+      "quantities": [
+        "current",
+        "voltage",
+        "resistance-value"
+      ]
+    },
+    "gruparea-generatoarelor-electrice": {
+      "concepts": [
+        "electric-circuit",
+        "electromotive-force",
+        "electric-current"
+      ],
+      "quantities": [
+        "emf",
+        "voltage",
+        "current"
+      ]
+    },
+    "puterea-electrica": {
+      "concepts": [
+        "electric-circuit",
+        "electric-current"
+      ],
+      "quantities": [
+        "current",
+        "voltage",
+        "power",
+        "energy"
+      ]
+    },
+    "gruparea-rezistoarelor": {
+      "concepts": [
+        "electric-circuit",
+        "resistance"
+      ],
+      "quantities": [
+        "current",
+        "voltage",
+        "resistance-value"
+      ]
+    },
+    "polarizarea-luminii": {
+      "concepts": [
+        "geometric-optics",
+        "polarization"
+      ],
+      "quantities": [
+        "light-intensity",
+        "angle"
+      ],
+      "laws": [
+        "malus-law"
+      ]
+    },
+    "miscarea-in-camp-gravitational": {
+      "concepts": [
+        "kinematics",
+        "gravity",
+        "orbital-motion"
+      ],
+      "quantities": [
+        "position",
+        "velocity",
+        "acceleration",
+        "gravitational-field"
+      ]
+    },
+    "efectul-fotoelectric-extern": {
+      "concepts": [
+        "quantum-physics",
+        "photon"
+      ],
+      "quantities": [
+        "photon-energy",
+        "frequency",
+        "photoelectric-work"
+      ],
+      "laws": [
+        "photoelectric-equation"
+      ]
+    },
+    "efectul-compton": {
+      "concepts": [
+        "quantum-physics",
+        "photon"
+      ],
+      "quantities": [
+        "photon-energy",
+        "wavelength-light"
+      ],
+      "laws": [
+        "compton-relation"
+      ]
+    },
+    "dualismul-unda-corpuscul": {
+      "concepts": [
+        "quantum-physics",
+        "photon",
+        "matter-wave"
+      ],
+      "quantities": [
+        "photon-energy",
+        "wavelength-light",
+        "de-broglie-wavelength"
+      ]
+    },
+    "masurarea-unghiurilor": {
+      "concepts": [
+        "measurement",
+        "unit-system",
+        "trigonometry"
+      ],
+      "quantities": [
+        "angle"
+      ]
+    },
+    "functia-gradul-intai": {
+      "concepts": [
+        "function-graph"
+      ],
+      "quantities": []
+    },
+    "functia-gradul-al-doilea": {
+      "concepts": [
+        "function-graph",
+        "conic-section",
+        "kinematics"
+      ],
+      "quantities": [
+        "position",
+        "time"
+      ]
+    },
+    "marimi-fizice-unitati": {
+      "concepts": [
+        "measurement",
+        "unit-system"
+      ],
+      "quantities": [
+        "physical-dimension",
+        "uncertainty"
+      ]
+    },
+    "conice": {
+      "concepts": [
+        "conic-section",
+        "orbital-motion"
+      ],
+      "quantities": [
+        "angle",
+        "position"
+      ]
+    },
+    "functii-trigonometrice": {
+      "concepts": [
+        "trigonometry",
+        "function-graph",
+        "oscillation"
+      ],
+      "quantities": [
+        "angle",
+        "amplitude",
+        "period"
+      ]
+    },
+    "chitara-acustica-virtuala": {
+      "concepts": [
+        "sound",
+        "wave",
+        "harmonic-sound",
+        "fourier-analysis"
+      ],
+      "quantities": [
+        "frequency",
+        "wavelength",
+        "amplitude",
+        "period"
+      ]
+    },
+    "modelul-atomic-bohr": {
+      "concepts": [
+        "quantum-physics",
+        "atomic-model",
+        "photon"
+      ],
+      "quantities": [
+        "atomic-energy-level",
+        "photon-energy",
+        "wavelength-light"
+      ],
+      "laws": [
+        "bohr-postulates"
+      ]
+    },
+    "circuite-de-curent-alternativ": {
+      "concepts": [
+        "electric-circuit",
+        "electric-current"
+      ],
+      "quantities": [
+        "current",
+        "voltage",
+        "frequency",
+        "power"
+      ],
+      "laws": []
+    },
+    "circuitul-oscilant": {
+      "concepts": [
+        "electric-circuit",
+        "capacitance",
+        "electromagnetic-induction",
+        "electromagnetic-oscillation",
+        "electrical-resonance"
+      ],
+      "quantities": [
+        "charge",
+        "current",
+        "voltage",
+        "inductance",
+        "capacitance-value",
+        "energy",
+        "period",
+        "frequency"
+      ],
+      "laws": [
+        "thomson-formula"
+      ]
+    }
   }
 }

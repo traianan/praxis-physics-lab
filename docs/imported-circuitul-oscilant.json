@@ -1,0 +1,13 @@
+{
+  "id": "circuitul-oscilant",
+  "archive": "circuitul-oscilant-offline.zip",
+  "sha256": "5fa2f25d36f5e1c5dfa3a9e1bb8e0e2d9b775eea6fe9e1f7d9a58dbf6b982f4c",
+  "source": "sources/circuitul-oscilant",
+  "preservedContent": "Experimentul, toate activitățile, teoria, formulele, cele 7 probleme, testul, jurnalul, sursele, fonturile și KaTeX sunt păstrate. Progresul lecției este limitat la sesiunea filei pentru a respecta politica de confidențialitate Praxis.",
+  "adaptations": [
+    "Shell, navigare, limbă, sunet, Mod tablă și export offline Praxis",
+    "CSS scoped, eșantionare Canvas comună și resurse matematice locale",
+    "Starea problemelor, testului și preferințelor lecției folosește sessionStorage",
+    "Corectată semnul curentului pentru convenția i = dq/dt"
+  ]
+}

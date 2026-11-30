@@ -561,6 +561,17 @@
       ],
       "sharedDependencies": "inlined",
       "localResources": true
+    },
+    {
+      "id": "circuitul-oscilant",
+      "file": "public/simulari/circuitul-oscilant/circuitul-oscilant.zip",
+      "sha256": "ee913b405e4485b4629008c11f215549b3ad212d9bec291e2dcf1b95c7107e7a",
+      "languages": [
+        "ro",
+        "en"
+      ],
+      "sharedDependencies": "inlined",
+      "localResources": true
     }
   ]
 }

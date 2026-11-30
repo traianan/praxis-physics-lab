@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Circuitul oscilant · Praxis Science Lab</title>
+  <meta name="description" content="Lecție interactivă de fizică (clasa a XI-a): circuitul oscilant LC/RLC, transferul de energie între condensator și bobină, formula lui Thomson.">
+  <link rel="stylesheet" href="vendor/fonts/noto-sans.css">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="lesson.css">
+  <script defer src="vendor/katex/katex.min.js"></script>
+  <script defer src="vendor/katex/contrib-auto-render.min.js"></script>
+  <script defer src="js/lectie.js"></script>
+</head>
+<body>
+  <button class="btn small show-header" id="btnShowHeader">Arată antetul</button>
+  <button class="btn small" id="btnBoardExit" hidden>Ieși din modul tablă</button>
+
+  <header class="app-header">
+    <a class="brand" href="#" data-host>
+      <span class="logo">P</span>
+      <span><b>Praxis</b><small>SCIENCE LAB</small></span>
+    </a>
+    <nav class="top-actions" aria-label="Acțiuni aplicație">
+      <button class="btn ghost hide-sm" id="btnHideHeader">Ascunde antetul</button>
+      <button class="btn" id="btnText" title="Schimbă mărimea textului">Text / afișare</button>
+      <a class="btn hide-sm" href="#" data-host>Bibliotecă</a>
+      <a class="btn hide-sm" href="#" data-host>Toate lecțiile</a>
+      <button class="btn" id="btnHelp">Cum folosești laboratorul</button>
+      <button class="btn hide-sm" id="btnBoard" aria-pressed="false">Mod tablă</button>
+      <button class="btn" id="btnSound" aria-pressed="true">
+        <svg class="i" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+        <span id="soundLabel">Sunet activ</span>
+      </button>
+      <select id="lang" aria-label="Limba">
+        <option value="ro">RO</option><option value="en">EN</option><option value="hu">HU</option>
+      </select>
+    </nav>
+  </header>
+  <nav class="crumbs" aria-label="Navigare">
+    <a href="#" data-host>Bibliotecă</a><span>/</span><a href="#" data-host>Fizică · clasa a XI-a</a><span>/</span><a href="#" data-host>Oscilații electromagnetice</a><span>/</span>Circuitul oscilant
+  </nav>
+
+  <main class="lesson">
+    <div class="title-band">
+      <h1>Circuitul oscilant</h1>
+      <p>Cum „se leagănă” energia între condensator și bobină</p>
+      <span class="chapter">Capitolul 2 · Oscilații electromagnetice</span>
+    </div>
+
+    <div class="tabbar">
+      <div class="tabs" role="tablist" aria-label="Secțiunile lecției">
+        <button class="tab" role="tab" id="tabbtn-experiment" aria-controls="tab-experiment">
+          <svg class="i" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/></svg> Experiment</button>
+        <button class="tab" role="tab" id="tabbtn-theory" aria-controls="tab-theory">
+          <svg class="i" viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zM8 7h8M8 11h6"/></svg> Explicații și formule</button>
+        <button class="tab" role="tab" id="tabbtn-problems" aria-controls="tab-problems">
+          <svg class="i" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> Probleme <span class="badge" id="tabProbBadge">0/7</span></button>
+        <button class="tab" role="tab" id="tabbtn-verify" aria-controls="tab-verify">
+          <svg class="i" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> Verificare și surse</button>
+      </div>
+      <details class="prefs">
+        <summary class="btn">
+          <svg class="i" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg> Opțiuni afișare</summary>
+        <div class="prefs-panel">
+          <h4>Panoul din dreapta scenei</h4>
+          <label><input type="radio" name="right" value="mech"> Analogia mecanică (resort și sferă)</label>
+          <label><input type="radio" name="right" value="phasor"> Fazori (u și i)</label>
+          <label><input type="radio" name="right" value="none"> Ascuns</label>
+          <hr>
+          <h4>Scena</h4>
+          <label><input type="checkbox" id="prefField"> Liniile câmpurilor E și B</label>
+          <label><input type="checkbox" id="prefDots"> Purtătorii de sarcină în mișcare</label>
+          <label><input type="checkbox" id="prefEnv"> Anvelopa amortizării pe grafic</label>
+          <hr>
+          <label><input type="checkbox" id="prefContrast"> Contrast ridicat</label>
+        </div>
+      </details>
+    </div>
+
+    <!-- ======================= EXPERIMENT ======================= -->
+    <section role="tabpanel" id="tab-experiment" aria-labelledby="tabbtn-experiment">
+      <div class="activity-row">
+        <label for="activity"><b>Activitate</b></label>
+        <select id="activity"></select>
+        <span class="activity-q" id="activityQ"></span>
+      </div>
+
+      <div class="lab-grid">
+        <div class="stage card">
+          <div class="stage-inner">
+            <span class="stage-tag">CIRCUIT LC / RLC</span>
+            <div class="stage-tools">
+              <button class="btn" id="btnFull" title="Ecran complet (F)">
+                <svg class="i" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg> Ecran complet</button>
+            </div>
+            <canvas id="scene" role="img" aria-label="Schema circuitului oscilant: sursă, comutator K, rezistor, condensator, bobină și barele de energie"></canvas>
+            <span class="phase-chip" id="phaseChip"></span>
+          </div>
+          <p class="caption" id="caption" aria-live="polite"></p>
+          <div class="readouts">
+            <div class="readout" style="--c:#c8453b"><small>sarcina q</small><output id="roQ">—</output></div>
+            <div class="readout" style="--c:#22302d"><small>tensiunea u</small><output id="roU">—</output></div>
+            <div class="readout" style="--c:#139fd6"><small>intensitatea i</small><output id="roI">—</output></div>
+            <div class="readout" style="--c:#6a4fa3"><small>timpul t</small><output id="roT">—</output></div>
+            <div class="readout" style="--c:#22302d"><small>E electrică</small><output id="roEel">—</output></div>
+            <div class="readout" style="--c:#139fd6"><small>E magnetică</small><output id="roEmag">—</output></div>
+          </div>
+          <div class="plots">
+            <div class="plot"><canvas id="plotU" aria-label="Graficul tensiunii u(t)"></canvas></div>
+            <div class="plot"><canvas id="plotI" aria-label="Graficul intensității i(t)"></canvas></div>
+            <div class="plot"><canvas id="plotE" aria-label="Graficul energiilor"></canvas></div>
+          </div>
+          <div class="legend">
+            <span><i style="background:#22302d"></i>u(t) · E<sub>el</sub></span>
+            <span><i style="background:#139fd6"></i>i(t) · E<sub>mag</sub></span>
+            <span><i style="background:#d9772b"></i>căldură Q</span>
+            <span><i style="background:#6a4fa3"></i>energia totală</span>
+            <span><i style="background:repeating-linear-gradient(90deg,#d9772b 0 4px,transparent 4px 7px)"></i>anvelopa e<sup>−βt</sup></span>
+          </div>
+        </div>
+
+        <aside class="controls card" aria-label="Comenzi">
+          <h3><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg> Comenzi</h3>
+          <div class="btn-row">
+            <button class="btn primary" id="btnRun">Pornire</button>
+            <button class="btn" id="btnStep" title="Avansează cu T/8 (→)">Pas T/8</button>
+            <button class="btn" id="btnReset" title="Reset (R)">Reset</button>
+          </div>
+          <p class="status" id="status">Pregătit</p>
+          <div class="ctl-line"><label for="rate">Ritmul redării</label><select id="rate"></select></div>
+
+          <p class="section-label">Comutatorul K</p>
+          <div class="switch-group">
+            <button class="btn" data-k="0">Deschis<small>tasta 0</small></button>
+            <button class="btn" data-k="1">Poziția 1<small>încărcare</small></button>
+            <button class="btn" data-k="2">Poziția 2<small>oscilații</small></button>
+          </div>
+
+          <p class="section-label">Parametrii circuitului</p>
+          <div class="params" id="params"></div>
+
+          <p class="section-label">Mărimi calculate</p>
+          <dl class="derived">
+            <div><dt>T₀ (Thomson)</dt><dd id="dT0">—</dd></div>
+            <div><dt>ν₀</dt><dd id="dF0">—</dd></div>
+            <div><dt>ω₀</dt><dd id="dW0">—</dd></div>
+            <div><dt>Iₘ</dt><dd id="dIm">—</dd></div>
+            <div><dt>T măsurat</dt><dd id="dTm">—</dd></div>
+            <div><dt>T amortizat</dt><dd id="dTd">—</dd></div>
+            <div><dt>R critic</dt><dd id="dRc">—</dd></div>
+            <div><dt>Regim</dt><dd id="dReg">—</dd></div>
+          </dl>
+
+          <p class="section-label">Ascultă circuitul</p>
+          <div class="listen-row">
+            <button class="btn" id="btnListen">
+              <svg class="i" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg> Ascultă</button>
+            <small id="listenNote"></small>
+          </div>
+
+          <details>
+            <summary>Ce să urmărești</summary>
+            <ul>
+              <li>Când <b>u</b> este maximă, <b>i</b> este nul, și invers: defazaj de un sfert de perioadă.</li>
+              <li>Suma E<sub>el</sub> + E<sub>mag</sub> rămâne constantă dacă R = 0.</li>
+              <li>Perioada nu depinde de U₀: încearcă!</li>
+            </ul>
+          </details>
+        </aside>
+      </div>
+
+      <div class="below">
+        <div class="journal card" id="journal">
+          <h3><svg class="i" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg> Jurnal de măsurători</h3>
+          <p>Lasă circuitul să oscileze, apoi înregistrează perioada măsurată și compar-o cu formula lui Thomson. Schimbă L, C sau U₀ între măsurători.</p>
+          <div style="overflow-x:auto">
+            <table class="data">
+              <thead><tr><th>Nr.</th><th>L</th><th>C</th><th>U₀</th><th>R</th><th>T măsurat</th><th>T Thomson</th></tr></thead>
+              <tbody id="journalBody"></tbody>
+            </table>
+          </div>
+          <div class="btn-row" style="margin-top:.7rem">
+            <button class="btn primary" id="btnRecord">Înregistrează</button>
+            <button class="btn" id="btnCsv">Export CSV</button>
+            <button class="btn ghost" id="btnClear">Golește</button>
+          </div>
+        </div>
+        <div class="card controls">
+          <h3>Știai că?</h3>
+          <p class="activity-q" style="margin:0">Dacă muți comutatorul de pe poziția 2 în timp ce prin bobină trece curent, apare o <b>scânteie</b>: t.e.m. de autoinducție se opune întreruperii bruște a curentului. Încearcă în laborator!</p>
+          <p class="activity-q">Cu valorile implicite (L = 100 mH, C = 10 μF), frecvența este ≈ 159 Hz: o poți auzi cu butonul <b>Ascultă</b>.</p>
+        </div>
+      </div>
+
+      <details class="fold" open>
+        <summary><b>Bilanț energetic și model</b></summary>
+        <div class="fold-body card">
+          <div class="energy-split">
+            <div>
+              <div class="ebar" aria-hidden="true">
+                <span id="ebEl" style="background:#22302d"></span>
+                <span id="ebMag" style="background:#139fd6"></span>
+                <span id="ebQ" style="background:#d9772b"></span>
+              </div>
+              <div class="ebar-legend">
+                <span>E<sub>el</sub> <b id="evEl">—</b></span>
+                <span>E<sub>mag</sub> <b id="evMag">—</b></span>
+                <span>Q <b id="evQ">—</b></span>
+                <span>Total <b id="evTot">—</b></span>
+              </div>
+            </div>
+            <div>
+              <p style="margin:0">Modelul: circuit RLC serie. Simularea rezolvă exact ecuația
+                $L\dfrac{di}{dt} + Ri + \dfrac{q}{C} = 0$, cu $i = \dfrac{dq}{dt}$. Pentru R = 0 energia se conservă:
+                $\dfrac{q^2}{2C} + \dfrac{Li^2}{2} = \dfrac{CU_0^2}{2}$.</p>
+            </div>
+          </div>
+          <div class="portrait">
+            <canvas id="plotPhase" aria-label="Diagrama de fază u–i"></canvas>
+            <div>
+              <h4>Diagrama de fază</h4>
+              <p>Fiecare punct arată starea circuitului: tensiunea $u$ (orizontal) și intensitatea $i$ (vertical). În circuitul ideal starea parcurge mereu aceeași <b>elipsă</b>, o dată pe perioadă: energia se conservă. Cu $R &gt; 0$ curba devine o <b>spirală</b> care se strânge spre centru, pe măsură ce energia se transformă în căldură.</p>
+              <p class="activity-q" id="portraitNote"></p>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ======================= TEORIE ======================= -->
+    <section role="tabpanel" id="tab-theory" aria-labelledby="tabbtn-theory" hidden>
+      <div class="theory">
+        <nav class="toc card" aria-label="Cuprins">
+          <h4>Cuprins</h4>
+          <a href="#t-circuit">1. Circuitul oscilant</a>
+          <a href="#t-phases">2. Etapele unei perioade</a>
+          <a href="#t-analogy">3. Analogia mecanică</a>
+          <a href="#t-graphs">4. Graficele u(t) și i(t)</a>
+          <a href="#t-thomson">5. Formula lui Thomson</a>
+          <a href="#t-damped">6. Oscilații amortizate</a>
+          <a href="#t-apps">7. Aplicații</a>
+          <a href="#t-summary">8. Rezumat</a>
+        </nav>
+        <div class="doc">
+          <section class="card" id="t-circuit">
+            <h2><span class="n">1</span> Circuitul oscilant</h2>
+            <p>Un <b>circuit oscilant</b> (circuit LC) este format dintr-un <b>condensator</b> cu capacitatea $C$ și o <b>bobină</b> cu inductanța $L$. În montajul din fig. 2.2.1, comutatorul <b>K</b> are două poziții:</p>
+            <ul>
+              <li><b>poziția 1</b>: condensatorul este conectat la sursă și se încarcă la tensiunea $U_0$, cu sarcina $q_0 = CU_0$;</li>
+              <li><b>poziția 2</b>: condensatorul încărcat este conectat la bobină. În circuit apar <b>oscilații electromagnetice libere</b>: sarcina, tensiunea și intensitatea curentului variază periodic.</li>
+            </ul>
+            <div class="formula key">$E = \dfrac{CU_0^2}{2} = \dfrac{q_0^2}{2C}$</div>
+            <p class="note">Energia primită de la sursă (în poziția 1) este energia cu care circuitul oscilează după trecerea comutatorului în poziția 2. Circuitul nu mai primește energie din exterior: oscilațiile sunt <b>libere</b>.</p>
+            <button class="btn" data-golab="charge">Încearcă în laborator →</button>
+          </section>
+
+          <section class="card" id="t-phases">
+            <h2><span class="n">2</span> Etapele unei perioade</h2>
+            <p>Urmărește ce se întâmplă în circuit la intervale de $T/8$ și compară cu oscilațiile unei sfere legate de un resort.</p>
+            <div class="stepper" id="phaseSteps"></div>
+            <canvas class="phase-canvas" id="phaseCanvas" role="img" aria-label="Starea circuitului la momentul ales"></canvas>
+            <div id="phaseText">
+              <p id="phaseShare" class="activity-q"></p>
+              <div class="split">
+                <div><h4>Fenomene electrice</h4><p id="phaseEl"></p></div>
+                <div><h4>Analogia mecanică</h4><p id="phaseMech"></p></div>
+              </div>
+            </div>
+            <p>După $T/2$ procesul se desfășoară în sens invers, iar la $t = T$ circuitul revine la starea inițială. În absența pierderilor, energia totală rămâne constantă:</p>
+            <div class="formula key">$\dfrac{Cu^2}{2} + \dfrac{Li^2}{2} = \dfrac{CU_0^2}{2} = \dfrac{LI_m^2}{2}$</div>
+            <button class="btn" data-golab="phases">Parcurge etapele în laborator →</button>
+          </section>
+
+          <section class="card" id="t-analogy">
+            <h2><span class="n">3</span> Analogia mecanică</h2>
+            <p>Oscilațiile electromagnetice sunt descrise de aceleași ecuații ca oscilațiile mecanice ale sistemului resort–sferă. Mărimile se corespund astfel:</p>
+            <table class="analog">
+              <thead><tr><th>Oscilator mecanic</th><th>Circuit oscilant</th></tr></thead>
+              <tbody>
+                <tr><td>elongația $x$</td><td>sarcina $q$</td></tr>
+                <tr><td>viteza $v$</td><td>intensitatea curentului $i$</td></tr>
+                <tr><td>masa $m$</td><td>inductanța $L$</td></tr>
+                <tr><td>constanta elastică $k$</td><td>inversul capacității $1/C$</td></tr>
+                <tr><td>energia potențială $\dfrac{kx^2}{2}$</td><td>energia electrică $\dfrac{q^2}{2C}$</td></tr>
+                <tr><td>energia cinetică $\dfrac{mv^2}{2}$</td><td>energia magnetică $\dfrac{Li^2}{2}$</td></tr>
+                <tr><td>$T = 2\pi\sqrt{\dfrac{m}{k}}$</td><td>$T = 2\pi\sqrt{LC}$</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section class="card" id="t-graphs">
+            <h2><span class="n">4</span> Graficele u(t) și i(t)</h2>
+            <p>Tensiunea la bornele condensatorului și intensitatea curentului variază armonic, defazate cu un sfert de perioadă (fig. 2.2.3):</p>
+            <div class="formula">Cu convenția simulării $i = dq/dt$: $u = U_m\cos\omega t, \qquad i = -I_m \sin \omega t, \qquad \omega = \dfrac{2\pi}{T}$.</div>
+            <canvas class="fig-canvas" id="figUI" aria-label="Fig. 2.2.3: graficele tensiunii și intensității pe o perioadă"></canvas>
+            <p class="fig-caption">Fig. 2.2.3 interactivă: mișcă mouse-ul peste grafic.</p>
+            <div class="hover-info" id="figInfo">În sferturile 1 și 3 curentul crește datorită <b>descărcării condensatorului</b>; în sferturile 2 și 4 curentul este menținut de <b>autoinducție</b>.</div>
+          </section>
+
+          <section class="card" id="t-thomson">
+            <h2><span class="n">5</span> Formula lui Thomson</h2>
+            <p>Valoarea maximă a tensiunii pe condensator este legată de intensitatea maximă prin reactanța capacitivă, iar t.e.m. de autoinducție maximă prin reactanța inductivă:</p>
+            <div class="formula">$U_m = \dfrac{I_m}{C\omega}, \qquad U_m = L\omega I_m$</div>
+            <p>Cele două tensiuni sunt egale în orice moment (bobina și condensatorul sunt legate direct), deci:</p>
+            <div class="formula">$\dfrac{1}{C\omega} = L\omega \;\Rightarrow\; \omega_0 = \dfrac{1}{\sqrt{LC}}$</div>
+            <div class="formula key">$T = 2\pi\sqrt{LC} \qquad \nu = \dfrac{1}{2\pi\sqrt{LC}}$</div>
+            <p>Relația este cunoscută ca <b>formula lui Thomson</b>. Perioada oscilațiilor proprii depinde numai de caracteristicile circuitului ($L$ și $C$), nu și de tensiunea inițială.</p>
+            <h3>Calculator</h3>
+            <div class="calc">
+              <label>Inductanța L<span class="field"><input id="calcL" value="100" inputmode="decimal"><span>mH</span></span></label>
+              <label>Capacitatea C<span class="field"><input id="calcC" value="10" inputmode="decimal"><span>μF</span></span></label>
+              <div class="calc-out" id="calcOut" aria-live="polite"></div>
+            </div>
+            <p style="margin-top:.8rem"><button class="btn" data-golab="thomson">Verifică experimental în laborator →</button></p>
+          </section>
+
+          <section class="card" id="t-damped">
+            <h2><span class="n">6</span> Oscilații amortizate <span class="tag-ext">extindere</span></h2>
+            <p>Un circuit real are întotdeauna o rezistență $R$ (firele, bobina). Prin efect Joule, o parte din energie se transformă în căldură la fiecare oscilație, iar amplitudinea scade exponențial:</p>
+            <div class="formula">$U(t) = U_0\, e^{-\beta t}, \qquad \beta = \dfrac{R}{2L}, \qquad \omega = \sqrt{\omega_0^2 - \beta^2}$</div>
+            <p>Dacă $R \ge R_c = 2\sqrt{L/C}$, circuitul nu mai oscilează: condensatorul se descarcă <b>aperiodic</b>.</p>
+            <button class="btn" data-golab="damped">Studiază amortizarea în laborator →</button>
+          </section>
+
+          <section class="card" id="t-apps">
+            <h2><span class="n">7</span> Aplicații</h2>
+            <p>Circuitele oscilante stau la baza emițătoarelor și receptoarelor radio. Antena receptorului este cuplată inductiv (ca un <b>transformator</b>) cu bobina circuitului oscilant. Modificând capacitatea unui condensator variabil, frecvența proprie a circuitului devine egală cu frecvența unui post: are loc <b>rezonanța</b>, iar semnalul acelui post devine cel mai puternic.</p>
+            <div class="radio-box">
+              <div>
+                <div class="dial" id="radioF">—</div>
+                <small id="radioCval"></small>
+                <input type="range" id="radioC" min="50" max="500" step="1" value="200" aria-label="Capacitatea condensatorului variabil (pF)">
+                <div class="stations" id="stations"></div>
+                <p id="radioMsg" style="font-size:.84rem;margin:.6rem 0 0"></p>
+              </div>
+              <div class="meter" id="meter" aria-hidden="true"></div>
+            </div>
+          </section>
+
+          <section class="card" id="t-summary">
+            <h2><span class="n">8</span> Rezumat</h2>
+            <div class="sum-grid">
+              <div class="sum"><h4>Energia inițială</h4><p>$E = \dfrac{CU_0^2}{2}$</p><small>stocată în câmpul electric al condensatorului</small></div>
+              <div class="sum"><h4>Conservarea energiei</h4><p>$\dfrac{Cu^2}{2} + \dfrac{Li^2}{2} = \text{const.}$</p><small>circuit ideal, R = 0</small></div>
+              <div class="sum"><h4>Formula lui Thomson</h4><p>$T = 2\pi\sqrt{LC}$</p><small>$\nu = \dfrac{1}{T}, \ \omega_0 = \dfrac{1}{\sqrt{LC}}$</small></div>
+              <div class="sum"><h4>Amplitudini</h4><p>$I_m = \dfrac{U_0}{\sqrt{L/C}}$</p><small>u și i defazate cu T/4</small></div>
+              <div class="sum"><h4>Amortizare</h4><p>$\beta = \dfrac{R}{2L}$</p><small>aperiodic pentru $R \ge 2\sqrt{L/C}$</small></div>
+              <div class="sum"><h4>Analogie</h4><p>$L \leftrightarrow m, \ \ \dfrac{1}{C} \leftrightarrow k$</p><small>$q \leftrightarrow x, \ i \leftrightarrow v, \ T = 2\pi\sqrt{m/k}$</small></div>
+            </div>
+            <div class="sum-units">
+              <span><b>L</b> henry (H)</span><span><b>C</b> farad (F)</span><span><b>R</b> ohm (Ω)</span><span><b>T</b> secundă (s)</span><span><b>ν</b> hertz (Hz)</span>
+            </div>
+            <div class="btn-row" style="margin-top:1rem">
+              <button class="btn primary" id="btnPrint"><svg class="i" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z"/></svg> Tipărește explicațiile</button>
+              <button class="btn" data-golab="thomson">Verifică formula în laborator →</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= PROBLEME ======================= -->
+    <section role="tabpanel" id="tab-problems" aria-labelledby="tabbtn-problems" hidden>
+      <div class="prob-head">
+        <p>Rezolvă problemele și verifică-ți rezultatele (toleranță 2 %). Butonul „Valori noi” generează alte date, iar „În laborator” încarcă valorile în simulare.</p>
+        <div class="progress">
+          <span id="probCount">0 / 7</span>
+          <span class="track"><span id="probBar" style="width:0"></span></span>
+          <button class="btn small ghost" id="btnProbReset">Resetează progresul</button>
+        </div>
+      </div>
+      <div class="problems" id="problemList"></div>
+    </section>
+
+    <!-- ======================= VERIFICARE ======================= -->
+    <section role="tabpanel" id="tab-verify" aria-labelledby="tabbtn-verify" hidden>
+      <div class="verify-grid">
+        <div class="quiz card">
+          <div class="quiz-top">
+            <h3 id="quizCount">Test</h3>
+            <div class="dots" id="quizDots"></div>
+          </div>
+          <div id="quizBody" aria-live="polite"></div>
+        </div>
+        <div class="side">
+          <div class="card">
+            <h3>Autoevaluare: pot să…</h3>
+            <div class="checklist" id="checklist">
+              <label><input type="checkbox" value="c1"> descriu componentele unui circuit oscilant și rolul comutatorului K</label>
+              <label><input type="checkbox" value="c2"> explic transferul de energie la t = 0, T/8, T/4, 3T/8, T/2</label>
+              <label><input type="checkbox" value="c3"> folosesc analogia cu oscilatorul mecanic</label>
+              <label><input type="checkbox" value="c4"> interpretez graficele u(t) și i(t)</label>
+              <label><input type="checkbox" value="c5"> aplic formula lui Thomson</label>
+              <label><input type="checkbox" value="c6"> explic de ce oscilațiile reale se sting</label>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Surse</h3>
+            <ul class="sources">
+              <li><b>Manualul de fizică, clasa a XI-a</b> (Garabet, Mantea), cap. 2.2 „Circuitul oscilant”, pp. 78–79<small>baza teoretică a lecției</small></li>
+              <li><a href="https://ro.wikipedia.org/wiki/Circuit_oscilant" target="_blank" rel="noopener">Circuit oscilant · Wikipedia</a><small>articol în limba română</small></li>
+              <li><a href="https://en.wikipedia.org/wiki/LC_circuit" target="_blank" rel="noopener">LC circuit · Wikipedia (EN)</a><small>tratare matematică detaliată</small></li>
+              <li><a href="https://www.walter-fendt.de/html5/phro/oscillatingcircuit_ro.htm" target="_blank" rel="noopener">Circuit oscilant · Walter Fendt</a><small>simulare HTML5 în limba română</small></li>
+              <li><a href="https://www.falstad.com/circuit/e-lrc.html" target="_blank" rel="noopener">Circuit LRC · Falstad</a><small>simulator de circuite online</small></li>
+              <li><a href="https://phet.colorado.edu/ro/simulations/circuit-construction-kit-ac" target="_blank" rel="noopener">Kit de construcție circuite (CA) · PhET</a><small>construiește-ți propriul circuit LC</small></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <a href="#" data-host>Despre Praxis Science Lab</a>
+    <a href="#" data-host>Ghid pentru profesori</a>
+    <a href="#" data-host>Accesibilitate</a>
+    <span>Fizică · clasa a XI-a · Circuitul oscilant</span>
+  </footer>
+
+  <dialog id="helpDialog" aria-labelledby="helpTitle">
+    <div class="dlg-head"><h3 id="helpTitle">Cum folosești laboratorul</h3><button class="btn small" id="btnHelpClose">Închide</button></div>
+    <div class="dlg-body">
+      <ol>
+        <li>Alege o <b>activitate</b> din listă; întrebarea de lângă ea îți arată ce să urmărești.</li>
+        <li>Încarcă condensatorul (K în poziția 1), apoi trece <b>K în poziția 2</b>: clic pe comutator în schemă sau pe butoane.</li>
+        <li>Modifică <b>L</b>, <b>C</b>, <b>R</b> și <b>U₀</b> cu cursoarele, butoanele −/+ sau tastând valoarea.</li>
+        <li>Folosește <b>Pas T/8</b> pentru a opri circuitul exact în etapele din manual.</li>
+        <li>Înregistrează perioada în <b>jurnal</b> și compar-o cu formula lui Thomson.</li>
+      </ol>
+      <h4>Scurtături de tastatură (tabul Experiment)</h4>
+      <div class="keys">
+        <kbd>Space</kbd><span>pornire / pauză</span>
+        <kbd>→</kbd><span>pas de T/8</span>
+        <kbd>R</kbd><span>reset</span>
+        <kbd>K</kbd><span>comută K între pozițiile 1 și 2</span>
+        <kbd>0</kbd><span>deschide comutatorul; <kbd>1</kbd> / <kbd>2</kbd> poziția 1 / 2</span>
+        <kbd>F</kbd><span>scena pe tot ecranul</span>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
