@@ -34,10 +34,11 @@ async function worker(){
     await skip.focus({timeout:5000});
     const label=language==='en'?'Skip to content':'Sari la conținut';
     if(await skip.textContent()!==label)throw new Error('Skip link missing translation: '+language);
-    await skip.evaluate(link=>{link.dataset.qaClick='none';link.addEventListener('click',event=>{link.dataset.qaClick=String(event.defaultPrevented);},{once:true});});
+    const skipNode=await skip.elementHandle();
+    await skipNode.evaluate(link=>{link.dataset.qaClick='none';link.addEventListener('click',event=>{link.dataset.qaClick=String(event.defaultPrevented);},{once:true});});
     await page.keyboard.press('Enter');
     const focused=await skip.evaluate(link=>document.activeElement?.id===link.hash.slice(1));
-    if(!focused){const state=await skip.evaluate(link=>JSON.stringify({href:link.href,hash:link.hash,click:link.dataset.qaClick,activeTag:document.activeElement?.tagName,activeId:document.activeElement?.id,targetTag:document.getElementById(link.hash.slice(1))?.tagName,targetTabIndex:document.getElementById(link.hash.slice(1))?.tabIndex}));throw new Error('Skip link did not focus the main content: '+state);}
+    if(!focused){const state=await skipNode.evaluate(link=>JSON.stringify({connected:link.isConnected,current:document.querySelector('.praxis-lab-skip')===link,href:link.href,hash:link.hash,click:link.dataset.qaClick,activeTag:document.activeElement?.tagName,activeId:document.activeElement?.id,targetTag:document.getElementById(link.hash.slice(1))?.tagName,targetTabIndex:document.getElementById(link.hash.slice(1))?.tabIndex}));throw new Error('Skip link did not focus the main content: '+state);}
     await page.evaluate(()=>document.activeElement?.blur());
    }
    console.log(language,route,'ready');
