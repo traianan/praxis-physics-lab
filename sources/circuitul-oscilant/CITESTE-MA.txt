@@ -1,0 +1,19 @@
+Circuitul oscilant - lecție interactivă (Praxis Science Lab)
+============================================================
+
+Utilizare offline:
+  Deschide fișierul index.html (dublu-clic) într-un browser modern:
+  Chrome, Edge, Firefox sau Safari. Nu este nevoie de internet sau de instalare.
+
+Conținut:
+  index.html            pagina lecției
+  lesson.css            stilurile
+  js/lectie.js          simularea, teoria, problemele și testul (un singur fișier)
+  vendor/katex/         KaTeX 0.16.11 pentru formule (licență MIT)
+  vendor/fonts/         fontul Noto Sans (SIL Open Font License 1.1)
+
+Observații:
+  - Progresul (problemele rezolvate, scorul la test, jurnalul) se păstrează
+    în browserul folosit.
+  - Linkurile către surse (Wikipedia, PhET, Falstad, Walter Fendt) au nevoie de internet.
+  - Mod tablă = ecran complet; ieșire cu Esc.
