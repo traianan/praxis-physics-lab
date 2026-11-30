@@ -4,7 +4,7 @@
 
 - Lecția a fost integrată pe `main` după actualizarea ramurii la `origin/main`; generatorul a sincronizat catalogul cu 55 de laboratoare, graful de cunoștințe, paginile și arhiva offline. Testul catalogului reflectă noua lecție.
 - Build-ul local a reușit. Testele focalizate pentru catalog/i18n au trecut după actualizarea așteptărilor catalogului.
-- Publicarea pe GitHub și confirmarea adresei de producție sunt încă în curs.
+- Publicată pe GitHub `main` în commitul `6d4543b`; Vercel a raportat deploy de producție reușit, iar Lightpanda a confirmat pagina lecției live la `/simulari/circuitul-oscilant/index.html`.
 
 ## Revizie animații și scene — 2026-11-25
 
