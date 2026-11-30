@@ -45,7 +45,7 @@ test('registry validates card details and publication order within a day',async(
 test('distributed embedded lessons use namespace ordering from the manifest',async()=>{
  for(const lab of (await readManifest()).labs){
   const html=await readFile(new URL('../public/'+lab.metadata.href,import.meta.url),'utf8');
-  const embedded=html.match(/"namespaceList"\s*:\s*(\[[^\]]*\])/);
+  const embedded=html.match(/"?namespaceList"?\s*:\s*(\[[^\]]*\])/);
   if(embedded)assert.deepEqual(JSON.parse(embedded[1]),lab.locales,lab.metadata.id);
   else{
    const app=await readFile(new URL('../public/simulari/'+lab.metadata.id+'/app.js',import.meta.url),'utf8');
