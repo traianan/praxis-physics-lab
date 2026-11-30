@@ -1,5 +1,5 @@
 (() => {
- document.addEventListener?.('click',e=>{const a=e.target.closest?.('.praxis-lab-skip');if(!a)return;e.preventDefault();const t=document.getElementById(a.hash.slice(1));if(t){t.tabIndex=-1;t.focus();}},true);
+ document.addEventListener?.('keydown',e=>{const a=e.target.closest?.('.praxis-lab-skip');if(e.key==='Enter'&&a){e.preventDefault();document.getElementById(a.hash.slice(1))?.focus();}},true);
  function mount({title,chapter,courseId,returnHref,replace,before,actions=[]}){
   const standalone=document.documentElement.dataset.praxisStandalone==='true';
   const base=new URL(standalone?'./':'../../',location.href),home=new URL(standalone?'index.html':'?home=1',base);
