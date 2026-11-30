@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-11-30T08:44:27.449Z",
+  "builtAt": "2026-11-30T08:56:26.184Z",
   "courses": [
     {
       "id": "legea-lui-ohm",
@@ -554,7 +554,7 @@
     {
       "id": "circuite-de-curent-alternativ",
       "file": "public/simulari/circuite-de-curent-alternativ/circuite-de-curent-alternativ.zip",
-      "sha256": "7238aa472ef0cf6c06c8cc378aa2e3f57feb90bdc511730a150985f13411d134",
+      "sha256": "b93e421847c89e710dca8aa67d596b5baaecbdededab22e48c52eb283ae09825",
       "languages": [
         "ro",
         "en"
