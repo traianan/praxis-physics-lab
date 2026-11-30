@@ -9,7 +9,8 @@
 - Barele energetice includ E_tot = E_el + E_mag + Q pentru circuit și E_tot = E_p + E_c pentru analogia resortului. Am confirmat pe un instantaneu cu 250 μJ + 250 μJ că totalurile au înălțimea corectă și nu se suprapun.
 - Pentru touch, clasa de prezentare se aplică panoului real al lecției: butoanele sliderelor sunt 52×52 px, iar atingerea lui „+” modifică inductanța 100→120 mH. La 390×844 nu există overflow; modul tablă se încadrează fără overflow la 1920×1080 și 3840×2160.
 - Corectată traducerea completă a explicației diagramei de fază și a notelor de stare vizibile în EN. Pachetul offline și registrul au fost regenerate.
-- Verificări finale: `npm run build`; `node scripts/check-ci.mjs` — 511 trecute, 7 omise; audit accessibility Chrome pentru lecție RO/EN PASS; `agent-browser` verificat vizual și funcțional. Publicarea pe `main` și verificarea Actions urmează.
+- Verificări finale: `npm run build`; `node scripts/check-ci.mjs` — 511 trecute, 7 omise; audit accessibility Chrome pentru lecție RO/EN PASS; `agent-browser` verificat vizual și funcțional.
+- Publicat pe `main` în commitul `9499ca5`. GitHub Actions run `46482303133` și check-ul Vercel au reușit. Adresa proiectului este `https://praxis-physics-lab.vercel.app/simulari/circuitul-oscilant/index.html`; `physlab.app` a fost o presupunere greșită bazată pe o solicitare mai veche.
 
 # Publicarea lecției Circuitul oscilant pe main — 2026-11-30
 
