@@ -660,3 +660,4 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 
 - Linkul sumar a fost înlocuit cu un dialog accesibil și tradus RO/EN. Acesta explică rolul didactic, căutarea, filtrarea și navigarea hărții, plus comportamentul exact al butoanelor Actualizează, Exportă `.canvas` și Note Obsidian ZIP și pașii pentru importul în vault.
 - Verificare: `npm run build` reușit; audit Axe `/harta/` RO/EN trecut; dialogul deschis a trecut Axe (0 încălcări, 14 reguli trecute); Chrome a confirmat conținutul tradus, deschiderea/închiderea și aspectul mobil la 390×844. `git diff --check` reușit.
+- Eliminat accentul lateral gros semnalat de hook; introducerea ghidului folosește acum doar o suprafață discretă, cu colțuri uniforme. Buildul complet a trecut din nou; nicio constatare nu a fost suprimată.
