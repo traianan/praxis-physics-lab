@@ -2093,6 +2093,11 @@
           "thomson-formula"
         ]
       }
+    },
+    {
+      "id": "concept:electrical-resonance",
+      "type": "concept",
+      "label": "Rezonanță electrică"
     }
   ],
   "edges": [
@@ -4110,6 +4115,11 @@
       "source": "lesson:circuitul-oscilant",
       "target": "law:thomson-formula",
       "type": "law"
+    },
+    {
+      "source": "lesson:circuitul-oscilant",
+      "target": "concept:electrical-resonance",
+      "type": "concept"
     }
   ],
   "pathway": [
