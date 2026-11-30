@@ -306,6 +306,25 @@
         ],
         "createdAt": "2026-11-25T15:16:02.849Z",
         "reason": "Reviewed: the square grid is the coordinate surface of the physics diagrams and supports reading displacement, angle and distance; it is not a decorative page background."
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "sources/circuitul-oscilant/index.html",
+          "sources/circuitul-oscilant/lesson.css"
+        ],
+        "createdAt": "2026-11-30T18:38:23.991Z",
+        "reason": "Agent: lesson accent borders encode physics-variable colors in live readouts and identify key formulas and answer feedback; retain these semantic cues in the lab."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "sources/circuitul-oscilant/index.html"
+        ],
+        "createdAt": "2026-11-30T18:38:24.485Z",
+        "reason": "Agent: stage-inner is the full-bleed simulation canvas; its enclosing stage card already provides inset padding, while insetting the canvas would alter its rendered scene area."
       }
     ]
   }
