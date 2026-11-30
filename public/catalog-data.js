@@ -1096,5 +1096,25 @@ export const simulations = [
     ],
     "keywords": "curent alternativ c.a. circuit RLC rezistor bobina condensator impedanta reactanta rezonanta defazaj osciloscop fazori putere activa reactiva",
     "status": "available"
+  },
+  {
+    "id": "circuitul-oscilant",
+    "addedOn": "2026-11-30",
+    "addedOrder": 1,
+    "chapter": "electricitate-magnetism-circuite",
+    "title": "Circuitul oscilant",
+    "subtitle": "Oscilații electromagnetice și transferul energiei între condensator și bobină",
+    "description": "Experimentează circuitul LC/RLC, urmărește oscilațiile și amortizarea, verifică formula lui Thomson, rezolvă probleme și testează-ți înțelegerea.",
+    "href": "./simulari/circuitul-oscilant/index.html",
+    "image": "./assets/condensatorul.svg",
+    "alt": "Condensator cu sarcini opuse conectat la un rezistor într-un circuit electric",
+    "tags": [
+      "Oscilații electromagnetice",
+      "Circuite LC și RLC",
+      "Formula lui Thomson",
+      "Experimente"
+    ],
+    "keywords": "circuit oscilant LC RLC inductanta capacitate bobina condensator oscilatii electromagnetice formula Thomson amortizare energie perioada frecventa rezonanta",
+    "status": "available"
   }
 ];

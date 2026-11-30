@@ -1,5 +1,11 @@
 # PROGRESS
 
+# Publicarea lecției Circuitul oscilant pe main — 2026-11-30
+
+- Lecția a fost integrată pe `main` după actualizarea ramurii la `origin/main`; generatorul a sincronizat catalogul cu 55 de laboratoare, graful de cunoștințe, paginile și arhiva offline. Testul catalogului reflectă noua lecție.
+- Build-ul local a reușit. Testele focalizate pentru catalog/i18n au trecut după actualizarea așteptărilor catalogului.
+- Publicarea pe GitHub și confirmarea adresei de producție sunt încă în curs.
+
 ## Revizie animații și scene — 2026-11-25
 
 - Săgeata forței elastice este ancorată la marginea blocului, pe direcția de acțiune, și crește odată cu deformarea. În cazul C2, mașina, forța aplicată și săgeata deplasării se mișcă împreună; deplasarea unește pozițiile inițială și finală.

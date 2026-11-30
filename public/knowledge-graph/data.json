@@ -270,6 +270,16 @@
       "label": "Armonice muzicale"
     },
     {
+      "id": "concept:electromagnetic-oscillation",
+      "type": "concept",
+      "label": "Oscilație electromagnetică"
+    },
+    {
+      "id": "concept:electrical-resonance",
+      "type": "concept",
+      "label": "Rezonanță electrică"
+    },
+    {
       "id": "quantity:position",
       "type": "quantity",
       "label": "Poziție"
@@ -525,6 +535,11 @@
       "label": "Energie a nivelului atomic"
     },
     {
+      "id": "quantity:inductance",
+      "type": "quantity",
+      "label": "Inductanță electrică"
+    },
+    {
       "id": "law:newton-laws",
       "type": "law",
       "label": "Legile mișcării ale lui Newton"
@@ -578,6 +593,11 @@
       "id": "law:bohr-postulates",
       "type": "law",
       "label": "Postulatele lui Bohr"
+    },
+    {
+      "id": "law:thomson-formula",
+      "type": "law",
+      "label": "Formula lui Thomson"
     },
     {
       "id": "chapter:miscare",
@@ -2068,6 +2088,42 @@
           "power"
         ],
         "laws": []
+      }
+    },
+    {
+      "id": "lesson:circuitul-oscilant",
+      "type": "lesson",
+      "label": "Circuitul oscilant",
+      "href": "./simulari/circuitul-oscilant/index.html",
+      "chapter": "electricitate-magnetism-circuite",
+      "description": "Oscilații electromagnetice și transferul energiei între condensator și bobină",
+      "tags": [
+        "Oscilații electromagnetice",
+        "Circuite LC și RLC",
+        "Formula lui Thomson",
+        "Experimente"
+      ],
+      "semantics": {
+        "concepts": [
+          "electric-circuit",
+          "capacitance",
+          "electromagnetic-induction",
+          "electromagnetic-oscillation",
+          "electrical-resonance"
+        ],
+        "quantities": [
+          "charge",
+          "current",
+          "voltage",
+          "inductance",
+          "capacitance-value",
+          "energy",
+          "period",
+          "frequency"
+        ],
+        "laws": [
+          "thomson-formula"
+        ]
       }
     }
   ],
@@ -4046,6 +4102,81 @@
       "source": "lesson:circuite-de-curent-alternativ",
       "target": "quantity:power",
       "type": "quantity"
+    },
+    {
+      "source": "lesson:circuitul-oscilant",
+      "target": "chapter:electricitate-magnetism-circuite",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:circuitul-oscilant",
+      "target": "concept:electric-circuit",
+      "type": "concept"
+    },
+    {
+      "source": "lesson:circuitul-oscilant",
+      "target": "concept:capacitance",
+      "type": "concept"
+    },
+    {
+      "source": "lesson:circuitul-oscilant",
+      "target": "concept:electromagnetic-induction",
+      "type": "concept"
+    },
+    {
+      "source": "lesson:circuitul-oscilant",
+      "target": "concept:electromagnetic-oscillation",
+      "type": "concept"
+    },
+    {
+      "source": "lesson:circuitul-oscilant",
+      "target": "concept:electrical-resonance",
+      "type": "concept"
+    },
+    {
+      "source": "lesson:circuitul-oscilant",
+      "target": "quantity:charge",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:circuitul-oscilant",
+      "target": "quantity:current",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:circuitul-oscilant",
+      "target": "quantity:voltage",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:circuitul-oscilant",
+      "target": "quantity:inductance",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:circuitul-oscilant",
+      "target": "quantity:capacitance-value",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:circuitul-oscilant",
+      "target": "quantity:energy",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:circuitul-oscilant",
+      "target": "quantity:period",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:circuitul-oscilant",
+      "target": "quantity:frequency",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:circuitul-oscilant",
+      "target": "law:thomson-formula",
+      "type": "law"
     }
   ],
   "pathway": [
@@ -4196,6 +4327,12 @@
           "title": "Circuite de curent alternativ",
           "href": "./simulari/circuite-de-curent-alternativ/index.html",
           "subtitle": "Rezistor, bobină, condensator, impedanță, rezonanță și putere în curent alternativ — teorie, simulări, probleme și test"
+        },
+        {
+          "id": "circuitul-oscilant",
+          "title": "Circuitul oscilant",
+          "href": "./simulari/circuitul-oscilant/index.html",
+          "subtitle": "Oscilații electromagnetice și transferul energiei între condensator și bobină"
         }
       ]
     },
