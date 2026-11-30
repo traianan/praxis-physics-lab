@@ -74,7 +74,7 @@ function buildPathway(){
   const details=document.createElement('details');details.className='pathway-group';details.open=true;
   const summary=document.createElement('summary');summary.textContent=chapter.title;details.append(summary);
   const list=document.createElement('ol');
-  chapter.lessons.forEach((lesson,index)=>{const item=document.createElement('li'),link=document.createElement('a'),step=document.createElement('span'),done=visited.has(`lesson:${lesson.id}`);link.href=`../${lesson.href.replace(/^\.\//,'')}`;link.dataset.lessonId=lesson.id;link.setAttribute('aria-label',`${done?i18n.tr('Vizitată'):i18n.tr('De parcurs')}: ${lesson.title}`);step.className='step-number';step.textContent=done?'✓':String(index+1);link.append(step,document.createTextNode(lesson.title));link.addEventListener('click',event=>{event.preventDefault();focusLesson(lesson.id);});item.append(link);list.append(item);});
+  chapter.lessons.forEach((lesson,index)=>{const item=document.createElement('li'),link=document.createElement('a'),step=document.createElement('span'),status=document.createElement('span'),done=visited.has(`lesson:${lesson.id}`);link.href=`../${lesson.href.replace(/^\.\//,'')}`;link.dataset.lessonId=lesson.id;status.id=`pathway-status-${lesson.id}`;status.className='sr-only';status.textContent=done?i18n.tr('Vizitată'):i18n.tr('De parcurs');link.setAttribute('aria-describedby',status.id);step.className='step-number';step.setAttribute('aria-hidden','true');step.textContent=done?'✓':String(index+1);link.append(step,document.createTextNode(lesson.title),status);link.addEventListener('click',event=>{event.preventDefault();focusLesson(lesson.id);});item.append(link);list.append(item);});
   details.append(list);pathwayList.append(details);
  }
 }
