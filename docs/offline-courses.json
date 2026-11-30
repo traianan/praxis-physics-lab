@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-11-30T17:26:47.150Z",
+  "builtAt": "2026-11-30T18:10:45.126Z",
   "courses": [
     {
       "id": "coarde-tuburi-sonore",
@@ -565,7 +565,7 @@
     {
       "id": "circuitul-oscilant",
       "file": "public/simulari/circuitul-oscilant/circuitul-oscilant.zip",
-      "sha256": "65ecd4e72dd0aacc44c27779309c0131137704a29f4de2ab3ace89100773da63",
+      "sha256": "3c81d39747135ac2cee65e52cd2fd55a31463cef5e129623954729477bcade00",
       "languages": [
         "ro",
         "en"

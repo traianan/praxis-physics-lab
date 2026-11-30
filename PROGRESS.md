@@ -6,7 +6,10 @@
 - Fixată înălțimea textului dinamic pentru ca panourile să rămână stabile; eticheta curentului a fost mutată în afara liniilor câmpului și barelor energetice. Controalele sliderelor au câte un singur set compact de butoane.
 - Diagrama de fază ocupă acum spațiul liber alături de laborator, deasupra jurnalului. „Explicații și formule” are opt subtaburi accesibile cu tastatura, iar problemele folosesc două coloane pe ecrane largi.
 - Eliminată sursa din manual și numerotarea figurilor/capitolelor din textul lecției; actualizate traducerile RO/EN și pachetul offline.
-- Verificări: `npm run build`; `node scripts/check-ci.mjs` — 511 trecute, 7 omise; audit accessibility Chrome RO/EN PASS; `agent-browser` confirmă navigarea cu ArrowRight, 7 probleme în două coloane, slider de 48 px, fără erori JS și fără overflow orizontal la 390×844, 1024×768, 1920×1080 și 3840×2160. Publicarea pe `main` și confirmarea Actions urmează.
+- Barele energetice includ E_tot = E_el + E_mag + Q pentru circuit și E_tot = E_p + E_c pentru analogia resortului. Am confirmat pe un instantaneu cu 250 μJ + 250 μJ că totalurile au înălțimea corectă și nu se suprapun.
+- Pentru touch, clasa de prezentare se aplică panoului real al lecției: butoanele sliderelor sunt 52×52 px, iar atingerea lui „+” modifică inductanța 100→120 mH. La 390×844 nu există overflow; modul tablă se încadrează fără overflow la 1920×1080 și 3840×2160.
+- Corectată traducerea completă a explicației diagramei de fază și a notelor de stare vizibile în EN. Pachetul offline și registrul au fost regenerate.
+- Verificări finale: `npm run build`; `node scripts/check-ci.mjs` — 511 trecute, 7 omise; audit accessibility Chrome pentru lecție RO/EN PASS; `agent-browser` verificat vizual și funcțional. Publicarea pe `main` și verificarea Actions urmează.
 
 # Publicarea lecției Circuitul oscilant pe main — 2026-11-30
 

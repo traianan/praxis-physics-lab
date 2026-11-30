@@ -723,9 +723,16 @@
 }
 :where(#praxis-original) .param .slide .btn {
   min-height: 1.9rem;
+  min-width: 44px;
   padding: 0;
   font-size: .95rem;
   color: var(--ink);
+}
+:where(#praxis-original) .touch-presentation .param .slide {
+  grid-template-columns: 52px minmax(0, 1fr) 52px;
+}
+:where(#praxis-original) .touch-presentation .param .slide .btn {
+  min-width: 52px;
 }
 :where(#praxis-original) input[type=range] {
   -webkit-appearance: none;

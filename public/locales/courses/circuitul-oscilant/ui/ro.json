@@ -75,7 +75,7 @@
     ", cu": ", cu",
     ". Pentru R = 0 energia se conservă:": ". Pentru R = 0 energia se conservă:",
     "Diagrama de fază": "Diagrama de fază",
-    "Fiecare punct arată starea circuitului: tensiunea $u$ (orizontal) și intensitatea $i$ (vertical). În circuitul ideal starea parcurge mereu aceeași": "Fiecare punct arată starea circuitului: tensiunea $u$ (orizontal) și intensitatea $i$ (vertical). În circuitul ideal starea parcurge mereu aceeași",
+    "Fiecare punct arată starea circuitului: pe axa orizontală este tensiunea u, iar pe axa verticală intensitatea i. Circuitul ideal parcurge aceeași elipsă o dată pe perioadă, iar energia se conservă. Cu rezistența R > 0, traiectoria devine o spirală care se strânge spre centru pe măsură ce energia se transformă în căldură.": "Fiecare punct arată starea circuitului: pe axa orizontală este tensiunea u, iar pe axa verticală intensitatea i. Circuitul ideal parcurge aceeași elipsă o dată pe perioadă, iar energia se conservă. Cu rezistența R > 0, traiectoria devine o spirală care se strânge spre centru pe măsură ce energia se transformă în căldură.",
     "elipsă": "elipsă",
     ", o dată pe perioadă: energia se conservă. Cu $R > 0$ curba devine o": ", o dată pe perioadă: energia se conservă. Cu $R > 0$ curba devine o",
     "spirală": "spirală",
@@ -309,10 +309,19 @@
     "Lecția este disponibilă momentan doar în limba română.": "Lecția este disponibilă momentan doar în limba română.",
     "se deschide în aplicația Praxis Science Lab.": "se deschide în aplicația Praxis Science Lab.",
     "Redă un ton de ": "Redă un ton de ",
+    ", exact frecvența circuitului.": ", exact frecvența circuitului.",
     "ideal (R = 0)": "ideal (R = 0)",
     "Sunet oprit": "Sunet oprit",
     "În circuit, comutatorul": "În circuit, comutatorul",
     "defazate cu un sfert de perioadă:": "defazate cu un sfert de perioadă:",
-    "Grafic interactiv: mișcă mouse-ul peste linie pentru a urmări valorile.": "Grafic interactiv: mișcă mouse-ul peste linie pentru a urmări valorile."
+    "Grafic interactiv: mișcă mouse-ul peste linie pentru a urmări valorile.": "Grafic interactiv: mișcă mouse-ul peste linie pentru a urmări valorile.",
+    "Schema circuitului oscilant cu barele energiei electrice, magnetice, disipate și totale, plus energia potențială și cinetică și totalul resortului": "Schema circuitului oscilant cu barele energiei electrice, magnetice, disipate și totale, plus energia potențială și cinetică și totalul resortului",
+    "Fiecare punct arată starea circuitului: tensiunea ": "Fiecare punct arată starea circuitului: tensiunea ",
+    " (orizontal) și intensitatea ": " (orizontal) și intensitatea ",
+    " (vertical). În circuitul ideal starea parcurge mereu aceeași ": " (vertical). În circuitul ideal starea parcurge mereu aceeași ",
+    ", o dată pe perioadă: energia se conservă. Cu ": ", o dată pe perioadă: energia se conservă. Cu ",
+    " curba devine o ": " curba devine o ",
+    "R = 0: punctul parcurge elipsa punctată în sens orar, o dată la fiecare perioadă T.": "R = 0: punctul parcurge elipsa punctată în sens orar, o dată la fiecare perioadă T.",
+    "Trece comutatorul K în poziția 2 ca să apară traiectoria.": "Trece comutatorul K în poziția 2 ca să apară traiectoria."
   }
 }

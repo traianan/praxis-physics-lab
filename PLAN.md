@@ -3,7 +3,7 @@
 1. [x] Reproduce deplasarea panourilor, suprapunerile scenei, comenzile sliderelor și eșecul accessibility CI.
 2. [x] Reorganizează aspectul: grafice stabile, câmpuri de control coerente, faza lângă jurnal, teorie pe subtaburi și câte două probleme pe rând.
 3. [x] Elimină trimiterile la manual/capitole/figuri din conținut; verifică accesibilitatea, traducerile și comportamentul offline.
-4. [x] Regenerează lecția/arhiva și build-ul; testele locale 511/511 (7 omise), audit Chrome RO/EN PASS; verificată în agent-browser la 390×844, 1024×768, 1920×1080 și 3840×2160. Publicarea și verificarea Actions urmează după commit.
+4. [x] Adaugă barele E_tot pentru circuit (E_el + E_mag + Q) și resort (E_p + E_c); ținte tactile 52×52 px. Build și CI local 511/511 (7 omise), audit Chrome PASS; agent-browser confirmă tap, fără overflow la 390×844 și layout tablă la 1920×1080/3840×2160. Publicarea GitHub/Vercel urmează după commit.
 
 ## Revizie laboratoare și integrare funcție de gradul al doilea — 2026-11-18
 
