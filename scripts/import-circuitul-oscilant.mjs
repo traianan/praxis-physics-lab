@@ -22,9 +22,16 @@ const translations = JSON.parse(await read(`sources/${id}/translations.json`));
 const mainMatch = rawHtml.match(/<main class="lesson">([\s\S]*?)<\/main>/);
 if (!mainMatch) throw new Error('Structura originală a lecției s-a schimbat: lipsește main.lesson.');
 let lesson = mainMatch[1];
+const titleBand = lesson.match(/<div class="title-band">[\s\S]*?<\/div>/)?.[0];
+if (!titleBand) throw new Error('Structura originală a lecției s-a schimbat: lipsește title-band.');
+lesson = lesson.replace(titleBand, '');
+lesson = lesson.replace(/^[ \t]+$/gm, '');
 const helpButton = rawHtml.match(/<button[^>]*id="btnHelp"[^>]*>[\s\S]*?<\/button>/)?.[0];
 if (!helpButton) throw new Error('Structura originală a lecției s-a schimbat: lipsește butonul de ajutor.');
+const helpDialog = rawHtml.match(/<dialog id="helpDialog"[\s\S]*?<\/dialog>/)?.[0];
+if (!helpDialog) throw new Error('Structura originală a lecției s-a schimbat: lipsește dialogul de ajutor.');
 lesson = lesson.replace('<div class="stage-tools">', `<div class="stage-tools">${helpButton}`);
+lesson += `\n${helpDialog}\n`;
 lesson = lesson.replace(/id="tabbtn-([a-z-]+)"/g, 'id="tabbtn-$1" data-tab="$1"');
 
 for (const [tab, type] of [['experiment', 'experiment'], ['theory', 'theory'], ['problems', 'problem'], ['verify', 'assessment']]) {
@@ -79,12 +86,13 @@ for (const language of ['ro', 'en']) {
 }
 
 let css = rawCss
-  .replace(/:root\b/g, '#praxis-original')
-  .replace(/\bhtml\b|\bbody\b/g, '#praxis-original')
-  .replace(/#praxis-original\s*\{\s*font-size:\s*calc\(16px\s*\*\s*var\(--scale\)\);\s*\}/, '#praxis-original{font-size:inherit}')
+  .replace(/:root\b/g, ':scope')
+  .replace(/(?<![\w-])html(?=[\s.#:[{,])/g, ':scope')
+  .replace(/(?<![\w-])body(?=[\s.#:[{,])/g, ':scope')
+  .replace(/:scope\s*\{\s*font-size:\s*calc\(16px\s*\*\s*var\(--scale\)\);\s*\}/, ':scope{font-size:inherit}')
   .replace(/#praxis-original\.board/g, 'html[data-praxis-whiteboard="true"] #praxis-original');
 css = await flattenScopedCSS(`@scope (#praxis-original) {\n${css}\n}`);
-css += '\n#praxis-original button,#praxis-original select,#praxis-original input:not([type="checkbox"]){min-height:44px}#praxis-original input[type="range"]{touch-action:pan-x}#praxis-original [role="tablist"]{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;touch-action:pan-x}#praxis-original [role="tab"]{min-height:48px}\n';
+css += '\n#praxis-original button,#praxis-original select,#praxis-original input:not([type="checkbox"]){min-height:44px}#praxis-original input[type="range"]{touch-action:pan-x}#praxis-original [role="tablist"]{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;touch-action:pan-x}#praxis-original [role="tab"]{min-height:48px}.praxis-lab-nav .tabs{display:flex;flex-wrap:nowrap;gap:4px;width:max-content;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;touch-action:pan-x}.praxis-lab-nav .tab{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;min-height:44px;min-width:44px;padding:8px 12px}.praxis-lab-nav .tab svg.i{display:block;width:1em;height:1em;flex:0 0 1em;overflow:visible}\n';
 
 let html = withFavicon(`<!doctype html>
 <html lang="ro">
@@ -106,7 +114,7 @@ let html = withFavicon(`<!doctype html>
   <main id="praxis-original" class="praxis-circuitul-oscilant">${lesson}</main>
   <a hidden data-offline-download href="${id}.zip" download>Descarcă lecția offline (ZIP)</a>
   <script src="./js/lectie.js" defer></script>
-  <script src="../../shared/course.js" data-course="${id}" data-title="Circuitul oscilant" data-subtitle="Circuitul LC/RLC, oscilații electromagnetice, transfer energetic și formula lui Thomson" defer></script>
+  <script src="../../shared/course.js" data-course="${id}" data-title="Circuitul oscilant" data-subtitle="Cum „se leagănă” energia între condensator și bobină" defer></script>
   <script>window.PraxisCourseLocalization.start(document.querySelector('#praxis-original'));</script>
 </body>
 </html>`);

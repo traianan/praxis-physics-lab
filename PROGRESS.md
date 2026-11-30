@@ -2,6 +2,8 @@
 
 # Publicarea lecției Circuitul oscilant pe main — 2026-11-30
 
+- Reparat importul lecției după verificarea producției: dialogul de ajutor lipsea din `<main>` și oprea inițializarea scriptului; dialogul este inclus acum. Eliminată dublarea titlului, restabilite culorile temei și dimensionate pictogramele taburilor în antetul comun.
+- Verificare locală: build complet și CI 511/511 (7 omise); agent-browser a confirmat comenzile pornire/pas/reset, toate cele patru activități, navigarea între taburi, dialogul de ajutor, fără erori JS și fără overflow orizontal la 390×844, 1920×1080 și 3840×2160.
 - Lecția a fost integrată pe `main` după actualizarea ramurii la `origin/main`; generatorul a sincronizat catalogul cu 55 de laboratoare, graful de cunoștințe, paginile și arhiva offline. Testul catalogului reflectă noua lecție.
 - Build-ul local a reușit. Testele focalizate pentru catalog/i18n au trecut după actualizarea așteptărilor catalogului.
 - Publicată pe GitHub `main` în commitul `6d4543b`; Vercel a raportat deploy de producție reușit, iar Lightpanda a confirmat pagina lecției live la `/simulari/circuitul-oscilant/index.html`.

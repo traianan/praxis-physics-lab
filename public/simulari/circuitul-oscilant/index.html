@@ -37,11 +37,7 @@ html body a[href]:is(.button.primary,.btn.primary,.tab.active,.tab[aria-selected
 </style></head>
 <body data-praxis-course="circuitul-oscilant" data-praxis-laboratory="true">
   <main id="praxis-original" class="praxis-circuitul-oscilant">
-    <div class="title-band">
-      <h1>Circuitul oscilant</h1>
-      <p>Cum „se leagănă” energia între condensator și bobină</p>
-      <span class="chapter">Capitolul 2 · Oscilații electromagnetice</span>
-    </div>
+
 
     <div class="tabbar">
       <div class="tabs" role="tablist" aria-label="Secțiunile lecției">
@@ -404,10 +400,32 @@ html body a[href]:is(.button.primary,.btn.primary,.tab.active,.tab[aria-selected
         </div>
       </div>
     </section>
-  </main>
+
+<dialog id="helpDialog" aria-labelledby="helpTitle">
+    <div class="dlg-head"><h3 id="helpTitle">Cum folosești laboratorul</h3><button class="btn small" id="btnHelpClose">Închide</button></div>
+    <div class="dlg-body">
+      <ol>
+        <li>Alege o <b>activitate</b> din listă; întrebarea de lângă ea îți arată ce să urmărești.</li>
+        <li>Încarcă condensatorul (K în poziția 1), apoi trece <b>K în poziția 2</b>: clic pe comutator în schemă sau pe butoane.</li>
+        <li>Modifică <b>L</b>, <b>C</b>, <b>R</b> și <b>U₀</b> cu cursoarele, butoanele −/+ sau tastând valoarea.</li>
+        <li>Folosește <b>Pas T/8</b> pentru a opri circuitul exact în etapele din manual.</li>
+        <li>Înregistrează perioada în <b>jurnal</b> și compar-o cu formula lui Thomson.</li>
+      </ol>
+      <h4>Scurtături de tastatură (tabul Experiment)</h4>
+      <div class="keys">
+        <kbd>Space</kbd><span>pornire / pauză</span>
+        <kbd>→</kbd><span>pas de T/8</span>
+        <kbd>R</kbd><span>reset</span>
+        <kbd>K</kbd><span>comută K între pozițiile 1 și 2</span>
+        <kbd>0</kbd><span>deschide comutatorul; <kbd>1</kbd> / <kbd>2</kbd> poziția 1 / 2</span>
+        <kbd>F</kbd><span>scena pe tot ecranul</span>
+      </div>
+    </div>
+  </dialog>
+</main>
   <a hidden data-offline-download href="circuitul-oscilant.zip" download>Descarcă lecția offline (ZIP)</a>
   <script src="./js/lectie.js" defer></script>
-  <script src="../../shared/course.js" data-course="circuitul-oscilant" data-title="Circuitul oscilant" data-subtitle="Circuitul LC/RLC, oscilații electromagnetice, transfer energetic și formula lui Thomson" defer></script>
+  <script src="../../shared/course.js" data-course="circuitul-oscilant" data-title="Circuitul oscilant" data-subtitle="Cum „se leagănă” energia între condensator și bobină" defer></script>
   <script>window.PraxisCourseLocalization.start(document.querySelector('#praxis-original'));</script>
 </body>
 </html>

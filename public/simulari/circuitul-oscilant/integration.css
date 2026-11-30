@@ -1,4 +1,4 @@
-:where(#praxis-original) #praxis-original {
+:where(#praxis-original) {
   --bg: #f4f2ec;
   --surface: #ffffff;
   --surface-2: #f8f7f3;
@@ -34,10 +34,10 @@
 :where(#praxis-original) * {
   box-sizing: border-box;
 }
-:where(#praxis-original) #praxis-original {
+:where(#praxis-original) {
   font-size: inherit;
 }
-:where(#praxis-original) #praxis-original {
+:where(#praxis-original) {
   margin: 0;
   font-family: var(--font);
   color: var(--ink);
@@ -217,11 +217,11 @@
   z-index: 40;
   display: none;
 }
-:where(#praxis-original) #praxis-original.header-hidden .app-header,
-:where(#praxis-original) #praxis-original.header-hidden .crumbs {
+:where(#praxis-original).header-hidden .app-header,
+:where(#praxis-original).header-hidden .crumbs {
   display: none;
 }
-:where(#praxis-original) #praxis-original.header-hidden .show-header {
+:where(#praxis-original).header-hidden .show-header {
   display: inline-flex;
 }
 :where(#praxis-original) .lesson {
@@ -768,7 +768,7 @@
   font-size: .95rem;
   padding: .3rem 0;
 }
-:where(#praxis-original) .fold-#praxis-original {
+:where(#praxis-original) .fold-body {
   padding: .9rem 1.1rem;
   margin-top: .4rem;
   font-size: .88rem;
@@ -1489,7 +1489,7 @@
   color: #fff;
   border-color: rgba(255, 255, 255, .3);
 }
-:where(#praxis-original) .dlg-#praxis-original {
+:where(#praxis-original) .dlg-body {
   padding: 1rem 1.3rem 1.3rem;
   font-size: .88rem;
 }
@@ -1539,23 +1539,23 @@
   font-size: .8rem;
   flex-wrap: wrap;
 }
-:where(#praxis-original) html[data-praxis-whiteboard=true] #praxis-original {
+:where(#praxis-original).board {
   --scale: 1.12;
 }
-:where(#praxis-original) html[data-praxis-whiteboard=true] #praxis-original .app-header,
-:where(#praxis-original) html[data-praxis-whiteboard=true] #praxis-original .crumbs {
+:where(#praxis-original).board .app-header,
+:where(#praxis-original).board .crumbs {
   display: none;
 }
-:where(#praxis-original) html[data-praxis-whiteboard=true] #praxis-original .lesson {
+:where(#praxis-original).board .lesson {
   max-width: 1500px;
 }
-:where(#praxis-original) html[data-praxis-whiteboard=true] #praxis-original .plot canvas {
+:where(#praxis-original).board .plot canvas {
   height: 120px;
 }
-:where(#praxis-original) html[data-praxis-whiteboard=true] #praxis-original .show-header {
+:where(#praxis-original).board .show-header {
   display: none;
 }
-:where(#praxis-original) #praxis-original.contrast {
+:where(#praxis-original).contrast {
   --line: #b9b3a6;
   --muted: #3e4a46;
   --faint: #5f6965;
@@ -1635,7 +1635,7 @@
   :where(#praxis-original) [role=tabpanel][hidden] {
     display: block !important;
   }
-  :where(#praxis-original) #praxis-original {
+  :where(#praxis-original) {
     background: #fff;
   }
 }
@@ -1759,20 +1759,20 @@
   }
 }
 @media print {
-  :where(#praxis-original) #praxis-original.print-theory [role=tabpanel]:not(#tab-theory) {
+  :where(#praxis-original).print-theory [role=tabpanel]:not(#tab-theory) {
     display: none !important;
   }
-  :where(#praxis-original) #praxis-original.print-theory .toc,
-  :where(#praxis-original) #praxis-original.print-theory .btn,
-  :where(#praxis-original) #praxis-original.print-theory .radio-box,
-  :where(#praxis-original) #praxis-original.print-theory .stepper,
-  :where(#praxis-original) #praxis-original.print-theory .calc {
+  :where(#praxis-original).print-theory .toc,
+  :where(#praxis-original).print-theory .btn,
+  :where(#praxis-original).print-theory .radio-box,
+  :where(#praxis-original).print-theory .stepper,
+  :where(#praxis-original).print-theory .calc {
     display: none !important;
   }
-  :where(#praxis-original) #praxis-original.print-theory .theory {
+  :where(#praxis-original).print-theory .theory {
     display: block;
   }
-  :where(#praxis-original) #praxis-original.print-theory .card {
+  :where(#praxis-original).print-theory .card {
     break-inside: avoid;
     box-shadow: none;
   }
@@ -1782,4 +1782,4 @@
 @keyframes flash { from { background: var(--cyan-50); } to { background: transparent; } }
 @keyframes shake { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
 
-#praxis-original button,#praxis-original select,#praxis-original input:not([type="checkbox"]){min-height:44px}#praxis-original input[type="range"]{touch-action:pan-x}#praxis-original [role="tablist"]{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;touch-action:pan-x}#praxis-original [role="tab"]{min-height:48px}
+#praxis-original button,#praxis-original select,#praxis-original input:not([type="checkbox"]){min-height:44px}#praxis-original input[type="range"]{touch-action:pan-x}#praxis-original [role="tablist"]{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;touch-action:pan-x}#praxis-original [role="tab"]{min-height:48px}.praxis-lab-nav .tabs{display:flex;flex-wrap:nowrap;gap:4px;width:max-content;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;touch-action:pan-x}.praxis-lab-nav .tab{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;min-height:44px;min-width:44px;padding:8px 12px}.praxis-lab-nav .tab svg.i{display:block;width:1em;height:1em;flex:0 0 1em;overflow:visible}
