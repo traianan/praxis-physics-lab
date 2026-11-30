@@ -24,10 +24,10 @@
  }
  function mountContentNavigation(title){
   const main=document.querySelector('main,[role="main"]');
-  if(!main||document.querySelector('.praxis-lab-skip'))return;
+  if(!main)return;
   if(!main.id)main.id='praxis-lab-content';
   if(!main.hasAttribute('tabindex'))main.tabIndex=-1;
-  const skip=document.querySelector('a.skip-link[href^="#"]')||document.createElement('a');
+  const skip=document.querySelector('.praxis-lab-skip')||document.querySelector('a.skip-link[href^="#"]')||document.createElement('a');
   skip.className='praxis-lab-skip';skip.href='#'+main.id;
   skip.textContent='Sari la conținut';
   skip.addEventListener('click',event=>{
