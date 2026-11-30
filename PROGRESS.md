@@ -642,3 +642,8 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 - Corectate încălcările Axe pentru Harta conceptelor și șapte simulări: SVG-urile interactive nu mai au rol `img`, taburile tutorialului au semantica potrivită, titlurile respectă ordinea, controalele dinamice au nume accesibile, iar culorile textului trec contrastul. În Bohr, titlul injectat este mutat în regiunea principală și sliderele primesc etichete RO/EN. Rolul principal al wrapperului comun se elimină când aplicația React adaugă propriul `<main>`.
 - Regenerate toate cele 51 de arhive offline după actualizarea numelor accesibile comune. Puterea electrică și Bohr sunt distribuite numai online.
 - Verificare finală: GitHub Actions run [46390458365](https://github.com/traianan/praxis-physics-lab/actions/runs/46390458365) a trecut buildul, controlul fișierelor generate, registrul, sintaxa, suita CI și auditul Axe în Chrome. Local, buildul și registrul au reușit; 491 fișiere JavaScript au fost verificate. Testul de server local este blocat de sandbox (`EACCES` loopback), iar testele istorice care cer surse originale lipsă nu pot rula în worktree-ul curat.
+
+## Paleta paginii de arhive offline — 2026-11-30
+
+- Fundalul crem al paginii offline folosește acum tokenul `primary-soft` (#edf2e9), păstrând suprafețele cardurilor și headerului. Impeccable detect: fără constatări; nu a fost suprimată nicio regulă.
+- Chrome DevTools a confirmat culoarea calculată și compoziția la desktop și mobil (fereastra mobilă a fost limitată de Chrome la 500 px). Randarea locală `file://` blochează scripturile și fetch-ul prin CORS, deci interacțiunile nu au fost validate în această verificare. `npm run build` și `git diff --check` reușite.
