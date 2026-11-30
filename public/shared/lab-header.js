@@ -32,8 +32,13 @@
   skip.textContent='Sari la conținut';
   skip.addEventListener('click',event=>{
    event.preventDefault();
-   main.focus({preventScroll:true});
-   main.scrollIntoView({block:'start',behavior:'instant'});
+   const target=document.getElementById(skip.hash.slice(1))||document.querySelector('main,[role="main"]')||main;
+   if(!target.isConnected)return;
+   if(!target.id)target.id='praxis-lab-content';
+   if(!target.hasAttribute('tabindex'))target.tabIndex=-1;
+   skip.href='#'+target.id;
+   target.focus({preventScroll:true});
+   target.scrollIntoView({block:'start',behavior:'instant'});
   });
   document.body.prepend(skip);
   let heading;
