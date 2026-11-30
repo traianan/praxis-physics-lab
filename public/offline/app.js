@@ -1,4 +1,6 @@
 import {readPraxisZip} from './zip.js';
+await window.PraxisOfflineI18nReady;
+const tr=text=>window.PraxisI18n.tr(text);
 
 const $=id=>document.getElementById(id);
 const archive=$('archive');
@@ -11,9 +13,9 @@ const types={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8'
  png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',gif:'image/gif',ico:'image/x-icon',
  woff:'font/woff',woff2:'font/woff2',ttf:'font/ttf',mp3:'audio/mpeg',wav:'audio/wav',txt:'text/plain; charset=utf-8'};
 const localUrl=(id,hash,file='index.html')=>new URL('imported/'+id+'/'+hash+'/'+file,location.href).href;
-function message(text,state='ready'){
+function message(text,state='ready',values){
  status.dataset.state=state;
- status.textContent=text;
+ status.textContent=values?tr(text,values):tr(text);
 }
 function link(title,href){
  const a=document.createElement('a');
@@ -22,12 +24,12 @@ function link(title,href){
  return a;
 }
 async function start(){
- if(!navigator.serviceWorker||!globalThis.DecompressionStream||!globalThis.crypto?.subtle)throw Error('Deschide această pagină în Chrome pe Android.');
+ if(!navigator.serviceWorker||!globalThis.DecompressionStream||!globalThis.crypto?.subtle)throw Error(tr('Deschide această pagină în Chrome pe Android.'));
  const registration=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
  await navigator.serviceWorker.ready;
- if(!registration.active)throw Error('Pagina offline nu s-a putut pregăti.');
+ if(!registration.active)throw Error(tr('Pagina offline nu s-a putut pregăti.'));
  const response=await fetch('./archives.json');
- if(!response.ok)throw Error('Catalogul arhivelor nu este disponibil.');
+ if(!response.ok)throw Error(tr('Catalogul arhivelor nu este disponibil.'));
  const {archives,previous}=await response.json();
  const lessons=new Map(archives.map(lesson=>[lesson.id,lesson]));
  const known=new Map(Object.entries(previous));
@@ -60,8 +62,8 @@ async function start(){
   for(const [id,href] of entries){
    const lesson=lessons.get(id);
    const li=document.createElement('li'),remove=document.createElement('button');
-   remove.textContent='Șterge';
-   remove.setAttribute('aria-label','Șterge '+lesson.title);
+   remove.textContent=tr('Șterge');
+   remove.setAttribute('aria-label',tr('Șterge {title}').replace('{title}',lesson.title));
    remove.addEventListener('click',async()=>{
     try{
      for(const key of await caches.keys())if(key.startsWith(cachePrefix+id+':'))await caches.delete(key);
@@ -99,7 +101,7 @@ async function start(){
     await cache.put(index,html);
    }
    await showSaved();
-   message(lessons.get(id).title+' este gata. Deschide lecția din lista „Lecții salvate”.');
+   message('{title} este gata. Deschide lecția din lista „Lecții salvate”.','ready',{title:lessons.get(id).title});
   }catch(error){message(error.name==='QuotaExceededError'? 'Nu este suficient spațiu în Chrome pentru această lecție. Eliberează spațiu și încearcă din nou.':error.message,'error');}
   finally{archive.value='';archive.disabled=false;}
  });

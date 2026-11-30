@@ -1887,7 +1887,8 @@
       "locales": [
         "common",
         "courses/shared",
-        "chapters/electricitate-magnetism-circuite"
+        "chapters/electricitate-magnetism-circuite",
+        "courses/puterea-electrica"
       ],
       "offline": {
         "kind": "web-only"
@@ -2563,7 +2564,8 @@
       "locales": [
         "common",
         "chapters/sunete-si-unde",
-        "courses/shared"
+        "courses/shared",
+        "courses/chitara-acustica-virtuala"
       ],
       "offline": {
         "kind": "archive",
@@ -2603,7 +2605,8 @@
       "locales": [
         "common",
         "chapters/fenomene-cuantice",
-        "courses/shared"
+        "courses/shared",
+        "courses/modelul-atomic-bohr"
       ],
       "offline": {
         "kind": "web-only"

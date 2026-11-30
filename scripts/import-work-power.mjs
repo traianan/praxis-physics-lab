@@ -121,7 +121,7 @@ const bootstrap = `<script src="../../shared/course.js" data-course="${id}" data
 html = html.replace('</body>', bootstrap + '</body>');
 html = withFavicon(html.replace(/<title>[\s\S]*?<\/title>/, '<title>Lucrul mecanic. Puterea · Praxis Science Lab</title>'));
 
-let css = sourceCSS.replace(/:root\b|\bhtml\b|\bbody\b/g, '#praxis-original').replaceAll('.lm-quiz h3', '.lm-quiz :is(h2,h3)');
+let css = sourceCSS.replace(/@import\s+url\([^;]+\);?/gi,'').replace(/:root\b|\bhtml\b|\bbody\b/g, '#praxis-original').replaceAll('.lm-quiz h3', '.lm-quiz :is(h2,h3)');
 for (const [from, to] of Object.entries(textColors)) css = css.replaceAll(from, to);
 css = await flattenScopedCSS(`:where(#praxis-original){\n${css}\n}`);
 css += `

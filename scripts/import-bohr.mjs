@@ -31,6 +31,7 @@ const styles = [
   'design-system/lab-layout.css',
   'design-system/laboratory.css',
   'design-system/compact.css',
+  'design-system/whiteboard.css',
   'shared/course.css',
   'shared/site-navigation.css',
 ].map((file) => `<link rel="stylesheet" href="../../${file}">`).join('\n');
@@ -41,10 +42,16 @@ const runtime = [
   '<script src="../../shared/sound.js"></script>',
   '<script src="../../shared/lab-header.js"></script>',
   '<script src="../../shared/site-navigation.js"></script>',
+  '<script src="../../shared/lab-workspace.js"></script>',
+  '<script src="../../shared/whiteboard.js"></script>',
+  '<script src="../../shared/touch-interaction.js"></script>',
+  '<script src="../../shared/course-localization.js"></script>',
+  `<script>window.PraxisLabWorkspaceConfig={"modelul-atomic-bohr":${JSON.stringify(JSON.parse(await readFile(path.join(root, 'public/design-system/lab-workspaces.json'), 'utf8'))['modelul-atomic-bohr'])}};</script>`,
 ].join('\n');
 
 // Keep the shared Praxis masthead and navigation; deliberately omit course.js,
 // which also creates the green lesson-title banner that this page does not use.
 html = html.replace('</head>', `${styles}\n${runtime}\n</head>`);
 html = html.replace('<body ', '<body data-praxis-course="modelul-atomic-bohr" data-praxis-laboratory="true" ');
+html = html.replace('</body>', '<script>window.PraxisBohrI18nReady.then(()=>window.PraxisCourseLocalization.start(document.querySelector("#root")));</script></body>');
 await writeFile(outputIndex, html, 'utf8');

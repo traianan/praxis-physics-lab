@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile,readdir} from 'node:fs/promises';
+import {readFile,readdir,mkdtemp,rm} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
+import {tmpdir} from 'node:os';
+import path from 'node:path';
 import vm from 'node:vm';
 const root=new URL('../',import.meta.url);
 const read=p=>readFile(new URL(p,root),'utf8');
@@ -14,11 +16,14 @@ async function translator(course,lang){
  window.PraxisI18n.initEmbedded({namespaceList:namespaces,embedded});window.PraxisI18n.enableCourseMode();return window.PraxisI18n.tr;
 }
 test('all 20 distributed motion problems translate their generated statements, solutions and diagrams',async()=>{
- const output=execFileSync(process.execPath,['scripts/audit-course-fixtures.mjs'],{cwd:root,encoding:'utf8'});
- assert.match(output,/976 problem outputs; 0 untranslated text fragments/);
- assert.equal((await translator('miscarea-rectilinie','en'))('Ascunde'),'Hide');
- const fixtures=JSON.parse(await read('outputs/course-problem-fixtures.json'));
- assert.equal(new Set(fixtures.map(r=>r.id)).size,20);
+ const outputDir=await mkdtemp(path.join(tmpdir(),'praxis-course-fixtures-'));
+ try{
+  const output=execFileSync(process.execPath,['scripts/audit-course-fixtures.mjs','--output-dir',outputDir],{cwd:root,encoding:'utf8'});
+  assert.match(output,/976 problem outputs; 0 untranslated text fragments/);
+  assert.equal((await translator('miscarea-rectilinie','en'))('Ascunde'),'Hide');
+  const fixtures=JSON.parse(await readFile(path.join(outputDir,'course-problem-fixtures.json'),'utf8'));
+  assert.equal(new Set(fixtures.map(r=>r.id)).size,20);
+ }finally{await rm(outputDir,{recursive:true,force:true});}
 });
 test('vector prose split by formulas and quiz explanations translate offline',async()=>{
  const en=await translator('calcul-vectorial','en');

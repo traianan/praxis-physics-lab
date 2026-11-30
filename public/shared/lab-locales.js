@@ -261,7 +261,8 @@ export const labNamespaces = {
   "puterea-electrica": [
     "common",
     "courses/shared",
-    "chapters/electricitate-magnetism-circuite"
+    "chapters/electricitate-magnetism-circuite",
+    "courses/puterea-electrica"
   ],
   "gruparea-rezistoarelor": [
     "common",
@@ -338,12 +339,14 @@ export const labNamespaces = {
   "chitara-acustica-virtuala": [
     "common",
     "chapters/sunete-si-unde",
-    "courses/shared"
+    "courses/shared",
+    "courses/chitara-acustica-virtuala"
   ],
   "modelul-atomic-bohr": [
     "common",
     "chapters/fenomene-cuantice",
-    "courses/shared"
+    "courses/shared",
+    "courses/modelul-atomic-bohr"
   ],
   "circuite-de-curent-alternativ": [
     "common",

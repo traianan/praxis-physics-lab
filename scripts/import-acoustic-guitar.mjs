@@ -61,8 +61,9 @@ body[data-praxis-course="${id}"] .praxis-lab-nav{display:none}
 #praxis-original{width:100%;max-width:100%;min-width:0;margin:0 auto;padding:0}
 #root{width:100%;min-width:0;max-width:100%;font-family:var(--praxis-font-ui,"Segoe UI",Arial,sans-serif)}
 #root{--guitar-module-panel-height:clamp(40rem,calc(100dvh - 22rem),72rem)}
-#root,#root *{scrollbar-width:none;-ms-overflow-style:none}
-#root::-webkit-scrollbar,#root *::-webkit-scrollbar{display:none;width:0;height:0}
+#root,#root *{scrollbar-width:thin;scrollbar-color:rgba(35,105,91,.42) transparent}
+#root *::-webkit-scrollbar{width:8px;height:8px}
+#root *::-webkit-scrollbar-thumb{background:rgba(35,105,91,.42);border-radius:8px}
 #root #module-panel{height:var(--guitar-module-panel-height);min-height:0;display:grid;grid-template-rows:minmax(0,1fr)}
 #root #module-panel>.guitar-quick-actions{position:fixed;z-index:40;left:50%;bottom:max(env(safe-area-inset-bottom),.75rem);transform:translateX(-50%);display:flex;align-items:center;gap:.5rem;width:min(96rem,calc(100vw - 1.5rem));min-width:0;min-height:3.5rem;padding:.25rem .4rem;border:1px solid #d8e2dc;border-radius:.75rem;background:#fff;box-shadow:0 8px 28px #18332f26}
 #root .guitar-quick-actions-title{flex:0 0 auto;padding:0 .5rem;color:#53665f;font-size:.875rem;font-weight:600}

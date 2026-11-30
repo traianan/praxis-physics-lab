@@ -10,7 +10,7 @@ const base=`http://127.0.0.1:${server.address().port}`,deep=process.argv.include
 const browser=await chromium.launch({channel:process.env.PRAXIS_BROWSER_CHANNEL||'chrome',headless:true});
 const report={date:new Date().toISOString(),axe:require('axe-core/package.json').version,browser:browser.version(),reducedMotion:true,deep,pages:[]};
 const filter=process.env.PRAXIS_A11Y_FILTER;
-const routes=['/','/despre/','/contact/','/confidentialitate/','/termeni/',...manifest.chapters.map(c=>`/capitole/${c.id}/index.html`),...manifest.labs.map(l=>'/'+l.metadata.href.replace(/^\.\//,''))].filter(r=>(!filter||filter.split(',').some(part=>r.includes(part)))&&(!process.env.PRAXIS_A11Y_SKIP||!r.includes(process.env.PRAXIS_A11Y_SKIP)));
+const routes=['/','/despre/','/contact/','/confidentialitate/','/termeni/','/harta/','/lectii/','/offline/',...manifest.chapters.map(c=>`/capitole/${c.id}/index.html`),...manifest.labs.map(l=>'/'+l.metadata.href.replace(/^\.\//,''))].filter(r=>(!filter||filter.split(',').some(part=>r.includes(part)))&&(!process.env.PRAXIS_A11Y_SKIP||!r.includes(process.env.PRAXIS_A11Y_SKIP)));
 const prior=process.env.PRAXIS_A11Y_RECHECK?JSON.parse(await readFile(new URL(process.env.PRAXIS_A11Y_RECHECK,root),'utf8')):null;
 const jobs=prior?prior.pages.filter(p=>routes.includes(p.route)&&p.states.some(s=>s.violations.length)).map(p=>({route:p.route,language:p.language,recheck:p.states.filter(s=>s.violations.length).map(s=>s.route[0]==='expanded disclosures'?[...p.states.at(-2).route,...s.route]:s.route)})):routes.flatMap(route=>['ro','en'].map(language=>({route,language})));
 report.recheckOf=process.env.PRAXIS_A11Y_RECHECK||null;

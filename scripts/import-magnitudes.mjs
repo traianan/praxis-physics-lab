@@ -1,6 +1,7 @@
 import {readFile,writeFile,mkdir,cp} from 'node:fs/promises';
 import {labNamespaces} from './lab-registry.mjs';
 import {withFavicon} from './favicon.mjs';
+import {flattenScopedCSS} from './scoped-lesson-css.mjs';
 
 const id='marimi-fizice-unitati',root=new URL('../',import.meta.url);
 const read=path=>readFile(new URL(path,root),'utf8');
@@ -94,7 +95,7 @@ html[data-praxis-whiteboard] body #praxis-original [data-wb-stage] :is(p,.lab-he
 html[data-praxis-whiteboard] body #praxis-original [data-wb-stage] :is(h2,h3){font-size:32px!important;line-height:1.2}
 @media(max-width:760px){#praxis-original{padding:0 .6rem}#praxis-original .tabbar{display:grid;grid-template-columns:1fr}#praxis-original .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#praxis-original .chapter{padding:.6rem}}
 `;
-await write(target+'css/style.css',css);
+await write(target+'css/style.css',await flattenScopedCSS(css));
 
 // Use the application-wide audio preference; the old standalone switch stays inert in its hidden source header.
 const core=await read(source+'js/core.js');

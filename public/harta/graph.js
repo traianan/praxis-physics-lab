@@ -8,6 +8,15 @@ document.body.dataset.motion=reducedMotion?'reduced':'full';
 const svgEl=(tag,attrs={})=>{const el=document.createElementNS(NS,tag);for(const [key,value] of Object.entries(attrs))el.setAttribute(key,String(value));return el;};
 const fold=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const setStatus=text=>{document.querySelector('#graph-status').textContent=text;};
+function mountSharedHeader(){
+ const header=document.querySelector('.topbar');
+ if(!header||header.querySelector('.praxis-lab-actions'))return;
+ header.classList.add('praxis-lab-header');
+ const actions=document.createElement('div');
+ actions.className='praxis-lab-actions';
+ actions.append(document.querySelector('#board-mode'),window.PraxisSound.createToggle(),i18n.createSelector());
+ header.append(actions);
+}
 const canvas3d=document.querySelector('#knowledge-graph-3d'),dimensionToggle=document.querySelector('#dimension-toggle'),animationToggle=document.querySelector('#animation-toggle');
 const graph3d=createGraph3D(canvas3d,{reducedMotion,onSelect:activateNode,onFocusNode:node=>setStatus(`${node.label}. ${i18n.tr('Apasă Enter pentru a selecta.')}`)});
 const findSearchMatch=value=>{const term=fold(value),candidates=graphData.nodes.filter(n=>['lesson','concept','quantity','law'].includes(n.type));return candidates.find(n=>fold(n.label)===term)||candidates.find(n=>fold(n.label).startsWith(term))||candidates.find(n=>fold(n.label).includes(term));};
@@ -28,7 +37,7 @@ async function loadGraph(){
  }
  for(const group of graphData.pathway){const chapter=chapterById.get(group.id);if(chapter)group.title=chapter.title;group.lessons=group.lessons.map(lesson=>{const localized=lessonById.get(lesson.id);return localized?{...lesson,title:localized.title,subtitle:localized.subtitle||''}:lesson;});}
  selectedId='';localOnly=false;query=search.value.trim();localButton.setAttribute('aria-pressed','false');
- if(!document.querySelector('.praxis-language'))document.querySelector('.intro-actions').append(i18n.createSelector());
+ mountSharedHeader();
  i18n.apply(document);
  chapterFilter.replaceChildren(new Option('Toate capitolele',''));
  for(const chapter of graphData.chapters)chapterFilter.add(new Option(chapter.title,chapter.id));
@@ -155,8 +164,8 @@ function showWelcome(){
  updateBreadcrumb();
  document.querySelector('#graph-title').textContent=i18n.tr('Graf complet');
  document.querySelector('#graph-hint').textContent=i18n.tr('Mărește pentru a afișa capitolele, apoi conceptele și mărimile fizice. Trage pentru deplasare.');
- document.querySelector('#detail-title').textContent='Alege un nod';
- document.querySelector('#detail-copy').textContent='Selectează o lecție din graf ca să vezi conceptele apropiate și să deschizi direct laboratorul.';
+ document.querySelector('#detail-title').textContent=i18n.tr('Alege un nod');
+ document.querySelector('#detail-copy').textContent=i18n.tr('Selectează o lecție din graf ca să vezi conceptele apropiate și să deschizi direct laboratorul.');
  document.querySelector('#detail-links').replaceChildren();
 }
 
@@ -190,7 +199,7 @@ chapterFilter.addEventListener('change',()=>{selectedId='';localOnly=false;local
 localButton.addEventListener('click',()=>{if(!selectedId){const first=graphData.nodes.find(node=>node.type==='lesson');if(first)selectedId=first.id;}localOnly=!localOnly;localButton.setAttribute('aria-pressed',String(localOnly));document.body.dataset.view=localOnly?'local':'all';drawGraph();if(selectedId)selectNode(selectedId);});
 dimensionToggle.addEventListener('click',()=>setGraphDimension(graphDimension==='3d'?'2d':'3d'));
 animationToggle.addEventListener('click',()=>{graph3d.setPaused(!graph3d.paused);updateDimensionControls();});
-document.querySelector('#refresh-graph').addEventListener('click',async event=>{const button=event.currentTarget;button.disabled=true;button.textContent='↻ Se actualizează…';try{await loadGraph();}catch(error){setStatus(error.message);document.querySelector('#detail-copy').textContent=error.message;}finally{button.disabled=false;button.textContent='↻ Actualizează';}});
+document.querySelector('#refresh-graph').addEventListener('click',async event=>{const button=event.currentTarget;button.disabled=true;button.textContent=i18n.tr('↻ Se actualizează…');try{await loadGraph();}catch(error){setStatus(error.message);document.querySelector('#detail-copy').textContent=error.message;}finally{button.disabled=false;button.textContent='↻ '+i18n.tr('Actualizează');}});
 document.querySelector('#export-obsidian').addEventListener('click',()=>{if(!graphData)return;try{const canvas=createObsidianCanvas(graphData,key=>i18n.tr(key)),blob=new Blob([JSON.stringify(canvas,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='praxis-harta-cunostintelor.canvas';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);setStatus(i18n.tr('Harta a fost exportată în format Canvas pentru Obsidian.'));}catch(error){setStatus(i18n.tr('Exportul hărții a eșuat: {message}',{message:error.message}));}});
 document.querySelector('#zoom-in').addEventListener('click',()=>zoomAt(1.2));document.querySelector('#zoom-out').addEventListener('click',()=>zoomAt(1/1.2));document.querySelector('#zoom-reset').addEventListener('click',resetView);
 window.addEventListener('resize',()=>updateGraphLabels(true));
@@ -199,7 +208,7 @@ svg.addEventListener('pointerdown',event=>{if(event.target.closest('.graph-node'
 svg.addEventListener('pointermove',event=>{if(!drag)return;const rect=svg.getBoundingClientRect();view.x=drag.viewX+(event.clientX-drag.x)*1440/rect.width;view.y=drag.viewY+(event.clientY-drag.y)*900/rect.height;updateView();});
 svg.addEventListener('pointerup',()=>{drag=null;svg.classList.remove('dragging');});
 document.querySelector('#path-toggle').addEventListener('click',event=>{const expanded=event.currentTarget.getAttribute('aria-expanded')==='true';event.currentTarget.setAttribute('aria-expanded',String(!expanded));event.currentTarget.textContent=expanded?'+':'−';event.currentTarget.setAttribute('aria-label',expanded?'Extinde traseul didactic':'Restrânge traseul didactic');pathwayList.hidden=expanded;});
-document.querySelector('#board-mode').addEventListener('click',event=>{const active=document.body.classList.toggle('board-mode');event.currentTarget.setAttribute('aria-pressed',String(active));event.currentTarget.textContent=active?'▣ Ieși din modul tablă':'▣ Mod tablă';resetView();});
+document.querySelector('#board-mode').addEventListener('click',event=>{const active=document.body.classList.toggle('board-mode');event.currentTarget.setAttribute('aria-pressed',String(active));event.currentTarget.textContent=i18n.tr(active?'▣ Ieși din modul tablă':'▣ Mod tablă');resetView();});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&document.body.classList.contains('board-mode'))document.querySelector('#board-mode').click();});
 try{await loadGraph();}catch(error){document.querySelector('#graph-count').textContent=i18n.tr('Graful nu este disponibil');document.querySelector('#detail-copy').textContent=i18n.tr('{message} Rulează mai întâi „npm run registry:generate”.',{message:error.message});setStatus(error.message);}
 window.addEventListener('praxis-language-change',async()=>{const previous=selectedId;try{await loadGraph();if(previous)selectNode(previous);}catch(error){setStatus(error.message);}});

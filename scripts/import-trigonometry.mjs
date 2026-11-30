@@ -2,6 +2,7 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {labNamespaces} from './lab-registry.mjs';
 import {withFavicon} from './favicon.mjs';
+import {flattenScopedCSS} from './scoped-lesson-css.mjs';
 
 const root=new URL('../',import.meta.url),id='functii-trigonometrice',source='sources/'+id+'/';
 const read=path=>readFile(new URL(path,root),'utf8');
@@ -118,7 +119,7 @@ for(const lang of ['ro','en'])for(const ns of namespaces)embedded[lang][ns]=JSON
 html=html.replace('</head>','<script>PraxisI18n.initEmbedded('+JSON.stringify({namespaceList:namespaces,embedded}).replaceAll('</script','<\\/script')+');</script></head>');
 const target='public/simulari/'+id+'/';
 await write(target+'index.html',html.replace(/[ \t]+$/gm,''));
-await write(target+'style.css',css.replace(/[ \t]+$/gm,''));
+await write(target+'style.css',await flattenScopedCSS(css.replace(/[ \t]+$/gm,'')));
 await write(target+'lesson.js',js.replace(/[ \t]+$/gm,''));
 await write('docs/imported-'+id+'.json',JSON.stringify({id,source:'sources/'+id,sha256:createHash('sha256').update(await read(source+'index.html')).digest('hex'),languages:['ro','en'],activities:['teorie','animatii','grafice','fizica','exerseaza'],boardWorkspaces:5},null,2)+'\n');
 console.log('Imported the trigonometry lesson into the mathematics chapter.');

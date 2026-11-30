@@ -13,7 +13,7 @@ export async function buildOfflineReader(base){
  const previous=JSON.parse(await readFile(new URL('./offline-previous-archives.json',import.meta.url),'utf8'));
  const catalog=JSON.stringify({archives,previous});
  await writeFile(new URL('offline/archives.json',base),catalog+'\n');
- const shell=['offline/sw.js','offline/index.html','offline/offline.css','offline/app.js','offline/zip.js','design-system/tokens.css','assets/favicon.svg'];
+ const shell=['offline/sw.js','offline/index.html','offline/offline.css','offline/app.js','offline/zip.js','design-system/tokens.css','assets/favicon.svg','shared/privacy.js','shared/site-navigation.js','shared/site-info.css','shared/site-navigation.css','shared/i18n.js','locales/common/ro.json','locales/common/en.json'];
  const version=createHash('sha256').update(catalog);
  for(const file of shell)version.update((await read(file,'utf8')).replaceAll('\r\n','\n'));
  await writeFile(new URL('offline/shell-version.js',base),'const VERSION = '+JSON.stringify(version.digest('hex'))+';\n');

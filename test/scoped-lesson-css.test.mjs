@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
+import {readFile,readdir} from 'node:fs/promises';
 import {flattenScopedCSS} from '../scripts/scoped-lesson-css.mjs';
 
 test('scoped lesson compilation keeps root isolation, media rules and global animations',async()=>{
@@ -16,4 +16,7 @@ test('school-board lesson styles do not require CSS scope support',async()=>{
   const css=await readFile(new URL('../public/'+file,import.meta.url),'utf8');
   assert.doesNotMatch(css,/@scope\b|&\s*[:.{,#]/,file);
  }
+ const root=new URL('../public/simulari/',import.meta.url);
+ async function files(dir){const entries=await readdir(dir,{withFileTypes:true});return (await Promise.all(entries.map(entry=>entry.isDirectory()?(entry.name==='vendor'?[]:files(new URL(entry.name+'/',dir))):entry.name.endsWith('.css')?[new URL(entry.name,dir)]:[]))).flat();}
+ for(const file of await files(root)){const css=await readFile(file,'utf8');assert.doesNotMatch(css,/@scope\b|&\s*[:.{,#]/,file.href);}
 });

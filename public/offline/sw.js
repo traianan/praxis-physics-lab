@@ -2,7 +2,7 @@ importScripts('./shell-version.js');
 const prefix = 'praxis-offline-shell:';
 const shell = prefix+VERSION;
 const base = new URL(self.registration.scope);
-const assets = ['index.html','offline.css','app.js','zip.js','archives.json','../design-system/tokens.css','../assets/favicon.svg'];
+const assets = ['index.html','offline.css','app.js','zip.js','archives.json','../design-system/tokens.css','../assets/favicon.svg','../shared/privacy.js','../shared/site-navigation.js','../shared/site-info.css','../shared/site-navigation.css','../shared/i18n.js','../locales/common/ro.json','../locales/common/en.json'];
 const urls = assets.map(file=>new URL(file,base).href);
 const index = urls[0];
 

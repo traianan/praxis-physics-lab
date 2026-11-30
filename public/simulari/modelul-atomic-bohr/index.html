@@ -59,14 +59,20 @@
 <link rel="stylesheet" href="../../design-system/lab-layout.css">
 <link rel="stylesheet" href="../../design-system/laboratory.css">
 <link rel="stylesheet" href="../../design-system/compact.css">
+<link rel="stylesheet" href="../../design-system/whiteboard.css">
 <link rel="stylesheet" href="../../shared/course.css">
 <link rel="stylesheet" href="../../shared/site-navigation.css">
 <script src="../../shared/i18n.js"></script>
-<script>window.PraxisBohrI18nReady=window.PraxisI18n.init({"baseUrl":"../../locales/","namespaceList":["common","chapters/fenomene-cuantice","courses/shared"]});</script>
+<script>window.PraxisBohrI18nReady=window.PraxisI18n.init({"baseUrl":"../../locales/","namespaceList":["common","chapters/fenomene-cuantice","courses/shared","courses/modelul-atomic-bohr"]});</script>
 <script src="../../shared/scientific-colors.js"></script>
 <script src="../../shared/sound.js"></script>
 <script src="../../shared/lab-header.js"></script>
 <script src="../../shared/site-navigation.js"></script>
+<script src="../../shared/lab-workspace.js"></script>
+<script src="../../shared/whiteboard.js"></script>
+<script src="../../shared/touch-interaction.js"></script>
+<script src="../../shared/course-localization.js"></script>
+<script>window.PraxisLabWorkspaceConfig={"modelul-atomic-bohr":{"react":true,"workspaces":[{"selector":"#root main","layout":"reading"}]}};</script>
 <style id="praxis-link-colors">/* One link colour across the library, imported lessons and standalone exports. */
 :root{--praxis-color-link:var(--praxis-color-primary,#17685f)}
 html body a[href],html body a[href]:visited,html body a[href]:hover,html body a[href]:active{color:var(--praxis-link-ink,var(--praxis-color-link))!important}
@@ -75,5 +81,5 @@ html body a[href]:is(.button.primary,.btn.primary,.tab.active,.tab[aria-selected
 </style></head>
   <body data-praxis-course="modelul-atomic-bohr" data-praxis-laboratory="true" class="bg-[#F1F5F2] text-[#18221E] antialiased selection:bg-[#0F4D3F] selection:text-white">
     <div id="root"></div>
-  </body>
+  <script>window.PraxisBohrI18nReady.then(()=>window.PraxisCourseLocalization.start(document.querySelector("#root")));</script></body>
 </html>
