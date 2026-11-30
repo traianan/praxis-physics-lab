@@ -1,4 +1,11 @@
-# Revizie laboratoare și integrare funcție de gradul al doilea — 2026-11-18
+# Revizie lecție Circuitul oscilant și corectare CI — 2026-11-30
+
+1. [x] Reproduce deplasarea panourilor, suprapunerile scenei, comenzile sliderelor și eșecul accessibility CI.
+2. [x] Reorganizează aspectul: grafice stabile, câmpuri de control coerente, faza lângă jurnal, teorie pe subtaburi și câte două probleme pe rând.
+3. [x] Elimină trimiterile la manual/capitole/figuri din conținut; verifică accesibilitatea, traducerile și comportamentul offline.
+4. [x] Regenerează lecția/arhiva și build-ul; testele locale 511/511 (7 omise), audit Chrome RO/EN PASS; verificată în agent-browser la 390×844, 1024×768, 1920×1080 și 3840×2160. Publicarea și verificarea Actions urmează după commit.
+
+## Revizie laboratoare și integrare funcție de gradul al doilea — 2026-11-18
 
 ## Revizie toate laboratoarele și lecția de gradul al doilea
 

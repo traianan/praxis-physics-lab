@@ -306,7 +306,7 @@
 :where(#praxis-original) .tab .badge {
   font-size: .66rem;
   background: var(--cyan);
-  color: #fff;
+  color: var(--teal-900);
   border-radius: 99px;
   padding: 0 .4rem;
 }
@@ -394,8 +394,44 @@
 :where(#praxis-original) .lab-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 350px;
+  grid-template-areas: "stage controls" "phase controls";
   gap: 1rem;
-  align-items: start;
+  align-items: stretch;
+}
+:where(#praxis-original) .stage {
+  grid-area: stage;
+}
+:where(#praxis-original) .lab-grid > .controls {
+  grid-area: controls;
+}
+:where(#praxis-original) .phase-panel {
+  grid-area: phase;
+  display: grid;
+  grid-template-columns: minmax(220px, 38%) minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  padding: .75rem;
+  min-width: 0;
+}
+:where(#praxis-original) .phase-panel h3 {
+  margin: 0 0 .35rem;
+  font-size: .95rem;
+  color: var(--teal-900);
+}
+:where(#praxis-original) .phase-panel p {
+  margin: 0 0 .35rem;
+  font-size: .82rem;
+}
+:where(#praxis-original) .phase-panel p:last-child {
+  margin-bottom: 0;
+}
+:where(#praxis-original) .phase-plot {
+  display: block;
+  width: 100%;
+  height: 150px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-2);
 }
 :where(#praxis-original) .stage {
   padding: .55rem;
@@ -473,11 +509,26 @@
 :where(#praxis-original) .phase-chip.show {
   opacity: 1;
 }
+@media (max-width: 1100px) {
+  :where(#praxis-original) .phase-chip {
+    left: 50%;
+    top: .55rem;
+    transform: translateX(-50%);
+  }
+  :where(#praxis-original) .stage-tools #btnHelp {
+    display: none;
+  }
+}
 :where(#praxis-original) .caption {
   margin: .6rem .2rem .55rem;
   font-size: .86rem;
   color: var(--ink);
-  min-height: 2.6em;
+  height: 2.8em;
+  line-height: 1.4;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 :where(#praxis-original) .caption b {
   color: var(--teal-700);
@@ -543,12 +594,17 @@
   padding: .9rem;
   font-size: .82rem;
 }
-:where(#praxis-original) .controls h3 {
+:where(#praxis-original) .controls h2 {
   display: flex;
   align-items: center;
   gap: .45rem;
   margin: 0 0 .6rem;
-  font-size: .9rem;
+  font: 600 1rem/1.35 var(--font);
+  color: var(--teal-900);
+}
+:where(#praxis-original) .controls h2 .i {
+  width: 1.2em;
+  height: 1.2em;
 }
 :where(#praxis-original) .btn-row {
   display: grid;
@@ -591,7 +647,7 @@
 }
 :where(#praxis-original) .switch-group .btn small {
   font-weight: 500;
-  opacity: .8;
+  color: var(--teal-700);
   font-size: .68rem;
 }
 :where(#praxis-original) .controls details summary {
@@ -659,6 +715,11 @@
   align-items: center;
   gap: .3rem;
   margin-top: .25rem;
+}
+:where(#praxis-original) .param .slide .praxis-range-stepper {
+  grid-column: auto;
+  gap: 0;
+  width: 100%;
 }
 :where(#praxis-original) .param .slide .btn {
   min-height: 1.9rem;
@@ -841,15 +902,42 @@
   animation: flash 1.2s ease;
 }
 :where(#praxis-original) .empty {
-  color: var(--faint);
+  color: var(--muted);
   font-style: italic;
   text-align: center !important;
 }
 :where(#praxis-original) .theory {
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
-  gap: 1.4rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .8rem;
   align-items: start;
+}
+:where(#praxis-original) .theory-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .35rem;
+  padding: .4rem;
+}
+:where(#praxis-original) .theory-tab {
+  min-height: 2.6rem;
+  padding: .4rem .55rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--teal-700);
+  font: 600 .78rem/1.25 var(--font);
+  cursor: pointer;
+}
+:where(#praxis-original) .theory-tab:hover {
+  background: var(--teal-50);
+}
+:where(#praxis-original) .theory-tab[aria-selected=true] {
+  background: var(--teal-900);
+  color: #fff;
+  box-shadow: inset 0 -3px 0 var(--cyan);
+}
+:where(#praxis-original) .theory-panel[hidden] {
+  display: none;
 }
 :where(#praxis-original) .toc {
   position: sticky;
@@ -1129,7 +1217,7 @@
 :where(#praxis-original) .station.on {
   background: var(--cyan);
   border-color: var(--cyan);
-  color: #fff;
+  color: var(--teal-900);
 }
 :where(#praxis-original) .meter {
   height: 120px;
@@ -1181,6 +1269,8 @@
 }
 :where(#praxis-original) .problems {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
   gap: .9rem;
 }
 :where(#praxis-original) .problem {
@@ -1561,9 +1651,21 @@
   --faint: #5f6965;
 }
 @media (max-width: 1020px) {
-  :where(#praxis-original) .lab-grid,
+  :where(#praxis-original) .lab-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "stage" "controls" "phase";
+  }
   :where(#praxis-original) .below,
   :where(#praxis-original) .verify-grid {
+    grid-template-columns: 1fr;
+  }
+  :where(#praxis-original) .phase-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :where(#praxis-original) .phase-plot {
+    height: 190px;
+  }
+  :where(#praxis-original) .problems {
     grid-template-columns: 1fr;
   }
   :where(#praxis-original) .readouts {
@@ -1572,14 +1674,8 @@
   :where(#praxis-original) .theory {
     grid-template-columns: 1fr;
   }
-  :where(#praxis-original) .toc {
-    position: static;
-    display: flex;
-    flex-wrap: wrap;
-    gap: .2rem;
-  }
-  :where(#praxis-original) .toc h4 {
-    width: 100%;
+  :where(#praxis-original) .theory-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 680px) {
@@ -1594,6 +1690,10 @@
   :where(#praxis-original) .plots {
     grid-template-columns: 1fr;
   }
+  :where(#praxis-original) .caption {
+    height: 4.2em;
+    -webkit-line-clamp: 3;
+  }
   :where(#praxis-original) .readouts {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1603,8 +1703,8 @@
   :where(#praxis-original) .calc {
     grid-template-columns: 1fr;
   }
-  :where(#praxis-original) .title-band .chapter {
-    display: none;
+  :where(#praxis-original) .title-band p {
+    flex-basis: 100%;
   }
   :where(#praxis-original) .tabs {
     max-width: 100%;
@@ -1677,31 +1777,8 @@
 :where(#praxis-original) .param .num {
   width: 100%;
 }
-:where(#praxis-original) .portrait {
-  display: grid;
-  grid-template-columns: minmax(220px, 300px) 1fr;
-  gap: 1.2rem;
-  align-items: center;
-  margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--line);
-}
-:where(#praxis-original) .portrait canvas {
-  display: block;
-  width: 100%;
-  height: 200px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--surface-2);
-}
-:where(#praxis-original) .portrait h4 {
-  margin: 0 0 .3rem;
-  font-size: .9rem;
+:where(#praxis-original) .tab .badge {
   color: var(--teal-900);
-}
-:where(#praxis-original) .portrait p {
-  margin: 0 0 .4rem;
-  font-size: .86rem;
 }
 :where(#praxis-original) .sum-grid {
   display: grid;
@@ -1753,7 +1830,6 @@
   }
 }
 @media (max-width: 680px) {
-  :where(#praxis-original) .portrait,
   :where(#praxis-original) .sum-grid {
     grid-template-columns: 1fr;
   }

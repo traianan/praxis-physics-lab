@@ -7,7 +7,6 @@
     "Oscilații electromagnetice": "Oscilații electromagnetice",
     "Circuitul oscilant": "Circuitul oscilant",
     "Cum „se leagănă” energia între condensator și bobină": "Cum „se leagănă” energia între condensator și bobină",
-    "Capitolul 2 · Oscilații electromagnetice": "Capitolul 2 · Oscilații electromagnetice",
     "Experiment": "Experiment",
     "Explicații și formule": "Explicații și formule",
     "Probleme": "Probleme",
@@ -95,7 +94,6 @@
     "condensator": "condensator",
     "cu capacitatea $C$ și o": "cu capacitatea $C$ și o",
     "bobină": "bobină",
-    "cu inductanța $L$. În montajul din fig. 2.2.1, comutatorul": "cu inductanța $L$. În montajul din fig. 2.2.1, comutatorul",
     "are două poziții:": "are două poziții:",
     "poziția 1": "poziția 1",
     ": condensatorul este conectat la sursă și se încarcă la tensiunea $U_0$, cu sarcina $q_0 = CU_0$;": ": condensatorul este conectat la sursă și se încarcă la tensiunea $U_0$, cu sarcina $q_0 = CU_0$;",
@@ -127,8 +125,6 @@
     "energia magnetică $\\dfrac{Li^2}{2}$": "energia magnetică $\\dfrac{Li^2}{2}$",
     "T = 2\\pi\\sqrt{\\dfrac{m}{k}}": "T = 2\\pi\\sqrt{\\dfrac{m}{k}}",
     "T = 2\\pi\\sqrt{LC}": "T = 2\\pi\\sqrt{LC}",
-    "Tensiunea la bornele condensatorului și intensitatea curentului variază armonic, defazate cu un sfert de perioadă (fig. 2.2.3):": "Tensiunea la bornele condensatorului și intensitatea curentului variază armonic, defazate cu un sfert de perioadă (fig. 2.2.3):",
-    "Fig. 2.2.3 interactivă: mișcă mouse-ul peste grafic.": "Fig. 2.2.3 interactivă: mișcă mouse-ul peste grafic.",
     "În sferturile 1 și 3 curentul crește datorită": "În sferturile 1 și 3 curentul crește datorită",
     "descărcării condensatorului": "descărcării condensatorului",
     "; în sferturile 2 și 4 curentul este menținut de": "; în sferturile 2 și 4 curentul este menținut de",
@@ -178,8 +174,6 @@
     "aplic formula lui Thomson": "aplic formula lui Thomson",
     "explic de ce oscilațiile reale se sting": "explic de ce oscilațiile reale se sting",
     "Surse": "Surse",
-    "Manualul de fizică, clasa a XI-a": "Manualul de fizică, clasa a XI-a",
-    "(Garabet, Mantea), cap. 2.2 „Circuitul oscilant”, pp. 78–79": "(Garabet, Mantea), cap. 2.2 „Circuitul oscilant”, pp. 78–79",
     "baza teoretică a lecției": "baza teoretică a lecției",
     "Circuit oscilant · Wikipedia": "Circuit oscilant · Wikipedia",
     "articol în limba română": "articol în limba română",
@@ -205,7 +199,6 @@
     ", și": ", și",
     "cu cursoarele, butoanele −/+ sau tastând valoarea.": "cu cursoarele, butoanele −/+ sau tastând valoarea.",
     "Folosește": "Folosește",
-    "pentru a opri circuitul exact în etapele din manual.": "pentru a opri circuitul exact în etapele din manual.",
     "Înregistrează perioada în": "Înregistrează perioada în",
     "jurnal": "jurnal",
     "și compar-o cu formula lui Thomson.": "și compar-o cu formula lui Thomson.",
@@ -317,6 +310,9 @@
     "se deschide în aplicația Praxis Science Lab.": "se deschide în aplicația Praxis Science Lab.",
     "Redă un ton de ": "Redă un ton de ",
     "ideal (R = 0)": "ideal (R = 0)",
-    "Sunet oprit": "Sunet oprit"
+    "Sunet oprit": "Sunet oprit",
+    "În circuit, comutatorul": "În circuit, comutatorul",
+    "defazate cu un sfert de perioadă:": "defazate cu un sfert de perioadă:",
+    "Grafic interactiv: mișcă mouse-ul peste linie pentru a urmări valorile.": "Grafic interactiv: mișcă mouse-ul peste linie pentru a urmări valorile."
   }
 }

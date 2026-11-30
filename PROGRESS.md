@@ -1,5 +1,13 @@
 # PROGRESS
 
+# Revizie lecția Circuitul oscilant — 2026-11-30
+
+- GitHub Actions arăta eșec doar la auditul Chrome: contrast slab pe etichetele selectorului și titlul „Comenzi” sărea nivelul H2. Corectate contrastele și ordinea semantică.
+- Fixată înălțimea textului dinamic pentru ca panourile să rămână stabile; eticheta curentului a fost mutată în afara liniilor câmpului și barelor energetice. Controalele sliderelor au câte un singur set compact de butoane.
+- Diagrama de fază ocupă acum spațiul liber alături de laborator, deasupra jurnalului. „Explicații și formule” are opt subtaburi accesibile cu tastatura, iar problemele folosesc două coloane pe ecrane largi.
+- Eliminată sursa din manual și numerotarea figurilor/capitolelor din textul lecției; actualizate traducerile RO/EN și pachetul offline.
+- Verificări: `npm run build`; `node scripts/check-ci.mjs` — 511 trecute, 7 omise; audit accessibility Chrome RO/EN PASS; `agent-browser` confirmă navigarea cu ArrowRight, 7 probleme în două coloane, slider de 48 px, fără erori JS și fără overflow orizontal la 390×844, 1024×768, 1920×1080 și 3840×2160. Publicarea pe `main` și confirmarea Actions urmează.
+
 # Publicarea lecției Circuitul oscilant pe main — 2026-11-30
 
 - Reparat importul lecției după verificarea producției: dialogul de ajutor lipsea din `<main>` și oprea inițializarea scriptului; dialogul este inclus acum. Eliminată dublarea titlului, restabilite culorile temei și dimensionate pictogramele taburilor în antetul comun.
