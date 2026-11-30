@@ -32,7 +32,7 @@
   skip.textContent='Sari la conținut';
   skip.addEventListener('click',event=>{
    event.preventDefault();
-   const target=document.querySelector('[role=main],main')||main;target.tabIndex=-1;target.focus();
+   const target=document.getElementById(skip.hash.slice(1))||main;setTimeout(()=>target.focus(),0);
   });
   document.body.prepend(skip);
   let heading;
