@@ -1,4 +1,5 @@
 (() => {
+ document.addEventListener('click',event=>{const link=event.target.closest?.('.praxis-lab-skip');if(!link)return;event.preventDefault();const target=document.getElementById(link.hash.slice(1));if(target){target.tabIndex=-1;target.focus();}},true);
  function mount({title,chapter,courseId,returnHref,replace,before,actions=[]}){
   const standalone=document.documentElement.dataset.praxisStandalone==='true';
   const base=new URL(standalone?'./':'../../',location.href),home=new URL(standalone?'index.html':'?home=1',base);
@@ -30,10 +31,6 @@
   const skip=document.querySelector('.praxis-lab-skip')||document.querySelector('a.skip-link[href^="#"]')||document.createElement('a');
   skip.className='praxis-lab-skip';skip.href='#'+main.id;
   skip.textContent='Sari la conținut';
-  skip.addEventListener('click',event=>{
-   event.preventDefault();
-   const target=document.getElementById(skip.hash.slice(1))||main;target.tabIndex=-1;target.focus();
-  });
   document.body.prepend(skip);
   let heading;
   if(!document.querySelector('h1')){
