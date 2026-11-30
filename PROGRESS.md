@@ -647,3 +647,9 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 
 - Fundalul crem al paginii offline folosește acum tokenul `primary-soft` (#edf2e9), păstrând suprafețele cardurilor și headerului. Impeccable detect: fără constatări; nu a fost suprimată nicio regulă.
 - Chrome DevTools a confirmat culoarea calculată și compoziția la desktop și mobil (fereastra mobilă a fost limitată de Chrome la 500 px). Randarea locală `file://` blochează scripturile și fetch-ul prin CORS, deci interacțiunile nu au fost validate în această verificare. `npm run build` și `git diff --check` reușite.
+
+## Harta cunoștințelor și exportul Obsidian — 2026-11-30
+
+- Implementate propunerile din audit: etichete de capitol, căutare cu sugestii și context păstrat, navigare tastatură/deeplink, filtre, interacțiuni touch, structură și stiluri semantice, lecții similare și progres local, rute și quiz, export Canvas și arhivă Markdown, precum și o vizualizare 3D semantică cu animație la cerere.
+- Verificare: `npm run build` reușit; testele focalizate ale hărții 7/7; Axe în browser 0 încălcări; Impeccable detect fără constatări; Chrome 2D/3D, 1440×900 și 390×844, fără erori console.
+- `npm run check` nu a putut trece în acest worktree: teste istorice cer surse de laborator absente, iar testul serverului primește `EACCES` pe localhost. Auditul global de tastatură a ieșit cu erori în pagini de lecție existente (de ex. `unde-mecanice` — `Illegal invocation`); harta nu face parte din rutele verificate de acel script. Aceste constatări nu sunt cauzate de schimbările hărții.

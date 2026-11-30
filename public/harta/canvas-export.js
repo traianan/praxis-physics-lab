@@ -1,4 +1,5 @@
 const COLORS={chapter:'#bc8843',lesson:'#408f7b',concept:'#8972b9',quantity:'#507e9c',law:'#bd694f'};
+const EDGE_COLORS={chapter:'#8fa99b',concept:'#8972b9',quantity:'#507e9c',law:'#bd694f'};
 const TYPE_LABELS={chapter:'Capitol',lesson:'Lecție',concept:'Concept',quantity:'Mărime fizică',law:'Lege'};
 const COLUMNS=4,NODE_WIDTH=260,NODE_HEIGHT=170,COLUMN_GAP=38,ROW_GAP=28,GROUP_PADDING=44,GROUP_HEADER=90;
 
@@ -19,7 +20,7 @@ function assignChapter(node,nodesById,edges,chapterOrder){
  return [...totals].sort((a,b)=>b[1]-a[1]||(chapterOrder.get(a[0])??Number.MAX_SAFE_INTEGER)-(chapterOrder.get(b[0])??Number.MAX_SAFE_INTEGER))[0]?.[0]||'';
 }
 
-export function createObsidianCanvas(graphData,translate=value=>value){
+export function createObsidianCanvas(graphData,translate=value=>value,baseUrl='https://praxis-physics-lab.vercel.app/harta/'){
  const usedIds=new Set(),nodesById=new Map(graphData.nodes.map(node=>[node.id,node])),chapterOrder=new Map(graphData.chapters.map((chapter,index)=>[chapter.id,index]));
  const chapters=graphData.chapters.map(chapter=>({id:chapter.id,title:chapter.title,nodes:[]}));
  const groupsById=new Map(chapters.map(chapter=>[chapter.id,chapter]));
@@ -50,17 +51,22 @@ export function createObsidianCanvas(graphData,translate=value=>value){
  const idsByNodeId=new Map(graphData.nodes.map(node=>[node.id,createId(usedIds)]));
  const canvasNodes=[];
  for(const layout of layouts){
-  canvasNodes.push({id:createId(usedIds),type:'group',x:layout.x,y:layout.y,width:layout.width,height:layout.height,label:layout.title,color:'#f3eee3'});
+  canvasNodes.push({id:createId(usedIds),type:'group',x:layout.x,y:layout.y,width:layout.width,height:layout.height,label:layout.title,color:'#dcebe4'});
  }
  for(const layout of layouts){
   layout.nodes.forEach((node,index)=>{
    const typeLabel=translate(TYPE_LABELS[node.type]||'Concept');
    const text=[`# ${node.label}`,`**${typeLabel}**`];
+   if(node.type==='lesson'&&node.href){const url=new URL(`../${node.href.replace(/^\.\//,'')}`,baseUrl).href;text.push(`[${translate('Deschide lecția')}](${url})`);}
    if(node.description)text.push(node.description);
    if(node.tags?.length)text.push(`${translate('Etichete')}: ${node.tags.join(', ')}`);
+   const related=graphData.edges.filter(edge=>edge.source===node.id||edge.target===node.id).map(edge=>graphData.nodes.find(item=>item.id===(edge.source===node.id?edge.target:edge.source))).filter(item=>item&&item.type!=='chapter'&&item.type!=='lesson');
+   if(related.length)text.push(`${translate('Conexiuni')}: ${related.map(item=>`[[${item.label}]]`).join(', ')}`);
    canvasNodes.push({id:idsByNodeId.get(node.id),type:'text',x:layout.x+GROUP_PADDING+(index%COLUMNS)*(NODE_WIDTH+COLUMN_GAP),y:layout.y+GROUP_HEADER+Math.floor(index/COLUMNS)*(NODE_HEIGHT+ROW_GAP),width:NODE_WIDTH,height:NODE_HEIGHT,text:text.join('\n\n'),color:COLORS[node.type]||'#408f7b'});
   });
  }
- const edges=graphData.edges.map(edge=>({id:createId(usedIds),fromNode:idsByNodeId.get(edge.source),fromEnd:'none',toNode:idsByNodeId.get(edge.target),toEnd:'none',color:COLORS[graphData.nodes.find(node=>node.id===edge.target)?.type]||'#aebdb7'}));
+ const legendId=createId(usedIds),legendX=0,legendY=Math.max(...layouts.map(layout=>layout.y+layout.height))+100;
+ canvasNodes.push({id:legendId,type:'text',x:legendX,y:legendY,width:groupWidth,height:180,text:`# ${translate('Legendă')}\n\n${Object.entries(TYPE_LABELS).map(([type,label])=>`- **${translate(label)}** — ${translate('formă și culoare specifice')}`).join('\n')}\n\n${translate('Cardurile lecțiilor includ linkuri directe către Praxis.')}`,color:'#e7f0eb'});
+ const edges=graphData.edges.map(edge=>({id:createId(usedIds),fromNode:idsByNodeId.get(edge.source),fromEnd:'none',toNode:idsByNodeId.get(edge.target),toEnd:'none',color:EDGE_COLORS[edge.type]||'#aebdb7',label:translate(({chapter:'capitol',concept:'concept',quantity:'mărime',law:'lege'})[edge.type]||'conexiune')}));
  return {nodes:canvasNodes,edges};
 }

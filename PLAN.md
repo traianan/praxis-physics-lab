@@ -46,3 +46,11 @@ Finalizat: lecția a fost importată în aplicație și arhiva offline; vectorii
 1. Reproduce the remaining Axe findings from the failing GitHub run and map each selector to its source or generated public asset.
 2. Fix the semantic, naming, and contrast causes across the affected labs; regenerate public bundles and offline packages where a source is available.
 3. Run focused static checks and the complete CI accessibility audit, then publish only the scoped fixes if the workflow passes.
+
+# Harta cunoștințelor și exportul Obsidian — audit extins — 2026-11-30
+
+1. Corectează căutarea, stările fără rezultate, contextul grafului și navigarea 2D cu tastatura; adaugă sugestii și deep-link cu istoric.
+2. Repară experiența touch și mobilă, legenda filtrabilă, etichetele/hit-targets și modul local; nu lăsa bannerele comune să acopere harta.
+3. Adaugă structura pe capitole, scalarea/forma după semnificație, explicații ale legăturilor, lecții similare și continuarea traseului cu progres local.
+4. Repară exportul Obsidian (linkuri reale, legendă, culori) și oferă note Markdown per lecție; adaugă căutarea celui mai scurt drum și quiz.
+5. Fă 3D semantic și lizibil sau păstrează-l doar ca alternativă dacă nu poate trece verificarea funcțională/performance; verifică RO/EN, mobil, tablă, tastatură, build, teste și CI.
