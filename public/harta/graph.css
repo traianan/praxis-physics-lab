@@ -56,4 +56,4 @@ body[data-graph-dimension="3d"] #knowledge-graph{display:none}
 body.privacy-pending{padding-bottom:0!important}body.privacy-pending .privacy-banner:not([hidden]){position:relative;inset:auto;max-height:none;width:calc(100% - 40px);margin:16px auto;z-index:2}
 @media(max-width:760px){.panel-heading{overflow:visible}.search-wrap{min-width:0}.graph-actions{position:relative}.canvas-tools{right:8px;top:8px}.canvas-tools button{min-width:44px;width:44px;height:44px}}
 
-.side-panel .detail-links a.primary-link[href],.side-panel .detail-links a.primary-link[href]:visited,.side-panel .detail-links a.primary-link[href]:hover,.side-panel .detail-links a.primary-link[href]:active{color:#164f46!important;background-color:#e4eeea!important;border-color:#216e61!important}
+#detail-links a.primary-link[href],#detail-links a.primary-link[href]:visited,#detail-links a.primary-link[href]:hover,#detail-links a.primary-link[href]:active{color:#fff!important;background-color:#216e61!important;border-color:#216e61!important}
