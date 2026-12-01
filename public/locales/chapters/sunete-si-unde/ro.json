@@ -7,6 +7,18 @@
     "SUNETE ȘI UNDE": "SUNETE ȘI UNDE"
   },
   "simulations": {
+    "elemente-de-acustica": {
+      "title": "Elemente de acustică",
+      "subtitle": "Unde sonore, decibeli și aplicații",
+      "description": "Explorează undele sonore, armonicele, bătăile, ecoul, decibelii, protecția auzului, ultrasunetele și infrasunetele. Include simulări, probleme rezolvate, test și jurnal de măsurători.",
+      "alt": "Undă sonoră și reprezentarea armonicelor",
+      "tags": [
+        "Sunet",
+        "Acustică",
+        "Laborator",
+        "Touch"
+      ]
+    },
     "coarde-tuburi-sonore": {
       "title": "Coarde și tuburi sonore",
       "subtitle": "Unde staționare, armonice și timbru",

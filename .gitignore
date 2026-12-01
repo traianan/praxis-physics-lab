@@ -6,6 +6,7 @@ node_modules/
 sources/*
 !sources/miscarile-pamantului/
 !sources/luna-faze-maree/
+!sources/elemente-de-acustica/
 
 # Local tooling and private configuration
 .serena/

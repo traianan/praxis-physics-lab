@@ -678,6 +678,33 @@
       "color": "#9a712e"
     },
     {
+      "id": "lesson:elemente-de-acustica",
+      "type": "lesson",
+      "label": "Elemente de acustică",
+      "href": "./simulari/elemente-de-acustica/index.html",
+      "chapter": "sunete-si-unde",
+      "description": "Unde sonore, decibeli și aplicații",
+      "tags": [
+        "Sunet",
+        "Acustică",
+        "Laborator",
+        "Touch"
+      ],
+      "semantics": {
+        "concepts": [
+          "wave",
+          "sound",
+          "harmonic-sound"
+        ],
+        "quantities": [
+          "frequency",
+          "wavelength",
+          "period",
+          "sound-pressure"
+        ]
+      }
+    },
+    {
       "id": "lesson:coarde-tuburi-sonore",
       "type": "lesson",
       "label": "Coarde și tuburi sonore",
@@ -2202,6 +2229,46 @@
     }
   ],
   "edges": [
+    {
+      "source": "lesson:elemente-de-acustica",
+      "target": "chapter:sunete-si-unde",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:elemente-de-acustica",
+      "target": "concept:wave",
+      "type": "concept"
+    },
+    {
+      "source": "lesson:elemente-de-acustica",
+      "target": "concept:sound",
+      "type": "concept"
+    },
+    {
+      "source": "lesson:elemente-de-acustica",
+      "target": "concept:harmonic-sound",
+      "type": "concept"
+    },
+    {
+      "source": "lesson:elemente-de-acustica",
+      "target": "quantity:frequency",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:elemente-de-acustica",
+      "target": "quantity:wavelength",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:elemente-de-acustica",
+      "target": "quantity:period",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:elemente-de-acustica",
+      "target": "quantity:sound-pressure",
+      "type": "quantity"
+    },
     {
       "source": "lesson:coarde-tuburi-sonore",
       "target": "chapter:sunete-si-unde",
@@ -4318,6 +4385,12 @@
       "id": "sunete-si-unde",
       "title": "Sunete și unde",
       "lessons": [
+        {
+          "id": "elemente-de-acustica",
+          "title": "Elemente de acustică",
+          "href": "./simulari/elemente-de-acustica/index.html",
+          "subtitle": "Unde sonore, decibeli și aplicații"
+        },
         {
           "id": "coarde-tuburi-sonore",
           "title": "Coarde și tuburi sonore",

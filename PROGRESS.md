@@ -718,3 +718,12 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 - Testul i18n interpreta acoladele indicilor LaTeX (`A_{moarte}`) drept substituenți de template. Parserul de verificare păstrează substituenții `{name}` și ignoră acoladele de indice/subindice.
 - Auditul axe a identificat contrast insuficient pentru accentul cromatic și saltul de la h2 la h4 în panoul lateral. Am întunecat accentul la `#a34b25` și am aliniat titlurile laterale la h2/h3 în ambele lecții.
 - Regenerate distribuțiile publice și ZIP-urile offline. `node scripts/check-ci.mjs`: 511 trecute, 0 eșecuri, 7 ignorate. Auditul accessibility pentru ambele lecții în RO/EN trece; buildul complet reușește.
+
+## Elemente de acustică — 2026-12-01
+
+- Integrată sursa arhivei în capitolul Sunete și unde. Catalogul, harta animată și traseul includ lecția. Au fost păstrate simulările, teoria, patru exemple, testul, jurnalul, exporturile și cele două resurse originale.
+- În cele patru module sunt 13 vederi. Spectrul și urechea umană au vederi distincte, la fel ultrasunetele și cavitația. Problemele se selectează individual. Modul tablă cuprinde navigarea, graficele și toate comenzile. Indicii cu cuvinte folosesc subscript HTML; sunetul respectă comutatorul comun.
+- Protecția auzului explică modelul didactic de expunere la zgomot continuu pornind de la reperul NIOSH de 85 dBA în 8 ore și schimbul de 3 dB. Cele șase relații de bază pentru unde, ecou, intensitate, bătăi și nivel au fost verificate cu SymPy.
+- Generare locală cu `npm run import:acoustics` și `npm run build`. Interfața EN folosește un dicționar generat local cu Argos RO–EN și corecții terminologice punctuale. Resursele atașate rămân în forma originală.
+- Verificat în Chrome cu agent-browser și Playwright: 13 vederi la 390×844, 1024×768, 1920×1080 și 3840×2160, ultimele două în Mod tablă. Confirmate intrarea numerică, butoanele tactile, subscriptul din rezolvarea bătăilor, testul, descărcarea CSV, schimbarea limbii, intrarea din hartă și lansarea offline de pe disc. Cele două resurse sunt identice octet cu octet cu arhiva sursă.
+- Build complet reușit, registru valid, 30/30 teste focalizate, sintaxă pentru 501 fișiere și audit Axe pentru starea inițială RO/EN a lecției și a hărții.

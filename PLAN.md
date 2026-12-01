@@ -68,3 +68,9 @@ Finalizat: lecția a fost importată în aplicație și arhiva offline; vectorii
 2. Folosește antetul comun Praxis, păstrează prezentarea din arhive în ghid, adaptează taburile, formulele și comenzile pentru mobil și tablă.
 3. Actualizează catalogul, traseele și nodurile hărții, resursele offline și localizarea. Tradu integral în engleză materialul didactic rămas în română.
 4. Verifică buildul, registrul, harta, pachetele offline și afișarea pe mobil, tabletă și tablă.
+
+# Elemente de acustică — 2026-12-01
+
+1. Integrează sursa, resursele și antetul comun.
+2. Separă vederile dense, corectează indicii și validează comenzile tactile.
+3. Actualizează catalogul, harta și arhiva offline. Verifică buildul și rezoluțiile țintă.

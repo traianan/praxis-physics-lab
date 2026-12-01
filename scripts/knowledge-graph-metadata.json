@@ -126,6 +126,19 @@
     }
   },
   "lessons": {
+    "elemente-de-acustica": {
+      "concepts": [
+        "wave",
+        "sound",
+        "harmonic-sound"
+      ],
+      "quantities": [
+        "frequency",
+        "wavelength",
+        "period",
+        "sound-pressure"
+      ]
+    },
     "coarde-tuburi-sonore": {
       "concepts": [
         "wave",

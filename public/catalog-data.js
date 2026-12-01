@@ -51,6 +51,26 @@ export const chapters = [
 ];
 export const simulations = [
   {
+    "id": "elemente-de-acustica",
+    "addedOn": "2026-12-01",
+    "addedOrder": 3,
+    "chapter": "sunete-si-unde",
+    "title": "Elemente de acustică",
+    "subtitle": "Unde sonore, decibeli și aplicații",
+    "description": "Explorează undele sonore, armonicele, bătăile, ecoul, decibelii, protecția auzului, ultrasunetele și infrasunetele. Include simulări, probleme rezolvate, test și jurnal de măsurători.",
+    "href": "./simulari/elemente-de-acustica/index.html",
+    "image": "./assets/elemente-de-acustica.svg",
+    "alt": "Undă sonoră și reprezentarea armonicelor",
+    "tags": [
+      "Sunet",
+      "Acustică",
+      "Laborator",
+      "Touch"
+    ],
+    "keywords": "sunet decibeli intensitate acustica armonice batai ecou sonar protectia auzului ultrasunete infrasunete cavitatie",
+    "status": "available"
+  },
+  {
     "id": "coarde-tuburi-sonore",
     "addedOn": "2026-11-21",
     "addedOrder": 2,

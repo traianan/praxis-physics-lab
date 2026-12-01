@@ -1,5 +1,11 @@
 // Generated from labs.manifest.json; run npm run registry:generate.
 export const labNamespaces = {
+  "elemente-de-acustica": [
+    "common",
+    "chapters/sunete-si-unde",
+    "courses/shared",
+    "courses/elemente-de-acustica/ui"
+  ],
   "coarde-tuburi-sonore": [
     "common",
     "chapters/sunete-si-unde",

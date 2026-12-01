@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  .font-mono,
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom touch-friendly range slider styling matching Praxis Science Lab */
+input[type="range"].praxis-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: #d7dfd8;
+  outline: none;
+  cursor: pointer;
+}
+
+.dark input[type="range"].praxis-slider {
+  background: #27372f;
+}
+
+input[type="range"].praxis-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2.5px solid #0f3f31;
+  box-shadow: 0 1px 4px rgba(15, 63, 49, 0.25);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark input[type="range"].praxis-slider::-webkit-slider-thumb {
+  background: #142019;
+  border-color: #34d399;
+}
+
+input[type="range"].praxis-slider::-webkit-slider-thumb:hover,
+input[type="range"].praxis-slider::-webkit-slider-thumb:active {
+  transform: scale(1.12);
+}
+
+input[type="range"].praxis-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2.5px solid #0f3f31;
+  box-shadow: 0 1px 4px rgba(15, 63, 49, 0.25);
+  cursor: pointer;
+}
+
+.dark input[type="range"].praxis-slider::-moz-range-thumb {
+  background: #142019;
+  border-color: #34d399;
+}
+
+/* Hide scrollbars nicely for horizontal mobile tab bars while preserving touch scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

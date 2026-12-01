@@ -1,4 +1,14 @@
 {
+  "elemente-de-acustica": {
+    "workspaces": [
+      {
+        "selector": ".acoustics-workspace",
+        "scene": ".acoustics-scene",
+        "controls": ".acoustics-controls",
+        "layout": "native"
+      }
+    ]
+  },
   "coarde-tuburi-sonore": {
     "workspaces": [
       {

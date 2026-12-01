@@ -1,0 +1,8 @@
+{
+  "name": "Remix Elemente de acustică — Praxis Science Lab",
+  "description": "Lecție interactivă și laborator virtual de acustică: unde sonore, armonice, bătăi, intensitate în decibeli, ecou, ultrasunete, infrasunete, protecția auzului, export CSV/JSON și test final cu feedback audio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

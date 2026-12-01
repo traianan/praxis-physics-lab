@@ -7,6 +7,18 @@
     "SUNETE ȘI UNDE": "SOUND AND WAVES"
   },
   "simulations": {
+    "elemente-de-acustica": {
+      "title": "Elements of acoustics",
+      "subtitle": "Sound waves, decibels and applications",
+      "description": "Explore sound waves, harmonics, beats, echoes, decibels, hearing protection, ultrasound and infrasound through simulations, worked problems, a quiz and a measurement journal.",
+      "alt": "Sound wave and its harmonic spectrum",
+      "tags": [
+        "Sound",
+        "Acoustics",
+        "Lab",
+        "Touch"
+      ]
+    },
     "coarde-tuburi-sonore": {
       "title": "Strings and air columns",
       "subtitle": "Standing waves, harmonics and timbre",

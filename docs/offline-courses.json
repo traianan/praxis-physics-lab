@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-01T08:40:18.554Z",
+  "builtAt": "2026-12-01T13:01:33.576Z",
   "courses": [
     {
       "id": "coarde-tuburi-sonore",
@@ -588,6 +588,17 @@
       "id": "luna-faze-maree",
       "file": "public/simulari/luna-faze-maree/luna-faze-maree.zip",
       "sha256": "f3bc40a2066fab5f1e3810c4cecb54d99c45ffd0e1490f7ced89f848cd57bcd5",
+      "languages": [
+        "ro",
+        "en"
+      ],
+      "sharedDependencies": "inlined",
+      "localResources": true
+    },
+    {
+      "id": "elemente-de-acustica",
+      "file": "public/simulari/elemente-de-acustica/elemente-de-acustica.zip",
+      "sha256": "e144d9eaf824e02beddfd84bd834d622abb6e3e0808c21b815aea84586221213",
       "languages": [
         "ro",
         "en"
