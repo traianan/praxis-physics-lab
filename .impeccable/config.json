@@ -70,7 +70,7 @@
           "public/design-system/laboratory.css"
         ],
         "createdAt": "2026-11-18T14:44:04.097Z",
-        "reason": "Reviewed incumbent Praxis title-banner marker, already present in HEAD. docs/REGULI_LABORATOARE.md section 1 requires reuse of the shared visual system and header. This marker belongs to the common lesson title banner, not a newly decorated content card; preserve the incumbent design."
+        "reason": "Reviewed incumbent Praxis title-banner marker; the shared visual-system rules require reusing this common lesson header marker."
       },
       {
         "rule": "cream-palette",
@@ -78,8 +78,8 @@
         "files": [
           "public/index.html"
         ],
-        "createdAt": "2026-11-19T13:44:00.242Z",
-        "reason": "Agent: DESIGN_SYSTEM.md section Praxis rafinat documents ivory #F7F5EE as the user-approved library canvas; this is a sanctioned palette, not an accidental cream default."
+        "createdAt": "2026-11-19T13:55:29.917Z",
+        "reason": "Praxis visual system documents ivory #F7F5EE as the approved library canvas, not an accidental cream default."
       },
       {
         "rule": "cramped-padding",
@@ -87,8 +87,8 @@
         "files": [
           "public/index.html"
         ],
-        "createdAt": "2026-11-19T13:44:00.376Z",
-        "reason": "Agent: #home-latest is hidden on desktop; on tablet/mobile its background and border are intentionally removed and it becomes a borderless list, so no visible edge is left without an inset."
+        "createdAt": "2026-11-19T13:55:30.120Z",
+        "reason": "Reviewed: #home-latest is hidden on desktop; on tablet/mobile its background and border are intentionally removed and it becomes a borderless list."
       },
       {
         "rule": "side-tab",
@@ -170,33 +170,6 @@
         ],
         "createdAt": "2026-11-19T16:51:51.677Z",
         "reason": "Agent: false positive; shadows are on white/pale surfaces, and detector misclassifies the page because of its dark green header."
-      },
-      {
-        "rule": "side-tab",
-        "value": "*",
-        "files": [
-          "public/design-system/laboratory.css"
-        ],
-        "createdAt": "2026-11-18T14:44:04.097Z",
-        "reason": "Reviewed incumbent Praxis title-banner marker, already present in HEAD. docs/REGULI_LABORATOARE.md section 1 requires reuse of the shared visual system and header. This marker belongs to the common lesson title banner, not a newly decorated content card; preserve the incumbent design."
-      },
-      {
-        "rule": "cream-palette",
-        "value": "*",
-        "files": [
-          "public/index.html"
-        ],
-        "createdAt": "2026-11-19T13:55:29.917Z",
-        "reason": "Agent: DESIGN_SYSTEM.md section Praxis rafinat documents ivory #F7F5EE as the user-approved library canvas; this is a sanctioned palette, not an accidental cream default."
-      },
-      {
-        "rule": "cramped-padding",
-        "value": "*",
-        "files": [
-          "public/index.html"
-        ],
-        "createdAt": "2026-11-19T13:55:30.120Z",
-        "reason": "Agent: #home-latest is hidden on desktop; on tablet/mobile its background and border are intentionally removed and it becomes a borderless list, so no visible edge is left without an inset."
       },
       {
         "rule": "side-tab",
@@ -325,6 +298,24 @@
         ],
         "createdAt": "2026-11-30T18:38:24.485Z",
         "reason": "Agent: stage-inner is the full-bleed simulation canvas; its enclosing stage card already provides inset padding, while insetting the canvas would alter its rendered scene area."
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "sources/miscarile-pamantului/lesson/src/lesson/lesson.css"
+        ],
+        "createdAt": "2026-12-01T08:12:07.663Z",
+        "reason": "Agent: these semantic 3px card accents follow the established Praxis course CSS pattern, also present in public/shared and existing lesson styles"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "sources/miscarile-pamantului/lesson/src/lesson/lesson.css"
+        ],
+        "createdAt": "2026-12-01T08:12:07.826Z",
+        "reason": "Agent: the top accent is the lesson's established category-card marker and matches Praxis course card styling"
       }
     ]
   }
