@@ -214,8 +214,8 @@
 .pe-subbar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
 .pe-subbar > div { display: flex; flex-wrap: wrap; gap: 8px; }
 .pe-panel-head { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
-.pe-panel-head h3 { margin: 0; font-size: 1.12em; font-weight: 500; display: flex; gap: 8px; align-items: center; }
-.pe-panel-head h3 svg { width: 18px; height: 18px; color: var(--pe-brand); }
+.pe-panel-head :is(h2, h3) { margin: 0; font-size: 1.12em; font-weight: 500; display: flex; gap: 8px; align-items: center; }
+.pe-panel-head :is(h2, h3) > svg { flex: 0 0 18px; width: 18px; height: 18px; color: var(--pe-brand); }
 .pe-panel-head p { margin: 2px 0 0; color: var(--pe-ink-2); font-size: .86em; }
 
 .pe-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
