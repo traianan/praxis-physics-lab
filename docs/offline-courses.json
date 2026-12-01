@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-01T08:03:05.837Z",
+  "builtAt": "2026-12-01T08:40:18.554Z",
   "courses": [
     {
       "id": "coarde-tuburi-sonore",
@@ -574,9 +574,9 @@
       "localResources": true
     },
     {
-      "id": "luna-faze-maree",
-      "file": "public/simulari/luna-faze-maree/luna-faze-maree.zip",
-      "sha256": "8f9699d7df77601302b01717943f678f6b96edd8182118031e301010bc383422",
+      "id": "miscarile-pamantului",
+      "file": "public/simulari/miscarile-pamantului/miscarile-pamantului.zip",
+      "sha256": "d33410788b0a64f728924488189d429e85759c4bb1214d7fb1b236a776d0dee7",
       "languages": [
         "ro",
         "en"
@@ -585,9 +585,9 @@
       "localResources": true
     },
     {
-      "id": "miscarile-pamantului",
-      "file": "public/simulari/miscarile-pamantului/miscarile-pamantului.zip",
-      "sha256": "3908bbce3c170a8ff727c31038048eac7685ab1085df10a8f228afa0746f9178",
+      "id": "luna-faze-maree",
+      "file": "public/simulari/luna-faze-maree/luna-faze-maree.zip",
+      "sha256": "f3bc40a2066fab5f1e3810c4cecb54d99c45ffd0e1490f7ced89f848cd57bcd5",
       "languages": [
         "ro",
         "en"

@@ -23,7 +23,7 @@ export function ModuleLayout({ side, title, subtitle, badge, stats, tabs, tab, o
 export function SideBlock({ title, children }) {
   return (
     <div className="mp-side-block">
-      {title && <h4>{title}</h4>}
+      {title && <h3>{title}</h3>}
       {children}
     </div>
   );
@@ -33,7 +33,7 @@ export function SideHero({ title, tag, meta, children }) {
   return (
     <div className="mp-side-block">
       <div className="mp-side-title">
-        <h3>{title}</h3>
+        <h2>{title}</h2>
         {tag && <span className="mp-pill-accent">{tag}</span>}
       </div>
       {meta && <div className="mp-side-meta">{meta}</div>}

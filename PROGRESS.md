@@ -712,3 +712,9 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 
 - Corectată scara vederii combinate de la 950× la 400× și elevația proiecției la 32°. La scara veche, viteza azimutală schematică își schimba semnul. În modelul fizic simplificat, contribuția periodică la viteza azimutală este de aproximativ 11,6% din cea a precesiei. Verificarea celor 961 de puncte generate găsește 28 de autointersecții înainte de corecție și 0 după.
 - Auditul EN a identificat indici cu termeni românești în KaTeX. Aceștia se localizează acum împreună cu textul din formule, inclusiv în fișele de tipărire.
+
+### Remediere CI și accesibilitate pentru lecțiile astronomice — 2026-12-01
+
+- Testul i18n interpreta acoladele indicilor LaTeX (`A_{moarte}`) drept substituenți de template. Parserul de verificare păstrează substituenții `{name}` și ignoră acoladele de indice/subindice.
+- Auditul axe a identificat contrast insuficient pentru accentul cromatic și saltul de la h2 la h4 în panoul lateral. Am întunecat accentul la `#a34b25` și am aliniat titlurile laterale la h2/h3 în ambele lecții.
+- Regenerate distribuțiile publice și ZIP-urile offline. `node scripts/check-ci.mjs`: 511 trecute, 0 eșecuri, 7 ignorate. Auditul accessibility pentru ambele lecții în RO/EN trece; buildul complet reușește.

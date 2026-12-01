@@ -10,7 +10,7 @@
   --mp-card: #ffffff;
   --mp-line: #dfe3dd;
   --mp-panel: #eef1ed;
-  --mp-accent: #b5562c;
+  --mp-accent: #a34b25;
   --mp-accent-soft: #d9906f;
   --mp-mint: #e3f1ea;
   --mp-mint-ink: #1f6b4f;
@@ -151,10 +151,10 @@
   border-radius: var(--mp-radius);
   padding: 16px;
 }
-.mp-side-block > h4 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--mp-muted); margin-bottom: 10px; font-weight: 600; }
+.mp-side-block > h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--mp-muted); margin-bottom: 10px; font-weight: 600; }
 .mp-side-seg { padding: 6px; }
 .mp-side-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.mp-side-title h3 { font-size: 19px; color: var(--mp-teal); }
+.mp-side-title h2 { font-size: 19px; color: var(--mp-teal); }
 .mp-pill-accent { padding: 3px 10px; border-radius: 999px; background: rgba(181, 86, 44, 0.1); color: var(--mp-accent); font-size: 12px; font-weight: 600; white-space: nowrap; }
 .mp-side-meta { color: var(--mp-muted); font-size: 13px; margin: 4px 0 10px; }
 .mp-prose { font-size: 14.5px; }
