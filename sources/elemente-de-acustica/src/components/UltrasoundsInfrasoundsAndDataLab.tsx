@@ -7,7 +7,6 @@ import {
   Trash2,
   Database,
   Activity,
-  Zap,
   Waves,
 } from 'lucide-react';
 import {
@@ -51,7 +50,6 @@ export const UltrasoundsInfrasoundsAndDataLab: React.FC<UltrasoundsInfrasoundsAn
   onClearLogs,
   onGenerateSweep,
 }) => {
-  const [generatorType, setGeneratorType] = useState<'piezo' | 'magneto'>('piezo');
   const [usFreqKhz, setUsFreqKhz] = useState<number>(1500);
   const [appCategory, setAppCategory] = useState<'active' | 'pasive'>('pasive');
   const [cavitationIntensity, setCavitationIntensity] = useState<number>(0.7);
@@ -183,164 +181,137 @@ export const UltrasoundsInfrasoundsAndDataLab: React.FC<UltrasoundsInfrasoundsAn
 
       {/* SUB-TAB 1: ULTRASUNETE */}
       {subTab === 'ultrasunete' && (
-        <div className="space-y-4">
-          <div>
-            {/* Left: Transducer Diagram & Parameters */}
-            <div className="rounded-2xl border border-[#dce3db] dark:border-[#24332b] bg-white dark:bg-[#141f1a] p-4 sm:p-5 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-base sm:text-lg font-semibold text-[#142019] dark:text-white flex items-center gap-2">
-                  <Zap className="w-5 h-5 text-[#0f3f31] dark:text-emerald-400" />
-                  Generatori de ultrasunete
-                </h2>
-                <div className="inline-flex rounded-xl border border-[#dce3db] dark:border-[#283930] p-1 bg-[#f6f8f5] dark:bg-[#101814]">
-                  <button
-                    type="button"
-                    onClick={() => setGeneratorType('piezo')}
-                    className={`min-h-[36px] px-3 rounded-lg text-xs font-semibold ${
-                      generatorType === 'piezo'
-                        ? 'bg-white dark:bg-[#1c2b24] text-[#0f3f31] dark:text-emerald-300 shadow-xs'
-                        : 'text-[#5b6c62]'
-                    }`}
-                  >
-                    Piezoelectric
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setGeneratorType('magneto')}
-                    className={`min-h-[36px] px-3 rounded-lg text-xs font-semibold ${
-                      generatorType === 'magneto'
-                        ? 'bg-white dark:bg-[#1c2b24] text-[#0f3f31] dark:text-emerald-300 shadow-xs'
-                        : 'text-[#5b6c62]'
-                    }`}
-                  >
-                    Magnetostrictiv
-                  </button>
-                </div>
-              </div>
+        <div className="rounded-2xl border border-[#dce3db] dark:border-[#24332b] bg-white dark:bg-[#141f1a] p-4 sm:p-5 space-y-3">
+          <h2 data-content-type="simulation" className="text-base sm:text-lg font-semibold text-[#142019] dark:text-white">
+            Generatori de ultrasunete
+          </h2>
+          <div className="acoustics-generators">
+            <section className="space-y-2 min-w-0">
+              <h3 id="ultrasound-piezo-title" className="text-base font-semibold">Piezoelectric</h3>
+              <div className="acoustics-generator rounded-xl border border-[#dce3db] dark:border-[#24332b] bg-[#f8faf7] dark:bg-[#0e1612] p-2">
+                <svg role="img" aria-labelledby="ultrasound-piezo-title" viewBox="0 0 500 180" className="w-full h-auto">
+                  {/* AC Source */}
+                  <circle cx="65" cy="90" r="24" fill="#ffffff" stroke="#0f3f31" strokeWidth="2.5" />
+                  <path d="M 52 90 Q 58 76 65 90 T 78 90" fill="none" stroke="#0f3f31" strokeWidth="2.5" />
+                  <text x="80" y="170" textAnchor="middle" fontSize="15" fontWeight="600" fill="currentColor">
+                    Sursă AC ({usFreqKhz} kHz)
+                  </text>
 
-              {/* Animated SVG of Generator */}
-              <div className="acoustics-generator rounded-xl border border-[#dce3db] dark:border-[#24332b] bg-[#f8faf7] dark:bg-[#0e1612] p-3">
-                {generatorType === 'piezo' ? (
-                  <svg viewBox="0 0 500 180" className="w-full h-auto">
-                    {/* AC Source */}
-                    <circle cx="65" cy="90" r="24" fill="#ffffff" stroke="#0f3f31" strokeWidth="2.5" />
-                    <path d="M 52 90 Q 58 76 65 90 T 78 90" fill="none" stroke="#0f3f31" strokeWidth="2.5" />
-                    <text x="65" y="132" textAnchor="middle" fontSize="11" fontWeight="600" fill="currentColor">
-                      Sursă AC ({usFreqKhz} kHz)
-                    </text>
+                  {/* Wires to electrodes */}
+                  <path d="M 65 66 L 65 44 L 185 44 L 185 68" fill="none" stroke="#475569" strokeWidth="2.5" />
+                  <path d="M 65 114 L 65 138 L 185 138 L 185 112" fill="none" stroke="#475569" strokeWidth="2.5" />
 
-                    {/* Wires to electrodes */}
-                    <path d="M 65 66 L 65 44 L 185 44 L 185 68" fill="none" stroke="#475569" strokeWidth="2.5" />
-                    <path d="M 65 114 L 65 138 L 185 138 L 185 112" fill="none" stroke="#475569" strokeWidth="2.5" />
+                  {/* Electrodes + Quartz crystal */}
+                  <rect x="160" y="68" width="50" height="8" fill="#d97706" rx="2" />
+                  <rect x="160" y="76" width="50" height="28" fill="#bae6fd" stroke="#0284c7" strokeWidth="2">
+                    <animate attributeName="height" values="28;23;31;28" dur="0.35s" repeatCount="indefinite" />
+                  </rect>
+                  <rect x="160" y="104" width="50" height="8" fill="#d97706" rx="2" />
+                  <text x="185" y="156" textAnchor="middle" fontSize="15" fontWeight="600" fill="currentColor">
+                    Lamelă cuarț + electrozi
+                  </text>
 
-                    {/* Electrodes + Quartz crystal */}
-                    <rect x="160" y="68" width="50" height="8" fill="#d97706" rx="2" />
-                    <rect x="160" y="76" width="50" height="28" fill="#bae6fd" stroke="#0284c7" strokeWidth="2">
-                      <animate attributeName="height" values="28;23;31;28" dur="0.35s" repeatCount="indefinite" />
-                    </rect>
-                    <rect x="160" y="104" width="50" height="8" fill="#d97706" rx="2" />
-                    <text x="185" y="156" textAnchor="middle" fontSize="11" fontWeight="600" fill="currentColor">
-                      Lamelă cuarț + electrozi
-                    </text>
-
-                    {/* Emitted ultrasonic beam */}
-                    {[0, 1, 2, 3].map((idx) => (
-                      <path
-                        key={idx}
-                        d={`M ${245 + idx * 36} 62 Q ${260 + idx * 36} 90 ${245 + idx * 36} 118`}
-                        fill="none"
-                        stroke="#0284c7"
-                        strokeWidth="3"
-                        strokeLinecap="round"
-                      >
-                        <animateTransform
-                          attributeName="transform"
-                          type="translate"
-                          values="0,0; 34,0"
-                          dur="0.6s"
-                          repeatCount="indefinite"
-                        />
-                        <animate attributeName="opacity" values="0.9;0.1" dur="0.6s" repeatCount="indefinite" />
-                      </path>
-                    ))}
-                    <text x="355" y="156" textAnchor="middle" fontSize="11" fontWeight="600" fill="#0284c7">
-                      Fascicul ultrasonor îngust
-                    </text>
-                  </svg>
-                ) : (
-                  <svg viewBox="0 0 500 180" className="w-full h-auto">
-                    {/* AC Source */}
-                    <circle cx="65" cy="90" r="24" fill="#ffffff" stroke="#0f3f31" strokeWidth="2.5" />
-                    <path d="M 52 90 Q 58 76 65 90 T 78 90" fill="none" stroke="#0f3f31" strokeWidth="2.5" />
-                    <text x="65" y="132" textAnchor="middle" fontSize="11" fontWeight="600" fill="currentColor">
-                      Sursă AC
-                    </text>
-
-                    {/* Coil + Ferromagnetic Bar */}
-                    <path d="M 89 75 L 145 75 M 89 105 L 145 105" stroke="#475569" strokeWidth="2.5" />
-                    <rect x="140" y="72" width="110" height="36" rx="4" fill="#cbd5e1" stroke="#334155" strokeWidth="2">
-                      <animate attributeName="width" values="110;118;104;110" dur="0.4s" repeatCount="indefinite" />
-                    </rect>
-                    {/* Coil windings */}
-                    {[155, 175, 195, 215, 235].map((wx) => (
-                      <path
-                        key={wx}
-                        d={`M ${wx} 62 C ${wx + 8} 62, ${wx + 8} 118, ${wx} 118`}
-                        fill="none"
-                        stroke="#b45309"
-                        strokeWidth="3.5"
+                  {/* Emitted ultrasonic beam */}
+                  {[0, 1, 2, 3].map((idx) => (
+                    <path
+                      key={idx}
+                      d={`M ${245 + idx * 36} 62 Q ${260 + idx * 36} 90 ${245 + idx * 36} 118`}
+                      fill="none"
+                      stroke="#0284c7"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                    >
+                      <animateTransform
+                        attributeName="transform"
+                        type="translate"
+                        values="0,0; 34,0"
+                        dur="0.6s"
+                        repeatCount="indefinite"
                       />
-                    ))}
-                    <text x="195" y="150" textAnchor="middle" fontSize="11" fontWeight="600" fill="currentColor">
-                      Bobină + bară feromagnetică
-                    </text>
-
-                    {[0, 1, 2].map((idx) => (
-                      <path
-                        key={idx}
-                        d={`M ${285 + idx * 36} 62 Q ${300 + idx * 36} 90 ${285 + idx * 36} 118`}
-                        fill="none"
-                        stroke="#0f3f31"
-                        strokeWidth="3"
-                        strokeLinecap="round"
-                      >
-                        <animateTransform
-                          attributeName="transform"
-                          type="translate"
-                          values="0,0; 34,0"
-                          dur="0.65s"
-                          repeatCount="indefinite"
-                        />
-                      </path>
-                    ))}
-                  </svg>
-                )}
+                      <animate attributeName="opacity" values="0.9;0.1" dur="0.6s" repeatCount="indefinite" />
+                    </path>
+                  ))}
+                  <text x="380" y="143" textAnchor="middle" fontSize="15" fontWeight="600" fill="currentColor">
+                    Fascicul ultrasonor îngust
+                  </text>
+                </svg>
               </div>
-
-              <p className="text-xs sm:text-sm text-[#314238] dark:text-[#c7d6cd] leading-relaxed">
-                {generatorType === 'piezo'
-                  ? 'Efect piezoelectric invers: aplicând o tensiune alternativă electrozilor de pe fețele cristalului de cuarț, lamela se deformează periodic cu aceeași frecvență, generând ultrasunete până la ~150 MHz.'
-                  : 'Magnetostricțiune: o bară feromagnetică aflată în câmpul magnetic alternativ al unei bobine se lungește și se scurtează periodic, generând unde ultrasonore de putere mare.'}
+              <p className="text-sm text-[#314238] dark:text-[#c7d6cd] leading-relaxed">
+                Efect piezoelectric invers: aplicând o tensiune alternativă electrozilor de pe fețele cristalului de cuarț, lamela se deformează periodic cu aceeași frecvență, generând ultrasunete până la ~150 MHz.
               </p>
+            </section>
+            <section className="space-y-2 min-w-0">
+              <h3 id="ultrasound-magneto-title" className="text-base font-semibold">Magnetostrictiv</h3>
+              <div className="acoustics-generator rounded-xl border border-[#dce3db] dark:border-[#24332b] bg-[#f8faf7] dark:bg-[#0e1612] p-2">
+                <svg role="img" aria-labelledby="ultrasound-magneto-title" viewBox="0 0 500 180" className="w-full h-auto">
+                  {/* AC Source */}
+                  <circle cx="65" cy="90" r="24" fill="#ffffff" stroke="#0f3f31" strokeWidth="2.5" />
+                  <path d="M 52 90 Q 58 76 65 90 T 78 90" fill="none" stroke="#0f3f31" strokeWidth="2.5" />
+                  <text x="80" y="170" textAnchor="middle" fontSize="15" fontWeight="600" fill="currentColor">
+                    Sursă AC ({usFreqKhz} kHz)
+                  </text>
 
-              <TouchControl
-                label="Frecvența sursei AC"
-                symbol="ν"
-                unit="kHz"
-                value={usFreqKhz}
-                min={25}
-                max={3000}
-                step={25}
-                onChange={setUsFreqKhz}
-              />
+                  {/* Coil + Ferromagnetic Bar */}
+                  <path d="M 89 75 L 145 75 M 89 105 L 145 105" stroke="#475569" strokeWidth="2.5" />
+                  <rect x="140" y="72" width="110" height="36" rx="4" fill="#cbd5e1" stroke="#334155" strokeWidth="2">
+                    <animate attributeName="width" values="110;118;104;110" dur="0.4s" repeatCount="indefinite" />
+                  </rect>
+                  {/* Coil windings */}
+                  {[155, 175, 195, 215, 235].map((wx) => (
+                    <path
+                      key={wx}
+                      d={`M ${wx} 62 C ${wx + 8} 62, ${wx + 8} 118, ${wx} 118`}
+                      fill="none"
+                      stroke="#b45309"
+                      strokeWidth="3.5"
+                    />
+                  ))}
+                  <text x="195" y="150" textAnchor="middle" fontSize="15" fontWeight="600" fill="currentColor">
+                    Bobină + bară feromagnetică
+                  </text>
 
-              <div className="grid grid-cols-2 gap-2.5">
-                <ReadoutCard label="frecvența ν" value={`${usFreqKhz} kHz`} accent="emerald" />
-                <ReadoutCard label="λ în apă / țesut" value={`${wavelengthWaterMm.toFixed(2)} mm`} accent="blue" />
+                  {[0, 1, 2].map((idx) => (
+                    <path
+                      key={idx}
+                      d={`M ${285 + idx * 36} 62 Q ${300 + idx * 36} 90 ${285 + idx * 36} 118`}
+                      fill="none"
+                      stroke="#0f3f31"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                    >
+                      <animateTransform
+                        attributeName="transform"
+                        type="translate"
+                        values="0,0; 34,0"
+                        dur="0.65s"
+                        repeatCount="indefinite"
+                      />
+                    </path>
+                  ))}
+                </svg>
               </div>
-            </div>
+              <p className="text-sm text-[#314238] dark:text-[#c7d6cd] leading-relaxed">
+                Magnetostricțiune: o bară feromagnetică aflată în câmpul magnetic alternativ al unei bobine se lungește și se scurtează periodic, generând unde ultrasonore de putere mare.
+              </p>
+            </section>
+          </div>
+          <div className="acoustics-generators items-end">
+            <TouchControl
+              label="Frecvența sursei AC"
+              symbol="ν"
+              unit="kHz"
+              value={usFreqKhz}
+              min={25}
+              max={3000}
+              step={25}
+              onChange={setUsFreqKhz}
+            />
 
+            <div className="grid grid-cols-2 gap-2.5">
+              <ReadoutCard label="frecvența ν" value={`${usFreqKhz} kHz`} accent="emerald" />
+              <ReadoutCard label="λ în apă / țesut" value={`${wavelengthWaterMm.toFixed(2)} mm`} accent="blue" />
             </div>
+          </div>
         </div>
       )}
 

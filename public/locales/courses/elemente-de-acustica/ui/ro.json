@@ -148,7 +148,6 @@
     "Sonar marin (1500 m/s)": "Sonar marin (1500 m/s)",
     "Distanța până la obstacol": "Distanța până la obstacol",
     "bătăi": "bătăi",
-    "Cum folosești laboratorul · Resurse": "Cum folosești laboratorul · Resurse",
     "Cum folosești laboratorul de acustică": "Cum folosești laboratorul de acustică",
     "Flux optimizat de învățare: Teorie vizuală → Simulare audio-vizuală → Practică → Testare": "Flux optimizat de învățare: Teorie vizuală → Simulare audio-vizuală → Practică → Testare",
     "1. Controlează parametrii în timp real": "1. Controlează parametrii în timp real",
@@ -157,8 +156,6 @@
     "Sintetizatorul integrat generează sunete pure, armonice (timbru), bătăi acustice și ecouri. În testul final primești feedback audio la fiecare răspuns corect.": "Sintetizatorul integrat generează sunete pure, armonice (timbru), bătăi acustice și ecouri. În testul final primești feedback audio la fiecare răspuns corect.",
     "3. Înregistrează și exportă datele": "3. Înregistrează și exportă datele",
     "Orice experiment poate fi salvat în jurnalul de măsurători și exportat în format CSV sau JSON pentru fișe de laborator.": "Orice experiment poate fi salvat în jurnalul de măsurători și exportat în format CSV sau JSON pentru fișe de laborator.",
-    "Acustica — Garabet și Mantea (PDF)": "Acustica — Garabet și Mantea (PDF)",
-    "Imaginea din arhivă": "Imaginea din arhivă",
     "Fără protecție auditivă": "Fără protecție auditivă",
     "Expunere directă a timpanului și urechii interne.": "Expunere directă a timpanului și urechii interne.",
     "Tampoane vată / hârtie": "Tampoane vată / hârtie",
@@ -417,6 +414,9 @@
     "peste 24 h": "peste 24 h",
     "Model didactic pentru zgomot continuu: reperul ocupațional este 85 dBA timp de 8 ore, iar la fiecare 3 dB în plus durata se înjumătățește. Atenuarea echipamentului este estimată.": "Model didactic pentru zgomot continuu: reperul ocupațional este 85 dBA timp de 8 ore, iar la fiecare 3 dB în plus durata se înjumătățește. Atenuarea echipamentului este estimată.",
     "Sursa NIOSH": "Sursa NIOSH",
-    "Nivel sub pragul ilustrativ din simulator.": "Nivel sub pragul ilustrativ din simulator."
+    "Nivel sub pragul ilustrativ din simulator.": "Nivel sub pragul ilustrativ din simulator.",
+    "Piezoelectric": "Piezoelectric",
+    "Magnetostrictiv": "Magnetostrictiv",
+    "Cum folosești laboratorul": "Cum folosești laboratorul"
   }
 }

@@ -3,7 +3,7 @@ import { HelpCircle, SlidersHorizontal, Volume2 } from 'lucide-react';
 export function Guide() {
   return (
     <details className="acoustics-guide rounded-xl bg-white px-4">
-      <summary>Cum folosești laboratorul · Resurse</summary>
+      <summary>Cum folosești laboratorul</summary>
       <div className="pb-4">
         <div>
               <div>
@@ -46,12 +46,6 @@ export function Guide() {
                 </div>
               </div>
             </div>
-
-
-        <ul className="mt-3 space-y-2">
-          <li><a href="./assets/aistudio/11-garabet-mantea-47-52-acustica_a2cbb256.pdf" target="_blank" rel="noopener">Acustica — Garabet și Mantea (PDF)</a></li>
-          <li><a href="./assets/aistudio/image_35bb5f30.png" target="_blank" rel="noopener">Imaginea din arhivă</a></li>
-        </ul>
       </div>
     </details>
   );

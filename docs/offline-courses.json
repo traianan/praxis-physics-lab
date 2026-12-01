@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-01T13:01:33.576Z",
+  "builtAt": "2026-12-01T13:13:51.491Z",
   "courses": [
     {
       "id": "coarde-tuburi-sonore",
@@ -598,7 +598,7 @@
     {
       "id": "elemente-de-acustica",
       "file": "public/simulari/elemente-de-acustica/elemente-de-acustica.zip",
-      "sha256": "e144d9eaf824e02beddfd84bd834d622abb6e3e0808c21b815aea84586221213",
+      "sha256": "cb244f30464cbe0df5d5024f2c6b1f98a342622d99ad7abc18f1864c4e9ad7f9",
       "languages": [
         "ro",
         "en"
