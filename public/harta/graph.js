@@ -1,16 +1,22 @@
 import{createObsidianCanvas}from'./canvas-export.js';
-import{createGraph3D}from'./graph-3d.js';
-import{buildMarkdownNotes,createStoredZip,findGraphMatches,nodeFromHash,nodeHash,shortestNodePath,similarLessons}from'./graph-utils.js';
+import{buildMarkdownNotes,createStoredZip,createGraphIndex,filterGraph,findGraphMatches,isCrossChapterEdge,nodeFromHash,nodeHash,relationshipKey,shortestGraphPath,shortestNodePath,similarLessons}from'./graph-utils.js';
+import{appendNodeDetails,openExploration,showRelationship}from'./graph-exploration.js';
+import{hierarchyLayout,localLayout}from'./graph-layout.js';
+import{applyGraphPreferences,bindGraphSettings}from'./graph-settings.js';
+import{readPreferences,writePreferences}from'./graph-preferences.js';
 const svg=document.querySelector('#knowledge-graph'),world=document.querySelector('#graph-world'),search=document.querySelector('#graph-search'),searchResults=document.querySelector('#graph-search-results'),chapterFilter=document.querySelector('#chapter-filter'),localButton=document.querySelector('#local-mode'),pathwayList=document.querySelector('#pathway-list');
 const NS='http://www.w3.org/2000/svg',reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const i18n=window.PraxisI18n;
-let graphData,points=new Map(),selectedId='',localOnly=false,query='',view={x:0,y:0,k:1},drag=null,touchCandidate=null,lastTouchTap=0,pinchStart=null,initialised=false,labelLayoutKey='',graphDimension='2d',searchTimer=0,suggestionIndex=-1,pathEdges=new Set(),pathNodes=new Set(),showPathway=false;
+const siteHeaderInitiallyHidden=document.documentElement.dataset.siteHeaderHidden==='true';
+let graphData,graphIndex,points=new Map(),selectedId='',selectedEdge=null,localOnly=false,query='',view={x:0,y:0,k:1},drag=null,touchCandidate=null,lastTouchTap=0,pinchStart=null,initialised=false,labelLayoutKey='',graphDimension='2d',searchTimer=0,suggestionIndex=-1,pathEdges=new Set(),pathNodes=new Set(),showPathway=false,filtered={nodes:[],edges:[]},forceWorker=null,forceGeneration=0,forcePositions=new Map(),forceFrozen=false,forcePausedForDimension=false;
+const graphPreferences=readPreferences(localStorage),allRelations=new Set();
 const enabledTypes=new Set(['chapter','lesson','concept','quantity','law']),visited=new Set();
 try{for(const id of JSON.parse(localStorage.getItem('praxis-knowledge-graph-progress')||'[]'))if(typeof id==='string')visited.add(id);}catch{}
 document.body.dataset.motion=reducedMotion?'reduced':'full';
 const svgEl=(tag,attrs={})=>{const el=document.createElementNS(NS,tag);for(const [key,value] of Object.entries(attrs))el.setAttribute(key,String(value));return el;};
 const fold=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const setStatus=text=>{document.querySelector('#graph-status').textContent=text;};
+function syncBoardHeader(){const hidden=document.body.classList.contains('board-mode')?graphPreferences.boardHeader:siteHeaderInitiallyHidden;document.documentElement.dataset.siteHeaderHidden=String(hidden);}
 function mountSharedHeader(){
  const header=document.querySelector('.topbar');
  if(!header||header.querySelector('.praxis-lab-actions'))return;
@@ -21,15 +27,17 @@ function mountSharedHeader(){
  header.append(actions);
 }
 const canvas3d=document.querySelector('#knowledge-graph-3d'),dimensionToggle=document.querySelector('#dimension-toggle'),animationToggle=document.querySelector('#animation-toggle');
-const graph3d=createGraph3D(canvas3d,{reducedMotion,onSelect:activateNode,onFocusNode:node=>setStatus(`${node.label}. ${i18n.tr('Apasă Enter pentru a selecta.')}`)});
-const degreeOf=id=>graphData.edges.filter(edge=>edge.source===id||edge.target===id).length;
+let graph3dInstance=null,graph3dData=null;
+const graph3d={paused:true,setData(data){graph3dData=data;graph3dInstance?.setData(data);},setSelection(id){graph3dInstance?.setSelection(id);},setActive(value){if(value)loadGraph3D();else graph3dInstance?.setActive(false);},setPaused(value){graph3dInstance?.setPaused(value);graph3d.paused=value;},zoomBy(value){graph3dInstance?.zoomBy(value);},reset(){graph3dInstance?.reset();},refresh(){graph3dInstance?.refresh();}};
+async function loadGraph3D(){if(graph3dInstance){graph3dInstance.setActive(true);return;}const {createGraph3D}=await import('./graph-3d.js');graph3dInstance=createGraph3D(canvas3d,{reducedMotion,onSelect:activateNode,onFocusNode:node=>setStatus(`${node.label}. ${i18n.tr('Apasă Enter pentru a selecta.')}`)});if(graph3dData)graph3dInstance.setData(graph3dData);graph3dInstance.setActive(true);}
+const degreeOf=id=>graphIndex?.degree.get(id)||0;
 const typeName=node=>i18n.tr(({lesson:'Lecție',chapter:'Capitol',concept:'Concept',quantity:'Mărime fizică',law:'Lege'})[node.type]||'Concept');
 const lessons=()=>graphData.nodes.filter(node=>node.type==='lesson');
 function saveProgress(){try{localStorage.setItem('praxis-knowledge-graph-progress',JSON.stringify([...visited]));}catch{}}
 function updateHash(node,push=true){const hash=nodeHash(node);if(location.hash===hash)return;if(push)history.pushState({graph:true},'',hash);else history.replaceState({graph:true},'',hash);}
 function drawSuggestions(){
  if(!graphData)return;
- const matches=findGraphMatches(graphData.nodes,graphData.edges,query).slice(0,8);
+ const matches=findGraphMatches(graphData.nodes,graphData.edges,query,graphIndex).slice(0,8);
  searchResults.replaceChildren();suggestionIndex=-1;search.removeAttribute('aria-activedescendant');
  searchResults.hidden=!query||!matches.length;
  for(const [index,node] of matches.entries()){
@@ -46,16 +54,17 @@ async function loadGraph(){
  const response=await fetch(`../knowledge-graph/data.json?refresh=${Date.now()}`,{cache:'no-store'});
  if(!response.ok)throw new Error(`Nu am putut încărca datele (${response.status}).`);
  const source=await response.json();
- await i18n.init({baseUrl:'../locales/',namespaceList:['common',...source.chapters.map(chapter=>'chapters/'+chapter.id)]});
+ await i18n.init({baseUrl:'../locales/',namespaceList:['common','graph/ui','graph/exploration',...source.chapters.map(chapter=>'chapters/'+chapter.id)]});
  const catalog=await import('../catalog.js');catalog.localizeCatalog(namespace=>i18n.getNamespace(namespace));
  const lessonById=new Map(catalog.simulations.map(lesson=>[lesson.id,lesson])),chapterById=new Map(catalog.chapters.map(chapter=>[chapter.id,chapter]));
- graphData=structuredClone(source);
+ graphData=structuredClone(source);for(const edge of graphData.edges)allRelations.add(relationshipKey(edge));
  for(const chapter of graphData.chapters)chapter.title=chapterById.get(chapter.id)?.title||i18n.tr(chapter.title);
  for(const node of graphData.nodes){
   if(node.type==='lesson'){const lesson=lessonById.get(node.id.slice(7));if(lesson){node.label=lesson.title;node.description=lesson.subtitle||lesson.description;node.tags=lesson.tags||node.tags;}}
   else if(node.type==='chapter')node.label=chapterById.get(node.id.slice(8))?.title||node.label;
   else node.label=i18n.tr(node.label);
  }
+ graphIndex=createGraphIndex(graphData.nodes,graphData.edges);
  for(const group of graphData.pathway){const chapter=chapterById.get(group.id);if(chapter)group.title=chapter.title;group.lessons=group.lessons.map(lesson=>{const localized=lessonById.get(lesson.id);return localized?{...lesson,title:localized.title,subtitle:localized.subtitle||''}:lesson;});}
  selectedId='';localOnly=false;query=search.value.trim();localButton.setAttribute('aria-pressed','false');
  mountSharedHeader();
@@ -64,8 +73,55 @@ async function loadGraph(){
  for(const chapter of graphData.chapters)chapterFilter.add(new Option(chapter.title,chapter.id));
  for(const id of ['route-start','route-end']){const select=document.querySelector(`#${id}`);select.replaceChildren(...lessons().map(node=>new Option(node.label,node.id)));}
  document.querySelector('#graph-count').textContent=i18n.tr('{lessons} lecții · {edges} conexiuni',{lessons:graphData.nodes.filter(n=>n.type==='lesson').length,edges:graphData.edges.length});
+ populateAdvancedFilters();applyGraphPreferences(graphPreferences);syncBoardHeader();bindSettingsOnce();
  const exportButton=document.querySelector('#export-obsidian'),notesButton=document.querySelector('#export-notes');exportButton.disabled=false;notesButton.disabled=false;exportButton.textContent=`↓ ${i18n.tr('Exportă .canvas')}`;exportButton.title=i18n.tr('Descarcă harta completă ca fișier Canvas pentru Obsidian');
  buildPathway();drawGraph();const linked=nodeFromHash(location.hash,graphData.nodes);if(linked)restoreNode(linked);else showWelcome();i18n.apply(document);updateDimensionControls();initialised=true;setStatus(i18n.tr('Graful a fost actualizat din catalog.'));
+}
+
+let settingsBound=false;
+function selectedValues(id){return [...document.querySelector('#'+id).selectedOptions].map(option=>option.value);}
+function populateAdvancedFilters(){
+ const chapterSelect=document.querySelector('#graph-chapters'),relationSelect=document.querySelector('#graph-relations'),routeRelations=document.querySelector('#route-relations');
+ chapterSelect.replaceChildren(...graphData.chapters.map(chapter=>new Option(chapter.title,chapter.id)));
+ const labels=new Map(graphData.edges.map(edge=>[relationshipKey(edge),i18n.language==='en'?edge.labelEn:edge.label]));
+ for(const select of [relationSelect,routeRelations]){const previous=new Set(selectedValues(select.id));select.replaceChildren(...[...allRelations].sort().map(key=>new Option(labels.get(key)||key,key)));for(const option of select.options)option.selected=previous.has(option.value);}
+}
+function bindSettingsOnce(){if(settingsBound)return;settingsBound=true;
+ bindGraphSettings(graphPreferences,onGraphPreferenceChange,onSimulationCommand,resetGraphFilters);
+ document.querySelector('#close-graph-settings').addEventListener('click',()=>document.querySelector('#graph-settings').removeAttribute('open'));
+ for(const id of ['graph-chapters','graph-relations','graph-min-degree','graph-edge-scope','graph-hide-isolated','graph-hide-external'])document.querySelector('#'+id).addEventListener('change',drawGraph);
+ document.querySelector('#graph-filter-reset').addEventListener('click',resetGraphFilters);
+ document.querySelector('#graph-cross-chapter').addEventListener('click',()=>openExploration('cross',graphData,graphIndex,i18n,activateNode,selectEdge));
+ document.querySelector('#graph-analogies').addEventListener('click',()=>openExploration('analogy',graphData,graphIndex,i18n,activateNode,selectEdge));
+ document.querySelector('#graph-fullscreen').addEventListener('click',toggleFullscreen);
+ document.querySelector('#route-mode').addEventListener('change',renderRouteChallenge);
+ document.querySelector('#graph-node-list').addEventListener('click',event=>{const button=event.target.closest('[data-node-id]');if(button)selectNode(button.dataset.nodeId);});
+}
+function onGraphPreferenceChange(key){
+ if(key==='nodeMin'&&graphPreferences.nodeMin>graphPreferences.nodeMax)graphPreferences.nodeMax=graphPreferences.nodeMin;
+ if(key==='nodeMax'&&graphPreferences.nodeMax<graphPreferences.nodeMin)graphPreferences.nodeMin=graphPreferences.nodeMax;
+ applyGraphPreferences(graphPreferences);syncBoardHeader();document.body.dataset.view=localOnly?'local':'all';
+ if(key==='layout'&&graphPreferences.layout!=='force'){forceGeneration++;forceWorker?.postMessage({command:'pause'});forcePositions.clear();}
+ drawGraph();
+}
+function onSimulationCommand(command){
+ if(command==='reset'){forceGeneration++;forcePositions.clear();forceFrozen=false;drawGraph();return;}
+ if(command==='restart'||command==='run'){graphPreferences.layout='force';applyGraphPreferences(graphPreferences);writePreferences(localStorage,graphPreferences);forceFrozen=false;startForceLayout(true);return;}
+ if(command==='pause'||command==='freeze'){forceFrozen=command==='freeze';forceWorker?.postMessage({command:'pause'});return;}
+}
+function resetGraphFilters(){chapterFilter.value='';localOnly=false;selectedId='';search.value='';query='';for(const el of document.querySelectorAll('#graph-chapters option,#graph-relations option'))el.selected=false;document.querySelector('#graph-min-degree').value='0';document.querySelector('#graph-hide-isolated').checked=false;document.querySelector('#graph-hide-external').checked=false;document.querySelector('#graph-edge-scope').value='all';localButton.setAttribute('aria-pressed','false');document.body.dataset.view='all';drawGraph();showWelcome();updateHash(null);}
+function toggleFullscreen(){const target=document.querySelector('.graph-panel');if(!document.fullscreenElement)target.requestFullscreen?.().catch(()=>{});else document.exitFullscreen?.();}
+function startForceLayout(restart=false){
+ if(!graphData||graphDimension!=='2d')return;
+ if(!forceWorker){forceWorker=new Worker('./force-worker.bundle.js',{type:'module'});forceWorker.addEventListener('message',event=>{const data=event.data;if(data.generation!==forceGeneration)return;const ids=forceIds;for(let i=0;i<ids.length;i++)forcePositions.set(ids[i],{x:data.positions[i*2],y:data.positions[i*2+1]});applyForceFrame();if(data.stable){forcePositions=new Map(ids.map(id=>[id,forcePositions.get(id)]));drawGraph({fromWorker:true,preserveView:true});setStatus(i18n.tr('Aranjamentul dirijat de forțe s-a stabilizat.'));}});}
+ if(!restart&&forceFrozen){forceWorker.postMessage({command:'resume'});forceFrozen=false;return;}
+ const nodes=filtered.nodes.map(node=>{const point=points.get(node.id)||{x:720,y:445};return{id:node.id,x:forcePositions.get(node.id)?.x??point.x,y:forcePositions.get(node.id)?.y??point.y,anchorX:point.x,anchorY:point.y,radius:graphPreferences.collision};});
+ const ids=nodes.map(node=>node.id);forceIds=ids;const edges=filtered.edges.map(edge=>({source:edge.source,target:edge.target}));const generation=++forceGeneration;forceWorker.postMessage({generation,nodes,edges,settings:graphPreferences,clustered:graphPreferences.layout==='clustered',reduceMotion:reducedMotion});
+}
+let forceIds=[];
+function applyForceFrame(){
+ for(const node of world.querySelectorAll('.graph-node')){const p=forcePositions.get(node.dataset.id);if(p)node.setAttribute('transform','translate('+p.x+' '+p.y+') translate('+(-points.get(node.dataset.id).x)+' '+(-points.get(node.dataset.id).y)+')');}
+ for(const line of world.querySelectorAll('.edge')){const [source,target]=line.dataset.key.split('|'),a=forcePositions.get(source),b=forcePositions.get(target);if(a&&b)line.setAttribute('d','M'+a.x+','+a.y+' L'+b.x+','+b.y);}
 }
 
 function buildPathway(){
@@ -79,24 +135,24 @@ function buildPathway(){
  }
 }
 
-function chapterLayout(){
+function chapterLayout(nodes=graphData.nodes,edges=graphData.edges){
  const center={x:720,y:445},map=new Map(),chapters=graphData.chapters,n=chapters.length;
  chapters.forEach((chapter,index)=>{const angle=(index/n)*Math.PI*2-Math.PI/2;map.set(`chapter:${chapter.id}`,{x:center.x+350*Math.cos(angle),y:center.y+230*Math.sin(angle)});});
- for(const node of graphData.nodes.filter(n=>n.type==='lesson')){
-  const siblings=graphData.nodes.filter(other=>other.type==='lesson'&&other.chapter===node.chapter),index=siblings.findIndex(other=>other.id===node.id),total=Math.max(1,siblings.length),anchor=map.get(`chapter:${node.chapter}`),angle=(index/total)*Math.PI*2+(chapters.findIndex(c=>c.id===node.chapter)*.43),radius=125+Math.min(75,total*2);
+ const lessonsByChapter=new Map();for(const node of nodes)if(node.type==='lesson'){if(!lessonsByChapter.has(node.chapter))lessonsByChapter.set(node.chapter,[]);lessonsByChapter.get(node.chapter).push(node);}
+ for(const [chapterId,siblings] of lessonsByChapter)for(const [index,node] of siblings.entries()){
+  const total=Math.max(1,siblings.length),anchor=map.get(`chapter:${chapterId}`),angle=(index/total)*Math.PI*2+(chapters.findIndex(c=>c.id===chapterId)*.43),radius=125+Math.min(75,total*2);
   map.set(node.id,{x:anchor.x+radius*Math.cos(angle),y:anchor.y+radius*Math.sin(angle)});
  }
- const semanticNodes=graphData.nodes.filter(n=>!['chapter','lesson'].includes(n.type));
- semanticNodes.forEach((node,index)=>{const neighbors=graphData.edges.filter(e=>e.target===node.id).map(e=>map.get(e.source)).filter(Boolean);if(neighbors.length){const x=neighbors.reduce((sum,p)=>sum+p.x,0)/neighbors.length,y=neighbors.reduce((sum,p)=>sum+p.y,0)/neighbors.length,angle=index*2.399963,radius=18+Math.sqrt(index%9)*8;map.set(node.id,{x:x+radius*Math.cos(angle),y:y+radius*Math.sin(angle)});}else{const angle=index*2.4;map.set(node.id,{x:center.x+170*Math.cos(angle),y:center.y+120*Math.sin(angle)});}});
+ const semanticNodes=nodes.filter(n=>!['chapter','lesson'].includes(n.type));
+ semanticNodes.forEach((node,index)=>{const neighbors=(graphIndex.adjacency.get(node.id)||[]).map(item=>item.id).map(id=>map.get(id)).filter(Boolean);if(neighbors.length){const x=neighbors.reduce((sum,p)=>sum+p.x,0)/neighbors.length,y=neighbors.reduce((sum,p)=>sum+p.y,0)/neighbors.length,angle=index*2.399963,radius=18+Math.sqrt(index%9)*8;map.set(node.id,{x:x+radius*Math.cos(angle),y:y+radius*Math.sin(angle)});}else{const angle=index*2.4;map.set(node.id,{x:center.x+170*Math.cos(angle),y:center.y+120*Math.sin(angle)});}});
  return map;
 }
 
 function visibleNodes(){
- const chapter=chapterFilter.value,term=fold(query),matchingIds=new Set(findGraphMatches(graphData.nodes,graphData.edges,query).map(node=>node.id));
- let allow=new Set();
- if(localOnly&&selectedId){allow.add(selectedId);const neighbors=graphData.edges.filter(e=>e.source===selectedId||e.target===selectedId);for(const edge of neighbors){allow.add(edge.source);allow.add(edge.target);}if(selectedId.startsWith('lesson:')){const shared=neighbors.map(edge=>edge.source===selectedId?edge.target:edge.source).filter(id=>!id.startsWith('chapter:'));for(const edge of graphData.edges)if(edge.source.startsWith('lesson:')&&shared.some(id=>edge.target===id))allow.add(edge.source);}}
- else if(chapter){allow=new Set(graphData.nodes.filter(node=>node.type==='chapter'&&node.id===`chapter:${chapter}`).map(node=>node.id));for(const node of graphData.nodes)if(node.type==='lesson'&&node.chapter===chapter)allow.add(node.id);for(const edge of graphData.edges)if(allow.has(edge.source)||allow.has(edge.target)){allow.add(edge.source);allow.add(edge.target);}}
- const visible=graphData.nodes.filter(node=>enabledTypes.has(node.type)&&(!allow.size||allow.has(node.id)));return {visible,matchingIds};
+ const chapter=chapterFilter.value,controlChapters=selectedValues('graph-chapters'),chapters=controlChapters.length?controlChapters:chapter?[chapter]:null,relations=selectedValues('graph-relations');
+ const scope=document.querySelector('#graph-edge-scope').value;
+ const result=filterGraph(graphIndex,{types:enabledTypes,chapters,relations:relations.length?relations:null,minDegree:Number(document.querySelector('#graph-min-degree').value)||0,hideIsolated:document.querySelector('#graph-hide-isolated').checked,external:!document.querySelector('#graph-hide-external').checked,selectedId,depth:graphPreferences.depth,local:localOnly&&graphPreferences.localStyle==='isolated',crossChapterOnly:scope==='cross',selectedChapterOnly:scope==='selected',limit:350});
+ const visible=result.nodes,matchingIds=new Set(findGraphMatches(graphData.nodes,graphData.edges,query,graphIndex).map(node=>node.id));filtered={nodes:visible,edges:result.edges};return{visible,edges:result.edges,matchingIds,neighborhood:result.neighborhood};
 }
 
 function addChapterHulls(nodes,layer,labelLayer){
@@ -122,18 +178,25 @@ function makeNodeShape(node,p,size){
  return svgEl('path',{class:'node-shape',d:`M${p.x},${p.y-size*1.45} L${p.x+size*1.3},${p.y+size} L${p.x-size*1.3},${p.y+size} Z`});
 }
 
-function drawGraph(){
- if(!graphData)return;world.replaceChildren();points=chapterLayout();
- const {visible,matchingIds}=visibleNodes(),ids=new Set(visible.map(n=>n.id));
- if(graphDimension==='3d'){svg.hidden=true;canvas3d.hidden=false;graph3d.setData({nodes:visible,edges:graphData.edges.filter(edge=>ids.has(edge.source)&&ids.has(edge.target)),points,chapters:graphData.chapters,selectedId,matchingIds});updateBreadcrumb();return;}
+function renderNodeDirectory(nodes){const container=document.querySelector('#graph-node-list'),fragment=document.createDocumentFragment();for(const node of nodes){const button=document.createElement('button');button.type='button';button.dataset.nodeId=node.id;button.className='graph-directory-item';button.textContent=typeName(node)+' · '+node.label;button.setAttribute('aria-current',String(node.id===selectedId));fragment.append(button);}container.replaceChildren(fragment);}
+function drawGraph({fromWorker=false,preserveView=false,startForce=true}={}){
+ if(!graphData)return;world.replaceChildren();
+ const {visible,edges,matchingIds,neighborhood}=visibleNodes();
+ if(graphPreferences.layout==='radial'||(localOnly&&selectedId&&graphPreferences.layout==='clustered'))points=localLayout(visible,neighborhood?.depths,selectedId);
+ else if(graphPreferences.layout==='hierarchy')points=hierarchyLayout(visible,edges);
+ else points=chapterLayout(visible,edges);
+ for(const [id,p] of forcePositions)if(visible.some(node=>node.id===id))points.set(id,p);
+ const ids=new Set(visible.map(n=>n.id));renderNodeDirectory(visible);updateGraphStats(visible,edges);
+ if(graphDimension==='3d'){svg.hidden=true;canvas3d.hidden=false;graph3d.setData({nodes:visible,edges,points,chapters:graphData.chapters,selectedId,matchingIds,relatedIds:neighborhood?.ids,pathEdges,settings:graphPreferences});updateBreadcrumb();if(!preserveView)graph3d.refresh?.();return;}
  svg.hidden=false;canvas3d.hidden=true;
- const hullLayer=svgEl('g',{class:'chapter-hulls'}),hullLabelLayer=svgEl('g',{class:'chapter-hull-labels','aria-hidden':'true'});addChapterHulls(visible,hullLayer,hullLabelLayer);
+ const hullLayer=svgEl('g',{class:'chapter-hulls'}),hullLabelLayer=svgEl('g',{class:'chapter-hull-labels','aria-hidden':'true'});if(graphPreferences.layout!=='force')addChapterHulls(visible,hullLayer,hullLabelLayer);
+ const defs=svgEl('defs'),marker=svgEl('marker',{id:'graph-arrow',viewBox:'0 0 10 10',refX:'8',refY:'5',markerWidth:'6',markerHeight:'6',orient:'auto-start-reverse'}),arrow=svgEl('path',{d:'M 0 0 L 10 5 L 0 10 z',fill:'context-stroke'});marker.append(arrow);defs.append(marker);
  const edgeLayer=svgEl('g',{class:'edges'});
- graphData.edges.filter(e=>ids.has(e.source)&&ids.has(e.target)).forEach((edge,index)=>{const a=points.get(edge.source),b=points.get(edge.target),line=svgEl('path',{class:`edge ${edge.type==='chapter'?'chapter':''} ${pathEdges.has(`${edge.source}|${edge.target}`)||pathEdges.has(`${edge.target}|${edge.source}`)?'is-pathway':''}`,d:`M${a.x},${a.y} L${b.x},${b.y}`,'data-key':`${edge.source}|${edge.target}`,'data-type':edge.type,'style':`animation-delay:-${(index%24)/3}s`});line.addEventListener('pointerenter',()=>setStatus(`${graphData.nodes.find(node=>node.id===edge.source)?.label} — ${i18n.tr(({chapter:'Apartenență la capitol',concept:'Concept comun',quantity:'Mărime comună',law:'Lege comună'})[edge.type]||'Conexiune')} — ${graphData.nodes.find(node=>node.id===edge.target)?.label}`));edgeLayer.append(line);});
+ edges.forEach((edge,index)=>{const a=points.get(edge.source),b=points.get(edge.target),line=svgEl('path',{class:`edge ${edge.type==='chapter'?'chapter':''} ${pathEdges.has(`${edge.source}|${edge.target}`)||pathEdges.has(`${edge.target}|${edge.source}`)?'is-pathway':''} ${selectedEdge?.id===edge.id?'is-selected':''}`,d:`M${a.x},${a.y} L${b.x},${b.y}`,'data-key':`${edge.source}|${edge.target}`,'data-type':edge.type,'data-relation':relationshipKey(edge),'data-directed':String(edge.directed===true),'aria-hidden':'true','style':`animation-delay:-${(index%24)/3}s`});if(edge.directed&&graphPreferences.arrows)line.setAttribute('marker-end','url(#graph-arrow)');line.addEventListener('click',()=>selectEdge(edge));line.addEventListener('pointerenter',()=>setStatus(`${graphIndex.byId.get(edge.source)?.label} — ${edge.label||relationshipKey(edge)} — ${graphIndex.byId.get(edge.target)?.label}`));edgeLayer.append(line);});
  const nodeLayer=svgEl('g',{class:'nodes'});
  visible.forEach((node,index)=>{
-  const p=points.get(node.id),size=(node.type==='chapter'?11:node.type==='lesson'?6:4)+Math.min(5,Math.sqrt(degreeOf(node.id))*.85),group=svgEl('g',{class:`graph-node ${node.type} ${visited.has(node.id)?'is-visited':''}`,'data-id':node.id,tabindex:selectedId===node.id||(!selectedId&&index===0)?'0':'-1',role:'button','aria-label':`${typeName(node)}: ${node.label}. ${degreeOf(node.id)} ${i18n.tr('conexiuni')}.`});
-  const shape=makeNodeShape(node,p,size),text=svgEl('text',{x:p.x,y:p.y-size-6,'text-anchor':'middle'});text.textContent=node.label;const tooltip=svgEl('title');tooltip.textContent=`${typeName(node)} · ${node.label} · ${degreeOf(node.id)} ${i18n.tr('conexiuni')}. ${node.href?new URL(`../${node.href.replace(/^\.\//,'')}`,location.href).href:i18n.tr('Selectează pentru detalii')}`;
+  const p=points.get(node.id),size=Math.max(graphPreferences.nodeMin,Math.min(graphPreferences.nodeMax,(node.type==='chapter'?11:node.type==='lesson'?6:4)+Math.min(5,Math.sqrt(degreeOf(node.id))*.85))*graphPreferences.nodeSize),group=svgEl('g',{class:`graph-node ${node.type} ${visited.has(node.id)?'is-visited':''} ${neighborhood?.ids.has(node.id)?'is-neighborhood':''}`,'data-id':node.id,tabindex:selectedId===node.id||(!selectedId&&index===0)?'0':'-1',role:'button','aria-label':`${typeName(node)}: ${node.label}. ${degreeOf(node.id)} ${i18n.tr('conexiuni')}.`});
+  const shape=makeNodeShape(node,p,size),text=svgEl('text',{x:p.x,y:p.y-size-6,'text-anchor':'middle'});text.textContent=node.label;text.style.fontSize=graphPreferences.labelSize+'px';const tooltip=svgEl('title');tooltip.textContent=`${typeName(node)} · ${node.label} · ${degreeOf(node.id)} ${i18n.tr('conexiuni')}. ${node.href?new URL(`../${node.href.replace(/^\.\//,'')}`,location.href).href:i18n.tr('Selectează pentru detalii')}`;
   group.append(shape,text,tooltip);group.addEventListener('click',()=>activateNode(node));group.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();activateNode(node);}else if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(event.key)){event.preventDefault();focusAdjacentNode(node,event.key,visible);}});
   group.addEventListener('focus',()=>{nodeLayer.querySelectorAll('.graph-node').forEach(other=>other.tabIndex=other===group?0:-1);updateGraphLabels(true);});
   group.addEventListener('pointerenter',()=>setStatus(`${typeName(node)}: ${node.label}. ${degreeOf(node.id)} ${i18n.tr('conexiuni')}.`));
@@ -141,8 +204,11 @@ function drawGraph(){
   if(query&&matchingIds.has(node.id))group.classList.add('is-match');
   nodeLayer.append(group);
  });
- world.append(hullLayer,edgeLayer,nodeLayer,hullLabelLayer);if(showPathway)world.querySelectorAll('.edge').forEach(edge=>edge.classList.toggle('is-pathway',pathEdges.has(edge.dataset.key)||pathEdges.has(edge.dataset.key.split('|').reverse().join('|'))));fitGraph(visible);applyHighlights();updateBreadcrumb();
+ world.append(defs,hullLayer,edgeLayer,nodeLayer,hullLabelLayer);if(showPathway)world.querySelectorAll('.edge').forEach(edge=>edge.classList.toggle('is-pathway',pathEdges.has(edge.dataset.key)||pathEdges.has(edge.dataset.key.split('|').reverse().join('|'))));if(!preserveView)fitGraph(visible);else updateView();applyHighlights();updateBreadcrumb();if(!fromWorker&&startForce&&graphPreferences.layout==='force'&&graphDimension==='2d')startForceLayout(true);
 }
+function updateGraphStats(nodes,edges){const stats=document.querySelector('#graph-stats'),degree=new Map(nodes.map(node=>[node.id,0]));for(const edge of edges){degree.set(edge.source,(degree.get(edge.source)||0)+1);degree.set(edge.target,(degree.get(edge.target)||0)+1);}stats.textContent=i18n.tr('{nodes} noduri · {edges} legături · {cross} între capitole · {isolated} izolate',{nodes:nodes.length,edges:edges.length,cross:edges.filter(edge=>isCrossChapterEdge(graphIndex,edge)).length,isolated:nodes.filter(node=>!degree.get(node.id)).length});}
+function selectEdge(edge){selectedEdge=edge;showRelationship(edge,graphIndex,i18n,activateNode);world.querySelectorAll('.edge').forEach(item=>item.classList.toggle('is-selected',item.dataset.key===`${edge.source}|${edge.target}`));}
+function exportGraphData(){if(document.querySelector('#graph-export-scope').value!=='visible')return graphData;const ids=new Set(filtered.nodes.map(node=>node.id));return{...graphData,nodes:filtered.nodes,edges:filtered.edges.filter(edge=>ids.has(edge.source)&&ids.has(edge.target))};}
 
 function focusAdjacentNode(current,key,nodes){
  const origin=points.get(current.id),candidates=nodes.filter(node=>node.id!==current.id).map(node=>({node,point:points.get(node.id)})).filter(item=>item.point).map(item=>{const dx=item.point.x-origin.x,dy=item.point.y-origin.y,forward=key==='ArrowRight'?dx>0:key==='ArrowLeft'?dx<0:key==='ArrowDown'?dy>0:key==='ArrowUp'?dy<0:false,primary=key==='ArrowRight'||key==='ArrowLeft'?Math.abs(dx):Math.abs(dy),secondary=key==='ArrowRight'||key==='ArrowLeft'?Math.abs(dy):Math.abs(dx);return{...item,score:primary+secondary*2,forward};});
@@ -167,7 +233,7 @@ function activateNode(node){
 }
 
 function applyHighlights(){
- const neighbors=new Set([selectedId]);for(const edge of graphData.edges)if(edge.source===selectedId||edge.target===selectedId){neighbors.add(edge.source);neighbors.add(edge.target);}
+ const neighbors=new Set(filtered.neighborhood?.ids||[selectedId]);if(!filtered.neighborhood)for(const edge of filtered.edges)if(edge.source===selectedId||edge.target===selectedId){neighbors.add(edge.source);neighbors.add(edge.target);}
  const focus=Boolean(selectedId);
  world.querySelectorAll('.graph-node').forEach(node=>{const id=node.dataset.id,dim=focus&&!neighbors.has(id),chapterContext=Boolean(chapterFilter.value&&dim&&node.classList.contains('lesson'));node.classList.toggle('is-dim',dim);node.classList.toggle('is-chapter-context',chapterContext);});
  world.querySelectorAll('.edge').forEach(edge=>{const [from,to]=edge.dataset.key.split('|');edge.classList.toggle('is-dim',focus&&!(neighbors.has(from)&&neighbors.has(to)));edge.classList.toggle('is-related',focus&&(from===selectedId||to===selectedId));});
@@ -177,9 +243,9 @@ function applyHighlights(){
 function updateGraphLabels(force=false){
  if(!graphData)return;
  const nodes=[...world.querySelectorAll('.graph-node')],key=`${view.k}|${chapterFilter.value}|${localOnly}|${query}|${nodes.map(node=>node.dataset.id).join('|')}`;if(!force&&key===labelLayoutKey)return;labelLayoutKey=key;
- const chapterLabels=true,lessonView=Boolean(chapterFilter.value||localOnly||query),conceptLabels=view.k>=1.4&&!lessonView,physicalLabels=view.k>=1.7&&!lessonView,lessonLabels=view.k>=(lessonView?1.1:2.25),canvas=document.querySelector('.canvas-wrap').getBoundingClientRect(),canvasScale=Math.min(canvas.width/1440,canvas.height/900),hullLabels=[...world.querySelectorAll('.chapter-hull-label')],hullLabelScale=Math.max(.01,canvasScale*view.k);
+ const chapterLabels=graphPreferences.labels,lessonView=Boolean(chapterFilter.value||localOnly||query),conceptLabels=graphPreferences.labels&&view.k>=1.4&&!lessonView,physicalLabels=graphPreferences.labels&&view.k>=1.7&&!lessonView,lessonLabels=graphPreferences.labels&&view.k>=(lessonView?1.1:2.25),canvas=document.querySelector('.canvas-wrap').getBoundingClientRect(),canvasScale=Math.min(canvas.width/1440,canvas.height/900),hullLabels=[...world.querySelectorAll('.chapter-hull-label')],hullLabelScale=Math.max(.01,canvasScale*view.k);
  for(const label of hullLabels){label.setAttribute('x',label.dataset.baseX);label.setAttribute('y',label.dataset.baseY);const rect=label.getBoundingClientRect();let dx=rect.left<canvas.left+8?(canvas.left+8-rect.left)/hullLabelScale:rect.right>canvas.right-8?(canvas.right-8-rect.right)/hullLabelScale:0,dy=rect.top<canvas.top+8?(canvas.top+8-rect.top)/hullLabelScale:rect.bottom>canvas.bottom-8?(canvas.bottom-8-rect.bottom)/hullLabelScale:0;if(dx)label.setAttribute('x',String(Number(label.dataset.baseX)+dx));if(dy)label.setAttribute('y',String(Number(label.dataset.baseY)+dy));}
- const labelSize=lessonView&&canvas.width<600?9:12;
+ const labelSize=graphPreferences.labelSize;
  for(const node of nodes){const text=node.querySelector('text');if(text){const p=points.get(node.dataset.id),size=node.classList.contains('chapter')?12:node.classList.contains('lesson')?7:5;text.style.fontSize=`${Math.min(64,Math.max(4,labelSize/(view.k*canvasScale)))}px`;text.setAttribute('x',p.x);text.setAttribute('y',p.y-size-6);text.setAttribute('text-anchor','middle');}node.classList.remove('is-label-visible');node.classList.toggle('chapter-label-suppressed',Boolean(chapterFilter.value&&node.classList.contains('chapter')));}
  const pinned=nodes.filter(node=>!(chapterFilter.value&&node.classList.contains('chapter'))&&(node.classList.contains('is-selected')||node.matches(':hover')||node.matches(':focus-within')));
  const candidates=nodes.filter(node=>{const type=node.classList[1];return !(chapterFilter.value&&type==='chapter')&&((type==='lesson'&&lessonLabels)||(type==='chapter'&&chapterLabels)||(type==='concept'&&conceptLabels)||(['quantity','law'].includes(type)&&physicalLabels));}).filter(node=>!pinned.includes(node));
@@ -241,6 +307,7 @@ function selectNode(id,{pushHistory=true}={}){
   for(const similar of similarLessons(graphData.nodes,graphData.edges,node.id)){const link=document.createElement('a');link.href='#';link.textContent=`${i18n.tr('Similar')} · ${similar.node.label} (${Math.round(similar.score*100)}%)`;link.addEventListener('click',event=>{event.preventDefault();focusLesson(similar.node.id.slice(7));});links.append(link);}
   const group=graphData.pathway.find(item=>item.id===node.chapter),index=group?.lessons.findIndex(item=>item.id===node.id.slice(7))??-1,next=group?.lessons[index+1];if(next){const link=document.createElement('a');link.className='primary-link';link.href='#';link.textContent=`${i18n.tr('Următoarea lecție')}: ${next.title} →`;link.addEventListener('click',event=>{event.preventDefault();focusLesson(next.id);});links.append(link);}
  }
+ appendNodeDetails(links,node,graphIndex,i18n,activateNode,selectEdge);
 }
 
 function restoreNode(node){if(!node)return;if(node.type==='chapter'){chapterFilter.value=node.id.slice(8);localOnly=false;}else if(node.type==='lesson'){localOnly=true;chapterFilter.value='';}else{localOnly=false;chapterFilter.value='';}localButton.setAttribute('aria-pressed',String(localOnly));document.body.dataset.view=localOnly?'local':'all';selectedId=node.id;drawGraph();selectNode(node.id,{pushHistory:false});}
@@ -249,7 +316,7 @@ function setPathway(nodes){pathNodes=new Set(nodes);pathEdges=new Set();for(let 
 
 function buildDidacticPath(){const ids=graphData.pathway.flatMap(group=>group.lessons.map(lesson=>`lesson:${lesson.id}`));const route=[];for(const id of ids){if(route.length){const segment=shortestNodePath(graphData.nodes,graphData.edges,route.at(-1),id);if(segment.length>1)route.push(...segment.slice(1));}else route.push(id);}setPathway(route);setStatus(i18n.tr('Traseul didactic complet este evidențiat. Lecțiile vizitate sunt salvate local.'));}
 
-function renderRouteChallenge(){const start=document.querySelector('#route-start').value,end=document.querySelector('#route-end').value,result=document.querySelector('#challenge-result'),path=shortestNodePath(graphData.nodes,graphData.edges,start,end);if(!path.length){result.textContent=i18n.tr('Nu există un traseu între lecțiile selectate.');return;}search.value='';query='';chapterFilter.value='';localOnly=false;selectedId='';localButton.setAttribute('aria-pressed','false');document.body.dataset.view='all';updateHash(null);setPathway(path);result.replaceChildren();const list=document.createElement('ol');for(const id of path){const node=graphData.nodes.find(item=>item.id===id),item=document.createElement('li'),link=document.createElement('a');link.href='#';link.textContent=`${typeName(node)} · ${node.label}`;link.addEventListener('click',event=>{event.preventDefault();restoreNode(node);});item.append(link);list.append(item);}result.append(document.createTextNode(i18n.tr('{count} pași în cel mai scurt drum.',{count:path.length-1})),list);}
+function renderRouteChallenge(){const start=document.querySelector('#route-start').value,end=document.querySelector('#route-end').value,result=document.querySelector('#challenge-result'),mode=document.querySelector('#route-mode').value==='educational'?'study':'structural',relations=selectedValues('route-relations'),maxLength=Math.max(1,Number(document.querySelector('#route-max-length').value)||12),path=shortestGraphPath(graphIndex,start,end,{mode,maxLength,relations:relations.length?relations:null});if(!path.nodes.length){result.textContent=i18n.tr('Nu există un traseu între lecțiile selectate.');return;}search.value='';query='';chapterFilter.value='';localOnly=false;selectedId='';localButton.setAttribute('aria-pressed','false');document.body.dataset.view='all';updateHash(null);setPathway(path.nodes);result.replaceChildren();const list=document.createElement('ol');for(const id of path.nodes){const node=graphIndex.byId.get(id),item=document.createElement('li'),link=document.createElement('a');link.href='#';link.textContent=`${typeName(node)} · ${node.label}`;link.addEventListener('click',event=>{event.preventDefault();restoreNode(node);});item.append(link);list.append(item);}result.append(document.createTextNode(i18n.tr('{count} pași în cel mai scurt drum.',{count:path.nodes.length-1})),list);}
 
 function startBridgeQuiz(){const candidates=[];for(const lesson of lessons()){const neighbors=graphData.edges.filter(edge=>edge.source===lesson.id&&edge.type!=='chapter').map(edge=>edge.target);if(neighbors.length)candidates.push({lesson,neighbors});}const first=candidates[Math.floor(Math.random()*candidates.length)],pairs=candidates.filter(item=>item.lesson.id!==first?.lesson.id&&item.neighbors.some(id=>first.neighbors.includes(id)));if(!first||!pairs.length)return;const second=pairs[Math.floor(Math.random()*pairs.length)],correct=first.neighbors.filter(id=>second.neighbors.includes(id)).map(id=>graphData.nodes.find(node=>node.id===id)),pool=graphData.nodes.filter(node=>['concept','quantity','law'].includes(node.type)&&!correct.some(item=>item.id===node.id)),options=[...correct.slice(0,1),...pool.sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5),result=document.querySelector('#challenge-result');result.replaceChildren();const prompt=document.createElement('p');prompt.textContent=i18n.tr('Ce element leagă „{a}” și „{b}”?',{a:first.lesson.label,b:second.lesson.label});result.append(prompt);for(const option of options){const button=document.createElement('button');button.type='button';button.className='control-button';button.textContent=option.label;button.addEventListener('click',()=>{result.querySelectorAll('button').forEach(item=>item.disabled=true);const correctAnswer=correct.some(item=>item.id===option.id);const feedback=document.createElement('p');feedback.textContent=correctAnswer?i18n.tr('Corect! Element comun găsit.'):i18n.tr('Nu chiar. Răspunsul corect: {answer}.',{answer:correct[0]?.label||''});result.append(feedback);if(correctAnswer)selectNode(option.id);});result.append(button);}}
 
@@ -260,9 +327,9 @@ function updateView(){if(graphDimension==='3d')return;world.setAttribute('transf
 function zoomAt(factor,x=720,y=445){if(graphDimension==='3d'){graph3d.zoomBy(factor);return;}const next=Math.min(2.8,Math.max(.42,view.k*factor)),scale=next/view.k;view={k:next,x:x-(x-view.x)*scale,y:y-(y-view.y)*scale};updateView();}
 function resetView(){if(graphDimension==='3d'){graph3d.reset();return;}if(graphData)fitGraph(visibleNodes().visible);else{view={x:0,y:0,k:1};updateView();}}
 function updateDimensionControls(){const nextDimension=graphDimension==='3d'?'2d':'3d',targetLabel=i18n.tr(`Comută la vizualizarea ${nextDimension.toUpperCase()}`);dimensionToggle.textContent=nextDimension.toUpperCase();dimensionToggle.setAttribute('aria-label',targetLabel);dimensionToggle.title=targetLabel;dimensionToggle.setAttribute('aria-pressed',String(graphDimension==='3d'));animationToggle.hidden=graphDimension!=='3d';const animationLabel=i18n.tr(graph3d.paused?'Reia animația':'Pauză animație');animationToggle.textContent=animationLabel;animationToggle.setAttribute('aria-label',animationLabel);animationToggle.title=animationLabel;animationToggle.setAttribute('aria-pressed',String(graph3d.paused));}
-function setGraphDimension(value){if(value===graphDimension)return;graphDimension=value;document.body.dataset.graphDimension=graphDimension;updateDimensionControls();graph3d.setActive(graphDimension==='3d');drawGraph();setStatus(i18n.tr(graphDimension==='3d'?'Vizualizarea 3D este activă. Trage cu stânga pentru rotire; cu dreapta pentru deplasare.':'Vizualizarea 2D este activă.'));}
+function setGraphDimension(value){if(value===graphDimension)return;graphDimension=value;if(graphDimension==='3d'&&forceWorker){forceWorker.postMessage({command:'pause'});forcePausedForDimension=true;}document.body.dataset.graphDimension=graphDimension;updateDimensionControls();graph3d.setActive(graphDimension==='3d');drawGraph({startForce:!(graphDimension==='2d'&&forcePausedForDimension)});if(graphDimension==='2d'&&forcePausedForDimension){forcePausedForDimension=false;forceWorker?.postMessage({command:'resume'});}setStatus(i18n.tr(graphDimension==='3d'?'Vizualizarea 3D este activă. Trage cu stânga pentru rotire; cu dreapta pentru deplasare.':'Vizualizarea 2D este activă.'));}
 
-function updateSearch(){query=search.value.trim();searchResults.hidden=true;suggestionIndex=-1;const matches=findGraphMatches(graphData.nodes,graphData.edges,query),ids=new Set(matches.map(node=>node.id));if(selectedId){selectedId='';showWelcome();}updateHash(null);if(!query){world.querySelectorAll('.graph-node,.edge').forEach(node=>node.classList.remove('is-match','is-dim'));showWelcome();setStatus(i18n.tr('Graful afișează toate conexiunile.'));updateHash(null);return;}localOnly=false;localButton.setAttribute('aria-pressed','false');document.body.dataset.view='all';world.querySelectorAll('.graph-node').forEach(node=>{node.classList.toggle('is-match',ids.has(node.dataset.id));node.classList.toggle('is-dim',!ids.has(node.dataset.id));});world.querySelectorAll('.edge').forEach(edge=>{const [from,to]=edge.dataset.key.split('|');edge.classList.toggle('is-dim',!ids.has(from)&&!ids.has(to));});document.querySelector('#graph-title').textContent=i18n.tr('{count} rezultate · Graf complet',{count:matches.length});document.querySelector('#graph-hint').textContent=matches.length?i18n.tr('Alege un rezultat sau continuă să explorezi graful complet.'):i18n.tr('Nu am găsit rezultate. Schimbă termenul sau șterge căutarea.');updateBreadcrumb();setStatus(matches.length?i18n.tr('{count} rezultate pentru {query}. Graful complet rămâne vizibil.',{count:matches.length,query}):i18n.tr('Nu am găsit rezultate pentru {query}.',{query}));drawSuggestions();}
+function updateSearch(){query=search.value.trim();searchResults.hidden=true;suggestionIndex=-1;const matches=findGraphMatches(graphData.nodes,graphData.edges,query,graphIndex),ids=new Set(matches.map(node=>node.id));if(selectedId){selectedId='';showWelcome();}updateHash(null);if(!query){world.querySelectorAll('.graph-node,.edge').forEach(node=>node.classList.remove('is-match','is-dim'));showWelcome();setStatus(i18n.tr('Graful afișează toate conexiunile.'));updateHash(null);if(graphDimension==='3d')drawGraph({preserveView:true});return;}localOnly=false;localButton.setAttribute('aria-pressed','false');document.body.dataset.view='all';world.querySelectorAll('.graph-node').forEach(node=>{node.classList.toggle('is-match',ids.has(node.dataset.id));node.classList.toggle('is-dim',!ids.has(node.dataset.id));});world.querySelectorAll('.edge').forEach(edge=>{const [from,to]=edge.dataset.key.split('|');edge.classList.toggle('is-dim',!ids.has(from)&&!ids.has(to));});document.querySelector('#graph-title').textContent=i18n.tr('{count} rezultate · Graf complet',{count:matches.length});document.querySelector('#graph-hint').textContent=matches.length?i18n.tr('Alege un rezultat sau continuă să explorezi graful complet.'):i18n.tr('Nu am găsit rezultate. Schimbă termenul sau șterge căutarea.');updateBreadcrumb();setStatus(matches.length?i18n.tr('{count} rezultate pentru {query}. Graful complet rămâne vizibil.',{count:matches.length,query}):i18n.tr('Nu am găsit rezultate pentru {query}.',{query}));drawSuggestions();if(graphDimension==='3d')drawGraph({preserveView:true});}
 search.addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(updateSearch,150);});
 search.addEventListener('keydown',event=>{const options=[...searchResults.querySelectorAll('[role=option]')];if(event.key==='ArrowDown'||event.key==='ArrowUp'){if(!options.length)return;event.preventDefault();suggestionIndex=(suggestionIndex+(event.key==='ArrowDown'?1:-1)+options.length)%options.length;options.forEach((option,index)=>option.setAttribute('aria-selected',String(index===suggestionIndex)));search.setAttribute('aria-activedescendant',options[suggestionIndex].id);}else if(event.key==='Enter'&&suggestionIndex>=0){event.preventDefault();options[suggestionIndex].click();}else if(event.key==='Escape'){searchResults.hidden=true;search.removeAttribute('aria-activedescendant');}});
 search.addEventListener('focus',()=>{if(query)drawSuggestions();});
@@ -272,8 +339,8 @@ localButton.addEventListener('click',()=>{if(!selectedId){setStatus(i18n.tr('Sel
 dimensionToggle.addEventListener('click',()=>setGraphDimension(graphDimension==='3d'?'2d':'3d'));
 animationToggle.addEventListener('click',()=>{graph3d.setPaused(!graph3d.paused);updateDimensionControls();});
 document.querySelector('#refresh-graph').addEventListener('click',async event=>{const button=event.currentTarget;button.disabled=true;button.textContent=i18n.tr('↻ Se actualizează…');try{await loadGraph();}catch(error){setStatus(error.message);document.querySelector('#detail-copy').textContent=error.message;}finally{button.disabled=false;button.textContent='↻ '+i18n.tr('Actualizează');}});
-document.querySelector('#export-obsidian').addEventListener('click',()=>{if(!graphData)return;try{const canvas=createObsidianCanvas(graphData,key=>i18n.tr(key),location.href),blob=new Blob([JSON.stringify(canvas,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='praxis-harta-cunostintelor.canvas';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);setStatus(i18n.tr('Harta a fost exportată în format Canvas pentru Obsidian.'));}catch(error){setStatus(i18n.tr('Exportul hărții a eșuat: {message}',{message:error.message}));}});
-document.querySelector('#export-notes').addEventListener('click',()=>{try{const zip=createStoredZip(buildMarkdownNotes(graphData,location.href)),url=URL.createObjectURL(zip),link=document.createElement('a');link.href=url;link.download='praxis-harta-notite-obsidian.zip';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);setStatus(i18n.tr('Arhiva Obsidian cu notițe Markdown conectate a fost descărcată.'));}catch(error){setStatus(i18n.tr('Exportul notițelor a eșuat: {message}',{message:error.message}));}});
+document.querySelector('#export-obsidian').addEventListener('click',()=>{if(!graphData)return;try{const data=exportGraphData(),positions=document.querySelector('#graph-export-scope').value==='visible'?new Map(data.nodes.map(node=>[node.id,points.get(node.id)])):undefined,canvas=createObsidianCanvas(data,key=>i18n.tr(key),location.href,{positions}),blob=new Blob([JSON.stringify(canvas,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='praxis-harta-cunostintelor.canvas';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);setStatus(i18n.tr('Harta a fost exportată în format Canvas pentru Obsidian.'));}catch(error){setStatus(i18n.tr('Exportul hărții a eșuat: {message}',{message:error.message}));}});
+document.querySelector('#export-notes').addEventListener('click',()=>{try{const zip=createStoredZip(buildMarkdownNotes(exportGraphData(),location.href,key=>i18n.tr(key))),url=URL.createObjectURL(zip),link=document.createElement('a');link.href=url;link.download='praxis-harta-notite-obsidian.zip';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);setStatus(i18n.tr('Arhiva Obsidian cu notițe Markdown conectate a fost descărcată.'));}catch(error){setStatus(i18n.tr('Exportul notițelor a eșuat: {message}',{message:error.message}));}});
 document.querySelector('#zoom-in').addEventListener('click',()=>zoomAt(1.2));document.querySelector('#zoom-out').addEventListener('click',()=>zoomAt(1/1.2));document.querySelector('#zoom-reset').addEventListener('click',resetView);
 document.querySelector('#show-pathway').addEventListener('click',event=>{showPathway=!showPathway;event.currentTarget.setAttribute('aria-pressed',String(showPathway));event.currentTarget.textContent=i18n.tr(showPathway?'Ascunde traseul':'Traseu');if(showPathway)buildDidacticPath();else{pathEdges.clear();pathNodes.clear();drawGraph();}});
 document.querySelector('#find-route').addEventListener('click',renderRouteChallenge);document.querySelector('#start-quiz').addEventListener('click',startBridgeQuiz);
@@ -289,12 +356,12 @@ svg.addEventListener('touchstart',event=>{if(event.touches.length!==2)return;eve
 svg.addEventListener('touchmove',event=>{if(event.touches.length!==2||!pinchStart)return;event.preventDefault();const [a,b]=event.touches,distance=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),target=Math.max(.42,Math.min(2.8,pinchStart.scale*distance/pinchStart.distance)),scale=target/view.k;view={k:target,x:pinchStart.x-(pinchStart.x-view.x)*scale,y:pinchStart.y-(pinchStart.y-view.y)*scale};updateView();},{passive:false});
 svg.addEventListener('touchend',event=>{if(event.touches.length<2)pinchStart=null;if(event.changedTouches.length!==1)return;const touch=event.changedTouches[0],now=Date.now(),rect=svg.getBoundingClientRect();if(now-lastTouchTap<320){event.preventDefault();zoomAt(1.45,(touch.clientX-rect.left)/rect.width*1440,(touch.clientY-rect.top)/rect.height*900);lastTouchTap=0;}else lastTouchTap=now;},{passive:false});
 document.querySelector('#path-toggle').addEventListener('click',event=>{const expanded=event.currentTarget.getAttribute('aria-expanded')==='true';event.currentTarget.setAttribute('aria-expanded',String(!expanded));event.currentTarget.textContent=expanded?'+':'−';event.currentTarget.setAttribute('aria-label',expanded?'Extinde traseul didactic':'Restrânge traseul didactic');pathwayList.hidden=expanded;});
-document.querySelector('#board-mode').addEventListener('click',event=>{const active=document.body.classList.toggle('board-mode');event.currentTarget.setAttribute('aria-pressed',String(active));event.currentTarget.textContent=i18n.tr(active?'▣ Ieși din modul tablă':'▣ Mod tablă');resetView();});
+document.querySelector('#board-mode').addEventListener('click',event=>{const active=document.body.classList.toggle('board-mode');syncBoardHeader();event.currentTarget.setAttribute('aria-pressed',String(active));event.currentTarget.textContent=i18n.tr(active?'▣ Ieși din modul tablă':'▣ Mod tablă');resetView();});
 const mapGuide=document.querySelector('#map-guide');
 document.querySelector('#open-map-guide').addEventListener('click',()=>{i18n.apply(mapGuide);mapGuide.showModal();});
 for(const id of ['close-map-guide','done-map-guide'])document.querySelector(`#${id}`).addEventListener('click',()=>mapGuide.close());
 mapGuide.addEventListener('click',event=>{if(event.target===mapGuide)mapGuide.close();});
-document.addEventListener('keydown',event=>{if(event.key==='Escape'&&document.body.classList.contains('board-mode'))document.querySelector('#board-mode').click();});
+document.addEventListener('keydown',event=>{if(event.key!=='Escape')return;const settings=document.querySelector('#graph-settings');if(settings.open){settings.removeAttribute('open');return;}if(document.body.classList.contains('board-mode'))document.querySelector('#board-mode').click();});
 window.addEventListener('popstate',()=>{const node=nodeFromHash(location.hash,graphData.nodes);if(node)restoreNode(node);else{selectedId='';localOnly=false;chapterFilter.value='';search.value='';query='';drawGraph();showWelcome();}});
 try{await loadGraph();}catch(error){document.querySelector('#graph-count').textContent=i18n.tr('Graful nu este disponibil');document.querySelector('#detail-copy').textContent=i18n.tr('{message} Rulează mai întâi „npm run registry:generate”.',{message:error.message});setStatus(error.message);}
 window.addEventListener('praxis-language-change',async()=>{const previous=selectedId;try{await loadGraph();if(previous)selectNode(previous,{pushHistory:false});}catch(error){setStatus(error.message);}});

@@ -1,5 +1,6 @@
 import {readFile,stat} from 'node:fs/promises';
 import graphMetadata from './knowledge-graph-metadata.json' with {type:'json'};
+import {createSemanticEdge,enrichGraph,validateKnowledgeGraph} from './knowledge-graph-semantics.mjs';
 const root=new URL('../',import.meta.url);
 const slug=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export function validateManifest(manifest){
@@ -49,10 +50,16 @@ export function registryOutputs(manifest){
  };
 }
 
-function buildKnowledgeGraph(manifest){
+export function buildKnowledgeGraph(manifest){
  const nodes=[],edges=[],chapterById=new Map(manifest.chapters.map(chapter=>[chapter.id,chapter]));
- const edgeKeys=new Set();
- const connect=(source,target,type)=>{const key=[source,target,type].join('|');if(!edgeKeys.has(key)){edgeKeys.add(key);edges.push({source,target,type});}};
+ const connect=(source,target,type)=>{
+  const membership=type==='chapter';
+  edges.push(createSemanticEdge(source,target,type,membership?'belongs_to':'associated_with',{
+   explanation:membership?'Lecția este inclusă în acest capitol al catalogului.':'Elementul este asociat lecției prin catalogul Praxis.',
+   explanationEn:membership?'The lesson is listed in this catalog chapter.':'The element is associated with the lesson in the Praxis catalog.',
+   references:[source],
+  }));
+ };
  const lessonIds=new Set(manifest.labs.map(({metadata})=>metadata.id));
  const semanticTypes=['concepts','quantities','laws'];
  const vocabularyTypes={concepts:'concept',quantities:'quantity',laws:'law'};
@@ -79,5 +86,7 @@ function buildKnowledgeGraph(manifest){
   if(!group){group={id:lab.chapter,title:chapter.title,lessons:[]};pathway.push(group);}
   group.lessons.push({id:lab.id,title:lab.title,href:lab.href,subtitle:lab.subtitle||''});
  }
- return {schemaVersion:2,generatedFrom:'labs.manifest.json + scripts/knowledge-graph-metadata.json',chapters:manifest.chapters.map(({id,title,color})=>({id,title,color})),nodes,edges,pathway};
+ enrichGraph(nodes,edges);
+ const statistics=validateKnowledgeGraph({nodes,edges});
+ return {schemaVersion:3,generatedFrom:'labs.manifest.json + scripts/knowledge-graph-metadata.json + scripts/knowledge-graph-details.json',chapters:manifest.chapters.map(({id,title,color})=>({id,title,color})),nodes,edges,pathway,statistics};
 }

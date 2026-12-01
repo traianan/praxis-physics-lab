@@ -1,0 +1,647 @@
+{
+  "nodes": {
+    "quantity:frequency": {
+      "labelEn": "Frequency",
+      "symbol": "f, ν",
+      "unit": "Hz",
+      "classification": "scalar",
+      "definition": "Numărul de cicluri complete în unitatea de timp, pentru un fenomen periodic.",
+      "definitionEn": "The number of complete cycles per unit time for a periodic phenomenon.",
+      "aliases": [
+        "frecvență liniară",
+        "linear frequency",
+        "hertz"
+      ]
+    },
+    "quantity:angular-frequency": {
+      "labelEn": "Angular frequency",
+      "symbol": "ω",
+      "unit": "rad/s",
+      "classification": "scalar",
+      "definition": "Rata de variație a fazei unei oscilații armonice. Pentru o oscilație periodică, ω = 2πf.",
+      "definitionEn": "Rate of change of the phase of a harmonic oscillation. For a periodic oscillation, ω = 2πf.",
+      "aliases": [
+        "pulsație",
+        "angular frequency",
+        "pulsation"
+      ]
+    },
+    "quantity:period": {
+      "labelEn": "Period",
+      "symbol": "T",
+      "unit": "s",
+      "classification": "scalar",
+      "definition": "Durata unui ciclu complet al unui fenomen periodic.",
+      "definitionEn": "Time taken for one complete cycle of a periodic phenomenon.",
+      "aliases": []
+    },
+    "quantity:amplitude": {
+      "labelEn": "Amplitude",
+      "symbol": "A",
+      "unit": "depinde de mărimea oscilantă",
+      "classification": "scalar",
+      "definition": "Valoarea maximă a modulului abaterii de la echilibru într-o oscilație simetrică.",
+      "definitionEn": "Maximum magnitude of the deviation from equilibrium in a symmetric oscillation.",
+      "aliases": []
+    },
+    "quantity:wavelength": {
+      "labelEn": "Wavelength",
+      "symbol": "λ",
+      "unit": "m",
+      "classification": "scalar",
+      "definition": "Distanța dintre cele mai apropiate două puncte aflate în aceeași fază, la același moment, pe direcția de propagare a unei unde periodice.",
+      "definitionEn": "Distance between the nearest points in phase at the same instant along the propagation direction of a periodic wave.",
+      "aliases": [
+        "lambda"
+      ]
+    },
+    "quantity:velocity": {
+      "labelEn": "Velocity",
+      "symbol": "v",
+      "unit": "m/s",
+      "classification": "vector",
+      "definition": "Derivata în raport cu timpul a vectorului poziție.",
+      "definitionEn": "Time derivative of the position vector.",
+      "aliases": [
+        "viteza vectorială"
+      ]
+    },
+    "quantity:acceleration": {
+      "labelEn": "Acceleration",
+      "symbol": "a",
+      "unit": "m/s²",
+      "classification": "vector",
+      "definition": "Derivata în raport cu timpul a vectorului viteză.",
+      "definitionEn": "Time derivative of the velocity vector.",
+      "aliases": []
+    },
+    "quantity:force": {
+      "labelEn": "Force",
+      "symbol": "F",
+      "unit": "N",
+      "classification": "vector",
+      "definition": "Mărime vectorială care descrie o interacțiune și contribuie la variația impulsului unui corp.",
+      "definitionEn": "Vector quantity describing an interaction and contributing to the change in a body's momentum.",
+      "aliases": []
+    },
+    "quantity:energy": {
+      "labelEn": "Energy",
+      "symbol": "E",
+      "unit": "J",
+      "classification": "scalar",
+      "definition": "Mărime scalară asociată stării unui sistem. Se poate transfera între sisteme și își poate schimba forma.",
+      "definitionEn": "Scalar quantity associated with a system's state. It can be transferred between systems and change form.",
+      "aliases": []
+    },
+    "quantity:power": {
+      "labelEn": "Power",
+      "symbol": "P",
+      "unit": "W",
+      "classification": "scalar",
+      "definition": "Rata de transfer a energiei sau de efectuare a lucrului mecanic.",
+      "definitionEn": "Rate of energy transfer or of doing work.",
+      "aliases": []
+    },
+    "quantity:optical-power": {
+      "labelEn": "Optical power",
+      "symbol": "Φ",
+      "unit": "m⁻¹",
+      "classification": "scalar",
+      "definition": "Inversa distanței focale. Semnul urmează convenția pentru convergență sau divergență.",
+      "definitionEn": "Reciprocal of focal length. The sign follows the convergence or divergence convention.",
+      "aliases": [
+        "vergență",
+        "dioptrie",
+        "vergence",
+        "dioptre"
+      ]
+    },
+    "quantity:temperature": {
+      "labelEn": "Temperature",
+      "symbol": "T",
+      "unit": "K",
+      "classification": "scalar",
+      "definition": "Mărime termodinamică ce caracterizează echilibrul termic și stabilește sensul transferului spontan de căldură.",
+      "definitionEn": "Thermodynamic quantity characterizing thermal equilibrium and determining spontaneous heat transfer direction.",
+      "aliases": []
+    },
+    "quantity:heat": {
+      "labelEn": "Heat",
+      "symbol": "Q",
+      "unit": "J",
+      "classification": "scalar",
+      "definition": "Energie transferată între sisteme din cauza unei diferențe de temperatură.",
+      "definitionEn": "Energy transferred between systems because of a temperature difference.",
+      "aliases": []
+    },
+    "quantity:internal-energy": {
+      "labelEn": "Internal energy",
+      "symbol": "U",
+      "unit": "J",
+      "classification": "scalar",
+      "definition": "Energia microscopică a sistemului, fără energia cinetică și potențială asociate mișcării sau poziției sale ca întreg.",
+      "definitionEn": "Microscopic energy of a system, excluding kinetic and potential energy associated with motion and position of the system as a whole.",
+      "aliases": []
+    },
+    "quantity:charge": {
+      "labelEn": "Electric charge",
+      "symbol": "q",
+      "unit": "C",
+      "classification": "scalar",
+      "definition": "Mărimea care caracterizează cuplarea electrică a materiei; poate avea semn pozitiv sau negativ.",
+      "definitionEn": "Quantity characterizing matter's electric coupling; it may be positive or negative.",
+      "aliases": []
+    },
+    "quantity:current": {
+      "labelEn": "Electric current",
+      "symbol": "I",
+      "unit": "A",
+      "classification": "scalar",
+      "definition": "Rata de trecere a sarcinii electrice printr-o secțiune orientată; semnul depinde de sensul ales.",
+      "definitionEn": "Rate of charge flow through an oriented cross section; sign depends on the chosen direction.",
+      "aliases": []
+    },
+    "quantity:capacitance-value": {
+      "labelEn": "Capacitance",
+      "symbol": "C",
+      "unit": "F",
+      "classification": "scalar",
+      "definition": "Raportul dintre modulul sarcinii unui conductor al condensatorului și modulul tensiunii dintre conductoare, pentru un condensator liniar.",
+      "definitionEn": "Ratio of the magnitude of the charge on one conductor to the magnitude of the voltage between conductors, for a linear capacitor.",
+      "aliases": []
+    },
+    "quantity:inductance": {
+      "labelEn": "Inductance",
+      "symbol": "L",
+      "unit": "H",
+      "classification": "scalar",
+      "definition": "Coeficientul care leagă fluxul magnetic total concatenat și curentul la un inductor liniar.",
+      "definitionEn": "Coefficient relating total magnetic flux linkage to current in a linear inductor.",
+      "aliases": []
+    },
+    "quantity:refractive-index": {
+      "labelEn": "Refractive index",
+      "symbol": "n",
+      "unit": "1",
+      "classification": "scalar",
+      "definition": "Raportul dintre viteza luminii în vid și viteza de fază în mediu, la frecvența considerată.",
+      "definitionEn": "Ratio of the speed of light in vacuum to its phase speed in the medium at the frequency considered.",
+      "aliases": []
+    },
+    "quantity:electric-field-strength": {
+      "labelEn": "Electric field strength",
+      "symbol": "E",
+      "unit": "N/C",
+      "classification": "vector",
+      "definition": "Forța electrică raportată la sarcina de probă pozitivă, în limita unei sarcini de probă suficient de mici.",
+      "definitionEn": "Electric force per positive test charge, in the limit of a sufficiently small test charge.",
+      "aliases": []
+    },
+    "quantity:gravitational-field": {
+      "labelEn": "Gravitational field strength",
+      "symbol": "g",
+      "unit": "N/kg",
+      "classification": "vector",
+      "definition": "Forța gravitațională raportată la masa corpului de probă.",
+      "definitionEn": "Gravitational force per unit test mass.",
+      "aliases": []
+    },
+    "quantity:angular-velocity": {
+      "labelEn": "Angular velocity",
+      "symbol": "ω",
+      "unit": "rad/s",
+      "classification": "vector",
+      "definition": "Rata de rotație, cu direcția axei și sensul date de regula mâinii drepte.",
+      "definitionEn": "Rate of rotation with axis and direction given by the right-hand rule.",
+      "aliases": []
+    },
+    "concept:oscillation": {
+      "labelEn": "Mechanical oscillation",
+      "definition": "Mișcare repetată de o parte și de alta a unei poziții de echilibru.",
+      "definitionEn": "Repeated motion about an equilibrium position.",
+      "aliases": [
+        "oscilator",
+        "mechanical oscillator"
+      ]
+    },
+    "concept:electromagnetic-oscillation": {
+      "labelEn": "Electromagnetic oscillation",
+      "definition": "Variație repetată a unor mărimi electrice și magnetice. Într-un circuit LC ideal, energia trece între câmpul electric și cel magnetic.",
+      "definitionEn": "Repeated variation of electric and magnetic quantities. In an ideal LC circuit, energy moves between the electric and magnetic fields.",
+      "aliases": [
+        "circuit LC",
+        "oscilație electrică"
+      ]
+    },
+    "concept:wave": {
+      "labelEn": "Mechanical wave",
+      "definition": "Propagarea unei perturbații mecanice într-un mediu material.",
+      "definitionEn": "Propagation of a mechanical disturbance through a material medium.",
+      "aliases": [
+        "mechanical wave"
+      ]
+    },
+    "concept:electromagnetic-wave": {
+      "labelEn": "Electromagnetic wave",
+      "definition": "Propagarea unor câmpuri electric și magnetic variabile, posibilă și în vid.",
+      "definitionEn": "Propagation of time-varying electric and magnetic fields that can occur in vacuum.",
+      "aliases": [
+        "undă EM",
+        "EM wave"
+      ]
+    },
+    "concept:heat-transfer": {
+      "labelEn": "Heat transfer",
+      "definition": "Transfer de energie determinat de o diferență de temperatură prin conducție, convecție sau radiație.",
+      "definitionEn": "Energy transfer driven by a temperature difference through conduction, convection or radiation.",
+      "aliases": []
+    },
+    "concept:gravity": {
+      "labelEn": "Gravitation",
+      "definition": "Interacțiune a cărei descriere newtoniană între mase punctiforme este dată de legea gravitației universale.",
+      "definitionEn": "Interaction described for point masses in Newtonian theory by the universal law of gravitation.",
+      "aliases": [
+        "gravitație newtoniană"
+      ]
+    },
+    "concept:photon": {
+      "labelEn": "Photon",
+      "definition": "Cuant de radiație electromagnetică cu energia E = hf.",
+      "definitionEn": "Quantum of electromagnetic radiation with energy E = hf.",
+      "aliases": []
+    },
+    "concept:refraction": {
+      "labelEn": "Refraction",
+      "definition": "Schimbarea direcției de propagare la trecerea între medii în care vitezele de fază diferă, exceptând incidența normală.",
+      "definitionEn": "Change in propagation direction between media with different phase speeds, except at normal incidence.",
+      "aliases": []
+    },
+    "law:hooke-law": {
+      "labelEn": "Hooke's law",
+      "equation": "F_x=-kx",
+      "variables": [
+        "Fₓ — componenta forței elastice",
+        "k — constanta elastică",
+        "x — deplasarea algebrică față de echilibru"
+      ],
+      "variablesEn": [
+        "Fₓ — elastic force component",
+        "k — spring constant",
+        "x — signed displacement from equilibrium"
+      ],
+      "conditions": "Deformări în domeniul elastic liniar; coordonata este măsurată de la echilibru.",
+      "conditionsEn": "Deformation in the linear elastic regime; displacement is measured from equilibrium.",
+      "aliases": [
+        "Hooke",
+        "forță elastică"
+      ]
+    },
+    "law:ohm-law": {
+      "labelEn": "Ohm's law",
+      "equation": "U=RI",
+      "variables": [
+        "U — tensiune",
+        "R — rezistență",
+        "I — curent"
+      ],
+      "variablesEn": [
+        "U — voltage",
+        "R — resistance",
+        "I — current"
+      ],
+      "conditions": "Conductor ohmic, cu condițiile fizice păstrate constante.",
+      "conditionsEn": "Ohmic conductor under fixed physical conditions.",
+      "aliases": [
+        "Ohm"
+      ]
+    },
+    "law:coulomb-law": {
+      "labelEn": "Coulomb's law",
+      "equation": "F=k_e\\frac{|q_1q_2|}{r^2}",
+      "variables": [
+        "F — modulul forței",
+        "kₑ — constanta electrostatică în vid",
+        "q₁ și q₂ — sarcinile",
+        "r — distanța"
+      ],
+      "variablesEn": [
+        "F — force magnitude",
+        "kₑ — electrostatic constant in vacuum",
+        "q₁ and q₂ — charges",
+        "r — distance"
+      ],
+      "conditions": "Sarcini punctiforme în repaus, în vid. Sensul forței depinde de semnul sarcinilor.",
+      "conditionsEn": "Stationary point charges in vacuum. Force direction depends on the signs of the charges.",
+      "aliases": [
+        "Coulomb"
+      ]
+    },
+    "law:thomson-formula": {
+      "labelEn": "Thomson formula",
+      "equation": "T=2\\pi\\sqrt{LC}",
+      "variables": [
+        "T — perioada",
+        "L — inductanța",
+        "C — capacitatea"
+      ],
+      "variablesEn": [
+        "T — period",
+        "L — inductance",
+        "C — capacitance"
+      ],
+      "conditions": "Circuit LC ideal, liniar, fără rezistență și fără sursă externă.",
+      "conditionsEn": "Ideal linear LC circuit without resistance or an external source.",
+      "aliases": [
+        "Thomson",
+        "perioada circuitului LC"
+      ]
+    },
+    "law:snell-law": {
+      "labelEn": "Snell's law",
+      "equation": "n_1\\sin\\theta_1=n_2\\sin\\theta_2",
+      "variables": [
+        "n₁ și n₂ — indicii de refracție",
+        "θ₁ — unghiul de incidență",
+        "θ₂ — unghiul de refracție"
+      ],
+      "variablesEn": [
+        "n₁ and n₂ — refractive indices",
+        "θ₁ — angle of incidence",
+        "θ₂ — angle of refraction"
+      ],
+      "conditions": "Interfață între medii izotrope; unghiurile se măsoară față de normala la interfață, pentru o undă refractată propagativă.",
+      "conditionsEn": "Interface between isotropic media; angles are measured from the normal, for a propagating refracted wave.",
+      "aliases": [
+        "Snell",
+        "Descartes"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "source": "lesson:oscilator-mecanic",
+      "target": "lesson:legea-lui-hooke",
+      "relation": "requires",
+      "explanation": "Modelul masă–resort folosește forța liniară de revenire Fₓ = −kx; lecția Hooke explică această ipoteză.",
+      "explanationEn": "The mass–spring model uses the linear restoring force Fₓ = −kx; the Hooke lesson explains this assumption.",
+      "references": [
+        "lesson:oscilator-mecanic",
+        "lesson:legea-lui-hooke"
+      ]
+    },
+    {
+      "source": "lesson:oscilator-mecanic",
+      "target": "lesson:principiile-mecanicii-newtoniene",
+      "relation": "requires",
+      "explanation": "Ecuația oscilatorului se obține aplicând principiul al doilea al dinamicii la forța elastică.",
+      "explanationEn": "The oscillator equation follows by applying Newton's second law to the elastic force.",
+      "references": [
+        "lesson:oscilator-mecanic",
+        "lesson:principiile-mecanicii-newtoniene"
+      ]
+    },
+    {
+      "source": "lesson:circuitul-oscilant",
+      "target": "lesson:condensatorul",
+      "relation": "requires",
+      "explanation": "Analiza circuitului LC folosește relația dintre sarcină și tensiune și energia stocată în câmpul unui condensator.",
+      "explanationEn": "LC circuit analysis uses the charge–voltage relationship and the energy stored in a capacitor's field.",
+      "references": [
+        "lesson:circuitul-oscilant",
+        "lesson:condensatorul"
+      ]
+    },
+    {
+      "source": "lesson:principiul-i-aplicatii",
+      "target": "lesson:principiul-i-al-termodinamicii",
+      "relation": "requires",
+      "explanation": "Aplicațiile folosesc bilanțul dintre căldură, lucru mecanic și variația energiei interne.",
+      "explanationEn": "The applications use the balance between heat, work and the change in internal energy.",
+      "references": [
+        "lesson:principiul-i-aplicatii",
+        "lesson:principiul-i-al-termodinamicii"
+      ]
+    },
+    {
+      "source": "lesson:puterea-electrica",
+      "target": "lesson:legea-lui-ohm",
+      "relation": "uses",
+      "explanation": "În cazul unei sarcini rezistive ohmice, relația U = RI permite scrierea puterii P = UI sub forma RI² sau U²/R.",
+      "explanationEn": "For an ohmic resistive load, U = RI allows P = UI to be written as RI² or U²/R.",
+      "references": [
+        "lesson:puterea-electrica",
+        "lesson:legea-lui-ohm"
+      ]
+    },
+    {
+      "source": "law:hooke-law",
+      "target": "concept:oscillation",
+      "relation": "describes",
+      "explanation": "Pentru un resort ideal, forța de revenire este proporțională cu deplasarea și are semn opus.",
+      "explanationEn": "For an ideal spring, the restoring force is proportional to displacement and has the opposite sign.",
+      "references": [
+        "lesson:legea-lui-hooke",
+        "lesson:oscilator-mecanic"
+      ]
+    },
+    {
+      "source": "quantity:angular-frequency",
+      "target": "quantity:frequency",
+      "relation": "mathematically_related",
+      "explanation": "O perioadă reprezintă o variație de fază de 2π rad. Într-o oscilație periodică, ω = 2πf.",
+      "explanationEn": "One cycle is a phase change of 2π rad. For a periodic oscillation, ω = 2πf.",
+      "references": [
+        "lesson:oscilator-mecanic",
+        "lesson:circuitul-oscilant"
+      ]
+    },
+    {
+      "source": "quantity:frequency",
+      "target": "quantity:period",
+      "relation": "mathematically_related",
+      "explanation": "Într-un fenomen periodic, frecvența este inversa perioadei: f = 1/T.",
+      "explanationEn": "For a periodic phenomenon, frequency is the reciprocal of period: f = 1/T.",
+      "references": [
+        "lesson:oscilator-mecanic",
+        "lesson:circuitul-oscilant",
+        "lesson:unde-electromagnetice"
+      ]
+    },
+    {
+      "source": "quantity:frequency",
+      "target": "quantity:wavelength",
+      "relation": "mathematically_related",
+      "explanation": "Pentru o undă periodică, viteza de fază este v = λf. Relația se aplică undelor mecanice și electromagnetice, cu viteza potrivită fiecărui mediu.",
+      "explanationEn": "For a periodic wave, phase speed is v = λf. This applies to mechanical and electromagnetic waves using the appropriate speed for the medium.",
+      "references": [
+        "lesson:unde-mecanice",
+        "lesson:unde-electromagnetice"
+      ]
+    },
+    {
+      "source": "lesson:oscilator-mecanic",
+      "target": "lesson:circuitul-oscilant",
+      "relation": "analogous_to",
+      "explanation": "Oscilatorul masă–resort și circuitul LC ideal au aceeași formă a ecuației liniare de ordinul al doilea.",
+      "explanationEn": "The mass–spring oscillator and ideal LC circuit share the same linear second-order equation form.",
+      "references": [
+        "lesson:oscilator-mecanic",
+        "lesson:circuitul-oscilant"
+      ],
+      "analogy": {
+        "systems": [
+          {
+            "label": "Oscilator masă–resort",
+            "labelEn": "Mass–spring oscillator",
+            "equation": "m\\ddot{x}+kx=0,\\qquad \\omega_0=\\sqrt{k/m}"
+          },
+          {
+            "label": "Circuit LC ideal",
+            "labelEn": "Ideal LC circuit",
+            "equation": "L\\ddot{q}+q/C=0,\\qquad \\omega_0=1/\\sqrt{LC}"
+          }
+        ],
+        "correspondences": [
+          {
+            "left": "x",
+            "right": "q",
+            "label": "Deplasare ↔ sarcină",
+            "labelEn": "Displacement ↔ charge"
+          },
+          {
+            "left": "v",
+            "right": "i",
+            "label": "Viteză ↔ curent",
+            "labelEn": "Velocity ↔ current"
+          },
+          {
+            "left": "m",
+            "right": "L",
+            "label": "Masă ↔ inductanță",
+            "labelEn": "Mass ↔ inductance"
+          },
+          {
+            "left": "k",
+            "right": "1/C",
+            "label": "Constantă elastică ↔ inversul capacității",
+            "labelEn": "Spring constant ↔ inverse capacitance"
+          },
+          {
+            "left": "mv²/2",
+            "right": "Li²/2",
+            "label": "Energie cinetică ↔ energie magnetică",
+            "labelEn": "Kinetic energy ↔ magnetic energy"
+          },
+          {
+            "left": "kx²/2",
+            "right": "q²/(2C)",
+            "label": "Energie potențială elastică ↔ energie electrică",
+            "labelEn": "Elastic potential energy ↔ electric energy"
+          }
+        ],
+        "structure": "După împărțirea la m sau la L, variabila din fiecare sistem satisface ecuația oscilației armonice cu pulsația proprie.",
+        "structureEn": "Dividing by m or L yields a harmonic oscillator equation with its own natural angular frequency.",
+        "differences": "Resortul schimbă energie între mișcare și deformare, iar circuitul între câmpurile electric și magnetic. Mărimile corespondente au unități diferite.",
+        "differencesEn": "The spring exchanges energy between motion and deformation, while the circuit exchanges energy between electric and magnetic fields. Corresponding quantities have different units.",
+        "limits": "Se aplică modelelor liniare fără pierderi și fără excitație externă. Termenii suplimentari pentru amortizare și forțare cer un model extins.",
+        "limitsEn": "Applies to linear models without loss or external driving. Damping and driving require extra terms in an extended model."
+      }
+    },
+    {
+      "source": "lesson:interactiunea-gravitationala",
+      "target": "lesson:legea-lui-coulomb",
+      "relation": "analogous_to",
+      "explanation": "În modelele punctiforme, modulul forței scade cu pătratul distanței pentru ambele interacțiuni.",
+      "explanationEn": "In the point-source models, both force magnitudes decay with the square of distance.",
+      "references": [
+        "lesson:interactiunea-gravitationala",
+        "lesson:legea-lui-coulomb"
+      ],
+      "analogy": {
+        "systems": [
+          {
+            "label": "Gravitație newtoniană",
+            "labelEn": "Newtonian gravitation",
+            "equation": "F=Gm_1m_2/r^2"
+          },
+          {
+            "label": "Electrostatică în vid",
+            "labelEn": "Electrostatics in vacuum",
+            "equation": "F=k_e|q_1q_2|/r^2"
+          }
+        ],
+        "correspondences": [
+          {
+            "left": "r",
+            "right": "r",
+            "label": "Distanța dintre puncte",
+            "labelEn": "Distance between points"
+          },
+          {
+            "left": "Gm₁m₂",
+            "right": "kₑ|q₁q₂|",
+            "label": "Factorii de proporționalitate",
+            "labelEn": "Proportionality factors"
+          }
+        ],
+        "structure": "Forțele sunt centrale, cu modul proporțional cu 1/r².",
+        "structureEn": "The forces are central, with magnitudes proportional to 1/r².",
+        "differences": "Gravitația newtoniană dintre mase pozitive este atractivă. Forța electrică poate fi atractivă sau repulsivă.",
+        "differencesEn": "Newtonian gravity between positive masses is attractive. Electric force may be attractive or repulsive.",
+        "limits": "Comparația privește mase și sarcini punctiforme în modelele clasice, cu sarcinile în repaus. Nu se extinde la efecte relativiste sau la efectele unui material dielectric.",
+        "limitsEn": "The comparison covers point masses and stationary point charges in classical models. It does not extend to relativistic or dielectric effects."
+      }
+    },
+    {
+      "source": "lesson:unde-mecanice",
+      "target": "lesson:unde-electromagnetice",
+      "relation": "analogous_to",
+      "explanation": "Descrierea unei unde plane periodice folosește faza, frecvența și lungimea de undă în ambele situații.",
+      "explanationEn": "A periodic plane wave is described by phase, frequency and wavelength in both systems.",
+      "references": [
+        "lesson:unde-mecanice",
+        "lesson:unde-electromagnetice"
+      ],
+      "analogy": {
+        "systems": [
+          {
+            "label": "Undă mecanică plană",
+            "labelEn": "Plane mechanical wave",
+            "equation": "v_{\\mathrm{mec}}=\\lambda f"
+          },
+          {
+            "label": "Undă electromagnetică în vid",
+            "labelEn": "Electromagnetic wave in vacuum",
+            "equation": "c=\\lambda f"
+          }
+        ],
+        "correspondences": [
+          {
+            "left": "f",
+            "right": "f",
+            "label": "Frecvență",
+            "labelEn": "Frequency"
+          },
+          {
+            "left": "λ",
+            "right": "λ",
+            "label": "Lungime de undă",
+            "labelEn": "Wavelength"
+          },
+          {
+            "left": "v",
+            "right": "c",
+            "label": "Viteză de fază în modelul considerat",
+            "labelEn": "Phase speed in the model"
+          }
+        ],
+        "structure": "O undă sinusoidală care se propagă are o fază de forma kx − ωt.",
+        "structureEn": "A travelling sinusoidal wave has a phase of the form kx − ωt.",
+        "differences": "Unda mecanică este o perturbație a unui mediu material și poate fi longitudinală sau transversală. O undă electromagnetică plană în vid este transversală și nu cere un mediu material.",
+        "differencesEn": "A mechanical wave is a disturbance in matter and can be longitudinal or transverse. An electromagnetic plane wave in vacuum is transverse and requires no material medium.",
+        "limits": "Se compară faza și propagarea pentru unde sinusoidale. În medii dispersive, viteza de fază poate depinde de frecvență.",
+        "limitsEn": "The comparison concerns phase and propagation of sinusoidal waves. In dispersive media, phase speed may depend on frequency."
+      }
+    }
+  ]
+}

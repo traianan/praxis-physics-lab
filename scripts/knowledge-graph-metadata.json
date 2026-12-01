@@ -73,6 +73,7 @@
       "power": "Putere",
       "period": "Perioadă",
       "frequency": "Frecvență",
+      "angular-frequency": "Pulsație",
       "amplitude": "Amplitudine",
       "wavelength": "Lungime de undă",
       "sound-pressure": "Presiune acustică",
@@ -450,6 +451,7 @@
         "mechanics"
       ],
       "quantities": [
+        "angular-frequency",
         "mass",
         "force",
         "period",
@@ -854,6 +856,7 @@
         "electrical-resonance"
       ],
       "quantities": [
+        "angular-frequency",
         "charge",
         "current",
         "voltage",

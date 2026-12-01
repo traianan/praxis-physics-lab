@@ -67,6 +67,7 @@
   "devDependencies": {
     "@xyflow/react": "^12.12.1",
     "axe-core": "4.14.0",
+    "d3-force": "3.0.0",
     "esbuild": "0.28.0",
     "konva": "10.9.1",
     "mathjs": "15.2.0",

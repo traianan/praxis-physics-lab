@@ -1,3 +1,12 @@
+# Harta animată: graful Obsidian cu AI — 2026-12-01
+
+1. [x] Analizează integral cerințele din PDF și păstrează randarea SVG/Canvas, arhitectura aplicației și experiența 3D; introdu D3 Force doar în worker și documentează schema semantică.
+2. [x] Îmbogățește graful cu relații direcționale validate, referințe, analogii explicate și căutare; adaugă trasee, filtre compozabile, explorare locală, export Canvas/Markdown și statistici.
+3. [x] Configurează aspectul/layoutul, preferințele persistente, forțele interactive și prezentarea pentru mobil/touch/tablă; protejează accesibilitatea și încărcarea leneșă a 3D.
+4. [x] Verifică validatorul, testele focalizate, buildul, benchmarkul și funcțiile în browser pe ecrane mobile, desktop și 4K. Actualizează documentația și PROGRESS.md; publică numai la solicitarea explicită a utilizatorului.
+
+Finalizat local la 2026-12-01; nu s-a publicat.
+
 # Revizie lecție Circuitul oscilant și corectare CI — 2026-11-30
 
 1. [x] Reproduce deplasarea panourilor, suprapunerile scenei, comenzile sliderelor și eșecul accessibility CI.

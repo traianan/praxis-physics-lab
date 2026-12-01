@@ -1,5 +1,14 @@
 # PROGRESS
 
+# Harta animată: graful Obsidian cu AI — 2026-12-01
+
+- Implementate cerințele din PDF: schemă semantică validată, relații explicite și trasee de învățare, explorare locală, căutare indexată, filtre compozabile, statistici și export Obsidian Canvas/Markdown. Randarea SVG/Canvas existentă și experiența 3D au fost păstrate; `d3-force@3.0.0` este folosit în workerul dedicat.
+- Preferințele și setările persistă; sunt disponibile layouturi și forțe reglabile, temă, mod tablă, controlul antetului și încărcarea 3D la cerere. Au fost adăugate traduceri RO/EN, documentația schemei și teste pentru prezentare.
+- Graful generat se validează cu 187 noduri, 452 muchii, 3 analogii și 4 relații preliminare validate. Benchmarkul pe un graf sintetic de 3000 noduri/5000 muchii arată că indexul de căutare și traseele reduc timpul față de implementarea anterioară.
+- Verificare: `npm run build` reușit; testele focalizate pentru graf 19/19. Browser Chrome: funcții de filtrare/explorare/trasee/export și selectare tactilă verificate; fără overflow orizontal la 390×844, 1024×768, 1920×1080 și 3840×2160. Modul tablă ascunde antetul și umple canvasul la Full HD/4K; fără erori JavaScript. Un endpoint opțional `/api/language` a răspuns 404 în serverul local, iar aplicația a folosit fallbackul de limbă.
+- `npm test` complet: 534/536 trecute. Eșecurile rămase sunt testul de hash pentru sursa neatinsă `miscarea-rectilinie/js/app.js` (hashul existent nu corespunde fixture-ului) și testul serverului blocat de `EACCES` pe loopback. `git diff --check` nu a raportat erori de whitespace.
+- Publicarea pe GitHub a fost solicitată ulterior explicit. Commitul include harta, datele și documentația aferente; arhivele locale și fișierele fără legătură au fost excluse.
+
 # Revizie lecția Circuitul oscilant — 2026-11-30
 
 - GitHub Actions arăta eșec doar la auditul Chrome: contrast slab pe etichetele selectorului și titlul „Comenzi” sărea nivelul H2. Corectate contrastele și ordinea semantică.
