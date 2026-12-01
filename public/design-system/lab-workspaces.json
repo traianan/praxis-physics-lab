@@ -834,5 +834,31 @@
         "layout": "native"
       }
     ]
+  },
+  "miscarile-pamantului": {
+    "workspaces": [
+      {
+        "selector": ".mp-module",
+        "scene": ".mp-main-body",
+        "controls": ".mp-side",
+        "layout": "native"
+      },
+      {
+        "selector": ".mp-precession",
+        "scene": ".mp-axis-figure",
+        "controls": ".mp-axis-controls",
+        "layout": "native"
+      }
+    ]
+  },
+  "luna-faze-maree": {
+    "workspaces": [
+      {
+        "selector": ".mp-module",
+        "scene": ".mp-main-body",
+        "controls": ".mp-side",
+        "layout": "native"
+      }
+    ]
   }
 }

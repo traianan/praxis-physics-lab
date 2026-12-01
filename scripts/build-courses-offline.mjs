@@ -32,18 +32,25 @@ for(const {metadata:{id},offline:{file:zipName},locales,inlineLocales}of selecte
  const source=path.join(root,'public/simulari',id),target=path.join(root,'outputs/offline-lessons',id),outputRoot=path.join(root,'outputs/offline-lessons');if(!target.startsWith(outputRoot+path.sep))throw new Error('Refusing to replace output outside outputs/offline-lessons');await rm(target,{recursive:true,force:true});await mkdir(target,{recursive:true});
  const courseFilter=file=>!file.toLowerCase().endsWith('.zip')&&!(id==='circuite-de-curent-alternativ'&&/[/\\]assets[/\\]aistudio[/\\](?:11-garabet-mantea-59-71_a32fb51b\.pdf|image_b5caa61a\.png)$/i.test(file));
  const moduleStyle=moduleStyles.get(id);
- if(id==='chitara-acustica-virtuala')await cp(source,target,{recursive:true,filter:file=>courseFilter(file)&&!/[/\\]assets[/\\]index-[^/\\]+\.js$/i.test(file)});
+ const astronomy=['miscarile-pamantului','luna-faze-maree'].includes(id);
+ if(id==='chitara-acustica-virtuala'||astronomy)await cp(source,target,{recursive:true,filter:file=>courseFilter(file)&&!/[/\\]assets[/\\]index-[^/\\]+\.js$/i.test(file)});
  else if(moduleStyle){
   await cp(path.join(source,moduleStyle),path.join(target,moduleStyle));
   if(id==='fourier-instrumente')await cp(path.join(source,'audio'),path.join(target,'audio'),{recursive:true});
  }else await cp(source,target,{recursive:true,filter:courseFilter});
  let html=withLinkPresentation(withFavicon(await readFile(path.join(source,'index.html'),'utf8')));
  if(id==='efectul-fotoelectric-extern')html=html.replace('</head>','<script src="../../vendor/lab-libraries/zod.min.js"></script></head>');
- if(id==='chitara-acustica-virtuala'){
+ if(id==='chitara-acustica-virtuala'||astronomy){
   const script=html.match(/<script type="module" crossorigin src="([^"]+\.js)"><\/script>/);
   if(!script)throw new Error('Vite entry missing for '+id);
   const bundle=await readFile(path.join(source,script[1]),'utf8');
   html=html.replace(script[0],()=>'<script type="module">'+bundle.replaceAll('</script','<\\x2fscript')+'</script>');
+  if(astronomy){
+   const course=JSON.stringify(await readFile(path.join(root,'public/shared/course.js'),'utf8')).replaceAll('</script','<\\/script');
+   html=html.replace("script.src='../../shared/course.js'",()=>`script.text=${course}`);
+   html=html.replace('<script src="../../shared/site-navigation.js"></script>','');
+   html=html.replace(/(<link rel="stylesheet") crossorigin( href="\.\/assets\/[^"]+\.css">)/g,'$1$2');
+  }else{
   const embedded={ro:{},en:{}};
   for(const language of ['ro','en'])for(const namespace of locales){
    if((inlineLocales||[]).includes(namespace))continue;
@@ -53,6 +60,7 @@ for(const {metadata:{id},offline:{file:zipName},locales,inlineLocales}of selecte
   if(!init)throw new Error('External locale initializer missing for '+id);
   const payload=JSON.stringify({namespaceList:locales,embedded}).replaceAll('</script','<\\/script');
   html=html.replace(init[0],'<script>PraxisI18n.initEmbedded('+payload+');</script>');
+  }
  }else if(moduleStyle)html=await inlineStandaloneModule(html,{id,source,root,namespaceList:locales,inlineLocales});
  html=html.replace('</head>','<script src="../../shared/whiteboard.js"></script></head>');
  html=html.replace(/<a data-offline-download /g,'<a hidden ');

@@ -4,6 +4,8 @@ node_modules/
 .vercel/
 *.log
 sources/*
+!sources/miscarile-pamantului/
+!sources/luna-faze-maree/
 
 # Local tooling and private configuration
 .serena/

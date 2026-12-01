@@ -1116,5 +1116,43 @@ export const simulations = [
     ],
     "keywords": "circuit oscilant LC RLC inductanta capacitate bobina condensator oscilatii electromagnetice formula Thomson amortizare energie perioada frecventa rezonanta",
     "status": "available"
+  },
+  {
+    "id": "miscarile-pamantului",
+    "addedOn": "2026-12-01",
+    "addedOrder": 1,
+    "chapter": "miscare",
+    "title": "Mișcările Pământului",
+    "subtitle": "Rotație, revoluție, eclipse, precesie și nutație",
+    "description": "Rotație, revoluție, eclipse, precesie și nutație. Simulări interactive, probleme rezolvate, test și fișă PDF.",
+    "href": "./simulari/miscarile-pamantului/index.html",
+    "image": "./assets/miscarile-pamantului.jpg",
+    "alt": "Pământul fotografiat de Apollo 17",
+    "tags": [
+      "Precesie axială",
+      "Nutație",
+      "Eclipse"
+    ],
+    "keywords": "rotație, revoluție, eclipse, precesie și nutație",
+    "status": "available"
+  },
+  {
+    "id": "luna-faze-maree",
+    "addedOn": "2026-12-01",
+    "addedOrder": 2,
+    "chapter": "miscare",
+    "title": "Luna: faze și maree",
+    "subtitle": "Fazele Lunii, mareele și sistemul Pământ–Lună",
+    "description": "Fazele Lunii, mareele și sistemul Pământ–Lună. Simulări interactive, probleme rezolvate, test și fișă PDF.",
+    "href": "./simulari/luna-faze-maree/index.html",
+    "image": "./assets/luna-faze-maree.jpg",
+    "alt": "Luna plină",
+    "tags": [
+      "Fazele Lunii",
+      "Maree",
+      "Rotație sincronă"
+    ],
+    "keywords": "fazele lunii, mareele și sistemul pământ–lună",
+    "status": "available"
   }
 ];

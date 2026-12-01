@@ -1,0 +1,32 @@
+Lecția „Luna: faze și maree” — praxis SCIENCE LAB
+==================================================
+
+Conținut
+--------
+site/    Versiunea gata construită (statică). Se urcă pe orice hosting static
+         sau se pornește local:  cd site && npx serve .   (ori python3 -m http.server)
+lesson/  Codul sursă (React 19 + Vite).
+           npm install
+           npm run dev      – server de dezvoltare
+           npm run build    – reconstruiește folderul ../site
+
+Integrare într-o aplicație React existentă
+-------------------------------------------
+Copiați lesson/src/lesson/ în proiect și instalați dependențele din
+lesson/package.json (katex, lucide-react, @fontsource/fira-*). Apoi:
+
+  import 'katex/dist/katex.min.css';
+  import './lesson/lesson.css';
+  import LunaFazeMaree from './lesson/LunaFazeMaree.jsx';
+
+  <LunaFazeMaree sound={true} />
+
+Prop opțional: initialTab = 'faz' | 'mar' | 'sis' | 'prob' | 'test' | 'ghid'.
+
+Componentele comune (LessonShell, Probleme, Test, Ghid, Fișa PDF) sunt identice
+cu cele din lecția „Mișcările Pământului”; dacă aveți deja acea lecție, este
+suficient să adăugați LunaFazeMaree.jsx, data/luna.jsx, lunar.js, tab-urile
+Faze/Maree/Sistem și vizualizările EarthMoon/MoonDisk/Phases/Tides.
+
+Imaginile din lesson/public/img trebuie servite din /img/ (sau ajustați căile).
+Licențele imaginilor sunt în tab-ul „Ghid și formule” → „Resurse și credite”.

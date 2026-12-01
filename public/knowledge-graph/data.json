@@ -280,6 +280,36 @@
       "label": "Rezonanță electrică"
     },
     {
+      "id": "concept:axial-precession",
+      "type": "concept",
+      "label": "Precesie axială"
+    },
+    {
+      "id": "concept:nutation",
+      "type": "concept",
+      "label": "Nutație"
+    },
+    {
+      "id": "concept:eclipses",
+      "type": "concept",
+      "label": "Eclipse"
+    },
+    {
+      "id": "concept:lunar-phases",
+      "type": "concept",
+      "label": "Fazele Lunii"
+    },
+    {
+      "id": "concept:tides",
+      "type": "concept",
+      "label": "Maree"
+    },
+    {
+      "id": "concept:synchronous-rotation",
+      "type": "concept",
+      "label": "Rotație sincronă"
+    },
+    {
       "id": "quantity:position",
       "type": "quantity",
       "label": "Poziție"
@@ -2123,6 +2153,50 @@
         ],
         "laws": [
           "thomson-formula"
+        ]
+      }
+    },
+    {
+      "id": "lesson:miscarile-pamantului",
+      "type": "lesson",
+      "label": "Mișcările Pământului",
+      "href": "./simulari/miscarile-pamantului/index.html",
+      "chapter": "miscare",
+      "description": "Rotație, revoluție, eclipse, precesie și nutație",
+      "tags": [
+        "Precesie axială",
+        "Nutație",
+        "Eclipse"
+      ],
+      "semantics": {
+        "concepts": [
+          "gravity",
+          "orbital-motion",
+          "axial-precession",
+          "nutation",
+          "eclipses"
+        ]
+      }
+    },
+    {
+      "id": "lesson:luna-faze-maree",
+      "type": "lesson",
+      "label": "Luna: faze și maree",
+      "href": "./simulari/luna-faze-maree/index.html",
+      "chapter": "miscare",
+      "description": "Fazele Lunii, mareele și sistemul Pământ–Lună",
+      "tags": [
+        "Fazele Lunii",
+        "Maree",
+        "Rotație sincronă"
+      ],
+      "semantics": {
+        "concepts": [
+          "gravity",
+          "orbital-motion",
+          "lunar-phases",
+          "tides",
+          "synchronous-rotation"
         ]
       }
     }
@@ -4177,6 +4251,66 @@
       "source": "lesson:circuitul-oscilant",
       "target": "law:thomson-formula",
       "type": "law"
+    },
+    {
+      "source": "lesson:miscarile-pamantului",
+      "target": "chapter:miscare",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:miscarile-pamantului",
+      "target": "concept:gravity",
+      "type": "concept"
+    },
+    {
+      "source": "lesson:miscarile-pamantului",
+      "target": "concept:orbital-motion",
+      "type": "concept"
+    },
+    {
+      "source": "lesson:miscarile-pamantului",
+      "target": "concept:axial-precession",
+      "type": "concept"
+    },
+    {
+      "source": "lesson:miscarile-pamantului",
+      "target": "concept:nutation",
+      "type": "concept"
+    },
+    {
+      "source": "lesson:miscarile-pamantului",
+      "target": "concept:eclipses",
+      "type": "concept"
+    },
+    {
+      "source": "lesson:luna-faze-maree",
+      "target": "chapter:miscare",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:luna-faze-maree",
+      "target": "concept:gravity",
+      "type": "concept"
+    },
+    {
+      "source": "lesson:luna-faze-maree",
+      "target": "concept:orbital-motion",
+      "type": "concept"
+    },
+    {
+      "source": "lesson:luna-faze-maree",
+      "target": "concept:lunar-phases",
+      "type": "concept"
+    },
+    {
+      "source": "lesson:luna-faze-maree",
+      "target": "concept:tides",
+      "type": "concept"
+    },
+    {
+      "source": "lesson:luna-faze-maree",
+      "target": "concept:synchronous-rotation",
+      "type": "concept"
     }
   ],
   "pathway": [
@@ -4429,6 +4563,18 @@
           "title": "Mișcarea în câmp gravitațional",
           "href": "./simulari/miscarea-in-camp-gravitational/index.html",
           "subtitle": "Cădere, aruncări și parabola de siguranță"
+        },
+        {
+          "id": "miscarile-pamantului",
+          "title": "Mișcările Pământului",
+          "href": "./simulari/miscarile-pamantului/index.html",
+          "subtitle": "Rotație, revoluție, eclipse, precesie și nutație"
+        },
+        {
+          "id": "luna-faze-maree",
+          "title": "Luna: faze și maree",
+          "href": "./simulari/luna-faze-maree/index.html",
+          "subtitle": "Fazele Lunii, mareele și sistemul Pământ–Lună"
         }
       ]
     },

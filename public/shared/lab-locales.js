@@ -358,5 +358,17 @@ export const labNamespaces = {
     "chapters/electricitate-magnetism-circuite",
     "courses/shared",
     "courses/circuitul-oscilant/ui"
+  ],
+  "miscarile-pamantului": [
+    "common",
+    "chapters/miscare",
+    "courses/shared",
+    "courses/miscarile-pamantului/ui"
+  ],
+  "luna-faze-maree": [
+    "common",
+    "chapters/miscare",
+    "courses/shared",
+    "courses/luna-faze-maree/ui"
   ]
 };

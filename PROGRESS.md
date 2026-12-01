@@ -681,3 +681,34 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 - Linkul sumar a fost înlocuit cu un dialog accesibil și tradus RO/EN. Acesta explică rolul didactic, căutarea, filtrarea și navigarea hărții, plus comportamentul exact al butoanelor Actualizează, Exportă `.canvas` și Note Obsidian ZIP și pașii pentru importul în vault.
 - Verificare: `npm run build` reușit; audit Axe `/harta/` RO/EN trecut; dialogul deschis a trecut Axe (0 încălcări, 14 reguli trecute); Chrome a confirmat conținutul tradus, deschiderea/închiderea și aspectul mobil la 390×844. `git diff --check` reușit.
 - Eliminat accentul lateral gros semnalat de hook; introducerea ghidului folosește acum doar o suprafață discretă, cu colțuri uniforme. Buildul complet a trecut din nou; nicio constatare nu a fost suprimată.
+
+## Lecții de astronomie — 2026-12-01
+
+- Integrate în această ordine Mișcările Pământului și Luna: faze și maree. Sursele, exercițiile, testele, fișele PDF, vizualizările și fotografiile din arhive sunt în `sources/`. Tabul nou explică și animează precesia și componenta principală a nutației în oblicitate (amplificată grafic).
+- Ambele pagini folosesc un singur antet Praxis. Prezentarea și animația introductivă sunt în Ghid și formule → Despre lecție. Formulele sunt organizate pe grupe, comenzile tactile au minimum 44 px înălțime.
+- Actualizate registrul, catalogul, graful de cunoștințe și intrările din traseul capitolului Mișcare. Datele hărții geografice pentru glob și terminator provin din TopoJSON inclus în buildul original al arhivei.
+- Refacere: `node scripts/import-astronomy.mjs miscarile-pamantului`, apoi `node scripts/import-astronomy.mjs luna-faze-maree`, `node scripts/build-courses-offline.mjs --course=<id>` pentru fiecare și `npm run build`. Vite și bibliotecile auxiliare sunt preluate din instalarea existentă Fizica-Interactiva.
+- Modelele verificate numeric pentru rotație, extreme orbitale, zi polară, faze și maree. Testele focalizate ale catalogului și hărții trec (18/18). Agent-browser a confirmat un singur antet și fără overflow orizontal la 390×844, 1024×768, 1920×1080 și 3840×2160.
+- EN acoperă integral teoria, exercițiile, testele, ghidul și fișele PDF ale ambelor lecții, pe lângă catalog, hartă și navigare. Dicționarele și PDF-urile EN au fost regenerate și verificate.
+
+- Mod tablă la 1920×1080 verificat în browser pentru ambele lecții. Confirmate în hartă nodurile, câte șase legături pentru fiecare lecție și ordinea din traseu. Toate cele șapte fotografii corespund octet cu octet arhivelor originale, inclusiv în ZIP-urile offline.
+- Verificarea completă a raportat 499 fișiere JavaScript valide și 522/524 teste trecute. Testul serverului, blocat inițial pe loopback, a trecut la rerulare. Testul istoric de integritate al lecției Mișcarea rectilinie semnalează în continuare o diferență de hash în `js/app.js`, fișier nemodificat de această integrare.
+
+### Refinarea simulării de precesie și nutație — 2026-12-01
+
+- Refăcută scena cu proiecție oblică din vectorul axei, planul eclipticii și traseul polului. Pentru nutație sunt afișate separat Δψ și Δε în secunde de arc, la coordonate calculate din termenul dominant de 18,6 ani. Parametrii sunt documentați în USNO Circular 179.
+- Scena și comenzile sunt alăturate pe ecrane late și stivuite pe mobil. Butonul Pornește are lățime după etichetă. Verificate în browser pornirea (cursorul avansează), pauza, resetarea, cele două curbe și valorile la început și aproape de un sfert de perioadă.
+- Corectată încărcarea stilurilor locale din arhivele ambelor lecții când index.html se deschide direct de pe disc.
+
+- În Nutație, axa instantanee este animată în jurul axei medii și sincronizată cu graficul. Deplasarea transversală folosește Δψ sin ε și Δε; abaterea este mărită de 6 000 de ori în proiecția axei.
+- Explicația despre sinusoidele dominante, traseul eliptic aproximativ și suma termenilor nutației reale este mutată în legenda graficului, ca să fie vizibilă direct în panou. Precizat RO/EN că Ω scade prin regresia nodului, deci Δψ pornește de la zero și urcă întâi pozitiv, conform formulei și curbei; clarificate și valorile inițiale ale lui Δψ și Δε. „Consecințe” este afișat cu iconul deasupra etichetei, fără ruperea cuvântului. Pagina, pachetul offline și `dist/` regenerate.
+- Corectate fragmentele EN observate la utilizarea în browser (axa ca line, Dovezi, turtire, „noapte”, unități și separatori zecimali). În viewportul de 1670×695 px, legenda explicației se încadrează complet; în EN se afișează și clarificarea convenției Ω/semnului Δψ. Buildul complet a reușit; sintaxa trece pentru 499 fișiere, iar catalogul/harta/limbile trec 23/23 teste focalizate.
+
+### Localizarea RO/EN și suprapunerea nutației — 2026-12-01
+
+- Engleza a fost extinsă la teoria, vizualizările, problemele, testele, ghidul și fișele PDF ale ambelor lecții. Textele sunt incluse în distribuție și în arhivele offline. Generarea traducerilor a rulat cu Argos RO–EN, CTranslate2 și tokenizerul Moses/BPE în mediul izolat aprobat din `outputs/`, fără a transmite textele unui serviciu extern.
+- Fișele preiau limba și formatarea numerică din aplicație și își aplică dicționarul înainte de imprimare. Browserul a generat câte un PDF EN pentru fiecare lecție și a parcurs taburile, subtabs și grupele de formule. În dicționare au fost corectate fragmentele rămase și terminologia astronomică observată în audit.
+- Vederea Precesie și nutație compară traseul mediu pe con cu traseul polului instantaneu. Schema afișează 24 de oscilații mărite, cu raportul real de aproximativ 1 386:1 explicat separat. Vederea de detaliu păstrează o perioadă de 18,6 ani. Chrome a confirmat cele două trasee valide, deplasarea polului și afișarea fără overflow la 390 px.
+
+- Corectată scara vederii combinate de la 950× la 400× și elevația proiecției la 32°. La scara veche, viteza azimutală schematică își schimba semnul. În modelul fizic simplificat, contribuția periodică la viteza azimutală este de aproximativ 11,6% din cea a precesiei. Verificarea celor 961 de puncte generate găsește 28 de autointersecții înainte de corecție și 0 după.
+- Auditul EN a identificat indici cu termeni românești în KaTeX. Aceștia se localizează acum împreună cu textul din formule, inclusiv în fișele de tipărire.

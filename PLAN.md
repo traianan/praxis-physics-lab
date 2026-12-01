@@ -61,3 +61,10 @@ Finalizat: lecția a fost importată în aplicație și arhiva offline; vectorii
 3. Adaugă structura pe capitole, scalarea/forma după semnificație, explicații ale legăturilor, lecții similare și continuarea traseului cu progres local.
 4. Repară exportul Obsidian (linkuri reale, legendă, culori) și oferă note Markdown per lecție; adaugă căutarea celui mai scurt drum și quiz.
 5. Fă 3D semantic și lizibil sau păstrează-l doar ca alternativă dacă nu poate trece verificarea funcțională/performance; verifică RO/EN, mobil, tablă, tastatură, build, teste și CI.
+
+# Lecțiile de astronomie — 2026-12-01
+
+1. Integrează sursa și media lecției Mișcările Pământului, adaugă precesia și nutația, apoi integrează Luna: faze și maree cu datele, activitățile și imaginile proprii.
+2. Folosește antetul comun Praxis, păstrează prezentarea din arhive în ghid, adaptează taburile, formulele și comenzile pentru mobil și tablă.
+3. Actualizează catalogul, traseele și nodurile hărții, resursele offline și localizarea. Tradu integral în engleză materialul didactic rămas în română.
+4. Verifică buildul, registrul, harta, pachetele offline și afișarea pe mobil, tabletă și tablă.

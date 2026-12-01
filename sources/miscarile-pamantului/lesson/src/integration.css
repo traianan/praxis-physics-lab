@@ -1,0 +1,119 @@
+#praxis-original, #root, .mp-root, .mp-main, .mp-main-body { min-width: 0; max-width: 100%; }
+#praxis-original { width: 100%; margin-inline: auto; font-family: var(--praxis-font-ui, system-ui, sans-serif); }
+.mp-root { --mp-readable: clamp(1rem, .91rem + .23vw, 1.15rem); }
+.mp-root .mp-prose, .mp-root .mp-callout, .mp-root p, .mp-root figcaption { font-size: var(--mp-readable); }
+.mp-root .mp-hero { padding: .8rem 1rem; }
+.mp-root .mp-hero h1 { font-size: clamp(1.35rem, 3vw, 2rem); }
+.mp-root .mp-hero-art { max-height: 85px; }
+.mp-root button, .mp-root select, .mp-root input[type=range] { min-height: 44px; touch-action: manipulation; }
+.mp-root .mp-icon-btn { min-width: 44px; }
+.mp-root canvas, .mp-root img, .mp-root svg { max-width: 100%; }
+.mp-root canvas, .mp-root img { height: auto !important; }
+.mp-root .mp-maintabs, .mp-root .mp-subtabs { display: flex; flex-wrap: wrap; }
+.mp-root .mp-tex-block { max-width: 100%; overflow-x: auto; }
+.mp-root .mp-side { top: 0; }
+.mp-precession svg { display: block; width: min(100%, 30rem); margin-inline: auto; }
+.mp-precession input { display: block; width: 100%; }
+html[data-praxis-whiteboard=true] .mp-root { --mp-readable: clamp(1rem, .84rem + .36vw, 1.35rem); }
+@media (max-width: 760px) {
+  .mp-root .mp-module { display: flex; flex-direction: column; }
+  .mp-root .mp-main { order: -1; }
+  .mp-root .mp-side { position: static; max-height: none; overflow: visible; }
+  .mp-root .mp-hero-art { align-self: flex-start; }
+}
+.mp-root { font-family: var(--praxis-font-ui, system-ui, sans-serif); }
+.mp-root .mp-formula-picker { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-block-end: 1rem; }
+.mp-root .mp-formula-picker select { max-width: 100%; padding-inline: .5rem; font: inherit; }
+.mp-root .mp-stat-label, .mp-root .mp-stat-hint, .mp-root .mp-readout span,
+.mp-root .mp-slider-head, .mp-root .mp-slider-head strong, .mp-root .mp-side-meta {
+  font-size: calc(var(--mp-readable) * .9);
+}
+.mp-root .mp-main-body .mp-svg, .mp-root .mp-main-body canvas {
+  display: block;
+  margin-inline: auto;
+  object-fit: contain;
+}
+@media (min-width: 761px) {
+  .mp-root .mp-main-body .mp-svg, .mp-root .mp-main-body canvas,
+  .mp-precession svg { max-height: clamp(240px, 35vh, 620px); }
+  .mp-root .mp-main-body .mp-map-canvas { max-height: clamp(190px, 31vh, 540px); }
+}
+body[data-praxis-course] .praxis-course-sections:empty { display: none; }
+body[data-praxis-course] nav:has(> .praxis-course-sections:empty) { display: none; }
+.mp-root .mp-lesson-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  justify-content: flex-end;
+  padding: .35rem 1rem;
+}
+.mp-root .mp-slider-row.praxis-range-stepper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mp-root .mp-slider-row input { flex: 1 1 0; min-width: 24px; }
+.mp-root .mp-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .5rem;
+}
+.mp-root .mp-toolbar .mp-maintabs { flex: 1 1 35rem; margin-block: 0; }
+.mp-root .mp-toolbar .mp-lesson-tools { padding: 0; }
+.mp-root .mp-lesson-about { margin-block: 1rem; }
+.mp-root .mp-lesson-about summary { cursor: pointer; min-height: 44px; align-content: center; }
+.mp-root .mp-section.is-dark .mp-section-head h3 { color: #eef6ff; }
+.mp-root .mp-hero .mp-eyebrow { color: #9af4dd; }
+/* The shared whiteboard moves the active module outside the React root. */
+.praxis-whiteboard-dialog .mp-section.is-dark .mp-section-head h3 { color: #eef6ff; }
+.praxis-whiteboard-dialog .mp-module button,
+.praxis-whiteboard-dialog .mp-module input[type=range] { min-height: 44px; touch-action: manipulation; }
+.praxis-whiteboard-dialog .mp-module .mp-icon-btn { min-width: 44px; }
+.mp-precession .mp-axis-modes { display: flex; flex-wrap: wrap; gap: .45rem; margin-block-end: .75rem; }
+.mp-precession .mp-axis-modes button { min-width: 7rem; }
+.mp-precession .mp-axis-modes [aria-pressed=true] { background: var(--mp-teal); color: #fff; }
+.mp-precession .mp-axis-layout { display: grid; grid-template-columns: minmax(0,1.52fr) minmax(19rem,1fr); gap: 1rem; align-items: start; }
+.mp-precession .mp-axis-figure { margin: 0; min-width: 0; overflow: hidden; background: #10243a; color: #e8f4fc; border-radius: .7rem; }
+.mp-precession .mp-axis-figure svg { width: 100%; max-height: min(52vh, 36rem); margin: 0; font: 600 15px system-ui, sans-serif; fill: #e8f4fc; }
+.mp-precession .mp-axis-figure-detail svg { max-height: min(32vh, 30rem); }
+.mp-precession .mp-axis-figure figcaption { padding: .65rem .9rem; color: #dceaf5; background: #193048; }
+.mp-precession .mp-axis-controls { display: grid; align-content: start; gap: .65rem; min-width: 0; }
+.mp-precession .mp-axis-controls p { margin: 0; }
+.mp-precession .mp-play-btn { min-width: max-content; white-space: nowrap; overflow-wrap: normal; word-break: normal; padding-inline: .85rem; }
+.mp-precession .mp-play-btn svg, .mp-precession .mp-icon-btn svg { width: 1rem; height: 1rem; flex: none; }
+.mp-precession .mp-axis-grid { stroke: #567186; opacity: .7; }
+.mp-precession .mp-axis-guide { fill: none; stroke: #a7bfd0; stroke-dasharray: 4 4; }
+.mp-precession .mp-axis-track, .mp-precession .mp-axis-obliquity { fill: none; stroke: #88d9f4; stroke-width: 2; }
+.mp-precession .mp-axis-obliquity { stroke-dasharray: 8 4; }
+.mp-precession .mp-axis-plane { fill: #21435d; stroke: #6ba4bc; }
+.mp-precession .mp-axis-globe-grid { fill: none; stroke: #c3ecfc; opacity: .65; }
+.mp-precession .mp-axis-reference { fill: #88d9f4; }
+.mp-precession .mp-axis-highlight, .mp-precession .mp-axis-marker { fill: #f4b65f; }
+.mp-precession .mp-axis-longitude { fill: none; stroke: #f4b65f; stroke-width: 2.5; }
+@media (max-width: 870px) {
+  .mp-precession .mp-axis-layout { grid-template-columns: minmax(0,1fr); }
+  .mp-precession .mp-axis-figure svg { max-height: none; }
+}
+.mp-precession .mp-play-btn > span { white-space: nowrap !important; }
+.mp-precession .mp-nutation-views {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+}
+@media (max-width: 580px) {
+  .mp-precession .mp-nutation-views { grid-template-columns: minmax(0, 1fr); }
+  .mp-precession .mp-nutation-views svg:first-child { width: min(100%, 19rem); margin-inline: auto; }
+}
+@media (max-width: 760px) {
+  .mp-root .mp-toolbar .mp-maintabs {
+    flex-basis: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    padding-block-end: 4px;
+  }
+  .mp-root .mp-toolbar .mp-maintabs > button { flex: 0 0 auto; white-space: nowrap; }
+  .mp-precession .mp-axis-figure svg { font-size: 17px; }
+}

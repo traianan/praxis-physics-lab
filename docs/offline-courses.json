@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-11-30T18:10:45.126Z",
+  "builtAt": "2026-12-01T08:03:05.837Z",
   "courses": [
     {
       "id": "coarde-tuburi-sonore",
@@ -566,6 +566,28 @@
       "id": "circuitul-oscilant",
       "file": "public/simulari/circuitul-oscilant/circuitul-oscilant.zip",
       "sha256": "3c81d39747135ac2cee65e52cd2fd55a31463cef5e129623954729477bcade00",
+      "languages": [
+        "ro",
+        "en"
+      ],
+      "sharedDependencies": "inlined",
+      "localResources": true
+    },
+    {
+      "id": "luna-faze-maree",
+      "file": "public/simulari/luna-faze-maree/luna-faze-maree.zip",
+      "sha256": "8f9699d7df77601302b01717943f678f6b96edd8182118031e301010bc383422",
+      "languages": [
+        "ro",
+        "en"
+      ],
+      "sharedDependencies": "inlined",
+      "localResources": true
+    },
+    {
+      "id": "miscarile-pamantului",
+      "file": "public/simulari/miscarile-pamantului/miscarile-pamantului.zip",
+      "sha256": "3908bbce3c170a8ff727c31038048eac7685ab1085df10a8f228afa0746f9178",
       "languages": [
         "ro",
         "en"

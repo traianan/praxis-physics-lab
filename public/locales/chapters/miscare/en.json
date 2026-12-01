@@ -24,7 +24,21 @@
     "Familie de traiectorii parabolice sub parabola de siguranță, cu vectorul vitezei": "A family of parabolic trajectories below the safety parabola, with a velocity vector",
     "Gravitație": "Gravity",
     "Traiectorii": "Trajectories",
-    "gravitatie cadere libera aruncare verticala orizontala oblica parabola siguranta bataie energie": "gravity free fall vertical horizontal oblique launch safety parabola range energy"
+    "gravitatie cadere libera aruncare verticala orizontala oblica parabola siguranta bataie energie": "gravity free fall vertical horizontal oblique launch safety parabola range energy",
+    "Mișcările Pământului": "Earth’s motions",
+    "Rotație, revoluție, eclipse, precesie și nutație": "Rotation, revolution, eclipses, precession and nutation",
+    "Rotație, revoluție, eclipse, precesie și nutație. Simulări interactive, probleme rezolvate, test și fișă PDF.": "Rotation, revolution, eclipses, precession and nutation. Interactive simulations, worked problems, quiz and PDF worksheet.",
+    "Pământul fotografiat de Apollo 17": "Earth photographed by Apollo 17",
+    "Precesie axială": "Axial precession",
+    "Nutație": "Nutation",
+    "Eclipse": "Eclipses",
+    "Fazele Lunii": "Lunar phases",
+    "Maree": "Tides",
+    "Rotație sincronă": "Synchronous rotation",
+    "Luna: faze și maree": "The Moon: phases and tides",
+    "Fazele Lunii, mareele și sistemul Pământ–Lună": "Lunar phases, tides and the Earth–Moon system",
+    "Fazele Lunii, mareele și sistemul Pământ–Lună. Simulări interactive, probleme rezolvate, test și fișă PDF.": "Lunar phases, tides and the Earth–Moon system. Interactive simulations, worked problems, quiz and PDF worksheet.",
+    "Luna plină": "Full Moon"
   },
   "simulations": {
     "miscarea-rectilinie": {
@@ -126,6 +140,30 @@
         "Experiments",
         "Offline"
       ]
+    },
+    "miscarile-pamantului": {
+      "title": "Earth’s motions",
+      "subtitle": "Rotation, revolution, eclipses, precession and nutation",
+      "description": "Rotation, revolution, eclipses, precession and nutation. Interactive simulations, worked problems, quiz and PDF worksheet.",
+      "tags": [
+        "Axial precession",
+        "Nutation",
+        "Eclipses"
+      ],
+      "keywords": "rotation, revolution, eclipses, precession and nutation",
+      "alt": "Earth photographed by Apollo 17"
+    },
+    "luna-faze-maree": {
+      "title": "The Moon: phases and tides",
+      "subtitle": "Lunar phases, tides and the Earth–Moon system",
+      "description": "Lunar phases, tides and the Earth–Moon system. Interactive simulations, worked problems, quiz and PDF worksheet.",
+      "tags": [
+        "Lunar phases",
+        "Tides",
+        "Synchronous rotation"
+      ],
+      "keywords": "lunar phases, tides and the earth–moon system",
+      "alt": "Full Moon"
     }
   }
 }

@@ -48,7 +48,13 @@
       "conic-section": "Conică",
       "harmonic-sound": "Armonice muzicale",
       "electromagnetic-oscillation": "Oscilație electromagnetică",
-      "electrical-resonance": "Rezonanță electrică"
+      "electrical-resonance": "Rezonanță electrică",
+      "axial-precession": "Precesie axială",
+      "nutation": "Nutație",
+      "eclipses": "Eclipse",
+      "lunar-phases": "Fazele Lunii",
+      "tides": "Maree",
+      "synchronous-rotation": "Rotație sincronă"
     },
     "quantities": {
       "position": "Poziție",
@@ -831,6 +837,24 @@
       ],
       "laws": [
         "thomson-formula"
+      ]
+    },
+    "miscarile-pamantului": {
+      "concepts": [
+        "gravity",
+        "orbital-motion",
+        "axial-precession",
+        "nutation",
+        "eclipses"
+      ]
+    },
+    "luna-faze-maree": {
+      "concepts": [
+        "gravity",
+        "orbital-motion",
+        "lunar-phases",
+        "tides",
+        "synchronous-rotation"
       ]
     }
   }
