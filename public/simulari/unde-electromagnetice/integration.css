@@ -29,3 +29,16 @@ body[data-praxis-course="unde-electromagnetice"] .praxis-lab-nav:has(.praxis-cou
 #em-lesson :is(.stat-chip, .readouts span, .legend-row) { font-size: .85rem; }
 #em-lesson .module .em-disclosure { padding-block: .35rem; }
 #em-lesson .em-disclosure[open] > summary { margin-bottom: .5rem; }
+
+@media (min-width: 760px) {
+  #em-lesson #module-5 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: .75rem;
+    align-items: start;
+  }
+
+  #em-lesson #module-5 > :not(.problem) {
+    grid-column: 1 / -1;
+  }
+}
