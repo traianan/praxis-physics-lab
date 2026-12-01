@@ -7,6 +7,7 @@ sources/*
 !sources/miscarile-pamantului/
 !sources/luna-faze-maree/
 !sources/elemente-de-acustica/
+!sources/unde-electromagnetice/
 
 # Local tooling and private configuration
 .serena/

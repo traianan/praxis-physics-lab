@@ -17,6 +17,18 @@
     "Două polarizoare cu axe de transmisie și proiecții ale câmpului electric": "Două polarizoare cu axe de transmisie și proiecții ale câmpului electric"
   },
   "simulations": {
+    "unde-electromagnetice": {
+      "title": "Unde electromagnetice",
+      "subtitle": "Câmp electromagnetic, spectru, propagare și aplicații",
+      "description": "Explorează câmpurile electric și magnetic, spectrul și propagarea. Include calculator de unde, exemple rezolvate, osciloscop, export de măsurători și test.",
+      "alt": "Câmpurile electric și magnetic ale unei unde transversale",
+      "tags": [
+        "Unde",
+        "Spectru",
+        "Laborator",
+        "Touch"
+      ]
+    },
     "oglinzi-si-lentile": {
       "title": "Oglinzi și lentile",
       "subtitle": "Laborator de optică geometrică",

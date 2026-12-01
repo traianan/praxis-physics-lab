@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-01T13:13:51.491Z",
+  "builtAt": "2026-12-01T14:33:19.542Z",
   "courses": [
     {
       "id": "coarde-tuburi-sonore",
@@ -599,6 +599,17 @@
       "id": "elemente-de-acustica",
       "file": "public/simulari/elemente-de-acustica/elemente-de-acustica.zip",
       "sha256": "cb244f30464cbe0df5d5024f2c6b1f98a342622d99ad7abc18f1864c4e9ad7f9",
+      "languages": [
+        "ro",
+        "en"
+      ],
+      "sharedDependencies": "inlined",
+      "localResources": true
+    },
+    {
+      "id": "unde-electromagnetice",
+      "file": "public/simulari/unde-electromagnetice/unde-electromagnetice.zip",
+      "sha256": "70a74ff910d2030f274d982c371c4ec56e23838b20ea03c1678e3907c9dd93c9",
       "languages": [
         "ro",
         "en"

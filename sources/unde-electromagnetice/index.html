@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="ro" data-textsize="1">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Unde electromagnetice — praxis SCIENCE LAB</title>
+<meta name="description" content="Lecție interactivă despre undele electromagnetice: câmp electromagnetic, spectru, formule, propagare, aplicații practice, laborator live cu export CSV/JSON și test final." />
+<meta name="theme-color" content="#0D3B36" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">Sari la conținut</a>
+
+<header class="app-header" id="appHeader">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">p<b>.</b></span>
+      <span class="brand-name">praxis<em>SCIENCE LAB</em></span>
+    </div>
+
+    <button class="ghost-chip" id="hideHeaderBtn" type="button" aria-expanded="false" aria-controls="appHeader">
+      <span id="hideHeaderLabel">Ascunde antetul</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true" class="chev"><path d="M3.5 10l4.5-4.5L12.5 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+
+    <nav class="top-nav" aria-label="Instrumente și navigație">
+      <div class="nav-pop">
+        <button class="nav-link" id="displayBtn" type="button" aria-expanded="false" aria-controls="displayPop">Text / afișare</button>
+        <div class="popover" id="displayPop" hidden>
+          <p class="pop-title">Mărimea textului</p>
+          <div class="seg" role="group" aria-label="Mărimea textului">
+            <button type="button" data-textsize="1" class="seg-btn is-active">A</button>
+            <button type="button" data-textsize="2" class="seg-btn">A+</button>
+            <button type="button" data-textsize="3" class="seg-btn">A++</button>
+          </div>
+          <p class="pop-title">Contrast</p>
+          <div class="seg" role="group" aria-label="Contrast">
+            <button type="button" data-contrast="normal" class="seg-btn is-active">Normal</button>
+            <button type="button" data-contrast="high" class="seg-btn">Ridicat</button>
+          </div>
+        </div>
+      </div>
+      <button class="nav-link" type="button" data-goto-tab="glossary">Bibliotecă</button>
+      <button class="nav-link" type="button" data-toast="Integrare: lista completă de lecții este furnizată de aplicația gazdă.">Toate lecțiile</button>
+      <button class="nav-link" type="button" id="tourBtn">Cum folosești laboratorul</button>
+      <button class="nav-link" type="button" id="boardBtn" aria-pressed="false">Mod tablă</button>
+      <button class="sound-btn" id="soundBtn" type="button" aria-pressed="true">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 7.2h2.4L9 4.2v9.6L5.4 10.8H3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path class="wave-ico" d="M11.4 6.6a3.4 3.4 0 010 4.8M13.3 4.9a6 6 0 010 8.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <span id="soundLabel">Sunet activ</span>
+      </button>
+      <span class="lang" aria-label="Limba: română">RO</span>
+    </nav>
+  </div>
+
+  <div class="breadcrumb" aria-label="Firimitură de navigare">
+    <button type="button" class="crumb-link" data-toast="Integrare: biblioteca de lecții este gestionată de aplicația gazdă.">Bibliotecă</button>
+    <span aria-hidden="true">/</span>
+    <button type="button" class="crumb-link" data-toast="Integrare: secțiunea părinte din bibliotecă.">Oscilații și unde</button>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">Unde electromagnetice</span>
+  </div>
+</header>
+
+<main id="main">
+  <section class="lesson-banner" aria-labelledby="lessonTitle">
+    <div class="banner-text">
+      <h1 id="lessonTitle">Unde electromagnetice</h1>
+      <p>câmp electromagnetic, spectru, propagare, aplicații practice și test final — 7 module</p>
+    </div>
+    <button class="banner-btn" id="prefsBtn" type="button">
+      Preferințe laborator
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </section>
+
+  <div class="lab-shell">
+    <div class="toolbar">
+      <div class="tab-group" role="tablist" aria-label="Secțiunile lecției">
+        <button class="tab is-active" role="tab" id="tab-lab" aria-selected="true" aria-controls="panel-lab" data-tab="lab">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2v5l-3.2 5.4A1.4 1.4 0 003.99 14h8.02a1.4 1.4 0 001.19-1.6L10 7V2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M5 2h6" stroke="currentColor" stroke-width="1.3"/></svg>
+          Laborator interactiv
+        </button>
+        <button class="tab" role="tab" id="tab-guide" aria-selected="false" aria-controls="panel-guide" data-tab="guide">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.4c2-.9 3.7-.9 5.5.3v9.2c-1.8-1.2-3.5-1.2-5.5-.3zM13.5 3.4c-2-.9-3.7-.9-5.5.3v9.2c1.8-1.2 3.5-1.2 5.5-.3z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+          Ghid și formule
+        </button>
+        <button class="tab" role="tab" id="tab-glossary" aria-selected="false" aria-controls="panel-glossary" data-tab="glossary">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11H4z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M6 5.5h4M6 8h4M6 10.5h2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          Dicționar
+        </button>
+      </div>
+      <div class="toolbar-right">
+        <span class="stat-chip">Module: <b id="statModules">0/7</b></span>
+        <button class="mini-btn" type="button" id="tourBtn2">Tur ghidat</button>
+        <button class="mini-btn" type="button" id="soundBtn2" aria-pressed="true">Sunet activ</button>
+        <button class="mini-btn" type="button" id="prefsBtn2">Preferințe laborator</button>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-lab" role="tabpanel" aria-labelledby="tab-lab">
+      <div class="steps-wrap">
+        <div class="steps" id="steps" role="tablist" aria-label="Modulele lecției">
+          <button class="step-pill is-active" role="tab" id="step-1" aria-controls="module-1" data-module="1" aria-selected="true"><b>1</b> Concepte de bază</button>
+          <button class="step-pill" role="tab" id="step-2" aria-controls="module-2" data-module="2" aria-selected="false"><b>2</b> Spectrul electromagnetic</button>
+          <button class="step-pill" role="tab" id="step-3" aria-controls="module-3" data-module="3" aria-selected="false"><b>3</b> Calculator de unde</button>
+          <button class="step-pill" role="tab" id="step-4" aria-controls="module-4" data-module="4" aria-selected="false"><b>4</b> Flux și aplicații</button>
+          <button class="step-pill" role="tab" id="step-5" aria-controls="module-5" data-module="5" aria-selected="false"><b>5</b> Exemple practice</button>
+          <button class="step-pill" role="tab" id="step-6" aria-controls="module-6" data-module="6" aria-selected="false"><b>6</b> Laborator live</button>
+          <button class="step-pill" role="tab" id="step-7" aria-controls="module-7" data-module="7" aria-selected="false"><b>7</b> Test final</button>
+        </div>
+        <div class="progress-row">
+          <span>Progres lecție</span>
+          <span><b id="progressPct">0%</b> · <span id="progressCount">0/7 module</span></span>
+        </div>
+        <div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" aria-label="Progres lecție" id="progressTrack"><span class="bar" id="progressBar"></span></div>
+      </div>
+
+      <!-- MODUL 1 -->
+      <section class="module" role="tabpanel" id="module-1" aria-labelledby="step-1">
+        <div class="module-head">
+          <h2 id="m1title" data-content-type="theory"><span class="num">1</span> Concepte de bază</h2>
+          <p class="module-sub">Cum ia naștere o undă electromagnetică și ce se propagă, de fapt, prin spațiu.</p>
+        </div>
+
+        <details class="card em-disclosure">
+          <summary>Unda electromagnetică, pe scurt</summary>
+          <p>O sarcină electrică aflată în mișcare accelerată produce un <b>câmp electric variabil</b>, care la rândul lui generează un <b>câmp magnetic variabil</b>; acesta din urmă generează din nou câmp electric. Cele două câmpuri se întrețin reciproc și se propagă în spațiu ca o <b>undă electromagnetică</b>.</p>
+          <ul class="ticks">
+            <li>Câmpurile <b>E</b> și <b>B</b> oscilează <b>perpendicular</b> unul pe altul și amândouă perpendicular pe direcția de propagare → unda este <b>transversală</b>.</li>
+            <li>Nu are nevoie de un mediu material: se propagă și în <b>vid</b>.</li>
+            <li>În vid, toate undele electromagnetice au aceeași viteză: <b>c ≈ 3·10⁸ m/s</b> (299 792 458 m/s).</li>
+            <li><b>Lumina este o undă electromagnetică</b> — spectrul vizibil este doar o mică parte din spectrul total.</li>
+          </ul>
+        </details>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="card-title"><span class="ico">🌊</span> Unda în mișcare</h3>
+            <p class="hint">Câmpul electric (E) și câmpul magnetic (B) oscilează în plane perpendiculare, deplasându-se spre dreapta cu viteza c.</p>
+            <div class="canvas-wrap">
+              <canvas id="waveCanvas" role="img" aria-label="Animație: undă electromagnetică transversală cu câmpul electric E și câmpul magnetic B perpendiculare, propagându-se spre dreapta."></canvas>
+            </div>
+            <div class="legend-row">
+              <span class="lg lg-e">E — câmp electric</span>
+              <span class="lg lg-b">B — câmp magnetic</span>
+              <span class="lg lg-v">v = c — propagare</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title"><span class="ico">🎛️</span> Controlează unda</h3>
+            <div class="control">
+              <div class="control-head"><label for="waveFreq">Frecvență (relativă)</label><output id="waveFreqOut">3</output></div>
+              <input type="range" id="waveFreq" min="1" max="8" step="0.1" value="3" />
+              <p class="hint">Frecvență mai mare → lungime de undă mai mică (λ = c/ν).</p>
+            </div>
+            <div class="control">
+              <div class="control-head"><label for="waveAmp">Amplitudine</label><output id="waveAmpOut">100%</output></div>
+              <input type="range" id="waveAmp" min="20" max="100" step="1" value="100" />
+            </div>
+            <div class="toggles">
+              <label class="switch"><input type="checkbox" id="showE" checked /><span></span>Câmp E</label>
+              <label class="switch"><input type="checkbox" id="showB" checked /><span></span>Câmp B</label>
+              <label class="switch"><input type="checkbox" id="showPause" /><span></span>Îngheață unda</label>
+            </div>
+            <div class="readouts">
+              <div><span>Lungime de undă (relativă)</span><b id="readLambda">λ₀ / 3</b></div>
+              <div><span>Perioadă (relativă)</span><b id="readT">1/3</b></div>
+            </div>
+            <button class="btn btn-2 btn-block" type="button" id="playTone">🔊 Ascultă frecvența (ton audio)</button>
+            <p class="hint">Frecvențele reale ale undelor EM sunt mult prea mari pentru auz; butonul redă un ton audio proporțional, ca să simți legătura frecvență–înălțime.</p>
+          </div>
+        </div>
+
+        <div class="triple">
+          <div class="mini-card"><span class="mini-ico">↕</span><b>Transversală</b><p>E ⊥ B ⊥ direcția de propagare. Nu există oscilații ale mediului pe direcția de mers.</p></div>
+          <div class="mini-card"><span class="mini-ico">🛰️</span><b>Fără mediu</b><p>Se propagă în vid, în aer, în sticlă, în apă — viteza depinde de mediu.</p></div>
+          <div class="mini-card"><span class="mini-ico">🔁</span><b>Autoîntreținută</b><p>Câmpul electric variabil naște câmp magnetic variabil și invers (Maxwell).</p></div>
+        </div>
+
+        <div class="quickcheck" data-correct="b" data-explain="Frecvența este stabilită de sursă și rămâne aceeași la trecerea dintr-un mediu în altul. Se modifică viteza de propagare și, odată cu ea, lungimea de undă (λ = v/ν).">
+          <p class="qc-q">Verifică-ți înțelegerea: ce se întâmplă cu <b>frecvența</b> undei când trece din aer în sticlă?</p>
+          <div class="qc-options">
+            <button type="button" data-opt="a">Crește</button>
+            <button type="button" data-opt="b">Rămâne aceeași</button>
+            <button type="button" data-opt="c">Scade</button>
+          </div>
+          <p class="qc-feedback" hidden></p>
+        </div>
+
+        <div class="module-actions">
+          <span></span>
+          <div class="actions-right">
+            <button class="btn btn-2" type="button" data-complete="1">Finalizează modulul</button>
+            <button class="btn btn-1" type="button" data-next="2">Modulul următor →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODUL 2 -->
+      <section class="module" role="tabpanel" id="module-2" aria-labelledby="step-2" hidden>
+        <div class="module-head">
+          <h2 id="m2title" data-content-type="experiment"><span class="num">2</span> Spectrul electromagnetic</h2>
+          <p class="module-sub">Aceeași undă, frecvențe diferite: de la undele radio la razele gamma.</p>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title"><span class="ico">🌈</span> Explorează spectrul</h3>
+          <p class="hint">Atinge o bandă sau mișcă glisorul pentru a citi lungimea de undă, frecvența, energia fotonului și aplicațiile.</p>
+          <div class="spectrum-scroll">
+            <div class="spectrum-bar" id="spectrumBar" role="group" aria-label="Benzi ale spectrului electromagnetic">
+              <button type="button" class="band b-radio" data-band="radio">Unde radio</button>
+              <button type="button" class="band b-micro" data-band="microunde">Microunde</button>
+              <button type="button" class="band b-ir" data-band="infrarosu">Infraroșu</button>
+              <button type="button" class="band b-vis" data-band="vizibil">Vizibil</button>
+              <button type="button" class="band b-uv" data-band="ultraviolet">Ultraviolet</button>
+              <button type="button" class="band b-x" data-band="raze-x">Raze X</button>
+              <button type="button" class="band b-g" data-band="gamma">Gamma</button>
+            </div>
+          </div>
+          <div class="control">
+            <div class="control-head"><label for="spectrumSlider">Lungime de undă</label><output id="spectrumLambda">1 m</output></div>
+            <input type="range" id="spectrumSlider" min="0" max="1000" step="1" value="560" aria-describedby="spectrumScale" />
+            <div class="scale-labels" id="spectrumScale"><span>1 pm</span><span>1 nm</span><span>1 µm</span><span>1 mm</span><span>1 m</span><span>1 km</span><span>100 km</span></div>
+          </div>
+
+          <div class="band-detail" id="bandDetail" aria-live="polite">
+            <div class="bd-head">
+              <h4 id="bdName">Unde radio</h4>
+              <span class="tag" id="bdTag">nevizibil</span>
+            </div>
+            <div class="bd-stats">
+              <div><span>Lungime de undă</span><b id="bdLambda">—</b></div>
+              <div><span>Frecvență</span><b id="bdNu">—</b></div>
+              <div><span>Energia fotonului</span><b id="bdEnergy">—</b></div>
+              <div><span>Perioadă</span><b id="bdPeriod">—</b></div>
+            </div>
+            <p id="bdApps" class="bd-apps">—</p>
+            <p id="bdNote" class="hint">—</p>
+          </div>
+        </div>
+
+        <details class="card em-disclosure">
+          <summary>Tabelul spectrului</summary>
+          <div tabindex="0" class="table-scroll">
+            <table class="data">
+              <thead><tr><th>Bandă</th><th>Lungime de undă</th><th>Frecvență</th><th>Aplicații</th></tr></thead>
+              <tbody>
+                <tr><td><b>Unde radio</b></td><td>&gt; 1 m</td><td>&lt; 300 MHz</td><td>radiodifuziune, TV, Wi-Fi, telefonie mobilă</td></tr>
+                <tr><td><b>Microunde</b></td><td>1 mm – 1 m</td><td>300 MHz – 300 GHz</td><td>radar, cuptor cu microunde, 5G, satelit</td></tr>
+                <tr><td><b>Infraroșu</b></td><td>700 nm – 1 mm</td><td>300 GHz – 430 THz</td><td>termoviziune, telecomenzi, fibră optică</td></tr>
+                <tr><td><b>Vizibil</b></td><td>380 – 700 nm</td><td>430 – 790 THz</td><td>vedere, fotografie, fotosinteză</td></tr>
+                <tr><td><b>Ultraviolet</b></td><td>10 – 380 nm</td><td>790 THz – 30 PHz</td><td>dezinfectare, vitamina D, polimerizare UV</td></tr>
+                <tr><td><b>Raze X</b></td><td>0,01 – 10 nm</td><td>30 PHz – 30 EHz</td><td>radiografie, cristalografie, control bagaje</td></tr>
+                <tr><td><b>Gamma</b></td><td>&lt; 0,01 nm</td><td>&gt; 30 EHz</td><td>radioterapie, sterilizare, astronomie gamma</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="hint">Ordinea este de la lungimi de undă mari (energie mică) spre lungimi de undă mici (energie mare). Spectrul vizibil ocupă o bandă foarte îngustă.</p>
+        </details>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="card-title"><span class="ico">📦</span> Fotonul: energia undei</h3>
+            <p>Radiația electromagnetică se emite și se absoarbe în „pachete” de energie numite <b>fotoni</b>. Energia unui foton crește cu frecvența:</p>
+            <p class="formula-big">E = h·ν = h·c / λ</p>
+            <ul class="ticks">
+              <li><b>h</b> = 6,63·10⁻³⁴ J·s (constanta lui Planck)</li>
+              <li><b>1 eV</b> = 1,6·10⁻¹⁹ J</li>
+              <li>Razele X și gamma au fotoni cu energie mare → pot ioniza atomii (radiații ionizante).</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 class="card-title"><span class="ico">⚠️</span> Radiații ionizante</h3>
+            <p>Energia de la ultraviolet (UV-C) în sus poate rupe legături chimice în țesuturi. De aceea:</p>
+            <ul class="ticks">
+              <li>UV-B și UV-C: protecție solară, ochelari, timp limitat la expunere.</li>
+              <li>Raze X: doze mici, controlate medical; ecrane de plumb.</li>
+              <li>Gamma: dozimetru, distanță și ecranare (beton, plumb).</li>
+              <li>Microundele și undele radio nu ionizează — efectul principal este încălzirea.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="quickcheck" data-correct="c" data-explain="Energia fotonului este direct proporțională cu frecvența (E = hν), iar frecvența crește de la radio spre gamma. Razele gamma au cea mai mare energie pe foton.">
+          <p class="qc-q">Care dintre aceste radiații are <b>cea mai mare</b> energie pe foton?</p>
+          <div class="qc-options">
+            <button type="button" data-opt="a">Microunde</button>
+            <button type="button" data-opt="b">Infraroșu</button>
+            <button type="button" data-opt="c">Raze gamma</button>
+          </div>
+          <p class="qc-feedback" hidden></p>
+        </div>
+
+        <div class="module-actions">
+          <button class="btn btn-2" type="button" data-prev="1">← Înapoi</button>
+          <div class="actions-right">
+            <button class="btn btn-2" type="button" data-complete="2">Finalizează modulul</button>
+            <button class="btn btn-1" type="button" data-next="3">Modulul următor →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODUL 3 -->
+      <section class="module" role="tabpanel" id="module-3" aria-labelledby="step-3" hidden>
+        <div class="module-head">
+          <h2 id="m3title" data-content-type="experiment"><span class="num">3</span> Calculator de unde</h2>
+          <p class="module-sub">Relațiile dintre lungimea de undă, frecvență, perioadă și energia fotonului — calculate în timp real.</p>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title"><span class="ico">🧮</span> Calculează</h3>
+          <div class="calc-row">
+            <div class="field">
+              <label for="calcValue">Valoare</label>
+              <input type="number" id="calcValue" value="3" min="0" step="any" inputmode="decimal" />
+            </div>
+            <div class="field">
+              <label for="calcUnit">Unitate & mărime</label>
+              <select id="calcUnit">
+                <option value="m">lungime de undă λ (m)</option>
+                <option value="cm">lungime de undă λ (cm)</option>
+                <option value="mm">lungime de undă λ (mm)</option>
+                <option value="um">lungime de undă λ (µm)</option>
+                <option value="nm">lungime de undă λ (nm)</option>
+                <option value="hz">frecvență ν (Hz)</option>
+                <option value="khz">frecvență ν (kHz)</option>
+                <option value="mhz">frecvență ν (MHz)</option>
+                <option value="ghz">frecvență ν (GHz)</option>
+                <option value="thz">frecvență ν (THz)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="calcMedium">Mediu</label>
+              <select id="calcMedium">
+                <option value="1">vid / aer (n = 1)</option>
+                <option value="1.0003">aer (n = 1,0003)</option>
+                <option value="1.33">apă (n = 1,33)</option>
+                <option value="1.5">sticlă (n = 1,5)</option>
+                <option value="1.47">fibră optică (n = 1,47)</option>
+                <option value="2.42">diamant (n = 2,42)</option>
+              </select>
+            </div>
+          </div>
+          <div class="results" id="calcResults" aria-live="polite">
+            <div><span>Lungime de undă (vid)</span><b id="outLambda">1 m</b></div>
+            <div><span>Frecvență</span><b id="outNu">300 MHz</b></div>
+            <div><span>Perioadă</span><b id="outT">3,34 ns</b></div>
+            <div><span>Energia fotonului</span><b id="outE">1,24 µeV</b></div>
+            <div><span>Viteză în mediu</span><b id="outV">3·10⁸ m/s</b></div>
+            <div><span>λ în mediu</span><b id="outLambdaM">1 m</b></div>
+            <div><span>Bandă spectrală</span><b id="outBand">Unde radio</b></div>
+            <div><span>Număr de oscilații / s</span><b id="outOsc">300 000 000</b></div>
+          </div>
+          <p class="hint">Se folosesc c = 2,998·10⁸ m/s, h = 6,626·10⁻³⁴ J·s. La trecerea în alt mediu, frecvența rămâne neschimbată, iar λ și v se împart la n.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="card-title"><span class="ico">📈</span> λ în funcție de ν</h3>
+            <p class="hint">Scară dublu-logaritmică. Punctul evidențiat corespunde valorii introduse.</p>
+            <div class="canvas-wrap chart-wrap"><canvas id="lambdaChart" role="img" aria-label="Grafic logaritmic: lungimea de undă scade pe măsură ce frecvența crește."></canvas></div>
+          </div>
+          <div class="card">
+            <h3 class="card-title"><span class="ico">🔑</span> Relațiile esențiale</h3>
+            <div tabindex="0" class="table-scroll">
+              <table class="data formula-table">
+                <thead><tr><th>Mărime / lege</th><th>Formula</th><th>Observații</th></tr></thead>
+                <tbody>
+                  <tr><td>Relația fundamentală</td><td class="formula">c = λ·ν</td><td>valabilă în vid</td></tr>
+                  <tr><td>Perioada</td><td class="formula">T = 1/ν</td><td>timpul unei oscilații</td></tr>
+                  <tr><td>Viteza în mediu</td><td class="formula">v = c/n</td><td>n = indice de refracție</td></tr>
+                  <tr><td>Lungimea de undă în mediu</td><td class="formula">λ = λ₀/n</td><td>ν rămâne constantă</td></tr>
+                  <tr><td>Energia fotonului</td><td class="formula">E = h·ν</td><td>h = 6,63·10⁻³⁴ J·s</td></tr>
+                  <tr><td>Ecuația undei plane</td><td class="formula">E = E₀·sin(ωt − kx)</td><td>k = 2π/λ, ω = 2πν</td></tr>
+                  <tr><td>Intensitatea undei</td><td class="formula">I = P/(4πr²)</td><td>sursă punctiformă</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <button class="btn btn-2 btn-block" type="button" data-goto-tab="guide">Deschide ghidul complet de formule</button>
+          </div>
+        </div>
+
+        <div class="module-actions">
+          <button class="btn btn-2" type="button" data-prev="2">← Înapoi</button>
+          <div class="actions-right">
+            <button class="btn btn-2" type="button" data-complete="3">Finalizează modulul</button>
+            <button class="btn btn-1" type="button" data-next="4">Modulul următor →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODUL 4 -->
+      <section class="module" role="tabpanel" id="module-4" aria-labelledby="step-4" hidden>
+        <div class="module-head">
+          <h2 id="m4title" data-content-type="experiment"><span class="num">4</span> Flux și aplicații</h2>
+          <p class="module-sub">De la antenă la receptor: timp de propagare, atenuare și tehnologiile care le folosesc.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="card-title"><span class="ico">📡</span> Simulare: semnalul pleacă</h3>
+            <div class="control">
+              <div class="control-head"><label for="distSlider">Distanță emițător → receptor</label><output id="distOut">3 km</output></div>
+              <input type="range" id="distSlider" min="0" max="100" step="0.5" value="33" />
+            </div>
+            <div class="field">
+              <label for="mediumSel">Mediu de propagare</label>
+              <select id="mediumSel">
+                <option value="1">aer / vid (v = c)</option>
+                <option value="1.47">fibră optică (n = 1,47)</option>
+                <option value="2.25">apă (n = 1,33 pentru lumină vizibilă ≈ 2,25·10⁸ m/s)</option>
+              </select>
+            </div>
+            <div class="results">
+              <div><span>Viteza semnalului</span><b id="simV">3,00·10⁸ m/s</b></div>
+              <div><span>Timp de propagare</span><b id="simT">10 µs</b></div>
+              <div><span>Intensitate relativă (1/r²)</span><b id="simI">100%</b></div>
+              <div><span>Pierdere față de 1 km</span><b id="simLoss">−9,5 dB</b></div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-1" type="button" id="sweepBtn">▶ Baleiaj automat</button>
+              <button class="btn btn-2" type="button" id="exportSimCsv">Export CSV</button>
+              <button class="btn btn-2" type="button" id="exportSimJson">Export JSON</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3 class="card-title"><span class="ico">📶</span> Nivelul semnalului în timp real</h3>
+            <div class="canvas-wrap chart-wrap"><canvas id="signalChart" role="img" aria-label="Grafic: intensitatea relativă a semnalului scade cu pătratul distanței."></canvas></div>
+            <p class="hint" id="signalNote">Sursă punctiformă, fără obstacole. Intensitatea scade cu pătratul distanței.</p>
+          </div>
+        </div>
+
+        <details class="card em-disclosure">
+          <summary>Tehnologii care folosesc undele EM</summary>
+          <div class="apps">
+            <article class="app-card">
+              <span class="app-ico">📻</span>
+              <h4>Radiodifuziune &amp; TV</h4>
+              <p>Unde radio modulate (AM/FM) transportă sunetul și imaginea. Antenele au dimensiuni comparabile cu λ (metri).</p>
+            </article>
+            <article class="app-card">
+              <span class="app-ico">🛰️</span>
+              <h4>Radar</h4>
+              <p>Emite un impuls și măsoară timpul până la ecou: <b>d = c·t/2</b>. Funcționează și prin ceață sau noaptea.</p>
+            </article>
+            <article class="app-card">
+              <span class="app-ico">📱</span>
+              <h4>Wi-Fi &amp; 5G</h4>
+              <p>Microunde de 2,4–5 GHz, respectiv 3,5 GHz. Frecvențe mai mari → debit mai mare, dar rază mai mică.</p>
+            </article>
+            <article class="app-card">
+              <span class="app-ico">🍲</span>
+              <h4>Cuptor cu microunde</h4>
+              <p>2,45 GHz, λ ≈ 12,2 cm. Undele sunt absorbite de moleculele de apă, care se încălzesc.</p>
+            </article>
+            <article class="app-card">
+              <span class="app-ico">🌡️</span>
+              <h4>Termoviziune</h4>
+              <p>Infraroșul emis de corpurile calde este detectat de camere speciale; util la incendii, construcții, medicină.</p>
+            </article>
+            <article class="app-card">
+              <span class="app-ico">🩻</span>
+              <h4>Raze X &amp; gamma</h4>
+              <p>Raze X: imagistica osoasă. Gamma: radioterapie și sterilizare. Ambele necesită ecranare.</p>
+            </article>
+          </div>
+        </details>
+
+        <div class="quickcheck" data-correct="a" data-explain="Ecoul parcurge dus-întors aceeași distanță: d = c·t/2 = 3·10⁸ m/s · 20·10⁻⁶ s / 2 = 3000 m = 3 km.">
+          <p class="qc-q">Un radar primește ecoul după 20 µs. Distanța până la țintă este:</p>
+          <div class="qc-options">
+            <button type="button" data-opt="a">3 km</button>
+            <button type="button" data-opt="b">6 km</button>
+            <button type="button" data-opt="c">1,5 km</button>
+          </div>
+          <p class="qc-feedback" hidden></p>
+        </div>
+
+        <div class="module-actions">
+          <button class="btn btn-2" type="button" data-prev="3">← Înapoi</button>
+          <div class="actions-right">
+            <button class="btn btn-2" type="button" data-complete="4">Finalizează modulul</button>
+            <button class="btn btn-1" type="button" data-next="5">Modulul următor →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODUL 5 -->
+      <section class="module" role="tabpanel" id="module-5" aria-labelledby="step-5" hidden>
+        <div class="module-head">
+          <h2 id="m5title" data-content-type="problem"><span class="num">5</span> Exemple practice</h2>
+          <p class="module-sub">Probleme rezolvate pas cu pas, apoi două exerciții cu verificare automată.</p>
+        </div>
+
+        <div class="problem">
+          <div class="problem-head"><span class="pnum">1</span><h3>Lungimea de undă a unui post de radio</h3></div>
+          <p>O stație emite la frecvența ν = 100 MHz. Ce lungime de undă are semnalul în vid?</p>
+          <button class="btn btn-2 btn-sm" type="button" data-reveal="p1">Arată rezolvarea</button>
+          <div class="solution" id="p1" hidden>
+            <p class="line"><span>Se dau:</span> ν = 100 MHz = 10⁸ Hz, c = 3·10⁸ m/s</p>
+            <p class="line"><span>Formula:</span> c = λ·ν → λ = c/ν</p>
+            <p class="line"><span>Calcul:</span> λ = 3·10⁸ / 10⁸ = <b>3 m</b></p>
+            <p class="line"><span>Interpretare:</span> λ ≈ 3 m explică de ce antenele FM au dimensiuni de ordinul metrilor.</p>
+          </div>
+        </div>
+
+        <div class="problem">
+          <div class="problem-head"><span class="pnum">2</span><h3>Lumina trece din aer în sticlă</h3></div>
+          <p>O radiație cu λ₀ = 600 nm în vid intră în sticlă (n = 1,5). Determină viteza, lungimea de undă în sticlă și frecvența.</p>
+          <button class="btn btn-2 btn-sm" type="button" data-reveal="p2">Arată rezolvarea</button>
+          <div class="solution" id="p2" hidden>
+            <p class="line"><span>Viteză:</span> v = c/n = 3·10⁸ / 1,5 = <b>2·10⁸ m/s</b></p>
+            <p class="line"><span>Frecvență (neschimbată):</span> ν = c/λ₀ = 3·10⁸ / 600·10⁻⁹ = <b>5·10¹⁴ Hz</b></p>
+            <p class="line"><span>Lungime de undă în sticlă:</span> λ = v/ν = 2·10⁸ / 5·10¹⁴ = 4·10⁻⁷ m = <b>400 nm</b></p>
+            <p class="line"><span>Concluzie:</span> λ scade proporțional cu viteza; frecvența și culoarea rămân aceleași.</p>
+          </div>
+        </div>
+
+        <div class="problem">
+          <div class="problem-head"><span class="pnum">3</span><h3>Ecoul radarului</h3></div>
+          <p>Un radar primește ecoul după t = 4 µs. La ce distanță se află ținta?</p>
+          <button class="btn btn-2 btn-sm" type="button" data-reveal="p3">Arată rezolvarea</button>
+          <div class="solution" id="p3" hidden>
+            <p class="line"><span>Formula:</span> d = c·t / 2 (dus-întors)</p>
+            <p class="line"><span>Calcul:</span> d = 3·10⁸ · 4·10⁻⁶ / 2 = <b>600 m</b></p>
+            <p class="line"><span>Atenție:</span> fără împărțirea la 2 am obține 1200 m — distanța totală parcursă de undă.</p>
+          </div>
+        </div>
+
+        <div class="problem">
+          <div class="problem-head"><span class="pnum">4</span><h3>Energia fotonului verde</h3></div>
+          <p>Calculează energia unui foton cu λ = 500 nm, în jouli și în electronvolți.</p>
+          <button class="btn btn-2 btn-sm" type="button" data-reveal="p4">Arată rezolvarea</button>
+          <div class="solution" id="p4" hidden>
+            <p class="line"><span>Formula:</span> E = h·c/λ</p>
+            <p class="line"><span>Calcul:</span> E = 6,63·10⁻³⁴ · 3·10⁸ / 500·10⁻⁹ ≈ <b>3,98·10⁻¹⁹ J</b></p>
+            <p class="line"><span>În eV:</span> E = 3,98·10⁻¹⁹ / 1,6·10⁻¹⁹ ≈ <b>2,49 eV</b></p>
+            <p class="line"><span>Interpretare:</span> energia unui foton vizibil este de ordinul a 2 eV — suficientă pentru excitarea moleculelor, nu pentru ionizare.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title"><span class="ico">✏️</span> Exersează</h3>
+          <div class="practice">
+            <div class="prac-item">
+              <p><b>a)</b> Un telefon 5G emite la 3,5 GHz. Ce lungime de undă are semnalul în vid? (răspuns în cm)</p>
+              <div class="inline-input">
+                <input type="number" step="any" inputmode="decimal" id="ex1" aria-label="Răspuns exercițiul a, în centimetri" placeholder="λ = ? cm" />
+                <span class="unit-tag">cm</span>
+                <button class="btn btn-1 btn-sm" type="button" data-check="ex1" data-answer="8.57" data-tol="0.05" data-unit="cm">Verifică</button>
+              </div>
+              <p class="prac-feedback" id="ex1fb" hidden></p>
+            </div>
+            <div class="prac-item">
+              <p><b>b)</b> O radiație are λ = 400 nm. Care este frecvența ei? (răspuns în THz)</p>
+              <div class="inline-input">
+                <input type="number" step="any" inputmode="decimal" id="ex2" aria-label="Răspuns exercițiul b, în terahertzi" placeholder="ν = ? THz" />
+                <span class="unit-tag">THz</span>
+                <button class="btn btn-1 btn-sm" type="button" data-check="ex2" data-answer="750" data-tol="0.03" data-unit="THz">Verifică</button>
+              </div>
+              <p class="prac-feedback" id="ex2fb" hidden></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="module-actions">
+          <button class="btn btn-2" type="button" data-prev="4">← Înapoi</button>
+          <div class="actions-right">
+            <button class="btn btn-2" type="button" data-complete="5">Finalizează modulul</button>
+            <button class="btn btn-1" type="button" data-next="6">Modulul următor →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODUL 6 -->
+      <section class="module" role="tabpanel" id="module-6" aria-labelledby="step-6" hidden>
+        <div class="module-head">
+          <h2 id="m6title" data-content-type="experiment"><span class="num">6</span> Laborator live</h2>
+          <p class="module-sub">Generează unda, urmărește oscilațiile în timp real și exportă datele măsurate.</p>
+        </div>
+
+        <div class="grid-2 wide-left">
+          <div class="card">
+            <h3 class="card-title"><span class="ico">📈</span> Osciloscop: E(t) și B(t)</h3>
+            <div class="canvas-wrap chart-wrap tall"><canvas id="scopeCanvas" role="img" aria-label="Grafic în timp real al câmpului electric și magnetic oscilant."></canvas></div>
+            <div class="legend-row">
+              <span class="lg lg-e">E(t)</span>
+              <span class="lg lg-b">B(t) — scalat</span>
+              <span class="lg lg-v" id="scopeStatus">● oprit</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3 class="card-title"><span class="ico">🎚️</span> Parametri</h3>
+            <div class="control">
+              <div class="control-head"><label for="labFreq">Frecvență</label><output id="labFreqOut">5,0</output></div>
+              <input type="range" id="labFreq" min="1" max="20" step="0.5" value="5" />
+            </div>
+            <div class="control">
+              <div class="control-head"><label for="labAmp">Amplitudine</label><output id="labAmpOut">80%</output></div>
+              <input type="range" id="labAmp" min="10" max="100" step="1" value="80" />
+            </div>
+            <div class="control">
+              <div class="control-head"><label for="labRate">Rata de eșantionare</label><output id="labRateOut">25 /s</output></div>
+              <input type="range" id="labRate" min="5" max="60" step="5" value="25" />
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-1" type="button" id="labStart">▶ Pornește</button>
+              <button class="btn btn-2" type="button" id="labStop">❚❚ Pauză</button>
+              <button class="btn btn-2" type="button" id="labReset">↺ Reset</button>
+            </div>
+            <div class="readouts compact">
+              <div><span>Eșantioane</span><b id="labCount">0</b></div>
+              <div><span>Durată simulare</span><b id="labTime">0,0 s</b></div>
+              <div><span>λ echivalentă</span><b id="labLambda">—</b></div>
+              <div><span>ν echivalentă</span><b id="labNu">—</b></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title"><span class="ico">💾</span> Date măsurate &amp; export</h3>
+          <p class="hint">Datele se acumulează cât timp laboratorul rulează (maximum 2000 de eșantioane). Le poți descărca în CSV sau JSON.</p>
+          <div tabindex="0" class="table-scroll small-table">
+            <table class="data" id="labTable">
+              <thead><tr><th>#</th><th>t (s)</th><th>E (u.a.)</th><th>B (u.a.)</th><th>I ∝ E²</th></tr></thead>
+              <tbody><tr><td colspan="5" class="empty-row">Nicio măsurătoare încă. Pornește laboratorul.</td></tr></tbody>
+            </table>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-1" type="button" id="exportCsv">⬇ Export CSV</button>
+            <button class="btn btn-2" type="button" id="exportJson">⬇ Export JSON</button>
+            <button class="btn btn-2" type="button" id="clearData">Golește datele</button>
+          </div>
+        </div>
+
+        <div class="module-actions">
+          <button class="btn btn-2" type="button" data-prev="5">← Înapoi</button>
+          <div class="actions-right">
+            <button class="btn btn-2" type="button" data-complete="6">Finalizează modulul</button>
+            <button class="btn btn-1" type="button" data-next="7">Modulul următor →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODUL 7 -->
+      <section class="module" role="tabpanel" id="module-7" aria-labelledby="step-7" hidden>
+        <div class="module-head">
+          <h2 id="m7title" data-content-type="assessment"><span class="num">7</span> Test final</h2>
+          <p class="module-sub">9 întrebări cu feedback imediat, explicații și punctaj final.</p>
+        </div>
+
+        <div class="card quiz-card">
+          <div class="quiz-top">
+            <span class="quiz-badge" id="quizProgressLabel">Întrebarea 1 din 9</span>
+            <div class="dots" id="quizDots" aria-hidden="true"></div>
+            <button class="mini-btn" type="button" id="quizRestart">↺ Reia testul</button>
+          </div>
+          <div id="quizBody">
+            <p class="quiz-question" id="quizQuestion">—</p>
+            <div class="quiz-options" id="quizOptions" role="group" aria-labelledby="quizQuestion"></div>
+            <div class="quiz-feedback" id="quizFeedback" hidden aria-live="polite">
+              <p class="qf-title" id="quizFbTitle"></p>
+              <p class="qf-text" id="quizFbText"></p>
+            </div>
+            <div class="quiz-actions">
+              <span class="quiz-score">Punctaj: <b id="quizScore">0</b></span>
+              <button class="btn btn-1" type="button" id="quizNext" disabled>Următoarea întrebare →</button>
+            </div>
+          </div>
+          <div id="quizResult" hidden>
+            <div class="result-hero">
+              <span class="result-emoji" id="resultEmoji">🎉</span>
+              <h3 id="resultTitle">Test finalizat!</h3>
+              <p id="resultText">—</p>
+              <div class="result-stats">
+                <div><span>Răspunsuri corecte</span><b id="resultScore">0/9</b></div>
+                <div><span>Procent</span><b id="resultPct">0%</b></div>
+                <div><span>Nivel</span><b id="resultLevel">—</b></div>
+              </div>
+            </div>
+            <div class="btn-row center">
+              <button class="btn btn-1" type="button" id="quizAgain">Mai încearcă o dată</button>
+              <button class="btn btn-2" type="button" id="exportQuizCsv">Export rezultate CSV</button>
+              <button class="btn btn-2" type="button" id="exportQuizJson">Export rezultate JSON</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="module-actions">
+          <button class="btn btn-2" type="button" data-prev="6">← Înapoi</button>
+          <div class="actions-right">
+            <button class="btn btn-2" type="button" data-goto-tab="guide">Recapitulare formule</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- PANOU GHID -->
+    <div class="panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
+      <div class="panel-head">
+        <div>
+          <h2><span class="ico">📖</span> Ghid și formule</h2>
+          <p class="hint">Toate relațiile lecției și spectrul electromagnetic pe o singură pagină — tipăribilă.</p>
+        </div>
+        <button class="btn btn-2 btn-sm" type="button" id="printBtn">🖨 Tipărește</button>
+      </div>
+
+      <div class="card">
+        <div class="guide-bar">
+          <div class="seg-pills" role="group" aria-label="Ecranele ghidului">
+            <button type="button" class="pill-btn is-active" data-screen="formule">Formule și legi</button>
+            <button type="button" class="pill-btn" data-screen="spectru">Spectru</button>
+            <button type="button" class="pill-btn" data-screen="reguli">Reguli și capcane</button>
+          </div>
+        </div>
+
+        <div class="guide-screen" id="screen-formule">
+        <div class="split-table">
+        <div>
+        <h3 class="card-title"><span class="ico">🧾</span> Formule și legi</h3>
+        <div tabindex="0" class="table-scroll">
+          <table class="data formula-table">
+            <thead><tr><th>Mărime / lege</th><th>Formula</th><th>Observații / unități</th></tr></thead>
+            <tbody>
+              <tr><td>Relația fundamentală a undei</td><td class="formula">c = λ·ν</td><td>în vid; c ≈ 3·10⁸ m/s</td></tr>
+              <tr><td>Perioada oscilației</td><td class="formula">T = 1/ν</td><td>s; ν în Hz</td></tr>
+              <tr><td>Viteza în mediu</td><td class="formula">v = c/n</td><td>n ≥ 1, adimensional</td></tr>
+              <tr><td>Lungimea de undă în mediu</td><td class="formula">λ = λ₀/n</td><td>ν neschimbată</td></tr>
+              <tr><td>Indicele de refracție</td><td class="formula">n = c/v</td><td>aer ≈ 1, apă ≈ 1,33, sticlă ≈ 1,5</td></tr>
+              <tr><td>Energia fotonului</td><td class="formula">E = h·ν = h·c/λ</td><td>h = 6,63·10⁻³⁴ J·s; 1 eV = 1,6·10⁻¹⁹ J</td></tr>
+              <tr><td>Ecuația undei plane</td><td class="formula">E = E₀·sin(ωt − kx)</td><td>k = 2π/λ, ω = 2πν</td></tr>
+              <tr><td>Intensitatea undei</td><td class="formula">I = P/(4πr²)</td><td>W/m², sursă punctiformă</td></tr>
+              <tr><td>Distanța parcursă</td><td class="formula">d = c·t</td><td>radar: d = c·t/2</td></tr>
+              <tr><td>Numărul de oscilații</td><td class="formula">N = ν·t</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </div>
+
+        <div class="flow-card">
+          <h4><span class="ico">⚡</span> Fluxul energiei într-o undă</h4>
+          <div class="flow-diagram">
+            <svg viewBox="0 0 300 190" role="img" aria-label="Diagramă: sursa oscilantă emite o undă electromagnetică; o parte din energie este absorbită de materie, restul se transmite.">
+              <defs>
+                <linearGradient id="gFlow" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#319795" stop-opacity=".95"/>
+                  <stop offset="1" stop-color="#319795" stop-opacity=".55"/>
+                </linearGradient>
+                <linearGradient id="gLoss" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#DD6B20" stop-opacity=".9"/>
+                  <stop offset="1" stop-color="#DD6B20" stop-opacity=".5"/>
+                </linearGradient>
+              </defs>
+              <!-- bloc sursă -->
+              <rect x="6" y="62" width="66" height="62" rx="7" fill="#2B6CB0"/>
+              <text x="39" y="84" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family="Sora,Inter,sans-serif">Sursă</text>
+              <text x="39" y="99" text-anchor="middle" fill="#D6E6F7" font-size="8.5" font-family="Inter,sans-serif">sarcină</text>
+              <text x="39" y="110" text-anchor="middle" fill="#D6E6F7" font-size="8.5" font-family="Inter,sans-serif">accelerată</text>
+              <!-- banda undei -->
+              <path d="M72 84 C110 84 130 70 168 70 L168 116 C130 116 110 102 72 102 Z" fill="url(#gFlow)"/>
+              <text x="120" y="128" text-anchor="middle" fill="#1F2937" font-size="8.5" font-family="Inter,sans-serif">undă E ⊥ B · P = I·S</text>
+              <!-- ramura absorbție -->
+              <path d="M168 96 C196 96 206 132 232 132 L232 150 C198 150 180 128 150 120 Z" fill="url(#gLoss)"/>
+              <!-- blocuri destinație -->
+              <rect x="228" y="46" width="68" height="52" rx="7" fill="#fff" stroke="#319795" stroke-width="1.6"/>
+              <text x="262" y="66" text-anchor="middle" fill="#1F2937" font-size="9" font-weight="700" font-family="Sora,Inter,sans-serif">Transmis</text>
+              <text x="262" y="79" text-anchor="middle" fill="#4B5563" font-size="8" font-family="Inter,sans-serif">foton h·ν</text>
+              <text x="262" y="90" text-anchor="middle" fill="#4B5563" font-size="8" font-family="Inter,sans-serif">propagare</text>
+              <rect x="228" y="126" width="68" height="52" rx="7" fill="#fff" stroke="#DD6B20" stroke-width="1.6"/>
+              <text x="262" y="146" text-anchor="middle" fill="#1F2937" font-size="9" font-weight="700" font-family="Sora,Inter,sans-serif">Absorbit</text>
+              <text x="262" y="159" text-anchor="middle" fill="#4B5563" font-size="8" font-family="Inter,sans-serif">încălzire</text>
+              <text x="262" y="170" text-anchor="middle" fill="#4B5563" font-size="8" font-family="Inter,sans-serif">excitație</text>
+            </svg>
+          </div>
+          <p class="flow-note">Sursa emite energie E; unda o transportă prin spațiu (intensitatea scade cu 1/r²), iar materia absorbește o parte și o transformă în căldură sau excitație atomică.</p>
+        </div>
+        </div>
+        </div>
+
+        <div class="guide-screen" id="screen-spectru" hidden>
+          <h3 class="card-title"><span class="ico">🌈</span> Spectrul electromagnetic — recapitulare</h3>
+          <div tabindex="0" class="table-scroll">
+            <table class="data">
+              <thead><tr><th>Bandă</th><th>λ</th><th>ν</th><th>E foton</th><th>Ionizantă</th></tr></thead>
+              <tbody>
+                <tr><td><b>Unde radio</b></td><td>&gt; 1 m</td><td>&lt; 300 MHz</td><td>&lt; 1,2 µeV</td><td>nu</td></tr>
+                <tr><td><b>Microunde</b></td><td>1 mm – 1 m</td><td>300 MHz – 300 GHz</td><td>1,2 µeV – 1,2 meV</td><td>nu</td></tr>
+                <tr><td><b>Infraroșu</b></td><td>700 nm – 1 mm</td><td>300 GHz – 430 THz</td><td>1,2 meV – 1,8 eV</td><td>nu</td></tr>
+                <tr><td><b>Vizibil</b></td><td>380 – 700 nm</td><td>430 – 790 THz</td><td>1,8 – 3,3 eV</td><td>nu</td></tr>
+                <tr><td><b>Ultraviolet</b></td><td>10 – 380 nm</td><td>790 THz – 30 PHz</td><td>3,3 – 124 eV</td><td>da (UV-C)</td></tr>
+                <tr><td><b>Raze X</b></td><td>0,01 – 10 nm</td><td>30 PHz – 30 EHz</td><td>124 eV – 124 keV</td><td>da</td></tr>
+                <tr><td><b>Gamma</b></td><td>&lt; 0,01 nm</td><td>&gt; 30 EHz</td><td>&gt; 124 keV</td><td>da</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="hint">De la stânga la dreapta: λ scade, ν crește, energia fotonului crește. Doar partea dreaptă a tabelului (UV-C, X, gamma) este ionizantă.</p>
+        </div>
+
+        <div class="guide-screen" id="screen-reguli" hidden>
+          <div class="grid-2">
+            <div class="reg-card">
+              <h3 class="card-title"><span class="ico">🔄</span> Reguli de propagare</h3>
+              <ul class="ticks">
+                <li>O undă EM se propagă în vid cu viteza c, indiferent de frecvență.</li>
+                <li>La trecerea într-un mediu: <b>ν</b> rămâne constantă, <b>v</b> și <b>λ</b> scad de n ori.</li>
+                <li>E ⊥ B ⊥ direcția de propagare; în undă, E și B oscilează în fază.</li>
+                <li>Câmpurile variabile se generează reciproc — unda nu are nevoie de mediu material.</li>
+                <li>Intensitatea scade cu pătratul distanței la sursă punctiformă.</li>
+                <li>Undele EM transportă energie și impuls, fără transport de materie.</li>
+              </ul>
+            </div>
+            <div class="reg-card">
+              <h3 class="card-title"><span class="ico">🧠</span> Capcane frecvente</h3>
+              <ul class="ticks">
+                <li>Nu confunda <b>frecvența</b> (constantă la schimbarea mediului) cu <b>lungimea de undă</b> (se modifică).</li>
+                <li>La radar, împarte la 2: unda merge dus și întors.</li>
+                <li>MHz ≠ mHz și µ ≠ m — verifică prefixele înainte de calcul.</li>
+                <li>„Lumină” nu înseamnă doar vizibil: infraroșul și ultravioletul sunt tot lumină.</li>
+                <li>Microundele nu „radiază” radioactiv: încălzesc prin absorbție, nu prin ionizare.</li>
+                <li>λ din formulă trebuie în metri când folosești c = 3·10⁸ m/s.</li>
+              </ul>
+              <p class="hint">Resurse externe: <a href="https://science.nasa.gov/ems/" target="_blank" rel="noopener">NASA — Electromagnetic Spectrum</a> · <a href="https://ro.wikipedia.org/wiki/Und%C4%83_electromagnetic%C4%83" target="_blank" rel="noopener">Wikipedia RO — Undă electromagnetică</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card-title"><span class="ico">🔄</span> Reguli de propagare</h3>
+          <ul class="ticks">
+            <li>O undă EM se propagă în vid cu viteza c, indiferent de frecvență.</li>
+            <li>La trecerea într-un mediu: <b>ν</b> rămâne constantă, <b>v</b> și <b>λ</b> scad de n ori.</li>
+            <li>E ⊥ B ⊥ direcția de propagare; în undă, E și B oscilează în fază.</li>
+            <li>Câmpurile variabile se generează reciproc — de aceea unda nu are nevoie de mediu material.</li>
+            <li>Intensitatea scade cu pătratul distanței la sursă punctiformă.</li>
+            <li>Undele EM transportă energie și impuls, fără transport de materie.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="card-title"><span class="ico">🧠</span> De reținut</h3>
+          <ul class="ticks">
+            <li>Spectrul: radio → microunde → infraroșu → vizibil → ultraviolet → raze X → gamma.</li>
+            <li>Energia fotonului crește de la stânga la dreapta; λ scade.</li>
+            <li>Vizibilul: 380–700 nm, sub 1% din spectru ca întindere de frecvențe utilizabile.</li>
+            <li>Razele X și gamma sunt ionizante; microundele încălzesc prin absorbție în apă.</li>
+            <li>Radarul și GPS-ul măsoară timpul de propagare, nu distanța direct.</li>
+          </ul>
+          <p class="hint">Resurse externe: <a href="https://science.nasa.gov/ems/" target="_blank" rel="noopener">NASA — Electromagnetic Spectrum</a> · <a href="https://ro.wikipedia.org/wiki/Und%C4%83_electromagnetic%C4%83" target="_blank" rel="noopener">Wikipedia RO — Undă electromagnetică</a></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANOU DICȚIONAR -->
+    <div class="panel" id="panel-glossary" role="tabpanel" aria-labelledby="tab-glossary" hidden>
+      <div class="panel-head">
+        <div>
+          <h2><span class="ico">📚</span> Dicționar</h2>
+          <p class="hint">Termenii esențiali ai lecției, cu definiții scurte.</p>
+        </div>
+      </div>
+      <div class="field search-field">
+        <label for="glossarySearch">Caută un termen</label>
+        <input type="search" id="glossarySearch" placeholder="ex: foton, spectru, indice de refracție…" autocomplete="off" />
+      </div>
+      <dl class="glossary" id="glossaryList">
+        <div class="term" data-term="undă electromagnetică"><dt>Undă electromagnetică</dt><dd>Perturbare a câmpului electromagnetic (E și B variabile, perpendiculare) care se propagă prin spațiu, inclusiv în vid, cu viteza c.</dd></div>
+        <div class="term" data-term="câmp electric câmp magnetic"><dt>Câmp electric / câmp magnetic</dt><dd>Mărimi vectoriale care descriu acțiunea forțelor electrice, respectiv magnetice asupra sarcinilor și curenților.</dd></div>
+        <div class="term" data-term="lungime de undă lambda λ"><dt>Lungime de undă (λ)</dt><dd>Distanța dintre două puncte consecutive aflate în aceeași fază a oscilației; se măsoară în metri și multipli/sumultipli.</dd></div>
+        <div class="term" data-term="frecvență nu ν"><dt>Frecvență (ν)</dt><dd>Numărul de oscilații complete pe secundă; unitatea este hertzul (1 Hz = 1 s⁻¹).</dd></div>
+        <div class="term" data-term="perioadă T"><dt>Perioadă (T)</dt><dd>Durata unei oscilații complete; T = 1/ν.</dd></div>
+        <div class="term" data-term="viteza luminii c"><dt>Viteza luminii (c)</dt><dd>Viteza de propagare a undelor electromagnetice în vid: 299 792 458 m/s ≈ 3·10⁸ m/s.</dd></div>
+        <div class="term" data-term="indice de refracție n"><dt>Indice de refracție (n)</dt><dd>Raportul n = c/v dintre viteza în vid și viteza în mediul respectiv; n ≥ 1.</dd></div>
+        <div class="term" data-term="foton"><dt>Foton</dt><dd>Cuantumul de energie al radiației electromagnetice; E = hν.</dd></div>
+        <div class="term" data-term="constanta lui Planck h"><dt>Constanta lui Planck (h)</dt><dd>h = 6,63·10⁻³⁴ J·s, leagă energia fotonului de frecvență.</dd></div>
+        <div class="term" data-term="spectru electromagnetic"><dt>Spectru electromagnetic</dt><dd>Totalitatea frecvențelor undelor EM: radio, microunde, infraroșu, vizibil, ultraviolet, raze X, gamma.</dd></div>
+        <div class="term" data-term="polarizare transversală"><dt>Undă transversală</dt><dd>Undă în care oscilațiile sunt perpendiculare pe direcția de propagare — cazul undelor EM.</dd></div>
+        <div class="term" data-term="intensitate putere"><dt>Intensitatea undei (I)</dt><dd>Energia transportată în unitatea de timp prin unitatea de suprafață; scade cu pătratul distanței la sursă punctiformă.</dd></div>
+        <div class="term" data-term="ionizant radiații"><dt>Radiație ionizantă</dt><dd>Radiație cu fotoni suficient de energetici pentru a smulge electroni din atomi (UV-C, raze X, gamma).</dd></div>
+        <div class="term" data-term="radar ecou"><dt>Radar</dt><dd>Sistem care emite impulsuri de microunde și determină distanța din timpul de întoarcere a ecoului: d = c·t/2.</dd></div>
+        <div class="term" data-term="modulație AM FM"><dt>Modulație (AM/FM)</dt><dd>Modificarea controlată a amplitudinii (AM) sau a frecvenței (FM) unei unde purtătoare, pentru a transmite informație.</dd></div>
+        <div class="term" data-term="dispersie mediu"><dt>Dispersie</dt><dd>Dependența vitezei de propagare (și a indicelui de refracție) de frecvență, într-un mediu material.</dd></div>
+      </dl>
+      <p class="hint" id="glossaryEmpty" hidden>Niciun termen nu corespunde căutării.</p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <button type="button" class="foot-link" id="aboutBtn">Despre</button>
+    <button type="button" class="foot-link" data-toast="Contact: echipa de redacție a aplicației gazdă.">Contact</button>
+    <button type="button" class="foot-link" data-toast="Termenii și condițiile sunt afișate de aplicația gazdă.">Termeni și condiții</button>
+    <button type="button" class="foot-link" data-toast="Politica de confidențialitate este afișată de aplicația gazdă.">Confidențialitate și cookies</button>
+    <button type="button" class="cookie-btn" id="prefsBtn3">Setări cookies</button>
+  </footer>
+</main>
+
+<!-- Popover-uri / dialoguri -->
+<div class="modal" id="prefsModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="prefsTitle">
+    <div class="modal-head">
+      <h3 id="prefsTitle">Preferințe laborator</h3>
+      <button class="icon-btn" type="button" data-close="prefsModal" aria-label="Închide">✕</button>
+    </div>
+    <div class="modal-body">
+      <label class="switch wide"><input type="checkbox" id="prefSound" checked /><span></span>Sunet și feedback audio</label>
+      <div class="control">
+        <div class="control-head"><label for="prefVolume">Volum</label><output id="prefVolumeOut">70%</output></div>
+        <input type="range" id="prefVolume" min="0" max="100" step="5" value="70" />
+      </div>
+      <label class="switch wide"><input type="checkbox" id="prefMotion" checked /><span></span>Animații și tranziții</label>
+      <label class="switch wide"><input type="checkbox" id="prefPersist" checked /><span></span>Salvează progresul în această filă</label>
+      <p class="hint">Progresul este păstrat în această filă.</p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-1" type="button" data-close="prefsModal">Gata</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="aboutModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <div class="modal-head">
+      <h3 id="aboutTitle">Despre lecție</h3>
+      <button class="icon-btn" type="button" data-close="aboutModal" aria-label="Închide">✕</button>
+    </div>
+    <div class="modal-body">
+      <p><b>Unde electromagnetice</b> — lecție interactivă cu 7 module: concepte, spectru, calculator, propagare, exemple rezolvate, laborator live și test final.</p>
+      <p>Include animații, feedback audio pentru răspunsuri, grafice în timp real și export al datelor simulate în <b>CSV</b> sau <b>JSON</b>.</p>
+      <p class="hint">Sursă de inspirație: material didactic de fizică pentru clasa a XI-a; conținutul a fost extins și reorganizat pentru învățare activă. Resurse externe: <a href="https://science.nasa.gov/ems/" target="_blank" rel="noopener">NASA</a>, <a href="https://ro.wikipedia.org/wiki/Spectru_electromagnetic" target="_blank" rel="noopener">Wikipedia RO</a>.</p>
+    </div>
+    <div class="modal-foot"><button class="btn btn-1" type="button" data-close="aboutModal">Închide</button></div>
+  </div>
+</div>
+
+<div class="tour" id="tourCard" hidden>
+  <p class="tour-step" id="tourStep">Pasul 1 din 4</p>
+  <p id="tourText">Bun venit! Alege un modul din bara de pași pentru a începe.</p>
+  <div class="tour-actions">
+    <button class="btn btn-2 btn-sm" type="button" id="tourSkip">Renunță</button>
+    <button class="btn btn-1 btn-sm" type="button" id="tourNext">Înainte →</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="js/util.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/wave.js"></script>
+<script src="js/lab.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -74,3 +74,9 @@ Finalizat: lecția a fost importată în aplicație și arhiva offline; vectorii
 1. Integrează sursa, resursele și antetul comun.
 2. Separă vederile dense, corectează indicii și validează comenzile tactile.
 3. Actualizează catalogul, harta și arhiva offline. Verifică buildul și rezoluțiile țintă.
+
+## Unde electromagnetice — 2026-12-01
+
+1. Integrare a celor șapte module și a resurselor în interfața comună Praxis.
+2. Înregistrare în catalog, harta de cunoștințe și exportul autonom.
+3. Verificarea modelului și a simulărilor în browser pe mobil și tablă.

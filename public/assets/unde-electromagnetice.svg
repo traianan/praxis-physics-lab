@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<rect width="640" height="360" fill="#103f3b"/>
+<path d="M56 185H584l-18-10m18 10-18 10" fill="none" stroke="#90aaa7" stroke-width="3"/>
+<path d="M56 185c44-130 88-130 132 0s88 130 132 0 88-130 132 0 88 130 132 0" fill="none" stroke="#c5e8a5" stroke-width="6"/>
+<path d="M56 185c30 45 74 45 132 0s102-45 132 0 74 45 132 0 102-45 132 0" fill="none" stroke="#e8b85c" stroke-width="6"/>
+<text x="109" y="91" fill="#c5e8a5" font-family="system-ui" font-weight="700" font-size="26">E</text>
+<text x="104" y="246" fill="#e8b85c" font-family="system-ui" font-weight="700" font-size="26">B</text>
+</svg>

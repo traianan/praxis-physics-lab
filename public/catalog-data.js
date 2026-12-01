@@ -51,6 +51,26 @@ export const chapters = [
 ];
 export const simulations = [
   {
+    "id": "unde-electromagnetice",
+    "addedOn": "2026-12-01",
+    "addedOrder": 4,
+    "chapter": "lumina-si-radiatii",
+    "title": "Unde electromagnetice",
+    "subtitle": "Câmp electromagnetic, spectru, propagare și aplicații",
+    "description": "Explorează câmpurile electric și magnetic, spectrul și propagarea. Include calculator de unde, exemple rezolvate, osciloscop, export de măsurători și test.",
+    "alt": "Câmpurile electric și magnetic ale unei unde transversale",
+    "tags": [
+      "Unde",
+      "Spectru",
+      "Laborator",
+      "Touch"
+    ],
+    "href": "./simulari/unde-electromagnetice/index.html",
+    "image": "./assets/unde-electromagnetice.svg",
+    "keywords": "unde electromagnetice spectru camp electric magnetic foton radar osciloscop propagare",
+    "status": "available"
+  },
+  {
     "id": "elemente-de-acustica",
     "addedOn": "2026-12-01",
     "addedOrder": 3,

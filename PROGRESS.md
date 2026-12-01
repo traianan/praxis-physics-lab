@@ -727,3 +727,10 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 - Generare locală cu `npm run import:acoustics` și `npm run build`. Interfața EN folosește un dicționar generat local cu Argos RO–EN și corecții terminologice punctuale. Resursele atașate rămân în forma originală.
 - Verificat în Chrome cu agent-browser și Playwright: 13 vederi la 390×844, 1024×768, 1920×1080 și 3840×2160, ultimele două în Mod tablă. Confirmate intrarea numerică, butoanele tactile, subscriptul din rezolvarea bătăilor, testul, descărcarea CSV, schimbarea limbii, intrarea din hartă și lansarea offline de pe disc. Cele două resurse sunt identice octet cu octet cu arhiva sursă.
 - Build complet reușit, registru valid, 30/30 teste focalizate, sintaxă pentru 501 fișiere și audit Axe pentru starea inițială RO/EN a lecției și a hărții.
+
+## Unde electromagnetice — 2026-12-01
+
+- Integrată lecția din unde_electromagnetice.zip în capitolul Lumină și radiații. Catalogul, harta de cunoștințe și traseul includ lecția. Au fost păstrate cele șapte module, ghidul și dicționarul, exercițiile, osciloscopul, testul și exporturile CSV/JSON.
+- Antet comun, navigare tactilă, vederi pliabile pentru partea teoretică, Mod tablă și stocarea progresului în filă. Traducerea EN folosește un dicționar generat local cu Argos RO–EN și corecții terminologice punctuale.
+- Refacere cu npm run import:electromagnetic-waves și npm run build. SymPy a verificat șase relații și valori de referință. Cele 30 de teste focalizate au trecut.
+- Verificat cu agent-browser și Playwright în Chrome la 390×844, 1024×768, 1920×1080 și 3840×2160, ultimele două în Mod tablă. Confirmate navigarea în cele șapte module, calculatorul, exportul CSV, testul complet, comutarea limbii și deschiderea offline de pe disc. Auditul Axe pentru starea inițială RO/EN a trecut, la fel buildul complet și verificarea registrului cu 59 de lecții.

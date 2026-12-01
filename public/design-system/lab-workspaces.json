@@ -1,4 +1,13 @@
 {
+  "unde-electromagnetice": {
+    "workspaces": [
+      {
+        "selector": "#module-1 .grid-2",
+        "scene": ".canvas-wrap",
+        "layout": "native"
+      }
+    ]
+  },
   "elemente-de-acustica": {
     "workspaces": [
       {

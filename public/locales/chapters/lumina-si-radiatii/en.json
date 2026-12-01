@@ -17,6 +17,18 @@
     "Două polarizoare cu axe de transmisie și proiecții ale câmpului electric": "Two polarizers with transmission axes and electric-field projections"
   },
   "simulations": {
+    "unde-electromagnetice": {
+      "title": "Electromagnetic waves",
+      "subtitle": "Electromagnetic fields, spectrum, propagation and applications",
+      "description": "Explore electric and magnetic fields, the spectrum and wave propagation. Includes a wave calculator, worked problems, an oscilloscope, data export and a quiz.",
+      "alt": "Electric and magnetic fields of a transverse wave",
+      "tags": [
+        "Waves",
+        "Spectrum",
+        "Lab",
+        "Touch"
+      ]
+    },
     "oglinzi-si-lentile": {
       "title": "Mirrors and lenses",
       "subtitle": "Geometric optics laboratory",

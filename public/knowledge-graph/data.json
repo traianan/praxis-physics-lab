@@ -105,6 +105,16 @@
       "label": "Undă mecanică"
     },
     {
+      "id": "concept:electromagnetic-wave",
+      "type": "concept",
+      "label": "Undă electromagnetică"
+    },
+    {
+      "id": "concept:electromagnetic-spectrum",
+      "type": "concept",
+      "label": "Spectru electromagnetic"
+    },
+    {
       "id": "concept:sound",
       "type": "concept",
       "label": "Sunet"
@@ -676,6 +686,33 @@
       "type": "chapter",
       "label": "Elemente de matematică",
       "color": "#9a712e"
+    },
+    {
+      "id": "lesson:unde-electromagnetice",
+      "type": "lesson",
+      "label": "Unde electromagnetice",
+      "href": "./simulari/unde-electromagnetice/index.html",
+      "chapter": "lumina-si-radiatii",
+      "description": "Câmp electromagnetic, spectru, propagare și aplicații",
+      "tags": [
+        "Unde",
+        "Spectru",
+        "Laborator",
+        "Touch"
+      ],
+      "semantics": {
+        "concepts": [
+          "wave",
+          "electromagnetic-oscillation",
+          "photon"
+        ],
+        "quantities": [
+          "frequency",
+          "wavelength",
+          "period",
+          "photon-energy"
+        ]
+      }
     },
     {
       "id": "lesson:elemente-de-acustica",
@@ -2229,6 +2266,46 @@
     }
   ],
   "edges": [
+    {
+      "source": "lesson:unde-electromagnetice",
+      "target": "chapter:lumina-si-radiatii",
+      "type": "chapter"
+    },
+    {
+      "source": "lesson:unde-electromagnetice",
+      "target": "concept:wave",
+      "type": "concept"
+    },
+    {
+      "source": "lesson:unde-electromagnetice",
+      "target": "concept:electromagnetic-oscillation",
+      "type": "concept"
+    },
+    {
+      "source": "lesson:unde-electromagnetice",
+      "target": "concept:photon",
+      "type": "concept"
+    },
+    {
+      "source": "lesson:unde-electromagnetice",
+      "target": "quantity:frequency",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:unde-electromagnetice",
+      "target": "quantity:wavelength",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:unde-electromagnetice",
+      "target": "quantity:period",
+      "type": "quantity"
+    },
+    {
+      "source": "lesson:unde-electromagnetice",
+      "target": "quantity:photon-energy",
+      "type": "quantity"
+    },
     {
       "source": "lesson:elemente-de-acustica",
       "target": "chapter:sunete-si-unde",
@@ -4382,6 +4459,30 @@
   ],
   "pathway": [
     {
+      "id": "lumina-si-radiatii",
+      "title": "Lumină și radiații",
+      "lessons": [
+        {
+          "id": "unde-electromagnetice",
+          "title": "Unde electromagnetice",
+          "href": "./simulari/unde-electromagnetice/index.html",
+          "subtitle": "Câmp electromagnetic, spectru, propagare și aplicații"
+        },
+        {
+          "id": "oglinzi-si-lentile",
+          "title": "Oglinzi și lentile",
+          "href": "./simulari/oglinzi-si-lentile/index.html",
+          "subtitle": "Laborator de optică geometrică"
+        },
+        {
+          "id": "polarizarea-luminii",
+          "title": "Polarizarea luminii",
+          "href": "./simulari/polarizarea-luminii/index.html",
+          "subtitle": "Filtre, câmp electric și legea lui Malus"
+        }
+      ]
+    },
+    {
       "id": "sunete-si-unde",
       "title": "Sunete și unde",
       "lessons": [
@@ -4558,24 +4659,6 @@
           "title": "Legea lui Hooke",
           "href": "./simulari/legea-lui-hooke/index.html",
           "subtitle": "De la deformare la lucru mecanic și energie"
-        }
-      ]
-    },
-    {
-      "id": "lumina-si-radiatii",
-      "title": "Lumină și radiații",
-      "lessons": [
-        {
-          "id": "oglinzi-si-lentile",
-          "title": "Oglinzi și lentile",
-          "href": "./simulari/oglinzi-si-lentile/index.html",
-          "subtitle": "Laborator de optică geometrică"
-        },
-        {
-          "id": "polarizarea-luminii",
-          "title": "Polarizarea luminii",
-          "href": "./simulari/polarizarea-luminii/index.html",
-          "subtitle": "Filtre, câmp electric și legea lui Malus"
         }
       ]
     },
