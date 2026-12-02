@@ -802,3 +802,9 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 
 - Auditate componentele SVG ale lecției: vârfurile supradimensionate proveneau din unica definiție de marker, scalată automat după grosimea razei. Markerul folosește acum dimensiuni fixe de 4×4 unități, păstrând săgețile lizibile pe toate razele.
 - `npm run import:light-interference`, validatorul hărții/registrului și `npm run build` au reușit.
+
+### Simbolul lentilei în diagrama lamei plan-paralele — 2026-12-02
+
+- În „Explorează diagrama”, lentila stilizată ca o formă biconvexă ascuțită a fost înlocuită cu simbolul optic convențional pentru lentila convergentă, rotit astfel încât axa simbolului să fie perpendiculară pe raze. Celelalte componente ale lecției nu conțin o a doua lentilă desenată cu acea formă.
+- Inventarul instrumentelor sesiunii nu include un plugin de optică geometrică; s-a folosit skillul general diagram-design împreună cu verificarea convenției din materialul Institut d’Optique.
+- Regenerarea lecției și `npm run build` au reușit.

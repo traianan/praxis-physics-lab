@@ -751,6 +751,7 @@ const ParallelPlateDiagram: React.FC = () => {
   const secondHit = { x: cx + lensMargin * dirX, y: ay + lensMargin * dirY };
   const lensCenter = { x: (firstHit.x + secondHit.x) / 2, y: (firstHit.y + secondHit.y) / 2 };
   const lensHalfHeight = Math.hypot(firstHit.x - secondHit.x, firstHit.y - secondHit.y) / 2 + 12;
+  const lensRotationDeg = (Math.atan2(transverseY, transverseX) * 180) / Math.PI - 90;
   const focus = { x: lensCenter.x + 55 * dirX, y: lensCenter.y + 55 * dirY };
 
   return (
@@ -781,8 +782,11 @@ const ParallelPlateDiagram: React.FC = () => {
             <circle cx={ax} cy={ay} r="3.5" fill="#123D31" /><text x={ax - 13} y={ay - 5} fill="#17231D" fontSize="12" fontWeight="700">A</text>
             <circle cx={bx} cy={bottomY} r="3.5" fill="#123D31" /><text x={bx - 4} y={bottomY + 16} fill="#17231D" fontSize="12" fontWeight="700">B</text>
             <circle cx={cx} cy={ay} r="3.5" fill="#123D31" /><text x={cx + 5} y={ay - 5} fill="#17231D" fontSize="12" fontWeight="700">C</text>
-            <path d={`M${lensCenter.x - transverseX * lensHalfHeight} ${lensCenter.y - transverseY * lensHalfHeight} Q${lensCenter.x + dirX * 14} ${lensCenter.y + dirY * 14} ${lensCenter.x + transverseX * lensHalfHeight} ${lensCenter.y + transverseY * lensHalfHeight} Q${lensCenter.x - dirX * 14} ${lensCenter.y - dirY * 14} ${lensCenter.x - transverseX * lensHalfHeight} ${lensCenter.y - transverseY * lensHalfHeight}Z`} fill="#D7EEE4" stroke="#0D7464" strokeWidth="2" />
-            <text x={lensCenter.x - 26} y={lensCenter.y + lensHalfHeight + 20} fill="#17231D" fontSize="12" fontWeight="600">lentilă</text>
+            <g transform={`translate(${lensCenter.x} ${lensCenter.y}) rotate(${lensRotationDeg})`} stroke="#0D7464" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
+              <line x1="0" y1={-lensHalfHeight} x2="0" y2={lensHalfHeight} />
+              <path d={`M-7 ${-lensHalfHeight + 8} L0 ${-lensHalfHeight} L7 ${-lensHalfHeight + 8} M-7 ${lensHalfHeight - 8} L0 ${lensHalfHeight} L7 ${lensHalfHeight - 8}`} />
+            </g>
+            <text x={lensCenter.x - 30} y={lensCenter.y + lensHalfHeight + 20} fill="#17231D" fontSize="12" fontWeight="600">lentilă</text>
             <line x1={firstHit.x} y1={firstHit.y} x2={focus.x} y2={focus.y} stroke="#B42318" strokeWidth="2" />
             <line x1={secondHit.x} y1={secondHit.y} x2={focus.x} y2={focus.y} stroke="#1D5A8A" strokeWidth="2" />
             <line x1={focus.x - transverseX * 30} y1={focus.y - transverseY * 30} x2={focus.x + transverseX * 30} y2={focus.y + transverseY * 30} stroke="#55665E" strokeWidth="2" />
