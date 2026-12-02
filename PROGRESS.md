@@ -814,4 +814,4 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 - Două rulări GitHub Actions au eșuat doar la trei așteptări depășite din testele catalogului: ordinea celor mai noi laboratoare, numărul 59 în loc de 60 și numărul rezultatelor pentru căutarea „OPTICĂ”. Buildul și verificările generate/sintaxă trecuseră deja.
 - Actualizate așteptările pentru data și ordinea lecției noi, totalul laboratoarelor și identificatorii ambelor rezultate optice.
 - Testele catalogului au trecut (11/11). Suita `node scripts/check-ci.mjs`: 522 trecute, 7 sărite, unicul eșec este testul de server local, blocat de sandbox la conexiunea loopback (`EACCES`); mediul GitHub Actions poate rula acel test normal.
-- Urmează publicarea remedierii și confirmarea noii rulări GitHub Actions.
+- Remedierea a fost publicată pe `main` în commitul `554d833`. La ultima verificare, GitHub Actions nu afișa încă o rulare pentru acest SHA; starea nu este declarată validată de CI remote.
