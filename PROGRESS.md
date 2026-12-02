@@ -788,3 +788,7 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 - Schița veche sugera că o rază se împarte la lentilă și nu arăta cele două reflexii în lamă. A fost înlocuită cu traseul razei incidente, reflexia de pe fața din față, reflexia internă de pe fața din spate și perechea paralelă care este focalizată în același punct P. Planul focal și punctul off-axis sunt acum etichetate vizibil.
 - Verificare fizică după sursele universitare: lentila focalizează în același punct razele reflectate paralele cu aceeași înclinație; puncte diferite în planul focal corespund unor unghiuri diferite și franjele au simetrie circulară.
 - `npm run import:light-interference` și `npm run build` au reușit. Skill utilizat: diagram-design. Randarea în browser nu a fost verificată în această actualizare.
+
+### Forma lentilei din schema Haidinger — 2026-12-02
+
+- Corectat conturul lentilei biconvexe: muchiile se subțiază spre capete, iar grosimea este maximă pe axă. Build și regenerarea lecției reușite.
