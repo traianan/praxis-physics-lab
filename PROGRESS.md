@@ -808,3 +808,10 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 - În „Explorează diagrama”, lentila stilizată ca o formă biconvexă ascuțită a fost înlocuită cu simbolul optic convențional pentru lentila convergentă, rotit astfel încât axa simbolului să fie perpendiculară pe raze. Celelalte componente ale lecției nu conțin o a doua lentilă desenată cu acea formă.
 - Inventarul instrumentelor sesiunii nu include un plugin de optică geometrică; s-a folosit skillul general diagram-design împreună cu verificarea convenției din materialul Institut d’Optique.
 - Regenerarea lecției și `npm run build` au reușit.
+
+### Remediere CI după adăugarea lecției Interferența luminii — 2026-12-02
+
+- Două rulări GitHub Actions au eșuat doar la trei așteptări depășite din testele catalogului: ordinea celor mai noi laboratoare, numărul 59 în loc de 60 și numărul rezultatelor pentru căutarea „OPTICĂ”. Buildul și verificările generate/sintaxă trecuseră deja.
+- Actualizate așteptările pentru data și ordinea lecției noi, totalul laboratoarelor și identificatorii ambelor rezultate optice.
+- Testele catalogului au trecut (11/11). Suita `node scripts/check-ci.mjs`: 522 trecute, 7 sărite, unicul eșec este testul de server local, blocat de sandbox la conexiunea loopback (`EACCES`); mediul GitHub Actions poate rula acel test normal.
+- Urmează publicarea remedierii și confirmarea noii rulări GitHub Actions.

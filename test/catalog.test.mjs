@@ -5,9 +5,9 @@ import { chapters, simulations, findSimulations, getHomeSimulations, getLatestSi
 
 test('latest laboratories follow documented addition dates and the addition order within the same day',()=>{
  const original=simulations.map(sim=>sim.id),latest=getLatestSimulations();
-  assert.deepEqual(latest.map(sim=>sim.id),['unde-electromagnetice','elemente-de-acustica','luna-faze-maree']);
-  assert.deepEqual(latest.map(sim=>sim.addedOn),['2026-12-01','2026-12-01','2026-12-01']);
- assert.equal(getLatestSimulations(1)[0].id,'unde-electromagnetice');
+  assert.deepEqual(latest.map(sim=>sim.id),['interferenta-luminii','unde-electromagnetice','elemente-de-acustica']);
+  assert.deepEqual(latest.map(sim=>sim.addedOn),['2026-12-02','2026-12-01','2026-12-01']);
+ assert.equal(getLatestSimulations(1)[0].id,'interferenta-luminii');
  assert.deepEqual(simulations.map(sim=>sim.id),original);
 });
 test('home previews show at most two per chapter while chapter/search retain the full registry',()=>{
@@ -25,8 +25,8 @@ test('eight chapters including mathematical foundations, with unique stable ids'
  assert.equal(chapters.length,8); assert.equal(new Set(chapters.map(c=>c.id)).size,8);
  assert.deepEqual(chapters.map(c=>c.id),['miscare','sunete-si-unde','lucru-energie-putere','caldura-termodinamica','fenomene-cuantice','lumina-si-radiatii','electricitate-magnetism-circuite','elemente-de-matematica']);
 });
-test('fifty-nine real local laboratories include the oscillator, AC circuits, electric power, generator grouping, resistor grouping, Bohr and existing science topics', async () => {
-  assert.equal(simulations.length,59);
+test('sixty real local laboratories include the oscillator, AC circuits, electric power, generator grouping, resistor grouping, Bohr and existing science topics', async () => {
+  assert.equal(simulations.length,60);
  assert.equal(simulations.find(s=>s.id==='functia-gradul-al-doilea').chapter,'elemente-de-matematica');
  assert.equal(simulations.find(s=>s.id==='miscarea-in-camp-gravitational').chapter,'miscare');
  assert.equal(simulations.find(s=>s.id==='polarizarea-luminii').chapter,'lumina-si-radiatii');
@@ -50,7 +50,7 @@ test('laboratory links stay in this tab and return context is preserved',async()
  assert.doesNotMatch(app,/target="_blank"/);assert.match(app,/praxis-library-return/);
 });
 test('search is accent-insensitive and combines chapter and all search words',()=>{
- assert.equal(findSimulations('','OPTICĂ').length,1);
+ assert.deepEqual(findSimulations('','OPTICĂ').map(s=>s.id).sort(),['interferenta-luminii','oglinzi-si-lentile']);
  assert.equal(findSimulations('','optica lentile').length,1);
  assert.equal(findSimulations('miscare','lentile').length,0);
  assert.equal(findSimulations('lumina-si-radiatii','oglinzi').length,1);
