@@ -768,3 +768,8 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 - Antet comun, navigare tactilă, vederi pliabile pentru partea teoretică, Mod tablă și stocarea progresului în filă. Traducerea EN folosește un dicționar generat local cu Argos RO–EN și corecții terminologice punctuale.
 - Refacere cu npm run import:electromagnetic-waves și npm run build. SymPy a verificat șase relații și valori de referință. Cele 30 de teste focalizate au trecut.
 - Verificat cu agent-browser și Playwright în Chrome la 390×844, 1024×768, 1920×1080 și 3840×2160, ultimele două în Mod tablă. Confirmate navigarea în cele șapte module, calculatorul, exportul CSV, testul complet, comutarea limbii și deschiderea offline de pe disc. Auditul Axe pentru starea inițială RO/EN a trecut, la fel buildul complet și verificarea registrului cu 59 de lecții.
+
+## Interferența luminii — rutarea simulării pe dispozitiv — 2026-12-02
+
+- Butonul „Simulare în timp real” afișa simulatorul Young pentru toate temele. Acum folosește diagrama interactivă proprie temei active (coerență/superpoziție, Young cu lamă, oglinzi Fresnel, lamă plan-paralelă sau pană și inele Newton); simulatorul complet Young rămâne la geometria Young.
+- Importul lecției și `npm run build` au reușit. Verificarea vizuală interactivă nu a putut fi făcută: browserul automat era deja pornit într-un context ocupat, iar fereastra inspectată a afișat altă aplicație.

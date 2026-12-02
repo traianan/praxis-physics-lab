@@ -140,6 +140,9 @@ export const TopicWorkspace: React.FC<TopicWorkspaceProps> = ({
   };
 
   const topicFormulaBlock = renderTopicFormulaBlock();
+  const activeSimulationDiagram = topic.diagramType && topic.id !== 'young-geometrie'
+    ? topic.diagramType
+    : null;
 
   const activityTabs: { id: ActivityKey; label: string }[] = [
     { id: 'teorie', label: 'Teorie și definiții' },
@@ -394,28 +397,39 @@ export const TopicWorkspace: React.FC<TopicWorkspaceProps> = ({
 
           {activeActivity === 'simulare' && (
             <div className="space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-xs sm:text-sm text-[#3F4E47]">
-                  Simulare rapidă asociată temei <strong>{topic.title}</strong>. Poți trage sonda P pe ecran pentru a observa modificarea intensității I(x) în timp real.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => onNavigateTopic('simulator-export')}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#0D3B2E] hover:underline"
-                >
-                  Deschide modulul complet cu jurnal &amp; export →
-                </button>
-              </div>
-              <WaveInterferenceSimulator
-                compact
-                params={simParams}
-                onChangeParams={onChangeSimParams}
-                soundEnabled={soundEnabled}
-                animationSpeed={animationSpeed}
-                snapshots={snapshots}
-                onAddSnapshot={onAddSnapshot}
-                onClearSnapshots={onClearSnapshots}
-              />
+              {activeSimulationDiagram ? (
+                <>
+                  <p className="text-xs sm:text-sm text-[#3F4E47]">
+                    Simulare interactivă pentru <strong>{topic.title}</strong>. Modifică parametrii și urmărește efectul asupra dispozitivului și franjelor.
+                  </p>
+                  <InteractiveDiagram type={activeSimulationDiagram} />
+                </>
+              ) : (
+                <>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-xs sm:text-sm text-[#3F4E47]">
+                      Simulare cu dispozitivul Young. Trage sonda P pe ecran pentru a observa modificarea intensității I(x) în timp real.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => onNavigateTopic('simulator-export')}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#0D3B2E] hover:underline"
+                    >
+                      Deschide modulul complet cu jurnal &amp; export →
+                    </button>
+                  </div>
+                  <WaveInterferenceSimulator
+                    compact
+                    params={simParams}
+                    onChangeParams={onChangeSimParams}
+                    soundEnabled={soundEnabled}
+                    animationSpeed={animationSpeed}
+                    snapshots={snapshots}
+                    onAddSnapshot={onAddSnapshot}
+                    onClearSnapshots={onClearSnapshots}
+                  />
+                </>
+              )}
             </div>
           )}
 
