@@ -84,14 +84,14 @@ export const TopicWorkspace: React.FC<TopicWorkspaceProps> = ({
       case 'young-geometrie':
         return (
           <FormulaBox label="Poziția maximului de ordin k și interfranja i" highlight>
-            <i>x</i>_<i>k</i> = <i>k</i> · <Frac num="D" den="a" /> · <i>λ</i> &nbsp;&nbsp;|&nbsp;&nbsp; <i>i</i> ={' '}
+            <i>x</i><sub>k</sub> = <i>k</i> · <Frac num="D" den="a" /> · <i>λ</i> &nbsp;;&nbsp; <i>i</i> ={' '}
             <Frac num="λ₀ · D" den="n · a" />
           </FormulaBox>
         );
       case 'young-avansat':
         return (
           <FormulaBox label="Deplasarea franjelor produsă de o lamă (grosime e, indice n)" highlight>
-            Δ_<i>k</i> = (<i>n</i> − 1) · <i>e</i> · <Frac num="D" den="a" /> &nbsp;&nbsp;|&nbsp;&nbsp; <i>i</i>′ ={' '}
+            Δ<sub>k</sub> = (<i>n</i> − 1) · <i>e</i> · <Frac num="D" den="a" /> &nbsp;;&nbsp; <i>i</i>′ ={' '}
             <Frac num="i" den="n" />
           </FormulaBox>
         );

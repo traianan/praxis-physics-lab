@@ -309,7 +309,7 @@ export const LESSON_TOPICS: LessonTopic[] = [
       },
       {
         label: 'Poziția maximului de ordin k',
-        text: 'Din condiția n · d = k · λ₀ rezultă x_k = k · (D / a) · λ, unde λ = λ₀ / n. Pentru k = 0 obținem x₀ = 0 (franja centrală).',
+        text: 'Din condiția n · d = k · λ₀ rezultă xₖ = k · (D / a) · λ, unde λ = λ₀ / n. Pentru k = 0 obținem x₀ = 0 (franja centrală).',
       },
       {
         label: 'Interfranja (i)',
@@ -442,7 +442,7 @@ export const LESSON_TOPICS: LessonTopic[] = [
     ],
     diagramType: 'fresnel-mirrors',
     figureObservations: [
-      'În dispozitivul cu oglinzi Fresnel, un ecran opac E₁ protejează ecranul de observație E₂ împotriva luminii directe de la sursa S.',
+      'E₁ este ecranul opac care blochează raza directă de la S către punctul P de pe ecranul E₂. Astfel, la P ajung fasciculele reflectate de cele două oglinzi, care pot interfera.',
       'Unghiul dintre direcțiile OS₁ și OS₂ este 2α, unde α este unghiul mic dintre planul prelungirii unei oglinzi și cealaltă oglindă.',
       'Irizațiile de pe scoicile sidefate, aripile unor fluturi sau peliculele de benzină pe asfalt umed sunt exemple directe de interferență pe structuri subțiri.',
     ],

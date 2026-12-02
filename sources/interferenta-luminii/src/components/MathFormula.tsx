@@ -32,7 +32,7 @@ interface FracProps {
 
 export const Frac: React.FC<FracProps> = ({ num, den }) => (
   <span className="inline-flex flex-col items-center align-middle mx-1 text-[0.9em] leading-tight">
-    <span className="border-b border-current px-1 pb-0.5">{num}</span>
+    <span className="px-1 pb-0.5" style={{ borderBottom: '1px solid currentColor' }}>{num}</span>
     <span className="px-1 pt-0.5">{den}</span>
   </span>
 );

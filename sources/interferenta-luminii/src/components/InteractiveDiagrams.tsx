@@ -334,7 +334,7 @@ const YoungGeometryDiagram: React.FC<{ onQuickAction?: (a: 'simulator' | 'calcul
       title: 'Ecranul de observație E₂ și franjele',
       detail:
         'În punctul central C (x = 0) se formează franja centrală (k = 0). Maximele succesive apar la distanța constantă i = λD / a.',
-      eq: 'x_k = k · (D / a) · λ',
+      eq: 'xₖ = k · (D / a) · λ',
     },
   };
 
@@ -579,6 +579,31 @@ const YoungPlateDiagram: React.FC<{ onQuickAction?: (a: 'simulator' | 'calculato
 /* 5. Fresnel Mirrors Diagram */
 const FresnelMirrorsDiagram: React.FC = () => {
   const [angleDeg, setAngleDeg] = useState(8);
+  const center = { x: 245, y: 135 };
+  const source = { x: 215, y: 55 };
+  const radius = Math.hypot(source.x - center.x, source.y - center.y);
+  const pointP = { x: 455, y: 35 };
+  const mirrorAAngle = Math.atan2(108 - center.y, 170 - center.x) + Math.PI;
+  const mirrorBAngle = mirrorAAngle - (angleDeg * Math.PI) / 180;
+  const sourceAngle = Math.atan2(source.y - center.y, source.x - center.x);
+  const s1Angle = 2 * mirrorAAngle - sourceAngle;
+  const s2Angle = 2 * mirrorBAngle - sourceAngle;
+  const source1 = { x: center.x + radius * Math.cos(s1Angle), y: center.y + radius * Math.sin(s1Angle) };
+  const source2 = { x: center.x + radius * Math.cos(s2Angle), y: center.y + radius * Math.sin(s2Angle) };
+  const mirrorA = { x: center.x - 80 * Math.cos(mirrorAAngle), y: center.y - 80 * Math.sin(mirrorAAngle) };
+  const mirrorB = { x: center.x + 80 * Math.cos(mirrorBAngle), y: center.y + 80 * Math.sin(mirrorBAngle) };
+  const reflectedHit = (image: typeof source1, mirrorAngle: number) => {
+    const ray = { x: pointP.x - image.x, y: pointP.y - image.y };
+    const mirror = { x: Math.cos(mirrorAngle), y: Math.sin(mirrorAngle) };
+    const offset = { x: center.x - image.x, y: center.y - image.y };
+    const denominator = ray.x * mirror.y - ray.y * mirror.x;
+    const t = (offset.x * mirror.y - offset.y * mirror.x) / denominator;
+    return { x: image.x + t * ray.x, y: image.y + t * ray.y };
+  };
+  const hitA = reflectedHit(source1, mirrorAAngle);
+  const hitB = reflectedHit(source2, mirrorBAngle);
+  const e1X = 355;
+  const directRayY = source.y + ((pointP.y - source.y) * (e1X - source.x)) / (pointP.x - source.x);
 
   return (
     <div className="space-y-3">
@@ -606,42 +631,47 @@ const FresnelMirrorsDiagram: React.FC = () => {
       <div className="rounded-xl border border-[#DCE3DE] bg-white p-3">
         <svg viewBox="0 0 530 230" className="w-full h-auto" role="img" aria-label="Schema oglinzilor lui Fresnel">
           {/* Center O and circle */}
-          <circle cx="245" cy="135" r="85" fill="none" stroke="#CBD5E1" strokeDasharray="3 3" strokeWidth="1.2" />
-          <circle cx="245" cy="135" r="3" fill="#111C18" />
+          <circle cx={center.x} cy={center.y} r={radius} fill="none" stroke="#CBD5E1" strokeDasharray="3 3" strokeWidth="1.2" />
+          <circle cx={center.x} cy={center.y} r="3" fill="#111C18" />
           <text x="247" y="152" className="fill-[#111C18] text-[12px] font-semibold">O</text>
 
           {/* Source S */}
-          <circle cx="215" cy="55" r="5" fill="#0D3B2E" />
-          <text x="200" y="48" className="fill-[#0D3B2E] text-[12px] font-semibold">S</text>
+          <circle cx={source.x} cy={source.y} r="5" fill="#0D3B2E" />
+          <text x={source.x - 15} y={source.y - 8} className="fill-[#0D3B2E] text-[12px] font-semibold">S</text>
+
+          {/* Direct light is interrupted by the opaque E1 screen */}
+          <line x1={source.x} y1={source.y} x2={e1X} y2={directRayY} stroke="#94A3B8" strokeWidth="1.4" strokeDasharray="4 3" />
+          <line x1={e1X + 6} y1={directRayY} x2={pointP.x} y2={pointP.y} stroke="#94A3B8" strokeWidth="1.4" strokeDasharray="4 3" />
+
+          {/* Virtual source construction and reflected rays */}
+          <line x1={source1.x} y1={source1.y} x2={pointP.x} y2={pointP.y} stroke="#0D3B2E" strokeWidth="1.2" strokeDasharray="4 3" opacity="0.55" />
+          <line x1={source2.x} y1={source2.y} x2={pointP.x} y2={pointP.y} stroke="#1D5A8A" strokeWidth="1.2" strokeDasharray="4 3" opacity="0.55" />
+          <line x1={source.x} y1={source.y} x2={hitA.x} y2={hitA.y} stroke="#0D3B2E" strokeWidth="1.5" />
+          <line x1={hitA.x} y1={hitA.y} x2={pointP.x} y2={pointP.y} stroke="#0D3B2E" strokeWidth="1.8" />
+          <line x1={source.x} y1={source.y} x2={hitB.x} y2={hitB.y} stroke="#1D5A8A" strokeWidth="1.5" />
+          <line x1={hitB.x} y1={hitB.y} x2={pointP.x} y2={pointP.y} stroke="#1D5A8A" strokeWidth="1.8" />
 
           {/* Mirror OA and OB */}
-          <line x1="170" y1="108" x2="245" y2="135" stroke="#0D3B2E" strokeWidth="3.2" />
-          <line x1="245" y1="135" x2="325" y2={135 + angleDeg * 1.4} stroke="#1D5A8A" strokeWidth="3.2" />
-          <text x="160" y="106" className="fill-[#111C18] text-[12px] font-semibold">A</text>
-          <text x="330" y={140 + angleDeg * 1.4} className="fill-[#111C18] text-[12px] font-semibold">B</text>
+          <line x1={mirrorA.x} y1={mirrorA.y} x2={center.x} y2={center.y} stroke="#0D3B2E" strokeWidth="3.2" />
+          <line x1={center.x} y1={center.y} x2={mirrorB.x} y2={mirrorB.y} stroke="#1D5A8A" strokeWidth="3.2" />
+          <text x={mirrorA.x - 10} y={mirrorA.y - 2} className="fill-[#111C18] text-[12px] font-semibold">A</text>
+          <text x={mirrorB.x + 5} y={mirrorB.y + 5} className="fill-[#111C18] text-[12px] font-semibold">B</text>
 
           {/* Virtual images S1, S2 */}
-          <circle cx="168" cy="170" r="4.5" fill="#0D3B2E" />
-          <text x="150" y="175" className="fill-[#0D3B2E] text-[12px] font-semibold">S₁</text>
-          <circle cx={210 + angleDeg * 2} cy={210} r="4.5" fill="#1D5A8A" />
-          <text x={198 + angleDeg * 2} y="224" className="fill-[#1D5A8A] text-[12px] font-semibold">S₂</text>
-
-          {/* Dashed projections and reflected rays to P */}
-          <line x1="168" y1="170" x2="455" y2="75" stroke="#0D3B2E" strokeWidth="1.4" strokeDasharray="4 3" />
-          <line x1={210 + angleDeg * 2} y1="210" x2="455" y2="75" stroke="#1D5A8A" strokeWidth="1.4" strokeDasharray="4 3" />
-          <line x1="215" y1="55" x2="205" y2="120" stroke="#0D3B2E" strokeWidth="1.5" />
-          <line x1="205" y1="120" x2="455" y2="75" stroke="#0D3B2E" strokeWidth="1.8" />
-          <line x1="215" y1="55" x2="285" y2={135 + angleDeg * 0.7} stroke="#1D5A8A" strokeWidth="1.5" />
-          <line x1="285" y1={135 + angleDeg * 0.7} x2="455" y2="75" stroke="#1D5A8A" strokeWidth="1.8" />
+          <circle cx={source1.x} cy={source1.y} r="4.5" fill="#0D3B2E" />
+          <text x={source1.x - 25} y={source1.y + 4} className="fill-[#0D3B2E] text-[12px] font-semibold">S₁</text>
+          <circle cx={source2.x} cy={source2.y} r="4.5" fill="#1D5A8A" />
+          <text x={source2.x + 6} y={Math.min(225, source2.y + 15)} className="fill-[#1D5A8A] text-[12px] font-semibold">S₂</text>
 
           {/* Screen E1 shield & E2 screen */}
-          <rect x="355" y="25" width="5" height="45" fill="#64748B" />
-          <text x="348" y="20" className="fill-[#475569] text-[11px]">E₁</text>
+          <rect x={e1X} y="20" width="6" height="50" fill="#64748B" />
+          <path d={`M${e1X - 3},${directRayY - 3} L${e1X + 9},${directRayY + 3} M${e1X + 9},${directRayY - 3} L${e1X - 3},${directRayY + 3}`} stroke="#DC2626" strokeWidth="1.5" />
+          <text x={e1X - 22} y="16" className="fill-[#475569] text-[11px] font-semibold">E₁ opac</text>
 
           <rect x="455" y="20" width="7" height="175" fill="#334155" />
-          <text x="452" y="15" className="fill-[#111C18] text-[12px] font-semibold">E₂</text>
-          <circle cx="455" cy="75" r="4" fill="#DC2626" />
-          <text x="468" y="79" className="fill-[#DC2626] text-[12px] font-semibold">P</text>
+          <text x="464" y="28" className="fill-[#111C18] text-[12px] font-semibold">E₂</text>
+          <circle cx={pointP.x} cy={pointP.y} r="4" fill="#DC2626" />
+          <text x="468" y={pointP.y + 4} className="fill-[#DC2626] text-[12px] font-semibold">P</text>
         </svg>
       </div>
     </div>
