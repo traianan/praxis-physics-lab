@@ -86,3 +86,106 @@ input[type="range"].praxis-slider::-moz-range-thumb {
     animation-duration: 0.01ms !important;
   }
 }
+
+.human-ear-svg {
+  color: #193b33;
+  overflow: visible;
+  touch-action: manipulation;
+}
+.ear-zone-label { fill: #52645a; font-family: inherit; font-size: 14px; font-weight: 700; letter-spacing: 1.2px; }
+.ear-label { fill: #18332f; font-family: inherit; font-size: 17px; font-weight: 600; }
+.ear-small-label { fill: #52645a; font-family: inherit; font-size: 13px; font-weight: 500; }
+.ear-tiny-label { fill: #52645a; font-family: inherit; font-size: 11px; font-weight: 500; }
+.ear-process-label { fill: #466557; font-family: inherit; font-size: 15px; font-weight: 600; }
+.dark .ear-zone-label,.dark .ear-small-label,.dark .ear-tiny-label { fill: #b4c4ba; }
+.dark .ear-label { fill: #e4eee8; }
+.dark .ear-process-label { fill: #bed6ca; }
+.ear-svg-hit { cursor: pointer; outline: none; }
+.ear-svg-hit:focus-visible { filter: drop-shadow(0 0 5px rgba(15, 63, 49, .85)); }
+.ear-svg-hit.is-selected { filter: drop-shadow(0 0 4px rgba(197, 232, 165, .95)); }
+.ear-pinna { fill: #eadfd4; stroke: #775f50; stroke-width: 4; stroke-linejoin: round; }
+.dark .ear-pinna { fill: #51463d; stroke: #d3b99d; }
+.ear-canal-wall { fill: none; stroke: #795f4d; stroke-width: 8; stroke-linecap: round; }
+.ear-canal-lumen { fill: none; stroke: #fff8e9; stroke-width: 12; stroke-linecap: round; }
+.dark .ear-canal-lumen { stroke: #261f1b; }
+.ear-air-particles circle { fill: #a96842; }
+.ear-tympanum { fill: none; stroke: #a84f4a; stroke-width: 5; stroke-linecap: round; }
+.ear-bone { fill: none; stroke: #bd8f48; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.ear-bone-joint { fill: #e8c77d; stroke: #8d6a35; stroke-width: 3; }
+.dark .ear-bone { stroke: #d8b36b; }
+.dark .ear-bone-joint { fill: #8d713e; stroke: #e3c67e; }
+.ear-window { fill: #faf8f0; stroke: #587d8d; stroke-width: 4; }
+.ear-window-round { fill: #edf2f5; stroke: #587d8d; }
+.ear-eustachian-tube { fill: none; stroke: #9e794e; stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+.ear-vestibule { fill: #e8f0ec; stroke: #547a67; stroke-width: 5; }
+.ear-semicircular { fill: none; stroke: #507b8f; stroke-width: 7; stroke-linecap: round; }
+.dark .ear-vestibule { fill: #263d32; stroke: #9cc4ae; }
+.dark .ear-semicircular { stroke: #8ab2c8; }
+.ear-cochlea-shell { fill: url(#ear-cochlea-fluid); stroke: #3c7287; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.ear-cochlea-fluid { fill: none; stroke: #2e8990; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 12 8; }
+.ear-callout { fill: none; stroke: #829b8e; stroke-width: 2; stroke-dasharray: 5 5; }
+.ear-basil-panel { fill: #fffefa; stroke: #d4dfd6; stroke-width: 2; }
+.dark .ear-basil-panel { fill: #17221d; stroke: #40564a; }
+.ear-basilar-membrane { fill: none; stroke: #567d6a; stroke-width: 6; stroke-linecap: round; }
+.ear-frequency-marker { fill: #e8b85c; stroke: #70531e; stroke-width: 3; }
+.ear-basilar-wave { fill: none; stroke: #bb8b32; stroke-width: 3; stroke-dasharray: 7 6; }
+.ear-hair-cell { fill: #b9daca; stroke: #4e8069; stroke-width: 2.5; transform-box: fill-box; transform-origin: center bottom; }
+.dark .ear-hair-cell { fill: #355847; stroke: #9bc8ad; }
+.ear-stereocilia,.ear-tectorial { fill: none; stroke: #507b67; stroke-width: 2.5; stroke-linecap: round; }
+.ear-tectorial { stroke: #858e80; stroke-width: 5; }
+.ear-nerve-fiber { fill: none; stroke: #22624f; stroke-width: 4; stroke-linecap: round; }
+.ear-nerve-pulses { stroke: #d2a440; stroke-width: 3; stroke-dasharray: 2 14; }
+.ear-process-guide { fill: none; stroke: #78988a; stroke-width: 2.5; stroke-dasharray: 7 7; }
+
+@keyframes ear-air-oscillation {
+  0%, 100% { transform: translateX(-3px); }
+  50% { transform: translateX(3px); }
+}
+@keyframes ear-wave-arrival {
+  0%, 100% { opacity: .4; transform: translateX(-1px); }
+  50% { opacity: .9; transform: translateX(2px); }
+}
+@keyframes ear-membrane-vibration {
+  0%, 100% { transform: translateX(calc(var(--ear-amplitude) * -.5)); }
+  50% { transform: translateX(calc(var(--ear-amplitude) * .5)); }
+}
+@keyframes ear-ossicle-transfer {
+  0%, 100% { transform: translateX(-1px) rotate(-.5deg); }
+  50% { transform: translateX(1px) rotate(.5deg); }
+}
+@keyframes ear-window-vibration {
+  0%, 100% { transform: translateX(-1px); }
+  50% { transform: translateX(1px); }
+}
+@keyframes ear-cochlear-fluid {
+  to { stroke-dashoffset: -40; }
+}
+@keyframes ear-hair-cell-response {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(4deg); }
+}
+@keyframes ear-stereocilia-response {
+  0%, 100% { transform: skewX(-5deg); }
+  50% { transform: skewX(8deg); }
+}
+@keyframes ear-nerve-impulse {
+  to { stroke-dashoffset: -64; }
+}
+.ear-demo-motion .ear-air-particles circle { animation: ear-air-oscillation var(--ear-cycle) ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.ear-demo-motion .ear-air-particles circle:nth-child(even) { animation-delay: calc(var(--ear-cycle) * -.5); }
+.ear-demo-motion .ear-incoming-wave { animation: ear-wave-arrival var(--ear-cycle) ease-in-out infinite; }
+.ear-demo-motion .ear-incoming-wave:nth-child(2) { animation-delay: calc(var(--ear-cycle) * -.33); }
+.ear-demo-motion .ear-incoming-wave:nth-child(3) { animation-delay: calc(var(--ear-cycle) * -.66); }
+.ear-demo-motion .ear-tympanum { animation: ear-membrane-vibration var(--ear-cycle) ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.ear-demo-motion .ear-ossicle-chain { animation: ear-ossicle-transfer var(--ear-cycle) ease-in-out infinite; transform-box: fill-box; transform-origin: left center; animation-delay: calc(var(--ear-cycle) * .12); }
+.ear-demo-motion .ear-window-oval { animation: ear-window-vibration var(--ear-cycle) ease-in-out infinite; transform-box: fill-box; transform-origin: center; animation-delay: calc(var(--ear-cycle) * .24); }
+.ear-demo-motion .ear-fluid-wave { animation: ear-cochlear-fluid calc(var(--ear-cycle) * 2.4) linear infinite; }
+.ear-demo-motion .ear-fluid-wave-delay { animation-delay: calc(var(--ear-cycle) * -.7); }
+.ear-demo-motion .ear-basilar-wave { animation: ear-cochlear-fluid calc(var(--ear-cycle) * 1.5) linear infinite; animation-delay: calc(var(--ear-cycle) * .25); }
+.ear-demo-motion .ear-hair-cell { animation: ear-hair-cell-response var(--ear-cycle) ease-in-out infinite; }
+.ear-demo-motion .ear-stereocilia { animation: ear-stereocilia-response var(--ear-cycle) ease-in-out infinite; transform-box: fill-box; transform-origin: center bottom; animation-delay: calc(var(--ear-cycle) * .16); }
+.ear-demo-motion .ear-nerve-pulses { animation: ear-nerve-impulse calc(var(--ear-cycle) * 2) linear infinite; animation-delay: calc(var(--ear-cycle) * .4); }
+
+@media (max-width: 640px) {
+  .ear-zone-label,.ear-label,.ear-small-label,.ear-tiny-label,.ear-process-label { display: none; }
+}

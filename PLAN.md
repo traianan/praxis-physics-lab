@@ -1,3 +1,12 @@
+# Modernizare „Urechea umană” — 2026-12-02
+
+1. [x] Analizează integral PDF-ul și verifică anatomia, mecanismul auzului și ghidul de protecție cu surse NIDCD.
+2. [x] Refă sursa autoritativă într-o secțiune anatomică SVG cu componente selectabile, animații lente și sincronizate, detaliu al membranei bazilare și controale independente 20–20.000 Hz / 0–140 dB.
+3. [x] Păstrează conținutul existent și adaugă canalul auditiv, timpanul oblic, cele trei oscioare individuale, ferestrele ovală/rotundă, cohleea, celulele ciliate, nervul auditiv, trompa lui Eustachio și canalele semicirculare.
+4. [x] Verifică protecția auzului la expunere prelungită ≥85 dBA, localizarea RO/EN, accesul tactil, aspectul responsiv și distribuția offline; actualizează PROGRESS.md.
+
+Finalizat și publicat pe GitHub la 2026-12-02.
+
 # Harta animată: graful Obsidian cu AI — 2026-12-01
 
 1. [x] Analizează integral cerințele din PDF și păstrează randarea SVG/Canvas, arhitectura aplicației și experiența 3D; introdu D3 Force doar în worker și documentează schema semantică.

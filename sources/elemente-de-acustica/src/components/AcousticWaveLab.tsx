@@ -11,13 +11,13 @@ import {
   ArrowRight,
   Radio,
   Waves,
-  Ear,
 } from 'lucide-react';
 import { ACOUSTIC_MEDIA, TIMBRE_PRESETS } from '../data/acousticsData';
 import { audioEngine } from '../utils/audioEngine';
 import { SimulationLogEntry } from '../utils/exportData';
 import { TouchControl } from './TouchControl';
 import { ReadoutCard } from './ReadoutCard';
+import { HumanEarLab } from './HumanEarLab';
 
 export type WaveSubTab = 'oscilatii' | 'armonice' | 'spectru' | 'urechea' | 'ecou';
 
@@ -29,44 +29,6 @@ interface AcousticWaveLabProps {
   onLogMeasurement: (entry: Omit<SimulationLogEntry, 'id' | 'timestamp'>) => void;
   onJumpToTab: (tab: 'unde' | 'intensitate' | 'aplicatii' | 'practica', sub?: string) => void;
 }
-
-type EarPartId = 'externa' | 'timpan' | 'oscioare' | 'cohlee' | 'nerv';
-
-const EAR_PARTS: Record<
-  EarPartId,
-  { title: string; zone: string; desc: string; tip: string }
-> = {
-  externa: {
-    title: 'Pavilion și conduct auditiv extern',
-    zone: 'Urechea externă',
-    desc: 'Captează undele sonore din aer și le direcționează prin canalul auditiv către timpan, amplificând ușor frecvențele vocii umane.',
-    tip: 'Dopurile de protecție (earplugs) se poziționează în conductul auditiv extern și reduc zgomotul cu 15–30 dB.',
-  },
-  timpan: {
-    title: 'Membrana timpanică (Timpanul)',
-    zone: 'Limită ureche externă / medie',
-    desc: 'Separată de urechea externă, vibrează sub acțiunea variațiilor de presiune ale undei sonore cu aceeași frecvență ca sunetul recepționat.',
-    tip: 'Sunetele extrem de intense (> 130 dB) produc senzație de durere la nivelul timpanului și îi pot provoca leziuni.',
-  },
-  oscioare: {
-    title: 'Ciocănelul, nicovala și scărița',
-    zone: 'Urechea medie',
-    desc: 'Lanț de trei oscioare care preiau vibrațiile timpanului și le transmit amplificate mecanic către fereastra ovală a urechii interne.',
-    tip: 'Trompa lui Eustachio echilibrează presiunea aerului din urechea medie cu presiunea atmosferică.',
-  },
-  cohlee: {
-    title: 'Cohleea (melcul) și receptorii',
-    zone: 'Urechea internă',
-    desc: 'Conține lichid și celule ciliate sensibile la diferite frecvențe: baza cohleei detectează sunetele înalte, iar vârful pe cele joase.',
-    tip: 'Expunerea prelungită la peste 85 dB distruge treptat celulele ciliate; prima afectare apare la frecvențele înalte (copii, fluiere, consoanele S, F, H).',
-  },
-  nerv: {
-    title: 'Nervul auditiv',
-    zone: 'Calea nervoasă spre creier',
-    desc: 'Conduce impulsurile nervoase generate în urechea internă către cortexul auditiv din creier, unde sunt interpretate ca sunete.',
-    tip: 'Leziunile terminațiilor nervoase auditive cauzate de zgomote puternice prelungite sunt ireversibile.',
-  },
-};
 
 export const AcousticWaveLab: React.FC<AcousticWaveLabProps> = ({
   subTab,
@@ -96,10 +58,8 @@ export const AcousticWaveLab: React.FC<AcousticWaveLabProps> = ({
   const [beatFreq2, setBeatFreq2] = useState<number>(444);
   const [isHarmonicAudioPlaying, setIsHarmonicAudioPlaying] = useState<boolean>(false);
 
-  // 3) Spectrum & Ear state
+  // 3) Spectrum state
   const [spectrumFreqLog, setSpectrumFreqLog] = useState<number>(Math.log10(1000)); // 10^3 = 1000 Hz
-  const [selectedEarPart, setSelectedEarPart] = useState<EarPartId>('timpan');
-  const [earDemoDb, setEarDemoDb] = useState<number>(65);
 
   // 4) Echo & Sonar state
   const [echoMediumId, setEchoMediumId] = useState<string>('aer');
@@ -1203,218 +1163,7 @@ export const AcousticWaveLab: React.FC<AcousticWaveLabProps> = ({
       )}
 
       {subTab === 'urechea' && (
-        <div>
-          <div className="rounded-2xl border border-[#dce3db] dark:border-[#24332b] bg-white dark:bg-[#141f1a] p-4 sm:p-5">
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-              <div className="flex items-center gap-2">
-                <Ear className="w-5 h-5 text-[#0f3f31] dark:text-emerald-400" />
-                <h2 className="text-base sm:text-lg font-semibold text-[#142019] dark:text-white">
-                  Diagramă interactivă: Urechea umană și mecanismul auzului
-                </h2>
-              </div>
-              <button
-                type="button"
-                onClick={() => onJumpToTab('intensitate', 'protectie')}
-                className="text-xs font-semibold text-[#0f3f31] dark:text-emerald-300 underline underline-offset-4"
-              >
-                Vezi ghidul de protecție a auzului →
-              </button>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-              <div className="lg:col-span-7 rounded-xl border border-[#e2e8e1] dark:border-[#24332b] bg-[#f8faf7] dark:bg-[#0e1612] p-3">
-                <svg viewBox="0 0 640 300" className="w-full h-auto select-none">
-                  {/* Sound waves entering */}
-                  {[0, 1, 2].map((i) => (
-                    <path
-                      key={i}
-                      d={`M ${30 + i * 18} 115 Q ${42 + i * 18} 150 ${30 + i * 18} 185`}
-                      fill="none"
-                      stroke={earDemoDb >= 85 ? '#dc2626' : '#0f3f31'}
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      opacity={0.75}
-                    >
-                      <animateTransform
-                        attributeName="transform"
-                        type="translate"
-                        values="0,0; 12,0; 0,0"
-                        dur={`${Math.max(0.35, 1.4 - earDemoDb / 130)}s`}
-                        repeatCount="indefinite"
-                      />
-                    </path>
-                  ))}
-
-                  {/* Outer ear & canal */}
-                  <g
-                    onClick={() => setSelectedEarPart('externa')}
-                    className="cursor-pointer"
-                  >
-                    <path
-                      d="M 110 70 C 70 70, 62 140, 82 195 C 95 230, 130 232, 135 190 C 138 175, 140 165, 255 162 L 255 136 C 140 134, 136 115, 132 95 C 128 76, 122 70, 110 70 Z"
-                      fill={selectedEarPart === 'externa' ? '#bbf7d0' : '#e6ede8'}
-                      stroke="#0f3f31"
-                      strokeWidth={selectedEarPart === 'externa' ? '3' : '1.8'}
-                    />
-                    <text x="95" y="255" fontSize="12" fontWeight="600" fill="currentColor">
-                      1. Ureche externă
-                    </text>
-                  </g>
-
-                  {/* Eardrum (Timpan) */}
-                  <g onClick={() => setSelectedEarPart('timpan')} className="cursor-pointer">
-                    <ellipse
-                      cx="260"
-                      cy="149"
-                      rx="6"
-                      ry="24"
-                      fill={selectedEarPart === 'timpan' ? '#fbbf24' : '#f59e0b'}
-                      stroke="#78350f"
-                      strokeWidth="2"
-                    >
-                      <animateTransform
-                        attributeName="transform"
-                        type="translate"
-                        values="-2,0; 2,0; -2,0"
-                        dur="0.22s"
-                        repeatCount="indefinite"
-                      />
-                    </ellipse>
-                    <text x="225" y="205" fontSize="12" fontWeight="600" fill="currentColor">
-                      2. Timpan
-                    </text>
-                  </g>
-
-                  {/* Ossicles (Ciocănel, nicovală, scăriță) */}
-                  <g onClick={() => setSelectedEarPart('oscioare')} className="cursor-pointer">
-                    <rect
-                      x="266"
-                      y="108"
-                      width="105"
-                      height="85"
-                      rx="14"
-                      fill={selectedEarPart === 'oscioare' ? '#dbeafe' : '#f1f5f9'}
-                      stroke="#1d6396"
-                      strokeWidth={selectedEarPart === 'oscioare' ? '2.5' : '1.2'}
-                      opacity="0.8"
-                    />
-                    {/* Hammer, anvil, stirrup stylized chain */}
-                    <path
-                      d="M 268 148 L 298 130 L 330 146 L 362 146"
-                      fill="none"
-                      stroke="#1e3a8a"
-                      strokeWidth="6"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <animateTransform
-                        attributeName="transform"
-                        type="translate"
-                        values="-1.5,0; 1.5,0; -1.5,0"
-                        dur="0.22s"
-                        repeatCount="indefinite"
-                      />
-                    </path>
-                    <text x="266" y="96" fontSize="12" fontWeight="600" fill="currentColor">
-                      3. Oscioare (ureche medie)
-                    </text>
-                  </g>
-
-                  {/* Cochlea */}
-                  <g onClick={() => setSelectedEarPart('cohlee')} className="cursor-pointer">
-                    <path
-                      d="M 380 148 C 380 105, 445 100, 455 142 C 462 175, 420 198, 398 176 C 382 160, 398 134, 420 138 C 434 141, 434 162, 418 162"
-                      fill={selectedEarPart === 'cohlee' ? '#fde68a' : '#e0f2fe'}
-                      stroke="#0369a1"
-                      strokeWidth={selectedEarPart === 'cohlee' ? '4' : '2.5'}
-                      strokeLinecap="round"
-                    />
-                    <text x="385" y="218" fontSize="12" fontWeight="600" fill="currentColor">
-                      4. Cohlee (ureche internă)
-                    </text>
-                  </g>
-
-                  {/* Auditory nerve */}
-                  <g onClick={() => setSelectedEarPart('nerv')} className="cursor-pointer">
-                    <path
-                      d="M 455 142 Q 520 138 595 122"
-                      fill="none"
-                      stroke={selectedEarPart === 'nerv' ? '#dc2626' : '#0f3f31'}
-                      strokeWidth="10"
-                      strokeLinecap="round"
-                    />
-                    <text x="488" y="108" fontSize="12" fontWeight="600" fill="currentColor">
-                      5. Nerv auditiv
-                    </text>
-                  </g>
-                </svg>
-                <div className="text-[11px] text-[#5c6d63] dark:text-[#96a89e] text-center mt-1">
-                  Apasă pe oricare componentă din diagramă pentru a explora rolul ei fiziologic.
-                </div>
-              </div>
-
-              <div className="lg:col-span-5 space-y-4">
-                <div className="flex flex-wrap gap-1.5">
-                  {(Object.keys(EAR_PARTS) as EarPartId[]).map((id, i) => (
-                    <button
-                      key={id}
-                      type="button"
-                      onClick={() => setSelectedEarPart(id)}
-                      className={`min-h-[38px] px-3 py-1 rounded-lg border text-xs font-medium transition-colors ${
-                        selectedEarPart === id
-                          ? 'border-[#0f3f31] bg-[#0f3f31] text-white dark:border-emerald-500 dark:bg-emerald-700'
-                          : 'border-[#dce3db] dark:border-[#283930] bg-[#f8faf7] dark:bg-[#17221d]'
-                      }`}
-                    >
-                      {i + 1}. {EAR_PARTS[id].title.split(' ')[0]}
-                    </button>
-                  ))}
-                </div>
-
-                <div className="rounded-xl border border-[#dce3db] dark:border-[#24332b] bg-[#f8faf7] dark:bg-[#111a16] p-4 space-y-2">
-                  <div className="text-xs font-semibold text-[#0f3f31] dark:text-emerald-400">
-                    {EAR_PARTS[selectedEarPart].zone}
-                  </div>
-                  <h3 className="text-base font-bold text-[#142019] dark:text-white">
-                    {EAR_PARTS[selectedEarPart].title}
-                  </h3>
-                  <p className="text-sm text-[#314238] dark:text-[#c7d6cd] leading-relaxed">
-                    {EAR_PARTS[selectedEarPart].desc}
-                  </p>
-                  <div className="pt-2 border-t border-[#e2e8e1] dark:border-[#24332b] text-xs text-[#4a5d52] dark:text-[#9fb3a7]">
-                    <strong>Protecție:</strong> {EAR_PARTS[selectedEarPart].tip}
-                  </div>
-                </div>
-
-                <TouchControl
-                  label="Nivel sonor simulat la timpan"
-                  symbol="L"
-                  unit="dB"
-                  value={earDemoDb}
-                  min={20}
-                  max={135}
-                  step={5}
-                  onChange={setEarDemoDb}
-                />
-                <div
-                  className={`text-xs font-medium px-3 py-2 rounded-lg ${
-                    earDemoDb >= 130
-                      ? 'bg-rose-50 text-rose-800 dark:bg-rose-950/40 dark:text-rose-300'
-                      : earDemoDb >= 85
-                        ? 'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300'
-                        : 'bg-emerald-50 text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300'
-                  }`}
-                >
-                  {earDemoDb >= 130
-                    ? 'Atenție: Pragul senzației de durere (~130 dB) — risc imediat!'
-                    : earDemoDb >= 85
-                      ? 'Peste 85 dB: Zgomot periculos la expunere prelungită — necesită căști.'
-                      : 'Nivel sub pragul ilustrativ din simulator.'}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <HumanEarLab onJumpToProtection={() => onJumpToTab('intensitate', 'protectie')} />
       )}
 
       {/* SUB-TAB 4: ECOU ȘI SONAR */}

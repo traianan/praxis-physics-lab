@@ -1,5 +1,13 @@
 # PROGRESS
 
+# Urechea umană — Elemente de acustică — 2026-12-02
+
+- Înlocuită schema simplistă cu o secțiune SVG selectabilă: ureche externă și conduct, timpan, ciocan/nicovală/scăriță, ferestre ovală/rotundă, cohlee cu lichid, membrană bazilară și organul Corti, trompa lui Eustachio, canale semicirculare și fasciculul nervului auditiv. Adăugate opt etape explicate, controale separate pentru frecvență (20–20.000 Hz, scară logaritmică) și nivel vizual (0–140 dB), animație lentă/pauză și suport pentru mișcare redusă.
+- Corectate suprapunerile din SVG și săgeata supradimensionată a trompei lui Eustachio. Completate localizările RO/EN, inclusiv textele ARIA și unitatea ritmului demonstrativ.
+- Ghidul precizează corect riscul expunerii lungi/repetate la 85 dBA și zgomotul impulsional; nivelul simulatorului este explicit doar vizual, nu măsoară presiunea și nu redă sunet. Conținutul a fost verificat față de materialul furnizat și paginile NIDCD „How Do We Hear?” și „How Loud Is Too Loud?”.
+- Verificare: `npm run import:acoustics`, `npm run build`, validarea JSON și `git diff --check` au reușit. În Chrome, distribuția locală a fost verificată în aspect mobil și ecran larg: selecția unei etape, schimbarea limbii EN, actualizarea controalelor numerice (850 Hz și 95 dB) și traducerile accesibile au funcționat.
+- Verificarea TypeScript a sursei nu poate porni complet deoarece instalarea existentă nu conține tipurile `vite/client`; nu s-au instalat dependențe. Lecția și arhiva offline au fost regenerate și publicate pe GitHub la solicitarea utilizatorului.
+
 # Harta animată: graful Obsidian cu AI — 2026-12-01
 
 - Implementate cerințele din PDF: schemă semantică validată, relații explicite și trasee de învățare, explorare locală, căutare indexată, filtre compozabile, statistici și export Obsidian Canvas/Markdown. Randarea SVG/Canvas existentă și experiența 3D au fost păstrate; `d3-force@3.0.0` este folosit în workerul dedicat.
