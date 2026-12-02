@@ -797,3 +797,8 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 
 - În schema Haidinger, desenul formei biconvexe a fost înlocuit cu simbolul de lentilă subțire: axă verticală și săgeți orientate spre exterior, convenția pentru lentila convergentă. Eticheta precizează tipul lentilei.
 - Buildul și regenerarea lecției au reușit. Convenția verificată în materialul Institut d’Optique Graduate School.
+
+### Vârfuri de săgeată în diagramele Interferenței — 2026-12-02
+
+- Auditate componentele SVG ale lecției: vârfurile supradimensionate proveneau din unica definiție de marker, scalată automat după grosimea razei. Markerul folosește acum dimensiuni fixe de 4×4 unități, păstrând săgețile lizibile pe toate razele.
+- `npm run import:light-interference`, validatorul hărții/registrului și `npm run build` au reușit.

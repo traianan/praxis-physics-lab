@@ -307,8 +307,8 @@ const HaidingerSimulation: React.FC = () => {
               <h3 className="font-semibold text-[#0D3B2E]">Schița montajului</h3>
               <svg viewBox="0 0 340 190" className="block h-auto w-full" role="img" aria-label="Montaj Haidinger în reflexie: două raze reflectate de fețele lamei paralele ajung în același punct din planul focal al lentilei">
                 <defs>
-                  <marker id={`${gradientId}-arrow`} markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth">
-                    <path d="M0 0 L7 3.5 L0 7 Z" fill="context-stroke" />
+                  <marker id={`${gradientId}-arrow`} markerWidth="4" markerHeight="4" viewBox="0 0 4 4" refX="3.5" refY="2" orient="auto" markerUnits="userSpaceOnUse">
+                    <path d="M0 0 L4 2 L0 4 Z" fill="context-stroke" />
                   </marker>
                 </defs>
                 <line x1="24" y1="100" x2="318" y2="100" stroke="#C8D6E8" strokeDasharray="4 4" />
