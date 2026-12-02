@@ -1,0 +1,8 @@
+{
+  "name": "Remix Interferența luminii — Laborator interactiv",
+  "description": "Lecție interactivă de optică ondulatorie despre interferența luminii, cu simulări în timp real, diagrame explicative, calculator optic, export CSV/JSON și test cu feedback audio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

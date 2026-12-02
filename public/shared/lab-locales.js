@@ -382,5 +382,10 @@ export const labNamespaces = {
     "chapters/miscare",
     "courses/shared",
     "courses/luna-faze-maree/ui"
+  ],
+  "interferenta-luminii": [
+    "common",
+    "chapters/lumina-si-radiatii",
+    "courses/shared"
   ]
 };

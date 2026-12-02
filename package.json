@@ -61,6 +61,7 @@
     "import:bohr": "node scripts/import-bohr.mjs && node scripts/generate-lab-registry.mjs",
     "import:electromagnetic-waves": "npm run registry:generate && node scripts/import-electromagnetic-waves.mjs && node scripts/build-courses-offline.mjs --course=unde-electromagnetice",
     "import:acoustics": "npm run registry:generate && node scripts/import-acoustics.mjs && node scripts/build-courses-offline.mjs --course=elemente-de-acustica",
+    "import:light-interference": "npm run registry:generate && node scripts/import-interferenta-luminii.mjs && npm run build",
     "import:ac-circuits": "npm run registry:generate && node scripts/import-ac-circuits.mjs && node scripts/build-courses-offline.mjs --course=circuite-de-curent-alternativ",
     "import:oscillating-circuit": "node scripts/import-circuitul-oscilant.mjs --locales-only && npm run registry:generate && node scripts/import-circuitul-oscilant.mjs && node scripts/build-courses-offline.mjs --course=circuitul-oscilant"
   },

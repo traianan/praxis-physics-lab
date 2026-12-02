@@ -1194,5 +1194,25 @@ export const simulations = [
     ],
     "keywords": "fazele lunii, mareele și sistemul pământ–lună",
     "status": "available"
+  },
+  {
+    "id": "interferenta-luminii",
+    "addedOn": "2026-12-02",
+    "addedOrder": 1,
+    "chapter": "lumina-si-radiatii",
+    "title": "Interferența luminii",
+    "subtitle": "Dispozitivul Young și franjele de interferență",
+    "description": "12 teme despre coerență, superpoziție, interferența Young, lame subțiri și inelele lui Newton, cu diagrame interactive, simulatoare, calculator, probleme și evaluare.",
+    "href": "./simulari/interferenta-luminii/index.html",
+    "image": "./assets/interferenta-luminii.svg",
+    "alt": "Două fascicule luminoase se întâlnesc și formează franje clare și întunecate pe un ecran",
+    "tags": [
+      "Optică ondulatorie",
+      "Interferență",
+      "Simulare",
+      "Touch"
+    ],
+    "keywords": "interferența luminii coerență superpoziție dispozitiv Young franje interfranja lame subțiri inele Newton",
+    "status": "available"
   }
 ];

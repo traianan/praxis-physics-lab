@@ -879,5 +879,16 @@
         "layout": "native"
       }
     ]
+  },
+  "interferenta-luminii": {
+    "react": true,
+    "workspaces": [
+      {
+        "selector": "[data-praxis-interference-workspace]",
+        "scene": "#root canvas",
+        "controls": "#root button, #root input, #root select",
+        "layout": "native"
+      }
+    ]
   }
 }

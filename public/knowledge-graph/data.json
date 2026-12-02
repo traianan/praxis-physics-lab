@@ -179,7 +179,17 @@
         "undă EM",
         "EM wave"
       ],
-      "chapters": []
+      "chapters": [
+        "lumina-si-radiatii"
+      ]
+    },
+    {
+      "id": "concept:light-interference",
+      "type": "concept",
+      "label": "Interferența luminii",
+      "chapters": [
+        "lumina-si-radiatii"
+      ]
     },
     {
       "id": "concept:electromagnetic-spectrum",
@@ -1014,7 +1024,8 @@
       "type": "quantity",
       "label": "Lungime de undă (lumină)",
       "chapters": [
-        "fenomene-cuantice"
+        "fenomene-cuantice",
+        "lumina-si-radiatii"
       ]
     },
     {
@@ -3178,6 +3189,39 @@
       },
       "chapters": [
         "miscare"
+      ]
+    },
+    {
+      "id": "lesson:interferenta-luminii",
+      "type": "lesson",
+      "label": "Interferența luminii",
+      "href": "./simulari/interferenta-luminii/index.html",
+      "chapter": "lumina-si-radiatii",
+      "description": "Dispozitivul Young și franjele de interferență",
+      "tags": [
+        "Optică ondulatorie",
+        "Interferență",
+        "Simulare",
+        "Touch"
+      ],
+      "semantics": {
+        "concepts": [
+          "wave",
+          "electromagnetic-wave",
+          "light-interference",
+          "geometric-optics",
+          "reflection"
+        ],
+        "quantities": [
+          "frequency",
+          "wavelength-light",
+          "refractive-index",
+          "light-intensity"
+        ],
+        "laws": []
+      },
+      "chapters": [
+        "lumina-si-radiatii"
       ]
     }
   ],
@@ -9130,7 +9174,7 @@
       "references": [
         "lesson:efectul-compton"
       ],
-      "crossChapter": false
+      "crossChapter": true
     },
     {
       "id": "associated_with|law:compton-relation|lesson:efectul-compton",
@@ -9249,7 +9293,7 @@
       "references": [
         "lesson:dualismul-unda-corpuscul"
       ],
-      "crossChapter": false
+      "crossChapter": true
     },
     {
       "id": "associated_with|lesson:dualismul-unda-corpuscul|quantity:de-broglie-wavelength",
@@ -10048,7 +10092,7 @@
       "references": [
         "lesson:modelul-atomic-bohr"
       ],
-      "crossChapter": false
+      "crossChapter": true
     },
     {
       "id": "associated_with|law:bohr-postulates|lesson:modelul-atomic-bohr",
@@ -10663,6 +10707,176 @@
       "crossChapter": false
     },
     {
+      "id": "belongs_to|lesson:interferenta-luminii|chapter:lumina-si-radiatii",
+      "source": "lesson:interferenta-luminii",
+      "target": "chapter:lumina-si-radiatii",
+      "type": "chapter",
+      "relation": "belongs_to",
+      "label": "Aparține capitolului",
+      "labelEn": "Belongs to chapter",
+      "explanation": "Lecția este inclusă în acest capitol al catalogului.",
+      "explanationEn": "The lesson is listed in this catalog chapter.",
+      "directed": true,
+      "validation": "catalog",
+      "references": [
+        "lesson:interferenta-luminii"
+      ],
+      "crossChapter": false
+    },
+    {
+      "id": "associated_with|concept:wave|lesson:interferenta-luminii",
+      "source": "lesson:interferenta-luminii",
+      "target": "concept:wave",
+      "type": "concept",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:interferenta-luminii"
+      ],
+      "crossChapter": true
+    },
+    {
+      "id": "associated_with|concept:electromagnetic-wave|lesson:interferenta-luminii",
+      "source": "lesson:interferenta-luminii",
+      "target": "concept:electromagnetic-wave",
+      "type": "concept",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:interferenta-luminii"
+      ],
+      "crossChapter": false
+    },
+    {
+      "id": "associated_with|concept:light-interference|lesson:interferenta-luminii",
+      "source": "lesson:interferenta-luminii",
+      "target": "concept:light-interference",
+      "type": "concept",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:interferenta-luminii"
+      ],
+      "crossChapter": false
+    },
+    {
+      "id": "associated_with|concept:geometric-optics|lesson:interferenta-luminii",
+      "source": "lesson:interferenta-luminii",
+      "target": "concept:geometric-optics",
+      "type": "concept",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:interferenta-luminii"
+      ],
+      "crossChapter": false
+    },
+    {
+      "id": "associated_with|concept:reflection|lesson:interferenta-luminii",
+      "source": "lesson:interferenta-luminii",
+      "target": "concept:reflection",
+      "type": "concept",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:interferenta-luminii"
+      ],
+      "crossChapter": true
+    },
+    {
+      "id": "associated_with|lesson:interferenta-luminii|quantity:frequency",
+      "source": "lesson:interferenta-luminii",
+      "target": "quantity:frequency",
+      "type": "quantity",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:interferenta-luminii"
+      ],
+      "crossChapter": true
+    },
+    {
+      "id": "associated_with|lesson:interferenta-luminii|quantity:wavelength-light",
+      "source": "lesson:interferenta-luminii",
+      "target": "quantity:wavelength-light",
+      "type": "quantity",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:interferenta-luminii"
+      ],
+      "crossChapter": true
+    },
+    {
+      "id": "associated_with|lesson:interferenta-luminii|quantity:refractive-index",
+      "source": "lesson:interferenta-luminii",
+      "target": "quantity:refractive-index",
+      "type": "quantity",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:interferenta-luminii"
+      ],
+      "crossChapter": false
+    },
+    {
+      "id": "associated_with|lesson:interferenta-luminii|quantity:light-intensity",
+      "source": "lesson:interferenta-luminii",
+      "target": "quantity:light-intensity",
+      "type": "quantity",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:interferenta-luminii"
+      ],
+      "crossChapter": false
+    },
+    {
       "id": "requires|lesson:oscilator-mecanic|lesson:legea-lui-hooke",
       "source": "lesson:oscilator-mecanic",
       "target": "lesson:legea-lui-hooke",
@@ -11034,6 +11248,12 @@
           "title": "Polarizarea luminii",
           "href": "./simulari/polarizarea-luminii/index.html",
           "subtitle": "Filtre, câmp electric și legea lui Malus"
+        },
+        {
+          "id": "interferenta-luminii",
+          "title": "Interferența luminii",
+          "href": "./simulari/interferenta-luminii/index.html",
+          "subtitle": "Dispozitivul Young și franjele de interferență"
         }
       ]
     },
@@ -11417,11 +11637,11 @@
     }
   ],
   "statistics": {
-    "nodes": 187,
-    "edges": 452,
-    "crossChapterEdges": 198,
+    "nodes": 189,
+    "edges": 462,
+    "crossChapterEdges": 205,
     "validatedCrossChapterEdges": 9,
-    "sharedNodes": 33,
+    "sharedNodes": 34,
     "validatedAnalogies": 3,
     "validatedPrerequisites": 4
   }

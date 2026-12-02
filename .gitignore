@@ -8,6 +8,7 @@ sources/*
 !sources/luna-faze-maree/
 !sources/elemente-de-acustica/
 !sources/unde-electromagnetice/
+!sources/interferenta-luminii/
 
 # Local tooling and private configuration
 .serena/

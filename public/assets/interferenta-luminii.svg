@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="title desc">
+  <title id="title">Interferența luminii</title>
+  <desc id="desc">Fantele coerente trimit unde care se suprapun și formează franje luminoase și întunecate pe ecran.</desc>
+  <rect width="640" height="400" rx="24" fill="#f2f6f3"/>
+  <path d="M80 200H214" stroke="#0d3b2e" stroke-width="12" stroke-linecap="round"/>
+  <path d="M214 200L330 118M214 200L330 282" fill="none" stroke="#17826e" stroke-width="5" stroke-linecap="round"/>
+  <path d="M250 199C272 134 306 105 344 104M250 201C272 266 306 295 344 296" fill="none" stroke="#87b5a5" stroke-width="3" stroke-dasharray="8 9"/>
+  <path d="M286 198C306 149 326 130 347 128M286 202C306 251 326 270 347 272" fill="none" stroke="#b6cfc4" stroke-width="3" stroke-dasharray="8 9"/>
+  <rect x="210" y="159" width="13" height="24" rx="5" fill="#f2f6f3"/>
+  <rect x="210" y="217" width="13" height="24" rx="5" fill="#f2f6f3"/>
+  <path d="M360 78V322" stroke="#17231d" stroke-width="12" stroke-linecap="round"/>
+  <path d="M360 126V143M360 163V179M360 197V203M360 221V237M360 257V274" stroke="#e9b64d" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="93" cy="200" r="24" fill="#e9b64d"/>
+  <path d="M90 188V212M82 200H98" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  <text x="80" y="365" fill="#34463d" font-family="Noto Sans, sans-serif" font-size="19">Sursă coerentă</text>
+  <text x="190" y="350" fill="#34463d" font-family="Noto Sans, sans-serif" font-size="19">Fante</text>
+  <text x="385" y="206" fill="#34463d" font-family="Noto Sans, sans-serif" font-size="19">Franje</text>
+</svg>

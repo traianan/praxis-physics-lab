@@ -15,6 +15,7 @@
       "resonance": "Rezonanță mecanică",
       "wave": "Undă mecanică",
       "electromagnetic-wave": "Undă electromagnetică",
+      "light-interference": "Interferența luminii",
       "electromagnetic-spectrum": "Spectru electromagnetic",
       "sound": "Sunet",
       "standing-wave": "Undă staționară",
@@ -887,6 +888,22 @@
         "tides",
         "synchronous-rotation"
       ]
+    },
+    "interferenta-luminii": {
+      "concepts": [
+        "wave",
+        "electromagnetic-wave",
+        "light-interference",
+        "geometric-optics",
+        "reflection"
+      ],
+      "quantities": [
+        "frequency",
+        "wavelength-light",
+        "refractive-index",
+        "light-intensity"
+      ],
+      "laws": []
     }
   }
 }

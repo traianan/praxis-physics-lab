@@ -1,0 +1,135 @@
+#praxis-original {
+  min-width: 0;
+  color: #17231d;
+  font-family: "Noto Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+#praxis-original #root,
+#praxis-original [data-praxis-interference-workspace] {
+  min-width: 0;
+  max-width: 100%;
+}
+
+body[data-praxis-course="interferenta-luminii"] > .praxis-lab-header,
+body[data-praxis-course="interferenta-luminii"] > .praxis-lab-intro,
+body[data-praxis-course="interferenta-luminii"] > .praxis-lab-nav,
+body[data-praxis-course="interferenta-luminii"] > .praxis-course-tools {
+  display: none !important;
+}
+
+#praxis-original #root > [data-praxis-interference-workspace] > header {
+  display: none;
+}
+
+#praxis-original #root > [data-praxis-interference-workspace] > main > nav[aria-label="Breadcrumb"],
+#praxis-original #root > [data-praxis-interference-workspace] > main > section:has(h1) {
+  display: none;
+}
+
+#praxis-original #root .text-xs {
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+#praxis-original #root .text-\[9px\],
+#praxis-original #root .text-\[10px\],
+#praxis-original #root .text-\[11px\] {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+#praxis-original #root .text-sm {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+#praxis-original #root h1 {
+  font-size: clamp(1.375rem, 1.8vw, 1.625rem);
+  line-height: 1.25;
+}
+
+#praxis-original #root button,
+#praxis-original #root select,
+#praxis-original #root input:not([type="range"]),
+#praxis-original #root a[role="button"] {
+  min-height: 44px;
+  font-size: max(0.875rem, 1em);
+}
+
+#praxis-original #root input[type="range"] {
+  min-height: 44px;
+  touch-action: pan-y;
+}
+
+#praxis-original #root input[type="range"]::-webkit-slider-thumb {
+  width: 28px;
+  height: 28px;
+}
+
+#praxis-original #root input[type="range"]::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+}
+
+#praxis-original #root canvas {
+  max-width: 100%;
+}
+
+#praxis-original #root .overflow-x-auto,
+#praxis-original #root [role="tablist"] {
+  max-width: 100%;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+}
+
+#praxis-original #root .board-mode-active > main {
+  width: 100%;
+  max-width: none;
+  padding: 0.75rem clamp(0.75rem, 2vw, 2rem);
+}
+
+#praxis-original #root .board-mode-active [role="group"] button:not([data-praxis-board-toggle]) {
+  display: none;
+}
+
+#praxis-original #root .board-mode-active > footer {
+  display: none;
+}
+
+html[data-praxis-whiteboard="true"] #praxis-original #root > [data-praxis-interference-workspace] > main {
+  width: 100%;
+  max-width: none;
+  padding: 0.75rem clamp(0.75rem, 2vw, 2rem);
+}
+
+html[data-praxis-whiteboard="true"] #praxis-original #root > [data-praxis-interference-workspace] > main > [role="group"],
+html[data-praxis-whiteboard="true"] #praxis-original #root > [data-praxis-interference-workspace] > footer {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  #praxis-original #root .board-mode-active > main {
+    padding: 0.625rem;
+  }
+
+  html[data-praxis-whiteboard="true"] #praxis-original #root > [data-praxis-interference-workspace] > main {
+    padding: 0.625rem;
+  }
+
+  #praxis-original #root canvas {
+    height: auto;
+    max-height: 52vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #praxis-original #root *,
+  #praxis-original #root *::before,
+  #praxis-original #root *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
