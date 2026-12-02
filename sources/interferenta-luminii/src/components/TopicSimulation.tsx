@@ -316,8 +316,9 @@ const HaidingerSimulation: React.FC = () => {
                 <circle cx="27" cy="126" r="4" fill="#0D3B2E" />
                 <text x="8" y="174" className="fill-[#55665E] text-[11px]">plan focal</text>
                 <text x="32" y="122" className="fill-[#0D3B2E] text-[12px] font-semibold">P</text>
-                <path d="M130 48 C111 72 111 128 130 152 C149 128 149 72 130 48Z" fill="#D7EEE4" stroke="#0D7464" strokeWidth="2" />
-                <text x="99" y="169" className="fill-[#0D3B2E] text-[11px]">lentilă</text>
+                <line x1="130" y1="58" x2="130" y2="146" stroke="#0D7464" strokeWidth="2" />
+                <path d="M122 72 L130 58 L138 72 M122 132 L130 146 L138 132" fill="none" stroke="#0D7464" strokeWidth="2" strokeLinejoin="round" />
+                <text x="91" y="169" className="fill-[#0D3B2E] text-[11px]">lentilă convergentă</text>
                 <rect x="260" y="42" width="28" height="70" rx="2" fill="#DBEEF7" stroke="#1D5A8A" strokeWidth="2" />
                 <line x1="258" y1="42" x2="258" y2="112" stroke="#1D5A8A" strokeWidth="1" />
                 <text x="231" y="132" className="fill-[#1D5A8A] text-[11px]">lamă (n, d)</text>

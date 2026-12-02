@@ -792,3 +792,8 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 ### Forma lentilei din schema Haidinger — 2026-12-02
 
 - Corectat conturul lentilei biconvexe: muchiile se subțiază spre capete, iar grosimea este maximă pe axă. Build și regenerarea lecției reușite.
+
+### Simbol convențional pentru lentila convergentă — 2026-12-02
+
+- În schema Haidinger, desenul formei biconvexe a fost înlocuit cu simbolul de lentilă subțire: axă verticală și săgeți orientate spre exterior, convenția pentru lentila convergentă. Eticheta precizează tipul lentilei.
+- Buildul și regenerarea lecției au reușit. Convenția verificată în materialul Institut d’Optique Graduate School.
