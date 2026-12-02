@@ -282,7 +282,7 @@ const HaidingerSimulation: React.FC = () => {
   });
   return (
     <div className="space-y-3">
-      <p className="text-sm leading-relaxed text-[#3F4E47]">Lentila convergentă transformă unghiul de emergență în poziție în planul focal. Schimbă grosimea lamei, indicele sau lungimea de undă și urmărește inelele lui Haidinger și raza calculată.</p>
+      <p className="text-sm leading-relaxed text-[#3F4E47]">Cele două raze reflectate de fețele lamei, pentru aceeași înclinație, rămân paralele și sunt focalizate în același punct P. Lentila transformă unghiul în poziție în planul focal; toate direcțiile cu aceeași înclinație formează un cerc. Modifică parametrii pentru a urmări inelele lui Haidinger și raza calculată.</p>
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
         <div className={`lg:col-span-5 ${panel} space-y-3`}>
           <Range label="Grosimea lamei d" value={thicknessMm} min={0.2} max={2} step={0.01} format={(value) => `${value.toFixed(2)} mm`} onChange={setThicknessMm} />
@@ -305,18 +305,33 @@ const HaidingerSimulation: React.FC = () => {
             </svg>
             <div className="space-y-2 text-sm text-[#2A3932]">
               <h3 className="font-semibold text-[#0D3B2E]">Schița montajului</h3>
-              <svg viewBox="0 0 260 150" className="block h-auto w-full" role="img" aria-label="Lama plan-paralelă și lentila care formează planul focal">
-                <rect x="20" y="82" width="90" height="42" fill="#DBEEF7" stroke="#1D5A8A" strokeWidth="2" />
-                <text x="35" y="108" className="fill-[#1D5A8A] text-[13px]">lamă (n, d)</text>
-                <path d="M130 48 Q148 76 130 104 Q148 132 130 148 M145 48 Q127 76 145 104 Q127 132 145 148" fill="#D7EEE4" stroke="#0D7464" strokeWidth="2" />
-                <line x1="110" y1="92" x2="137" y2="92" stroke="#0D3B2E" strokeWidth="2" />
-                <line x1="145" y1="92" x2="218" y2="62" stroke="#1D5A8A" strokeWidth="2" />
-                <line x1="145" y1="92" x2="218" y2="122" stroke="#B42318" strokeWidth="2" />
-                <line x1="218" y1="48" x2="218" y2="136" stroke="#55665E" strokeWidth="2" />
-                <circle cx="218" cy="92" r="4" fill="#0D3B2E" />
-                <text x="124" y="35" className="fill-[#0D3B2E] text-[12px]">lentilă</text><text x="220" y="148" className="fill-[#55665E] text-[12px]">plan focal</text>
+              <svg viewBox="0 0 340 190" className="block h-auto w-full" role="img" aria-label="Montaj Haidinger în reflexie: două raze reflectate de fețele lamei paralele ajung în același punct din planul focal al lentilei">
+                <defs>
+                  <marker id={`${gradientId}-arrow`} markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth">
+                    <path d="M0 0 L7 3.5 L0 7 Z" fill="context-stroke" />
+                  </marker>
+                </defs>
+                <line x1="24" y1="100" x2="318" y2="100" stroke="#C8D6E8" strokeDasharray="4 4" />
+                <line x1="27" y1="70" x2="27" y2="155" stroke="#55665E" strokeWidth="2" />
+                <circle cx="27" cy="126" r="4" fill="#0D3B2E" />
+                <text x="8" y="174" className="fill-[#55665E] text-[11px]">plan focal</text>
+                <text x="32" y="122" className="fill-[#0D3B2E] text-[12px] font-semibold">P</text>
+                <path d="M130 48 Q148 76 130 100 Q148 124 130 152 Q112 124 130 100 Q112 76 130 48Z" fill="#D7EEE4" stroke="#0D7464" strokeWidth="2" />
+                <text x="99" y="169" className="fill-[#0D3B2E] text-[11px]">lentilă</text>
+                <rect x="260" y="42" width="28" height="70" rx="2" fill="#DBEEF7" stroke="#1D5A8A" strokeWidth="2" />
+                <line x1="258" y1="42" x2="258" y2="112" stroke="#1D5A8A" strokeWidth="1" />
+                <text x="231" y="132" className="fill-[#1D5A8A] text-[11px]">lamă (n, d)</text>
+                <line x1="172" y1="27" x2="258" y2="48" stroke="#B97819" strokeWidth="2" markerEnd={`url(#${gradientId}-arrow)`} />
+                <text x="178" y="19" className="fill-[#8A5A10] text-[10px]">incidentă</text>
+                <line x1="258" y1="48" x2="130" y2="80" stroke="#0D7464" strokeWidth="2.5" markerEnd={`url(#${gradientId}-arrow)`} />
+                <path d="M258 48 L288 53 L258 58" fill="none" stroke="#1D5A8A" strokeWidth="2.5" />
+                <line x1="258" y1="58" x2="130" y2="90" stroke="#1D5A8A" strokeWidth="2.5" markerEnd={`url(#${gradientId}-arrow)`} />
+                <line x1="130" y1="80" x2="27" y2="126" stroke="#0D7464" strokeWidth="2.5" markerEnd={`url(#${gradientId}-arrow)`} />
+                <line x1="130" y1="90" x2="27" y2="126" stroke="#1D5A8A" strokeWidth="2.5" markerEnd={`url(#${gradientId}-arrow)`} />
+                <text x="38" y="53" className="fill-[#0D7464] text-[10px]">reflexie pe prima față</text>
+                <text x="38" y="143" className="fill-[#1D5A8A] text-[10px]">reflexie pe a doua față</text>
               </svg>
-              <p>Franjele sunt cercuri de egală înclinație. Raza lor depinde de indicele din lamă și de scara lentilei.</p>
+              <p>O pereche de raze paralele de aceeași înclinație interferează în P. Direcțiile cu aceeași înclinație, în jurul axei optice, dau inele concentrice.</p>
               <Metric label="Pasul radial pătratic Δ(ρ²)" value={`${(index * lambdaMm * focalMm ** 2 / thicknessMm).toFixed(3)} mm²`} />
             </div>
           </div>

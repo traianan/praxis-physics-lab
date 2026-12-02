@@ -782,3 +782,9 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 - SymPy a verificat valori de referință: τc = 1,2008 × 10⁻¹⁴ s; la α = 2°, SO = 0,1 m, interfranja Fresnel este 0,0591 mm; raza de ordinul 1 Haidinger este 3,2113 mm pentru parametrii de referință din simulare.
 - Testele catalogului, hărții și registrului: 16/17 au trecut. Singurul eșec este testul de integritate istoric pentru `miscarea-rectilinie/js/app.js` (hash așteptat diferit); fișierul nu aparține lecției și nu a fost modificat.
 - Verificarea interactivă în browser nu a fost posibilă: sandboxul blochează loopback către serverul local, iar instrumentele Chrome disponibile sunt ocupate cu altă aplicație. Buildul și verificările de cod/formule nu substituie verificarea vizuală.
+
+### Corecție schiță Haidinger — 2026-12-02
+
+- Schița veche sugera că o rază se împarte la lentilă și nu arăta cele două reflexii în lamă. A fost înlocuită cu traseul razei incidente, reflexia de pe fața din față, reflexia internă de pe fața din spate și perechea paralelă care este focalizată în același punct P. Planul focal și punctul off-axis sunt acum etichetate vizibil.
+- Verificare fizică după sursele universitare: lentila focalizează în același punct razele reflectate paralele cu aceeași înclinație; puncte diferite în planul focal corespund unor unghiuri diferite și franjele au simetrie circulară.
+- `npm run import:light-interference` și `npm run build` au reușit. Skill utilizat: diagram-design. Randarea în browser nu a fost verificată în această actualizare.
