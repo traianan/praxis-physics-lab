@@ -98,3 +98,10 @@ Finalizat: lecția a fost importată în aplicație și arhiva offline; vectorii
 1. Integrare a celor șapte module și a resurselor în interfața comună Praxis.
 2. Înregistrare în catalog, harta de cunoștințe și exportul autonom.
 3. Verificarea modelului și a simulărilor în browser pe mobil și tablă.
+
+# Interferența luminii — refacere integrală — 2026-12-02
+
+1. Auditează toate cele 19 teme, activitățile, notația, formulele, montajele Fresnel/Young/lamele/pana/Newton și resursele lecției.
+2. Separă diagramele explicative de simulările cantitative, adaptează controalele la touch și elimină bara redundantă fără să pierzi accesul la ghid sau preferințe.
+3. Verifică dispozitivul și calculele Haidinger, indici/indici de refracție, factorii geometrici și distribuțiile de franje.
+4. Regenerează lecția și harta, construiește proiectul, verifică responsive și activitățile în browser, actualizează PROGRESS și publică modificările autorizate pe GitHub.

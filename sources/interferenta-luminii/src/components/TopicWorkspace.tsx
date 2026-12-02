@@ -21,6 +21,7 @@ import { InteractiveDiagram } from './InteractiveDiagrams';
 import { SimulationSnapshot, WaveInterferenceSimulator } from './WaveInterferenceSimulator';
 import { OpticsCalculator } from './OpticsCalculator';
 import { InteractiveQuiz } from './InteractiveQuiz';
+import { TopicSimulation } from './TopicSimulation';
 
 interface TopicWorkspaceProps {
   topic: LessonTopic;
@@ -112,7 +113,7 @@ export const TopicWorkspace: React.FC<TopicWorkspaceProps> = ({
         return (
           <FormulaBox label="Pană optică și inelele lui Newton" highlight>
             Pană: <i>i</i> = <Frac num="λ₀" den="2 · α · n" /> &nbsp;&nbsp;|&nbsp;&nbsp; Newton: <i>δ</i> = <i>n</i>₁ ·{' '}
-            <Frac num="r_k²" den="R" /> + <Frac num="λ₀" den="2" />
+            <Frac num="rₖ²" den="R" /> + <Frac num="λ₀" den="2" />
           </FormulaBox>
         );
       default:
@@ -140,16 +141,13 @@ export const TopicWorkspace: React.FC<TopicWorkspaceProps> = ({
   };
 
   const topicFormulaBlock = renderTopicFormulaBlock();
-  const activeSimulationDiagram = topic.diagramType && topic.id !== 'young-geometrie'
-    ? topic.diagramType
-    : null;
-
   const activityTabs: { id: ActivityKey; label: string }[] = [
     { id: 'teorie', label: 'Teorie și definiții' },
     { id: 'diagrama', label: 'Explorează diagrama' },
     { id: 'simulare', label: 'Simulare în timp real' },
     { id: 'exemplu', label: 'Exemplu practic' },
   ].filter((tab) => tab.id !== 'diagrama' || Boolean(topic.diagramType))
+    .filter((tab) => tab.id !== 'simulare' || Boolean(topic.diagramType))
     .filter((tab) => tab.id !== 'exemplu' || Boolean(topic.example));
 
   return (
@@ -158,7 +156,7 @@ export const TopicWorkspace: React.FC<TopicWorkspaceProps> = ({
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[#EEF2EF] pb-4 mb-5">
         <div className="flex items-center gap-2.5 min-w-0">
           <BookOpen className="w-5 h-5 text-[#0D3B2E] shrink-0" />
-          <h2 className="text-lg sm:text-xl font-bold text-[#111C18] tracking-tight truncate">
+          <h2 className="text-lg sm:text-xl font-bold text-[#111C18] tracking-tight break-words">
             {topic.title}
           </h2>
         </div>
@@ -180,7 +178,7 @@ export const TopicWorkspace: React.FC<TopicWorkspaceProps> = ({
                       soundEngine.playClick();
                       onChangeActivity(tab.id);
                     }}
-                    className={`min-h-[38px] rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                    className={`min-h-[44px] rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                       isActive
                         ? 'border-[#0D3B2E] bg-[#0D3B2E] text-white font-semibold shadow-sm'
                         : 'border-[#DCE3DE] bg-white text-[#3F4E47] hover:border-[#9EB0A6] hover:text-[#111C18]'
@@ -303,7 +301,7 @@ export const TopicWorkspace: React.FC<TopicWorkspaceProps> = ({
                           <button
                             type="button"
                             onClick={() => handleLoadPresetToSimulator(sc.preset)}
-                            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#0D3B2E] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-[#145341]"
+                            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-[#0D3B2E] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-[#145341]"
                           >
                             <Play className="w-3.5 h-3.5" />
                             Încarcă parametrii în Simulator
@@ -397,39 +395,16 @@ export const TopicWorkspace: React.FC<TopicWorkspaceProps> = ({
 
           {activeActivity === 'simulare' && (
             <div className="space-y-3">
-              {activeSimulationDiagram ? (
-                <>
-                  <p className="text-xs sm:text-sm text-[#3F4E47]">
-                    Simulare interactivă pentru <strong>{topic.title}</strong>. Modifică parametrii și urmărește efectul asupra dispozitivului și franjelor.
-                  </p>
-                  <InteractiveDiagram type={activeSimulationDiagram} />
-                </>
-              ) : (
-                <>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="text-xs sm:text-sm text-[#3F4E47]">
-                      Simulare cu dispozitivul Young. Trage sonda P pe ecran pentru a observa modificarea intensității I(x) în timp real.
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => onNavigateTopic('simulator-export')}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#0D3B2E] hover:underline"
-                    >
-                      Deschide modulul complet cu jurnal &amp; export →
-                    </button>
-                  </div>
-                  <WaveInterferenceSimulator
-                    compact
-                    params={simParams}
-                    onChangeParams={onChangeSimParams}
-                    soundEnabled={soundEnabled}
-                    animationSpeed={animationSpeed}
-                    snapshots={snapshots}
-                    onAddSnapshot={onAddSnapshot}
-                    onClearSnapshots={onClearSnapshots}
-                  />
-                </>
-              )}
+              <TopicSimulation
+                topic={topic}
+                simParams={simParams}
+                onChangeSimParams={onChangeSimParams}
+                soundEnabled={soundEnabled}
+                animationSpeed={animationSpeed}
+                snapshots={snapshots}
+                onAddSnapshot={onAddSnapshot}
+                onClearSnapshots={onClearSnapshots}
+              />
             </div>
           )}
 
@@ -442,7 +417,7 @@ export const TopicWorkspace: React.FC<TopicWorkspaceProps> = ({
                     <button
                       type="button"
                       onClick={() => handleLoadPresetToSimulator(topic.example?.simulatorPreset)}
-                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#0D3B2E] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#145341]"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-[#0D3B2E] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#145341]"
                     >
                       Testează în Simulator
                       <ArrowRight className="w-3.5 h-3.5" />

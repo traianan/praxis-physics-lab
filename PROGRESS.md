@@ -773,3 +773,12 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 
 - Butonul „Simulare în timp real” afișa simulatorul Young pentru toate temele. Acum folosește diagrama interactivă proprie temei active (coerență/superpoziție, Young cu lamă, oglinzi Fresnel, lamă plan-paralelă sau pană și inele Newton); simulatorul complet Young rămâne la geometria Young.
 - Importul lecției și `npm run build` au reușit. Verificarea vizuală interactivă nu a putut fi făcută: browserul automat era deja pornit într-un context ocupat, iar fereastra inspectată a afișat altă aplicație.
+
+## Interferența luminii — refacere integrală — 2026-12-02
+
+- Refăcută rutarea activităților: „Explorează diagrama” păstrează construcția optică și geometria, iar „Simulare în timp real” are modele cantitative distincte pentru coerență, superpoziție, maxime/minime, Young, Fresnel/pelicule, lamele/inelele Haidinger și pana/inelele Newton. Simularea generică Young nu mai apare indiferent de dispozitiv.
+- Păstrate cele 19 teme și conținutul existent. Corectate explicațiile despre coerență, formulele și notația indicilor, geometria surselor virtuale Fresnel, comportamentul ecranului și comenzile tactile (minimum 44 px). Au fost eliminate rândurile redundante ale antetului, fără a elimina preferințele sau ghidul lecției.
+- Harta și registrul regenerate; validatorul a raportat 189 noduri, 462 muchii și 60 de laboratoare. `npm run import:light-interference` și `npm run build` au reușit.
+- SymPy a verificat valori de referință: τc = 1,2008 × 10⁻¹⁴ s; la α = 2°, SO = 0,1 m, interfranja Fresnel este 0,0591 mm; raza de ordinul 1 Haidinger este 3,2113 mm pentru parametrii de referință din simulare.
+- Testele catalogului, hărții și registrului: 16/17 au trecut. Singurul eșec este testul de integritate istoric pentru `miscarea-rectilinie/js/app.js` (hash așteptat diferit); fișierul nu aparține lecției și nu a fost modificat.
+- Verificarea interactivă în browser nu a fost posibilă: sandboxul blochează loopback către serverul local, iar instrumentele Chrome disponibile sunt ocupate cu altă aplicație. Buildul și verificările de cod/formule nu substituie verificarea vizuală.

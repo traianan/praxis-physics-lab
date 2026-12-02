@@ -575,9 +575,9 @@ export const WaveInterferenceSimulator: React.FC<SimulatorProps> = ({
             {/* Real-time Intensity Graph I(x) */}
             <div>
               <div className="flex items-center justify-between text-[11px] text-[#55665E] mb-1">
-                <span>Grafic în timp real: Intensitatea luminoasă I(x) / I_max</span>
+                <span>Grafic în timp real: Intensitatea luminoasă I(x) / Iₘₐₓ</span>
                 <span className="font-mono-tabular">
-                  x_P = {probeXMm >= 0 ? `+${probeXMm.toFixed(2)}` : probeXMm.toFixed(2)} mm
+                  xₚ = {probeXMm >= 0 ? `+${probeXMm.toFixed(2)}` : probeXMm.toFixed(2)} mm
                 </span>
               </div>
               <svg viewBox="0 0 480 110" className="w-full h-[105px] rounded-lg border border-[#E2E8F0] bg-[#FAFBF9]">
@@ -591,7 +591,7 @@ export const WaveInterferenceSimulator: React.FC<SimulatorProps> = ({
                 />
                 <line x1={probeSvgX} y1="6" x2={probeSvgX} y2="98" stroke="#DC2626" strokeDasharray="3 2" strokeWidth="1.2" />
                 <circle cx={probeSvgX} cy={probeSvgY} r="4.5" fill="#DC2626" stroke="#FFFFFF" strokeWidth="1.5" />
-                <text x="8" y="18" className="fill-[#64748B] text-[10px]">I_max = 4I₀</text>
+                <text x="8" y="18" className="fill-[#64748B] text-[10px]">Iₘₐₓ = 4I₀</text>
                 <text x="245" y="18" className="fill-[#64748B] text-[10px]">C (x=0)</text>
               </svg>
             </div>
@@ -806,7 +806,7 @@ export const WaveInterferenceSimulator: React.FC<SimulatorProps> = ({
                   </div>
                   <div>
                     <div className="flex justify-between text-[11px] text-[#4A5952] mb-1">
-                      <span>Indice lamă n_lamă</span>
+                      <span>Indicele lamei nₗₐₘₐ</span>
                       <span className="font-mono-tabular font-semibold text-[#0D3B2E]">
                         {params.plateIndex.toFixed(2)}
                       </span>
@@ -870,8 +870,8 @@ export const WaveInterferenceSimulator: React.FC<SimulatorProps> = ({
                     <th className="py-2 pr-3 font-medium">D (m)</th>
                     <th className="py-2 pr-3 font-medium">n</th>
                     <th className="py-2 pr-3 font-medium">i (mm)</th>
-                    <th className="py-2 pr-3 font-medium">x_P (mm)</th>
-                    <th className="py-2 pr-3 font-medium">I / I_max</th>
+                    <th className="py-2 pr-3 font-medium">xₚ (mm)</th>
+                    <th className="py-2 pr-3 font-medium">I / Iₘₐₓ</th>
                     <th className="py-2 font-medium">Stare</th>
                   </tr>
                 </thead>

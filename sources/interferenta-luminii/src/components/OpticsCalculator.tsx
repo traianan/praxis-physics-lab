@@ -174,7 +174,7 @@ export const OpticsCalculator: React.FC<OpticsCalculatorProps> = ({
                 soundEngine.playClick();
                 setMode(tab.id);
               }}
-              className={`min-h-[38px] rounded-lg px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
+              className={`min-h-[44px] rounded-lg px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
                 mode === tab.id
                   ? 'bg-[#0D3B2E] text-white shadow-sm'
                   : 'text-[#2A3932] hover:text-[#111C18]'
@@ -190,7 +190,7 @@ export const OpticsCalculator: React.FC<OpticsCalculatorProps> = ({
             <button
               type="button"
               onClick={() => handleExportCalc('csv')}
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#DCE3DE] bg-white px-3 py-1.5 text-xs font-medium text-[#1F2D27] hover:border-[#0D3B2E]"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#DCE3DE] bg-white px-3 py-1.5 text-xs font-medium text-[#1F2D27] hover:border-[#0D3B2E]"
             >
               <Download className="w-3.5 h-3.5" />
               Export CSV
@@ -198,7 +198,7 @@ export const OpticsCalculator: React.FC<OpticsCalculatorProps> = ({
             <button
               type="button"
               onClick={() => handleExportCalc('json')}
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#DCE3DE] bg-white px-3 py-1.5 text-xs font-medium text-[#1F2D27] hover:border-[#0D3B2E]"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#DCE3DE] bg-white px-3 py-1.5 text-xs font-medium text-[#1F2D27] hover:border-[#0D3B2E]"
             >
               <FileJson className="w-3.5 h-3.5" />
               Export JSON
@@ -236,7 +236,7 @@ export const OpticsCalculator: React.FC<OpticsCalculatorProps> = ({
               {plateActive && (
                 <div className="grid grid-cols-2 gap-3 mt-2.5">
                   <InputField label="Grosime lamă e (μm)" value={plateEUm} onChange={setPlateEUm} />
-                  <InputField label="Indice lamă n_lamă" value={plateN} onChange={setPlateN} />
+                  <InputField label="Indicele lamei nₗₐₘₐ" value={plateN} onChange={setPlateN} />
                 </div>
               )}
             </div>
@@ -252,9 +252,9 @@ export const OpticsCalculator: React.FC<OpticsCalculatorProps> = ({
                   formula={`i = (λ₀ / n) · (D / a)`}
                 />
                 <ResultCard
-                  label={`Poziția maximului x_${youngResult.k}`}
+                  label={`Poziția maximului xₖ (k = ${youngResult.k})`}
                   value={`${youngResult.xkMm.toFixed(4)} mm`}
-                  formula={`x_k = k · i`}
+                  formula="xₖ = k · i"
                 />
                 <ResultCard
                   label="Lungime de undă în mediu λ"
@@ -264,7 +264,7 @@ export const OpticsCalculator: React.FC<OpticsCalculatorProps> = ({
                 <ResultCard
                   label="Deplasarea cu lamă Δ"
                   value={`${youngResult.shiftMm.toFixed(4)} mm`}
-                  formula={`Δ = (n_l − n) · e · D / a`}
+                  formula="Δ = (nₗ − n) · e · D / a"
                 />
               </div>
             </div>
@@ -322,12 +322,12 @@ export const OpticsCalculator: React.FC<OpticsCalculatorProps> = ({
               <ResultCard
                 label="Grosime minimă întunecată"
                 value={`${plateResult.dMinDark.toFixed(1)} nm`}
-                formula={`d_min = λ₀ / (2·n·cos r)`}
+                formula="dₘᵢₙ = λ₀ / (2·n·cos r)"
               />
               <ResultCard
                 label="Grosime minimă luminoasă"
                 value={`${plateResult.dMinBright.toFixed(1)} nm`}
-                formula={`d_min = λ₀ / (4·n·cos r)`}
+                formula="dₘᵢₙ = λ₀ / (4·n·cos r)"
               />
             </div>
           </div>
@@ -408,14 +408,14 @@ export const OpticsCalculator: React.FC<OpticsCalculatorProps> = ({
             <div className="text-sm font-semibold text-[#0D3B2E]">Rezultate — Inel ordin {newtonResult.k}</div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <ResultCard
-                label={`Raza inelului r_${newtonResult.k}`}
+                label={`Raza inelului rₖ (k = ${newtonResult.k})`}
                 value={`${newtonResult.rMm.toFixed(3)} mm`}
-                formula={newtonBright ? 'r_k = √[(k − 0,5)·λ₀·R / n₁]' : 'r_k = √[k·λ₀·R / n₁]'}
+                formula={newtonBright ? 'rₖ = √[(k − 0,5)·λ₀·R / n₁]' : 'rₖ = √[k·λ₀·R / n₁]'}
               />
               <ResultCard
-                label={`Grosimea stratului d_${newtonResult.k}`}
+                label={`Grosimea stratului dₖ (k = ${newtonResult.k})`}
                 value={`${newtonResult.dUm.toFixed(3)} μm`}
-                formula={`d_k = r_k² / (2·R)`}
+                formula="dₖ = rₖ² / (2·R)"
               />
             </div>
           </div>
@@ -440,7 +440,7 @@ export const OpticsCalculator: React.FC<OpticsCalculatorProps> = ({
               <ResultCard label={`Raza pentru q = ${haidingerResult.q}`} value={`${haidingerResult.radiusMm.toFixed(3)} mm`} formula="ρ(q) ≈ f·√(q·n·λ₀/d)" />
               <ResultCard label="Pasul radial pătratic" value={`${(haidingerResult.radiusMm ** 2 / Math.max(1, haidingerResult.q)).toFixed(3)} mm²`} formula="Δ(ρ²) ≈ n·λ₀·f²/d" />
               <ResultCard label="Faza în centru" value={`${(haidingerResult.centralPhase % 1).toFixed(3)} λ₀`} formula="δ₀/λ₀ = 2nd/λ₀ + 1/2" />
-              <ResultCard label="Intensitate relativă în centru" value={`${(haidingerResult.centralIntensityRatio * 100).toFixed(1)}%`} formula="I/I_max = cos²(πδ₀/λ₀)" />
+              <ResultCard label="Intensitate relativă în centru" value={`${(haidingerResult.centralIntensityRatio * 100).toFixed(1)}%`} formula="I/Iₘₐₓ = cos²(πδ₀/λ₀)" />
             </div>
             <p className="text-sm leading-relaxed text-[#4A5952]">q numără schimbarea de ordin față de centrul figurii. În lumină reflectată, inelele luminoase și întunecate alternează; poziția exactă depinde de faza centrală.</p>
           </div>

@@ -1,20 +1,12 @@
 import React, { useMemo, useState } from 'react';
 import {
   BookOpen,
-  ChevronDown,
   ChevronLeft,
   ChevronRight,
-  ChevronUp,
   Download,
   FileJson,
-  HelpCircle,
-  LayoutGrid,
-  Monitor,
   Play,
   Sliders,
-  Type,
-  Volume2,
-  VolumeX,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
@@ -36,7 +28,6 @@ import {
 } from './components/LabModals';
 
 export default function App() {
-  const [headerCollapsed, setHeaderCollapsed] = useState(false);
   const [activeTopicId, setActiveTopicId] = useState<string>(LESSON_TOPICS[0].id);
   const [activeActivity, setActiveActivity] = useState<ActivityKey>('teorie');
 
@@ -86,7 +77,7 @@ export default function App() {
     setActiveTopicId(target.id);
     if (act) {
       setActiveActivity(act);
-    } else if ((activeActivity === 'exemplu' && !target.example) || (activeActivity === 'diagrama' && !target.diagramType)) {
+    } else if ((activeActivity === 'exemplu' && !target.example) || ((activeActivity === 'diagrama' || activeActivity === 'simulare') && !target.diagramType)) {
       setActiveActivity('teorie');
     }
     if (target.simulatorPreset && target.kind === 'lesson') {
@@ -142,7 +133,7 @@ export default function App() {
     }
   };
 
-  const showTopChrome = !headerCollapsed && !prefs.boardMode;
+  const showBreadcrumb = !prefs.boardMode;
 
   return (
     <div
@@ -151,143 +142,10 @@ export default function App() {
         prefs.textScale === 'large' ? 'text-[17px]' : ''
       } ${prefs.boardMode ? 'board-mode-active' : ''}`}
     >
-      {/* Top Utility Bar matching reference screenshot */}
-      <header className="bg-white border-b border-[#E3E8E4]">
-        <div className="mx-auto max-w-[1320px] px-3 sm:px-6">
-          <div className="flex flex-wrap items-center justify-between gap-2 py-2.5">
-            {/* Brand + Collapse Header Toggle */}
-            <div className="flex items-center gap-3 shrink-0">
-              <div className="flex items-center gap-2">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0D3B2E] text-white font-display font-bold text-base">
-                  p.
-                </div>
-                <div className="leading-none">
-                  <div className="font-display text-sm font-bold tracking-tight text-[#0D3B2E]">
-                    praxis
-                  </div>
-                  <div className="text-[9px] font-semibold tracking-[0.14em] text-[#55665E]">
-                    SCIENCE LAB
-                  </div>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => {
-                  soundEngine.playClick();
-                  setHeaderCollapsed((c) => !c);
-                }}
-                className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-[#DCE3DE] bg-white px-2.5 py-1 text-xs font-medium text-[#3F4E47] hover:border-[#0D3B2E] whitespace-nowrap"
-              >
-                {showTopChrome ? (
-                  <>
-                    <ChevronUp className="w-3.5 h-3.5" />
-                    Ascunde antetul
-                  </>
-                ) : (
-                  <>
-                    <ChevronDown className="w-3.5 h-3.5" />
-                    Afișează antetul
-                  </>
-                )}
-              </button>
-            </div>
-
-            {/* Right Utility Controls */}
-            {showTopChrome && (
-              <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-0.5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    soundEngine.playClick();
-                    setOpenModal('prefs');
-                  }}
-                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#DCE3DE] bg-white px-2.5 py-1 text-xs font-medium text-[#2A3932] hover:border-[#0D3B2E] whitespace-nowrap shrink-0"
-                >
-                  <Type className="w-3.5 h-3.5 text-[#55665E]" />
-                  Text / afișare
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    soundEngine.playClick();
-                    setOpenModal('outline');
-                  }}
-                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium text-[#2A3932] hover:bg-[#F4F7F5] whitespace-nowrap shrink-0"
-                >
-                  <LayoutGrid className="w-3.5 h-3.5 text-[#55665E]" />
-                  Toate temele
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    soundEngine.playClick();
-                    setOpenModal('guide');
-                  }}
-                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium text-[#2A3932] hover:bg-[#F4F7F5] whitespace-nowrap shrink-0"
-                >
-                  <HelpCircle className="w-3.5 h-3.5 text-[#55665E]" />
-                  Cum folosești laboratorul
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    soundEngine.playClick();
-                    setPrefs((p) => ({ ...p, boardMode: !p.boardMode }));
-                  }}
-                  className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium whitespace-nowrap shrink-0 ${
-                    prefs.boardMode
-                      ? 'border-[#0D3B2E] bg-[#0D3B2E] text-white'
-                      : 'border-[#DCE3DE] bg-white text-[#2A3932] hover:border-[#0D3B2E]'
-                  }`}
-                >
-                  <Monitor className="w-3.5 h-3.5" />
-                  Mod tablă
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleToggleSound}
-                  className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium whitespace-nowrap shrink-0 ${
-                    soundEnabled
-                      ? 'border-emerald-700/40 bg-emerald-50 text-[#0D3B2E]'
-                      : 'border-[#DCE3DE] bg-white text-[#55665E]'
-                  }`}
-                >
-                  {soundEnabled ? (
-                    <Volume2 className="w-3.5 h-3.5" />
-                  ) : (
-                    <VolumeX className="w-3.5 h-3.5" />
-                  )}
-                  {soundEnabled ? 'Sunet activ' : 'Sunet inactiv'}
-                </button>
-              </div>
-            )}
-
-            {/* Minimal restore control when Board Mode is active */}
-            {prefs.boardMode && (
-              <button
-                type="button"
-                onClick={() => {
-                  soundEngine.playClick();
-                  setPrefs((p) => ({ ...p, boardMode: false }));
-                }}
-                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-[#0D3B2E] px-3 py-1 text-xs font-medium text-white"
-              >
-                Ieși din Mod tablă
-              </button>
-            )}
-          </div>
-        </div>
-      </header>
-
       {/* Main Content Container */}
       <main className="mx-auto w-full max-w-[1220px] flex-1 px-3 sm:px-6 py-4 space-y-4">
         {/* Breadcrumb */}
-        {showTopChrome && (
+        {showBreadcrumb && (
           <nav
             aria-label="Breadcrumb"
             className="flex flex-wrap items-center gap-1.5 text-xs text-[#4A5952]"
@@ -510,6 +368,13 @@ export default function App() {
             >
               <BookOpen className="w-3 h-3" />
               Cuprins lecție
+            </button>
+            <button
+              type="button"
+              onClick={() => setOpenModal('guide')}
+              className="inline-flex items-center gap-1 hover:text-[#0D3B2E] underline underline-offset-4"
+            >
+              Ghidul lecției
             </button>
             <button
               type="button"

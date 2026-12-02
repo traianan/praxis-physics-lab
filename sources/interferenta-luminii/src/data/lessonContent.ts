@@ -33,6 +33,7 @@ export interface LessonTopic {
   diagramType?:
     | 'coherence'
     | 'superposition'
+    | 'fringe-conditions'
     | 'young-geometry'
     | 'young-plate'
     | 'fresnel-mirrors'
@@ -127,7 +128,7 @@ export const LESSON_TOPICS: LessonTopic[] = [
     shortTitle: 'Coerența luminii',
     kind: 'lesson',
     summary:
-      'Interferența luminii este fenomenul de superpoziție a două sau mai multe unde electromagnetice coerente. Deoarece efectele luminoase vizuale sunt determinate de vectorul intensitate a câmpului electric E, analiza fenomenului urmărește compunerea oscilațiilor electrice.',
+      'Interferența luminii este fenomenul de superpoziție a două sau mai multe unde electromagnetice coerente. Efectele luminoase observabile sunt determinate de intensitatea câmpului electric E, de aceea analiza urmărește compunerea oscilațiilor electrice.',
     keyDefinitions: [
       {
         label: 'Surse necoerente',
@@ -150,7 +151,7 @@ export const LESSON_TOPICS: LessonTopic[] = [
     diagramType: 'coherence',
     figureObservations: [
       'În cazul surselor coerente, crestele și văile undelor păstrează o relație de fază fixă în fiecare punct din spațiu.',
-      'La sursele termice obișnuite, emisiile atomice independente durează ~10⁻⁸ s, astfel încât ochiul percepe doar o iluminare medie uniformă.',
+      'La sursele termice obișnuite, faza se schimbă rapid și aleator; în timpul de integrare al ochiului, termenul de interferență se mediază și franjele nu rămân stabile.',
       'Pentru a observa interferența cu surse clasice, un fascicul unic este divizat în două fascicule coerente prin fante (Young) sau reflexii (oglinzi, lame subțiri).',
     ],
     example: {
@@ -159,18 +160,18 @@ export const LESSON_TOPICS: LessonTopic[] = [
         'Două lanterne identice cu LED alb sau bec cu incandescență luminează aceeași zonă a unui ecran. Calculăm de ce nu apar benzi luminoase și întunecate.',
       given: [
         'Două surse independente S₁ și S₂',
-        'Timp de coerență tipic al unui bec: τ ≈ 10⁻⁹ s',
-        'Timp de integrare al ochiului uman: T_ochi ≈ 0,1 s',
+        'Sursă albă cu lățime spectrală Δλ ≈ 100 nm în jurul lui λ₀ ≈ 600 nm',
+        'Timp de integrare vizuală considerat: aproximativ 0,1 s',
       ],
       steps: [
         {
           label: '1. Variația fazei relative',
-          detail: 'Atomii celor două filamente emit complet nesincronizat, schimbând diferența de fază Δφ de ~10⁹ ori pe secundă.',
-          result: 'Δφ(t) = aleator',
+          detail: 'Pentru această bandă, ordinul de mărime al timpului de coerență este τc ≈ λ₀²/(c·Δλ) ≈ 1,2 × 10⁻¹⁴ s. Fazele celor două surse independente nu sunt corelate.',
+          result: 'τc ≪ timpul de integrare vizuală',
         },
         {
           label: '2. Media termenului de interferență',
-          detail: 'În timpul percepției vizuale (~0,1 s), termenul cos(Δφ) ia valori pozitive și negative egal probabile.',
+          detail: 'Pe intervalul de observare, diferența de fază variază de multe ori; media temporală a termenului încrucișat este nulă pentru surse independente.',
           result: '<cos(Δφ)> = 0',
         },
         {
@@ -211,7 +212,7 @@ export const LESSON_TOPICS: LessonTopic[] = [
       { label: 'Principiul superpoziției', glossaryId: 'superpozitie' },
       { label: 'Vezi condițiile de maxim și minim', targetTopicId: 'maxime-minime' },
     ],
-    diagramType: 'superposition',
+    diagramType: 'fringe-conditions',
     figureObservations: [
       'În vid, lungimea de undă este λ₀ = c·T, iar într-un mediu cu indice de refracție n devine λ = λ₀ / n.',
       'Diferența de fază dintre cele două unde în punctul P este Δφ = (2π / λ₀) · (δ₂ − δ₁).',

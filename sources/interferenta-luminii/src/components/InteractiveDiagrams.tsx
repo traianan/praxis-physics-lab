@@ -1,10 +1,11 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { soundEngine } from '../utils/audio';
 
 interface DiagramProps {
   type:
     | 'coherence'
     | 'superposition'
+    | 'fringe-conditions'
     | 'young-geometry'
     | 'young-plate'
     | 'fresnel-mirrors'
@@ -19,6 +20,8 @@ export const InteractiveDiagram: React.FC<DiagramProps> = ({ type, onQuickAction
       return <CoherenceDiagram />;
     case 'superposition':
       return <SuperpositionDiagram />;
+    case 'fringe-conditions':
+      return <FringeConditionsDiagram />;
     case 'young-geometry':
       return <YoungGeometryDiagram onQuickAction={onQuickAction} />;
     case 'young-plate':
@@ -80,7 +83,7 @@ const CoherenceDiagram: React.FC = () => {
               soundEngine.playClick();
               setCoherent(true);
             }}
-            className={`min-h-[38px] rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
+            className={`min-h-[44px] rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
               coherent ? 'bg-[#0D3B2E] text-white shadow-sm' : 'text-[#3F4E47] hover:text-[#111C18]'
             }`}
           >
@@ -92,7 +95,7 @@ const CoherenceDiagram: React.FC = () => {
               soundEngine.playClick();
               setCoherent(false);
             }}
-            className={`min-h-[38px] rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
+            className={`min-h-[44px] rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
               !coherent ? 'bg-[#0D3B2E] text-white shadow-sm' : 'text-[#3F4E47] hover:text-[#111C18]'
             }`}
           >
@@ -102,7 +105,7 @@ const CoherenceDiagram: React.FC = () => {
         <button
           type="button"
           onClick={() => setPlaying((v) => !v)}
-          className="min-h-[38px] rounded-lg border border-[#DCE3DE] bg-white px-3 py-1.5 text-xs font-medium text-[#1F2D27] hover:bg-[#F4F7F5]"
+          className="min-h-[44px] rounded-lg border border-[#DCE3DE] bg-white px-3 py-1.5 text-xs font-medium text-[#1F2D27] hover:bg-[#F4F7F5]"
         >
           {playing ? 'Pauză animație' : 'Pornește animația'}
         </button>
@@ -255,13 +258,13 @@ const SuperpositionDiagram: React.FC = () => {
           <div className="text-left sm:text-right">
             <div className="text-xs font-semibold text-[#0D3B2E]">{stateLabel}</div>
             <div className="font-mono-tabular text-xs text-[#55665E]">
-              I / I_max = {(intensityRatio * 100).toFixed(0)}% · Δφ = {(deltaRatio * 2).toFixed(2)}π rad
+              I / Iₘₐₓ = {(intensityRatio * 100).toFixed(0)}% · Δφ = {(deltaRatio * 2).toFixed(2)}π rad
             </div>
           </div>
           <button
             type="button"
             onClick={() => setRunning((r) => !r)}
-            className="min-h-[38px] rounded-lg border border-[#DCE3DE] bg-white px-3 py-1.5 text-xs font-medium text-[#1F2D27] hover:bg-[#F4F7F5] shrink-0"
+            className="min-h-[44px] rounded-lg border border-[#DCE3DE] bg-white px-3 py-1.5 text-xs font-medium text-[#1F2D27] hover:bg-[#F4F7F5] shrink-0"
           >
             {running ? 'Pauză' : 'Redă'}
           </button>
@@ -300,6 +303,51 @@ const SuperpositionDiagram: React.FC = () => {
             Reprezentare fazorială
           </text>
         </svg>
+      </div>
+    </div>
+  );
+};
+
+/* Compare the fringe families for path differences at a movable screen point. */
+const FringeConditionsDiagram: React.FC = () => {
+  const [selectedOrder, setSelectedOrder] = useState(1);
+  const [kind, setKind] = useState<'bright' | 'dark'>('bright');
+  const pathDifference = kind === 'bright' ? selectedOrder : selectedOrder - 0.5;
+  const intensity = Math.cos(Math.PI * pathDifference) ** 2;
+  const bands = Array.from({ length: 9 }, (_, index) => {
+    const isBright = index % 2 === 0;
+    const position = 58 + index * 52;
+    const selected = Math.abs(position - (58 + pathDifference * 104)) < 22;
+    return { position, isBright, selected };
+  });
+
+  return (
+    <div className="space-y-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-xl border border-[#DCE3DE] bg-[#F8FAF8] p-3">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Tipul franjei">
+          {(['bright', 'dark'] as const).map((value) => (
+            <button key={value} type="button" aria-pressed={kind === value} onClick={() => setKind(value)} className={`min-h-[44px] rounded-lg border px-3 py-2 text-sm font-medium ${kind === value ? 'border-[#0D3B2E] bg-[#0D3B2E] text-white' : 'border-[#DCE3DE] bg-white text-[#2A3932]'}`}>
+              {value === 'bright' ? 'Maxime' : 'Minime'}
+            </button>
+          ))}
+        </div>
+        <label className="block text-sm font-medium text-[#2A3932]">
+          <span className="mb-1 flex justify-between gap-3"><span>Ordinul k</span><strong className="font-mono-tabular text-[#0D3B2E]">{selectedOrder}</strong></span>
+          <input type="range" min="1" max="4" step="1" value={selectedOrder} onChange={(event) => setSelectedOrder(Number(event.target.value))} className="lab-slider w-full" aria-label="Ordinul franjei" />
+        </label>
+      </div>
+      <div className="rounded-xl border border-[#DCE3DE] bg-white p-3">
+        <svg viewBox="0 0 520 132" className="block h-auto w-full" role="img" aria-label={`Benzi de interferență, ${kind === 'bright' ? 'maxim' : 'minim'} de ordin ${selectedOrder} selectat`}>
+          <rect x="12" y="22" width="496" height="88" rx="8" fill="#F1F5F2" />
+          {bands.map(({ position, isBright, selected }, index) => <rect key={index} x={position - 12} y="26" width="24" height="80" rx="5" fill={isBright ? '#0D7464' : '#D8E0DC'} stroke={selected ? '#B42318' : 'none'} strokeWidth="3" opacity={isBright ? 0.92 : 1} />)}
+          <line x1={58 + pathDifference * 104} y1="16" x2={58 + pathDifference * 104} y2="116" stroke="#B42318" strokeWidth="2" strokeDasharray="5 4" />
+          <text x="20" y="126" className="fill-[#55665E] text-[10px]">alternanță periodică a maximelor și minimelor</text>
+        </svg>
+        <div className="mt-2 grid grid-cols-1 sm:grid-cols-3 gap-2 text-sm">
+          <div className="rounded-lg bg-[#F8FAF8] p-2"><span className="block text-xs text-[#55665E]">Diferență de drum</span><strong className="font-mono-tabular text-[#0D3B2E]">δ = {pathDifference.toFixed(1)} λ₀</strong></div>
+          <div className="rounded-lg bg-[#F8FAF8] p-2"><span className="block text-xs text-[#55665E]">Condiție</span><strong className="text-[#0D3B2E]">{kind === 'bright' ? 'δ = kλ₀' : 'δ = (k − ½)λ₀, k ≥ 1'}</strong></div>
+          <div className="rounded-lg bg-[#F8FAF8] p-2"><span className="block text-xs text-[#55665E]">I(P) / Iₘₐₓ</span><strong className="font-mono-tabular text-[#0D3B2E]">{(intensity * 100).toFixed(0)}%</strong></div>
+        </div>
       </div>
     </div>
   );
@@ -492,7 +540,7 @@ const YoungPlateDiagram: React.FC<{ onQuickAction?: (a: 'simulator' | 'calculato
               soundEngine.playClick();
               setPlateActive((v) => !v);
             }}
-            className={`min-h-[38px] rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+            className={`min-h-[44px] rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
               plateActive
                 ? 'bg-[#0D3B2E] text-white'
                 : 'border border-[#DCE3DE] bg-white text-[#2A3932]'
@@ -502,7 +550,7 @@ const YoungPlateDiagram: React.FC<{ onQuickAction?: (a: 'simulator' | 'calculato
           </button>
           {plateActive && (
             <div className="flex items-center gap-2 min-w-[170px]">
-              <span className="text-xs text-[#4A5952] whitespace-nowrap">n_lamă = {plateIndex.toFixed(2)}</span>
+              <span className="text-xs text-[#4A5952] whitespace-nowrap">nₗₐₘₐ = {plateIndex.toFixed(2)}</span>
               <input
                 type="range"
                 min={1.2}
@@ -555,7 +603,7 @@ const YoungPlateDiagram: React.FC<{ onQuickAction?: (a: 'simulator' | 'calculato
           {/* Screen */}
           <rect x="450" y="20" width="8" height="190" fill="#334155" />
           <circle cx="450" cy="115" r="3" fill="#64748B" />
-          <text x="466" y="119" className="fill-[#475569] text-[12px]">C (δ_geom = 0)</text>
+          <text x="466" y="119" className="fill-[#475569] text-[12px]">C (δ₉ₑₒₘ = 0)</text>
 
           <circle cx="450" cy={newCenterY} r="4.5" fill="#DC2626" />
           <text x="466" y={newCenterY + 4} className="fill-[#DC2626] text-[12px] font-semibold">
@@ -682,9 +730,6 @@ const FresnelMirrorsDiagram: React.FC = () => {
 const ParallelPlateDiagram: React.FC = () => {
   const [incDeg, setIncDeg] = useState(40);
   const [plateN, setPlateN] = useState(1.5);
-  const [plateThicknessInput, setPlateThicknessInput] = useState('0.8');
-  const [wavelengthInput, setWavelengthInput] = useState('550');
-  const [focalLengthInput, setFocalLengthInput] = useState('100');
 
   const iRad = (incDeg * Math.PI) / 180;
   const rRad = Math.asin(Math.sin(iRad) / plateN);
@@ -700,9 +745,6 @@ const ParallelPlateDiagram: React.FC = () => {
   const transverseX = Math.cos(iRad);
   const transverseY = Math.sin(iRad);
   const beamSeparation = cx - ax;
-  const plateThicknessMm = Math.min(3, Math.max(0.1, Number(plateThicknessInput) || 0.8));
-  const wavelengthNm = Math.min(700, Math.max(400, Number(wavelengthInput) || 550));
-  const focalLengthMm = Math.min(300, Math.max(50, Number(focalLengthInput) || 100));
   const lensMargin = 55;
   const firstLensDistance = lensMargin + beamSeparation * dirX;
   const firstHit = { x: ax + firstLensDistance * dirX, y: ay + firstLensDistance * dirY };
@@ -710,21 +752,6 @@ const ParallelPlateDiagram: React.FC = () => {
   const lensCenter = { x: (firstHit.x + secondHit.x) / 2, y: (firstHit.y + secondHit.y) / 2 };
   const lensHalfHeight = Math.hypot(firstHit.x - secondHit.x, firstHit.y - secondHit.y) / 2 + 12;
   const focus = { x: lensCenter.x + 55 * dirX, y: lensCenter.y + 55 * dirY };
-  const lambdaMm = wavelengthNm * 1e-6;
-  const ringRadiusMm = (orderDifference: number) =>
-    focalLengthMm * Math.sqrt((orderDifference * plateN * lambdaMm) / plateThicknessMm);
-  const maxPatternRadiusMm = ringRadiusMm(6);
-  const patternStops = Array.from({ length: 121 }, (_, index) => {
-    const offset = index / 120;
-    const rhoMm = maxPatternRadiusMm * offset;
-    const thetaAir = Math.atan(rhoMm / focalLengthMm);
-    const sinFilm = Math.sin(thetaAir) / plateN;
-    const cosFilm = Math.sqrt(Math.max(0, 1 - sinFilm * sinFilm));
-    const phase = (2 * plateN * plateThicknessMm * cosFilm) / lambdaMm + 0.5;
-    const intensity = Math.cos(Math.PI * phase) ** 2;
-    const channel = Math.round(20 + intensity * 226);
-    return { offset, color: `rgb(${Math.round(channel * 0.92)}, ${Math.round(channel)}, ${Math.round(channel * 0.95)})` };
-  });
 
   return (
     <div className="space-y-3">
@@ -739,7 +766,7 @@ const ParallelPlateDiagram: React.FC = () => {
         </label>
       </div>
 
-      <div className="grid grid-cols-1 xl:grid-cols-2 items-start gap-3">
+      <div className="grid grid-cols-1 items-start gap-3">
         <section className="min-w-0 rounded-xl border border-[#DCE3DE] bg-white p-3" aria-labelledby="parallel-plate-sketch-title">
           <h4 id="parallel-plate-sketch-title" className="mb-2 text-sm font-semibold text-[#0D3B2E]">Lama, lentila și planul focal</h4>
           <svg viewBox="0 0 440 250" className="mx-auto block h-auto w-full max-w-[500px]" role="img" aria-label="Raze reflectate de o lamă plan-paralelă, focalizate de o lentilă convergentă">
@@ -767,36 +794,7 @@ const ParallelPlateDiagram: React.FC = () => {
           <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-[#2A3932]" aria-label="Legenda razelor">
             <span><b className="text-[#123D31]">1</b> incidentă</span><span><b className="text-[#B42318]">2</b> reflectată</span><span><b className="text-[#1D5A8A]">3</b> reflectată în interiorul lamei</span>
           </div>
-          <p className="mt-2 text-sm leading-relaxed text-[#4A5952]">Razele 2 și 3 ies paralele; lentila le focalizează în planul focal. Unghiuri și distanțe desenate schematic.</p>
-        </section>
-
-        <section className="min-w-0 rounded-xl border border-[#DCE3DE] bg-[#F8FAF8] p-3" aria-labelledby="haidinger-title">
-          <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
-            <h4 id="haidinger-title" className="text-sm font-semibold text-[#0D3B2E]">Inelele lui Haidinger</h4>
-            <span className="text-sm text-[#4A5952]">franje de egală înclinație</span>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-[minmax(150px,0.8fr)_minmax(180px,1fr)] items-center gap-3">
-            <svg viewBox="0 0 240 240" className="mx-auto block h-auto w-full max-w-[240px]" role="img" aria-label="Franje circulare concentrice Haidinger în planul focal al lentilei">
-              <defs><radialGradient id="haidinger-intensity" cx="120" cy="120" r="100" gradientUnits="userSpaceOnUse">{patternStops.map((stop) => <stop key={stop.offset} offset={`${stop.offset * 100}%`} stopColor={stop.color} />)}</radialGradient></defs>
-              <circle cx="120" cy="120" r="101" fill="#fff" stroke="#9AA9A0" strokeWidth="1" />
-              <circle cx="120" cy="120" r="100" fill="url(#haidinger-intensity)" />
-              <circle cx="120" cy="120" r="100" fill="none" stroke="#52665B" strokeOpacity="0.55" strokeWidth="1" />
-            </svg>
-            <div className="grid grid-cols-2 gap-2">
-              <label className="text-sm text-[#2A3932]">d (mm)<input type="number" min="0.1" max="3" step="0.1" value={plateThicknessInput} onChange={(e) => setPlateThicknessInput(e.target.value)} className="mt-1 w-full rounded-lg border border-[#CBD5CE] bg-white px-2 py-2 font-mono-tabular" /></label>
-              <label className="text-sm text-[#2A3932]">λ₀ (nm)<input type="number" min="400" max="700" step="10" value={wavelengthInput} onChange={(e) => setWavelengthInput(e.target.value)} className="mt-1 w-full rounded-lg border border-[#CBD5CE] bg-white px-2 py-2 font-mono-tabular" /></label>
-              <label className="text-sm text-[#2A3932]">f (mm)<input type="number" min="50" max="300" step="10" value={focalLengthInput} onChange={(e) => setFocalLengthInput(e.target.value)} className="mt-1 w-full rounded-lg border border-[#CBD5CE] bg-white px-2 py-2 font-mono-tabular" /></label>
-              <div className="rounded-lg bg-white px-2 py-2 text-sm text-[#2A3932]">n<strong className="mt-1 block font-mono-tabular text-[#0D3B2E]">{plateN.toFixed(2)}</strong></div>
-            </div>
-          </div>
-          <div className="mt-2 rounded-lg bg-white p-2.5 text-center text-sm text-[#17231D]">
-            <span className="block">2nd cos r = mλ₀; sin i = n sin r</span>
-            <span className="mt-1 block">ρ<sub>q</sub> ≈ f√(q nλ₀ / d) &nbsp; (unghiuri mici)</span>
-          </div>
-          <div className="mt-2 grid grid-cols-3 gap-2 text-center text-sm">
-            {[1, 2, 3].map((q) => <div key={q} className="rounded-lg border border-[#DCE3DE] bg-white px-1.5 py-2"><span className="block text-[#55665E]">q = {q}</span><strong className="font-mono-tabular text-[#0D3B2E]">ρ ≈ {ringRadiusMm(q).toFixed(2)} mm</strong></div>)}
-          </div>
-          <p className="mt-2 text-sm leading-relaxed text-[#4A5952]">ρ este raza măsurată în focarul lentilei; q indică diferența de ordin față de centru. Inelele luminoase și întunecate alternează. Intensitatea presupune două fascicule de amplitudini egale.</p>
+          <p className="mt-2 text-sm leading-relaxed text-[#4A5952]">Razele 2 și 3 ies paralele; lentila le focalizează în planul focal. Unghiurile și distanțele sunt desenate schematic. Simularea calculează franjele Haidinger pentru parametrii aleși.</p>
         </section>
       </div>
     </div>
@@ -806,65 +804,6 @@ const ParallelPlateDiagram: React.FC = () => {
 /* 7. Optical Wedge & Newton Rings Switchable Diagram */
 const WedgeAndNewtonDiagram: React.FC = () => {
   const [mode, setMode] = useState<'newton' | 'wedge'>('newton');
-  const [lensR, setLensR] = useState(2.0);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    const w = canvas.width;
-    const h = canvas.height;
-    ctx.clearRect(0, 0, w, h);
-
-    if (mode === 'newton') {
-      const cx = w / 2;
-      const cy = h / 2;
-      const maxR = Math.min(w, h) * 0.45;
-      const img = ctx.createImageData(w, h);
-      for (let y = 0; y < h; y++) {
-        for (let x = 0; x < w; x++) {
-          const dx = x - cx;
-          const dy = y - cy;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          const idx = (y * w + x) * 4;
-          if (dist > maxR) {
-            img.data[idx] = 248;
-            img.data[idx + 1] = 250;
-            img.data[idx + 2] = 248;
-            img.data[idx + 3] = 255;
-          } else {
-            // r in mm mapped proportionally
-            const rMm = (dist / maxR) * 4.0;
-            const deltaNorm = (rMm * rMm) / (lensR * 0.55) + 0.5;
-            const intensity = Math.pow(Math.cos(Math.PI * deltaNorm), 2);
-            const v = Math.round(255 * intensity);
-            img.data[idx] = Math.round(v * 0.2);
-            img.data[idx + 1] = Math.round(v * 0.92);
-            img.data[idx + 2] = Math.round(v * 0.48);
-            img.data[idx + 3] = 255;
-          }
-        }
-      }
-      ctx.putImageData(img, 0, 0);
-    } else {
-      // Wedge fringes
-      const img = ctx.createImageData(w, h);
-      const period = 34 / (lensR * 0.6);
-      for (let x = 0; x < w; x++) {
-        const intensity = Math.pow(Math.sin((Math.PI * x) / period), 2);
-        for (let y = 0; y < h; y++) {
-          const idx = (y * w + x) * 4;
-          img.data[idx] = Math.round(255 * intensity * 0.95);
-          img.data[idx + 1] = Math.round(255 * intensity * 0.48);
-          img.data[idx + 2] = Math.round(255 * intensity * 0.12);
-          img.data[idx + 3] = 255;
-        }
-      }
-      ctx.putImageData(img, 0, 0);
-    }
-  }, [mode, lensR]);
 
   return (
     <div className="space-y-3">
@@ -876,7 +815,7 @@ const WedgeAndNewtonDiagram: React.FC = () => {
               soundEngine.playClick();
               setMode('newton');
             }}
-            className={`min-h-[36px] rounded-md px-3 py-1 text-xs font-medium ${
+            className={`min-h-[44px] rounded-md px-3 py-1 text-xs font-medium ${
               mode === 'newton' ? 'bg-[#0D3B2E] text-white' : 'text-[#2A3932]'
             }`}
           >
@@ -888,7 +827,7 @@ const WedgeAndNewtonDiagram: React.FC = () => {
               soundEngine.playClick();
               setMode('wedge');
             }}
-            className={`min-h-[36px] rounded-md px-3 py-1 text-xs font-medium ${
+            className={`min-h-[44px] rounded-md px-3 py-1 text-xs font-medium ${
               mode === 'wedge' ? 'bg-[#0D3B2E] text-white' : 'text-[#2A3932]'
             }`}
           >
@@ -896,25 +835,10 @@ const WedgeAndNewtonDiagram: React.FC = () => {
           </button>
         </div>
 
-        <div className="flex items-center gap-3 min-w-[210px]">
-          <span className="text-xs font-medium text-[#2A3932] whitespace-nowrap">
-            {mode === 'newton' ? `Rază lentilă R: ${lensR.toFixed(1)} m` : `Unghi α: ${(lensR * 0.5).toFixed(1)}′`}
-          </span>
-          <input
-            type="range"
-            min={0.8}
-            max={4.0}
-            step={0.2}
-            value={lensR}
-            onChange={(e) => setLensR(parseFloat(e.target.value))}
-            className="lab-slider"
-            aria-label="Parametru geometric"
-          />
-        </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center rounded-xl border border-[#DCE3DE] bg-white p-3">
-        <div className="md:col-span-7">
+      <div className="rounded-xl border border-[#DCE3DE] bg-white p-3">
+        <div>
           {mode === 'newton' ? (
             <svg viewBox="0 0 330 185" className="w-full h-auto" role="img" aria-label="Secțiune montaj inelele lui Newton">
               {/* Flat glass base */}
@@ -929,9 +853,9 @@ const WedgeAndNewtonDiagram: React.FC = () => {
               {/* Incident and reflected rays */}
               <line x1="220" y1="22" x2="220" y2="128" stroke="#0D3B2E" strokeWidth="1.8" />
               <line x1="220" y1="128" x2="220" y2="138" stroke="#D97706" strokeWidth="1.8" />
-              <text x="228" y="134" className="fill-[#B45309] text-[11px] font-semibold">d_k</text>
+              <text x="228" y="134" className="fill-[#B45309] text-[11px] font-semibold">dₖ</text>
               <line x1="165" y1="138" x2="220" y2="138" stroke="#1D5A8A" strokeWidth="1.5" />
-              <text x="192" y="152" textAnchor="middle" className="fill-[#1D5A8A] text-[11px] font-semibold">r_k</text>
+              <text x="192" y="152" textAnchor="middle" className="fill-[#1D5A8A] text-[11px] font-semibold">rₖ</text>
             </svg>
           ) : (
             <svg viewBox="0 0 330 185" className="w-full h-auto" role="img" aria-label="Secțiune pană optică">
@@ -939,24 +863,14 @@ const WedgeAndNewtonDiagram: React.FC = () => {
               <text x="48" y="135" className="fill-[#0D3B2E] text-[12px] font-semibold">α</text>
               <line x1="190" y1="22" x2="190" y2="103" stroke="#0D3B2E" strokeWidth="1.8" />
               <line x1="190" y1="103" x2="190" y2="140" stroke="#D97706" strokeWidth="2" />
-              <text x="198" y="126" className="fill-[#B45309] text-[11px] font-semibold">d_k</text>
+              <text x="198" y="126" className="fill-[#B45309] text-[11px] font-semibold">dₖ</text>
               <text x="165" y="168" textAnchor="middle" className="fill-[#4A5952] text-[11px]">
                 Franje de egală grosime paralele cu muchia penei
               </text>
             </svg>
           )}
         </div>
-        <div className="md:col-span-5 flex flex-col items-center">
-          <canvas
-            ref={canvasRef}
-            width={180}
-            height={180}
-            className="rounded-xl border border-[#DCE3DE] w-[160px] h-[160px]"
-          />
-          <span className="mt-1.5 text-[11px] font-medium text-[#4A5952]">
-            {mode === 'newton' ? 'Vedere de sus (inele concentrice)' : 'Vedere de sus (franje echidistante)'}
-          </span>
-        </div>
+        <p className="mt-2 text-sm leading-relaxed text-[#4A5952]">Schema arată geometria peliculei și punctul în care variază grosimea. Profilul calculat al franjelor și dependența de parametri sunt în simularea în timp real.</p>
       </div>
     </div>
   );
