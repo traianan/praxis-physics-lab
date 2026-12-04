@@ -39,5 +39,5 @@ html body a[href]:is(.button.primary,.btn.primary,.tab.active,.tab[aria-selected
     <div id="praxis-original" data-praxis-sound-feedback="off"><h1 class="praxis-sr-only">Interferența luminii</h1><div id="root"></div></div>
     <script src="../../shared/course.js" data-course="interferenta-luminii" data-title="Interferența luminii" data-subtitle="Interferență, dispozitivul Young și franje localizate" defer></script>
 <script src="./app.js" defer></script>
-  </body>
+  <script>(()=>{const root=document.querySelector("#praxis-original"),title=root?.querySelector(".praxis-sr-only");if(!root||!title)return;const fix=()=>{const main=root.querySelector("main");if(!main)return;main.prepend(title);observer.disconnect()};const observer=new MutationObserver(fix);observer.observe(root,{childList:true,subtree:true});fix()})();</script></body>
 </html>

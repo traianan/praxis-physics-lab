@@ -97,6 +97,7 @@ html = html
   .replace('<body ', `<body data-praxis-course="${id}" data-praxis-laboratory="true" `)
   .replace('<div id="root"></div>', '<div id="praxis-original" data-praxis-sound-feedback="off"><h1 class="praxis-sr-only">Interferența luminii</h1><div id="root"></div></div>')
   .replace('<script type="module" src="/src/main.tsx"></script>', `<script src="../../shared/course.js" data-course="${id}" data-title="Interferența luminii" data-subtitle="Interferență, dispozitivul Young și franje localizate" defer></script>\n<script src="./app.js" defer></script>`);
+html = html.replace('</body>', '<script>(()=>{const root=document.querySelector("#praxis-original"),title=root?.querySelector(".praxis-sr-only");if(!root||!title)return;const fix=()=>{const main=root.querySelector("main");if(!main)return;main.prepend(title);observer.disconnect()};const observer=new MutationObserver(fix);observer.observe(root,{childList:true,subtree:true});fix()})();</script></body>');
 await writeFile(path.join(target, 'index.html'), withFavicon(withLinkPresentation(html)));
 
 const metadata = await labMetadata(id);

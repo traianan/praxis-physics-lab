@@ -1,5 +1,7 @@
 (() => {
- document.addEventListener?.('keydown',e=>{const a=e.target.closest?.('.praxis-lab-skip');if(e.key==='Enter'&&a){e.preventDefault();document.getElementById(a.hash.slice(1))?.focus();}},true);
+ const focusSkipTarget=link=>{const target=document.getElementById(link.hash.slice(1));if(!target)return;target.focus({preventScroll:true});setTimeout(()=>target.focus({preventScroll:true}),0);};
+ document.addEventListener?.('keydown',e=>{const a=e.target.closest?.('.praxis-lab-skip');if(e.key==='Enter'&&a){e.preventDefault();focusSkipTarget(a);}},true);
+ document.addEventListener?.('click',e=>{const a=e.target.closest?.('.praxis-lab-skip');if(a)focusSkipTarget(a);},true);
  function mount({title,chapter,courseId,returnHref,replace,before,actions=[]}){
   const standalone=document.documentElement.dataset.praxisStandalone==='true';
   const base=new URL(standalone?'./':'../../',location.href),home=new URL(standalone?'index.html':'?home=1',base);
