@@ -57,3 +57,10 @@ sources/gruparea-generatoarelor-electrice/dist/
 
 !sources/functii-trigonometrice/
 !sources/functii-trigonometrice/**
+
+# Local archives and workspace tooling
+/*.zip
+/public/simulari/**/*.zip
+/.gemini/
+/.worktrees/
+/.agent-browser-runtime/

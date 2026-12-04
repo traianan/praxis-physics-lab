@@ -815,3 +815,39 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 - Actualizate așteptările pentru data și ordinea lecției noi, totalul laboratoarelor și identificatorii ambelor rezultate optice.
 - Testele catalogului au trecut (11/11). Suita `node scripts/check-ci.mjs`: 522 trecute, 7 sărite, unicul eșec este testul de server local, blocat de sandbox la conexiunea loopback (`EACCES`); mediul GitHub Actions poate rula acel test normal.
 - Remedierea a fost publicată pe `main` în commitul `554d833`. La ultima verificare, GitHub Actions nu afișa încă o rulare pentru acest SHA; starea nu este declarată validată de CI remote.
+
+## Remedieri din auditul Praxis-Fizica — 2026-12-04
+
+- Separată generarea intenționată din `public/` de buildul pur `build:dist`; `npm start` servește sursa, iar `preview:dist` distribuția. `test/dist-parity.test.mjs` verifică recursiv că `dist/` include toate fișierele și directoarele din `public/`.
+- README actualizat la 60 laboratoare/8 capitole și la cele 3 lecții web-only. Adăugate `robots.txt`, `sitemap.xml`, `404.html`, `manifest.webmanifest` și `STATUS.md` generat din catalog; raportul axe este încărcat ca artefact CI.
+- Corectată eticheta accesibilă a mărcii și restabilit un H1 accesibil la lecția Interferența luminii fără să reafișeze bannerul duplicat. Dialogul de confidențialitate folosește acum `<dialog>` modal; `praxis-pref-*` funcționează pentru preferințe noi și este șters la alegerea „Doar necesare”. Adăugate contracte/regresii focalizate.
+- `npm run build` reușește. Testele focalizate: 16/16. `npm run check`: registru valid, sintaxă 523/523; două eșecuri preexistente: hashul fixture pentru `miscarea-rectilinie/js/app.js` nu corespunde și testul serverului local primește `EACCES` pe loopback.
+- Axe/Chrome și verificarea vizuală nu au putut fi executate în sandbox: navigarea browserului la loopback a eșuat cu `ERR_NETWORK_ACCESS_DENIED`/timeout; `agent-browser` nu poate scrie în directorul socketului din profilul utilizatorului.
+- P0.3 a fost finalizat ulterior în secțiunea „Publicarea release-ului offline și migrarea linkurilor” de mai jos: release-ul public și hash-urile au fost verificate înaintea eliminării arhivelor din checkout.
+- Rămân de abordat schimbările mai ample din Valul 2/3: stare partajabilă, cache offline pentru catalog, KaTeX comun, proveniența surselor, constanta gravitațională, standardele de stil și pedagogie, precum și suprapunerile din harta de cunoștințe.
+
+## Pregătirea release-ului arhivelor offline — 2026-12-04
+
+- Adăugate `scripts/prepare-offline-archives-release.mjs` și workflow-ul manual `.github/workflows/release-offline-archives.yml`; acesta regenerează arhivele, pregătește hash-urile și creează ori actualizează release-ul.
+- Release-ul a fost publicat și verificat ulterior; linkurile și arhivele au fost migrate în secțiunea de mai jos.
+- Generat `docs/SOURCE_PROVENANCE.md` pentru toate cele 60 de laboratoare; distinge directoarele de sursă urmărite de cele locale-only și cele absente din checkout. Proveniența upstream pentru laboratoarele fără sursă în acest checkout rămâne de verificat înainte de etichetarea definitivă bundle-only.
+- Citirile frecvențelor proprii din oscilatoarele cuplate folosesc `PraxisCoupledModel.G`; testele confirmă că modelul și textele folosesc aceeași valoare. `shared/i18n.js` sare peste endpointul de limbă în preview-ul HTTP local, prevenind cererile 404.
+- Buildul complet a reușit după aceste schimbări; testele focalizate pentru build parity, SEO, consimțământ, i18n și oscilatoare au trecut 25/25.
+- Căutarea bibliotecii încarcă la prima interogare `search-index.json`, generat din titlurile și textul HTML al celor 60 de lecții; indexul este de aproximativ 304 KB. Testele confirmă că apar rezultate pentru termeni din conținut și că filtrul de capitol rămâne activ.
+- ZIP-urile primesc acum un cache HTTP de o zi în Vercel; configurația este acoperită de test.
+- Verificare după extinderea căutării: buildul a regenerat indexul și distribuția, iar testul confirmă că `dist/` include indexul. Un test inițial a presupus rezultate exclusive; a fost ajustat să accepte și laboratoarele care se potrivesc prin metadatele existente.
+- Verificare focalizată finală: 32/32 teste trecute, verificarea sintaxei pentru `app.js` și generatorul indexului a trecut, iar `git diff --check` nu a găsit erori de whitespace.
+- Release-ul public `offline-archives-v1` conține 57 ZIP-uri și `manifest.json` (58 active). Înainte de migrare, toate cele 57 fișiere au fost comparate byte-cu-byte cu manifestul și hash-urile SHA-256; după upload, GitHub a raportat 58 active cu 0 lipsuri, nepotriviri de dimensiune sau active suplimentare.
+- `offline-archives.release.json` este sursa URL-urilor și hash-urilor. `offline/archives.json` folosește URL-urile release-ului, cele 57 pagini de laborator rescriu legăturile ZIP, iar `public/offline/app.js` descarcă direct activul publicat. `build-dist` exclude ZIP-uri, iar `release:offline:prune` verifică remote-ul și fiecare copie locală înainte de eliminarea arhivelor versionate.
+- Publicat release-ul la https://github.com/traianan/praxis-physics-lab/releases/tag/offline-archives-v1; buildul complet a reușit după migrare, iar ultima rundă de teste focalizate a trecut 37/37. Verificarea browserului rămâne blocată de accesul la loopback în sandbox.
+
+## Publicarea release-ului offline și migrarea linkurilor — 2026-12-04
+
+- CLI-ul din shell-ul standard nu avea acces la rețea, dar sesiunea autentificată existentă a fost utilizată prin execuția aprobată cu acces GitHub. Nu a fost necesară o nouă autentificare.
+- Publicat [release-ul `offline-archives-v1`](https://github.com/traianan/praxis-physics-lab/releases/tag/offline-archives-v1), cu 57 ZIP-uri și `manifest.json`.
+- GitHub raportează 58 active; toate numele, dimensiunile și digesturile `sha256:` coincid cu manifestul local. Cele 57 arhive din `public/simulari` au fost apoi verificate față de fișierele de release și eliminate.
+- `offline-archives.release.json` păstrează mappingul și hash-urile; `public/offline/archives.json` livrează URL-urile GitHub, iar `public/shared/offline-links.js` actualizează linkurile existente sau inserate dinamic în laboratoare.
+- `build-dist` exclude ZIP-urile, `release:offline:prune` cere un release public cu toate digesturile corecte, iar `release-offline-archives.yml` regenerează arhivele înaintea unui update viitor.
+- Verificare după migrare: `npm run build` și 37/37 teste focalizate (cititor ZIP local, checksum/linkurile catalogului, excluderea arhivelor din `dist`, linkuri în toate laboratoarele cu arhive, indexul de căutare, accesibilitate, consimțământ și i18n). `git diff --check` nu a găsit erori de whitespace.
+- Corectat testul de proveniență a cursurilor ca să inverseze adaptările reale ale celor două importuri și să nu mai ceară ZIP-uri șterse din `public/`; verificarea completă `npm run check` trece acum 546/546 cu 529 de fișiere JavaScript verificate. Rularea din sandbox eșuează la loopback (`EACCES`), iar aceeași comandă cu execuție aprobată în afara sandboxului trece integral.
+- Pentru P1.7, biblioteca înregistrează acum `public/sw.js`: precache pentru shell-ul catalogului, cache local pentru resursele și lecțiile de aceeași origine vizitate recent (maximum 500), fără ZIP-uri și endpointuri API. Ghidul explică vizita online inițială și faptul că arhivele externe se descarcă separat. Buildul și verificarea completă trec: 547/547 teste, 531 fișiere JavaScript fără erori; testul serverului local a fost rulat cu permisiuni de loopback aprobate.

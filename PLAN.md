@@ -105,3 +105,15 @@ Finalizat: lecția a fost importată în aplicație și arhiva offline; vectorii
 2. Separă diagramele explicative de simulările cantitative, adaptează controalele la touch și elimină bara redundantă fără să pierzi accesul la ghid sau preferințe.
 3. Verifică dispozitivul și calculele Haidinger, indici/indici de refracție, factorii geometrici și distribuțiile de franje.
 4. Regenerează lecția și harta, construiește proiectul, verifică responsive și activitățile în browser, actualizează PROGRESS și publică modificările autorizate pe GitHub.
+
+# Remedieri din auditul Praxis-Fizica — 2026-12-04
+
+1. [x] Alege sursa unică pentru preview; separă generarea din sursă de buildul pur `dist`; verifică recursiv acoperirea `public/` → `dist/`.
+2. [x] Corectează problemele de nume accesibil și titlul H1; folosește un dialog modal real pentru consimțământ; publică raportul axe ca artefact CI.
+3. [x] Actualizează informațiile despre catalog, offline și comenzile locale; generează status, sitemap, robots, manifest PWA și 404.
+4. [x] Migrează arhivele offline la GitHub Releases: publică 57 ZIP-uri și manifestul SHA-256, verifică cele 58 active, actualizează linkurile și elimină ZIP-urile din Git și dist/.
+5. [x] Generează inventarul surselor versionate, locale-only și absente din checkout.
+6. [ ] Rezolvă locațiile upstream pentru sursele locale-only/absente și marchează explicit laboratoarele bundle-only.
+7. [x] Generează și încarcă leneș un index compact al textului lecțiilor la căutare; extinde testele pentru cuvinte din conținut și filtrele pe capitole.
+8. [ ] Continuă incremental: cache-ul offline al bibliotecii este implementat; rămân starea partajabilă, KaTeX comun, PRAXIS_G, stilurile și consecvența pedagogică.
+9. [x] Rulează build și verificările disponibile; notează eșecurile preexistente și limitele de acces browser/loopback.

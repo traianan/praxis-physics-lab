@@ -6,7 +6,7 @@
  const saveLanguage=lang=>{try{localStorage.setItem('praxis-language',lang);}catch{}};
  const browserRegionLanguage=()=>{try{return ['RO','MD'].includes(new Intl.Locale(navigator.language||'').region)?'ro':'en';}catch{return 'en';}};
  async function detectInitialLanguage(){
-  if(!['http:','https:'].includes(location.protocol))return browserRegionLanguage();
+  if(!['http:','https:'].includes(location.protocol)||!location.hostname.endsWith('.vercel.app'))return browserRegionLanguage();
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),2500);
   try{const response=await fetch(new URL('/api/language',location.href),{headers:{Accept:'application/json'},cache:'no-store',credentials:'same-origin',signal:controller.signal});if(!response.ok)return browserRegionLanguage();const data=await response.json();return supported.includes(data.language)?data.language:browserRegionLanguage();}
   catch{return browserRegionLanguage();}

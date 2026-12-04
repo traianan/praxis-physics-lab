@@ -1,0 +1,35 @@
+name: Publish offline archives
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run offline:courses
+      - name: Prepare archive assets and hashes
+        run: node scripts/prepare-offline-archives-release.mjs
+      - name: Create or refresh the archive release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          tag=offline-archives-v1
+          mapfile -t assets < <(jq -r '.archives[].asset' outputs/offline-release/manifest.json)
+          for index in "${!assets[@]}"; do assets[$index]="outputs/offline-release/${assets[$index]}"; done
+          assets+=(outputs/offline-release/manifest.json)
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "${assets[@]}" --clobber
+          else
+            gh release create "$tag" "${assets[@]}" --target "$GITHUB_SHA" --title "Praxis offline lesson archives" --notes "Offline lesson archives for Praxis-Fizica. SHA-256 values are listed in manifest.json."
+          fi
+      - name: Verify published release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release view offline-archives-v1 --json tagName,assets

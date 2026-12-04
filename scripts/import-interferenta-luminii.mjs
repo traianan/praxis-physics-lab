@@ -95,7 +95,7 @@ html = html
   .replace(/<link\s+[\s\S]*?href="https:\/\/fonts\.googleapis\.com[^"]*"[\s\S]*?>\s*/g, '')
   .replace('</head>', common + '\n</head>')
   .replace('<body ', `<body data-praxis-course="${id}" data-praxis-laboratory="true" `)
-  .replace('<div id="root"></div>', '<div id="praxis-original" data-praxis-sound-feedback="off"><div id="root"></div></div>')
+  .replace('<div id="root"></div>', '<div id="praxis-original" data-praxis-sound-feedback="off"><h1 class="praxis-sr-only">Interferența luminii</h1><div id="root"></div></div>')
   .replace('<script type="module" src="/src/main.tsx"></script>', `<script src="../../shared/course.js" data-course="${id}" data-title="Interferența luminii" data-subtitle="Interferență, dispozitivul Young și franje localizate" defer></script>\n<script src="./app.js" defer></script>`);
 await writeFile(path.join(target, 'index.html'), withFavicon(withLinkPresentation(html)));
 

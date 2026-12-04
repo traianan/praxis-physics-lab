@@ -79,7 +79,7 @@
           "public/index.html"
         ],
         "createdAt": "2026-11-19T13:55:29.917Z",
-        "reason": "Praxis visual system documents ivory #F7F5EE as the approved library canvas, not an accidental cream default."
+        "reason": "Agent: public/styles.css uses the established Praxis canvas token #f7f5ee from public/design-system/tokens.css; this is the incumbent brand palette."
       },
       {
         "rule": "cramped-padding",

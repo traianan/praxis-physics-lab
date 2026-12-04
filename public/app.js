@@ -19,7 +19,7 @@ if(!location.hash||homeRequested)chooseDiscovery();
 await i18n.init({namespaceList:['common',...chapters.map(c=>'chapters/'+c.id)]});
 localizeCatalog(ns=>i18n.getNamespace(ns));
 const $=id=>document.getElementById(id);
-let selected='',query='',view='grid';
+let selected='',query='',view='grid',contentIndex=null,contentIndexPromise=null;
 let board,returned=null;
 try{returned=JSON.parse(sessionStorage.getItem('praxis-library-return')||'null');if(returned?.url===location.pathname+location.search+location.hash){query=String(returned.query||'');view=returned.view==='list'?'list':'grid';}}catch{}
 if(homeRequested||chapterRequested){const canonical=new URL('./',location.href).pathname+(chapterRequested?location.hash:'');try{if(returned?.url===canonical)sessionStorage.removeItem('praxis-library-return');}catch{}returned=null;query='';view='grid';history.replaceState(null,'',canonical);}
@@ -35,7 +35,7 @@ function renderChapters(){
  $('chapter-grid').innerHTML=chapters.map((c,i)=>`<a class="chapter-card" href="#capitol/${c.id}" style="--chapter:${c.color}"><span class="chapter-art">${icon(c)}</span><div><h3>${c.title}</h3><span>${count(c.id)?(count(c.id)===1?'1 simulare disponibilă':count(c.id)+' simulări disponibile'):'În pregătire'}</span></div><span class="chapter-number">0${i+1}</span></a>`).join('');
 }
 function render(){
- const c=chapters.find(c=>c.id===selected),found=findSimulations(selected,query);
+ const c=chapters.find(c=>c.id===selected),found=findSimulations(selected,query,contentIndex||undefined);
  const home=!selected&&!query.trim(),visible=home?[]:found;
  if(home&&!wasHome&&!discoveryId)chooseDiscovery();
  if(home&&discoveryId){const destination=simulations.find(sim=>sim.id===discoveryId);if(destination){$('discovery-start').href=destination.href;$('discovery-caption').textContent=destination.title;}}
@@ -62,6 +62,7 @@ function render(){
  $('empty-state').innerHTML=query.trim()?'<span class="empty-symbol">⌕</span><h3>Nu am găsit o simulare.</h3><p>Încearcă „lentile”, „oglinzi” sau elimină filtrul de capitol.</p><button class="button secondary" id="reset-filters">Resetează căutarea și filtrele</button>':`<span class="empty-symbol">${c?icon(c):'✧'}</span><h3>Loc pentru următoarele experimente.</h3><p>Structura capitolului este pregătită. Simulările și conținutul vor fi adăugate pe parcurs.</p><a class="button secondary" href="#">Vezi toate capitolele →</a>`;
  $('reset-filters')?.addEventListener('click',()=>{$('search').value=query='';location.hash='';readRoute();});
  $('view-grid').setAttribute('aria-pressed',String(view==='grid'));$('view-list').setAttribute('aria-pressed',String(view==='list'));renderChapters();board?.render();i18n.apply(document);
+ if(query.trim()&&!contentIndex&&!contentIndexPromise){contentIndexPromise=fetch('./search-index.json').then(response=>{if(!response.ok)throw new Error('Search index unavailable');return response.json();}).then(index=>{contentIndex=index;render();}).catch(()=>{}).finally(()=>{contentIndexPromise=null;});}
 }
 const narrow=matchMedia('(max-width:850px)');
 function closeChapters(){document.body.classList.remove('chapters-open');$('sidebar-shade').hidden=true;$('chapters-button').setAttribute('aria-expanded','false');if(narrow.matches&&$('chapter-panel').contains(document.activeElement))$('chapters-button').focus();$('chapter-panel').inert=narrow.matches;}

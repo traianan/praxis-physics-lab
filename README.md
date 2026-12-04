@@ -1,6 +1,6 @@
 # Praxis · Fizică interactivă
 
-Bibliotecă de fizică în română și engleză, cu 39 de laboratoare în șapte capitole la 15 noiembrie 2026. Fiecare lecție are o arhivă offline. Catalogul este definit în [labs.manifest.json](labs.manifest.json), iar istoricul integrărilor și verificărilor se găsește în [PROGRESS.md](PROGRESS.md).
+Bibliotecă de fizică în română și engleză, cu 60 de laboratoare în opt capitole. Arhive offline sunt disponibile pentru laboratoarele marcate astfel în catalog; „Puterea electrică”, „Modelul atomic Bohr” și „Interferența luminii” sunt web-only. Catalogul este definit în [labs.manifest.json](labs.manifest.json), iar istoricul integrărilor și verificărilor se găsește în [PROGRESS.md](PROGRESS.md).
 
 [Deschide biblioteca online](https://praxis-physics-lab.vercel.app/) · [Arhive offline](https://praxis-physics-lab.vercel.app/offline/) · [Ghid de integrare](docs/INTEGRARE_LECTII.md)
 
@@ -21,19 +21,25 @@ Proiect: `D:/ProiecteAI/Praxis-Fizica`.
 
 - `public/`: catalogul, interfața, ilustrațiile originale și copia de distribuție a opticii.
 - `labs.manifest.json`: capitole, laboratoare, workspace-uri, traduceri și exporturi; rulează `npm run registry:generate` după modificare. `public/catalog.js` păstrează API-ul de căutare și selecție.
+- `STATUS.md`: vedere rapidă generată din catalog, cu comenzile uzuale și numărul arhivelor offline.
+- `docs/SOURCE_PROVENANCE.md`: inventarul directoarelor și bundle-urilor-sursă din checkoutul curent.
 - `public/simulari/oglinzi-si-lentile/index.html`: laboratorul existent, inclus integral; nu depinde de site-ul privat sau de un cont ChatGPT.
 - `scripts/`: construire, server local și sincronizarea opticii.
-- `dist/`: distribuția generată, identică pentru rulare locală și publicare statică.
+- `dist/`: distribuția generată din `public/` pentru publicarea statică. `npm start` servește direct sursele din `public/`; `npm run preview:dist` servește ieșirea construită.
 - `vercel.json`: configurația publicării pe Vercel.
+
+Arhivele offline sunt găzduite în [GitHub Release `offline-archives-v1`](https://github.com/traianan/praxis-physics-lab/releases/tag/offline-archives-v1), împreună cu manifestul SHA-256. Buildul citește URL-urile din `offline-archives.release.json`, iar ZIP-urile nu mai intră în `dist/` sau Git. După regenerarea pachetelor, folosește `npm run release:offline:prepare`, actualizează release-ul și rulează `npm run release:offline:prune` numai după verificarea activelor.
 
 ## Pornire locală, fără internet
 
-Instalează Node.js 22 sau mai nou. După clonare, rulează `npm ci` din rădăcina proiectului cu acces la registrul npm. După instalarea dependențelor, construirea și rularea locală funcționează offline. Pe Windows, deschide **Porneste-local.cmd**, apoi `http://127.0.0.1:4190`. Oprește serverul cu Ctrl+C.
+Instalează Node.js 22 sau mai nou. După clonare, rulează `npm ci` din rădăcina proiectului cu acces la registrul npm. După instalarea dependențelor, construirea și rularea locală funcționează offline. Pe Windows, deschide **Porneste-local.cmd**, apoi `http://127.0.0.1:4190`. Oprește serverul cu Ctrl+C. Pentru a verifica distribuția construită, rulează `npm run build`, apoi `npm run preview:dist`.
+
+În browser, prima vizită online la bibliotecă instalează service worker-ul și păstrează catalogul. Lecțiile și resursele vizitate cât timp există conexiune sunt memorate local și pot fi redeschise ulterior fără rețea; deschide din nou online fiecare lecție de care ai nevoie înaintea orei. ZIP-urile GitHub Releases rămân descărcări separate și nu sunt incluse în cache-ul browserului.
 
 Alternativ, în acest folder:
 
 ```text
-npm run dev
+npm start
 ```
 
 Serverul local servește catalogul și toate laboratoarele din catalog. A deschide doar `public/index.html` cu dublu clic nu este metoda recomandată: catalogul utilizează module JavaScript și trebuie servit prin HTTP local. Simularea individuală de optică rămâne și un fișier autonom.
@@ -92,10 +98,10 @@ Verificări suplimentare: Mod tablă la 512×384, 640×360, 1024×600, 1920×108
 
 Mișcarea rectilinie și Calcul vectorial au selector „Culori”: Praxis · tonuri calme / Vii · contrast puternic. Se actualizează și culorile cu semnificație fizică din grafice. „Mod tactil” mărește controalele la minimum 52 px, cursoarele la 32 px și zona de prindere a vectorilor la 34 px. Preferințele se memorează. Butoanele −/+ rămân disponibile. Numerele decorative ale secțiunilor sunt ascunse; numerotarea problemelor se păstrează.
 
-Arhive autonome bilingve, de dezarhivat complet înainte de deschiderea index.html:
+Arhive autonome bilingve, găzduite în GitHub Releases și de dezarhivat complet înainte de deschiderea index.html:
 
-- `dist/simulari/miscarea-rectilinie/miscarea-rectilinie-offline.zip`
-- `dist/simulari/calcul-vectorial/calcul-vectorial.zip`
+- [Mișcarea rectilinie](https://github.com/traianan/praxis-physics-lab/releases/download/offline-archives-v1/miscarea-rectilinie.zip)
+- [Calcul vectorial](https://github.com/traianan/praxis-physics-lab/releases/download/offline-archives-v1/calcul-vectorial.zip)
 
 Regenerare după modificarea adaptoarelor sau traducerilor: `npm run import:courses`, apoi `npm run offline:courses`, apoi `npm run build`. Generarea folosește numai Node, fără pachete suplimentare.
 

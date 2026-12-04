@@ -66,9 +66,11 @@ test('atomic integration supplies every statically bound control before tab init
  for(const id of bound)assert.ok(ids.has(id),'Missing control prevents script startup: '+id);
  for(const panel of ['sim','teorie','test','resurse']){assert.ok(ids.has(panel));assert.ok(ids.has('tab-'+panel));}
 });
-test('atomic offline archive exists and integrated page has no missing manifest or external dependencies',async()=>{
+test('atomic offline archive is released and integrated page has no missing manifest or external dependencies',async t=>{
  const html=await read('public/simulari/interactii-atomice/index.html');
  assert.match(html,/data-praxis-laboratory/);assert.match(html,/initEmbedded/);assert.match(html,/shared\/atomic.css/);
  assert.doesNotMatch(html,/manifest.webmanifest|vendor\/|https?:\/\//);
- const zip=await readFile(new URL('../public/simulari/interactii-atomice/interactii-atomice.zip',import.meta.url));assert.equal(zip.readUInt32LE(),0x04034b50);
+ const zipUrl=new URL('../outputs/offline-release/interactii-atomice.zip',import.meta.url);
+ try{await stat(zipUrl);}catch{t.skip('run npm run release:offline:prepare before local archive validation');return;}
+ const zip=await readFile(zipUrl);assert.equal(zip.readUInt32LE(),0x04034b50);
 });

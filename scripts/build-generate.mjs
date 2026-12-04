@@ -1,0 +1,24 @@
+import {stat} from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {normalizePublicFavicons} from './favicon.mjs';
+import {normalizePublicLinks} from './link-presentation.mjs';
+import {preparePresentation} from './prepare-presentation.mjs';
+import {generateSitePages} from './site-pages.mjs';
+import {buildOfflineReader} from './build-offline-reader.mjs';
+
+const root=fileURLToPath(new URL('../',import.meta.url));
+await import('./build-lab-libraries.mjs');
+await import('./build-graph-worker.mjs');
+await import('./generate-lab-registry.mjs');
+await import('./build-site-discovery.mjs');
+await import('./build-search-index.mjs');
+await import('./build-offline-links.mjs');
+await import('./build-status.mjs');
+await generateSitePages();
+await preparePresentation();
+await normalizePublicFavicons();
+await normalizePublicLinks();
+await stat(path.join(root,'public/simulari/oglinzi-si-lentile/index.html'));
+await buildOfflineReader(new URL('../public/',import.meta.url));
+console.log('Generat: fișierele derivate din public/.');

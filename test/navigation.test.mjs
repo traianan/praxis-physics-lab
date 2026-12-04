@@ -69,9 +69,12 @@ test('board navigation opens the chapter laboratories, Home chapters, or the con
 });
 
 test('all static internal page and download links across the Web application resolve',async()=>{
+ const release=JSON.parse(await read('offline-archives.release.json'));
+ const archiveIds=new Set(release.archives.map(entry=>entry.id));
  const pages=['index.html',...simulations.map(s=>s.href.slice(2)),...['despre','contact','termeni','confidentialitate'].map(p=>p+'/index.html')],broken=[];
- for(const page of pages){const html=(await read('public/'+page)).replace(/<script\b[\s\S]*?<\/script>/gi,'').replace(/<style\b[\s\S]*?<\/style>/gi,'');
+ for(const page of pages){const original=await read('public/'+page),hasReleaseResolver=original.includes('data-praxis-offline-links'),html=original.replace(/<script\b[\s\S]*?<\/script>/gi,'').replace(/<style\b[\s\S]*?<\/style>/gi,'');
   for(const [,href]of html.matchAll(/<a\b[^>]*\bhref=["']([^"']+)["']/gi)){const url=new URL(href,'https://test/'+page);if(url.origin!=='https://test'||url.hash&&url.pathname==='/'+page)continue;
+   if(/\.zip(?:$|[?#])/i.test(url.pathname)){const id=page.match(/^simulari\/([^/]+)\//)?.[1];if(id&&archiveIds.has(id)&&hasReleaseResolver)continue;}
    let path=decodeURIComponent(url.pathname).slice(1);if(!path||path.endsWith('/'))path+='index.html';try{await stat(new URL('../public/'+path,import.meta.url));}catch{broken.push({page,href});}
   }
  }

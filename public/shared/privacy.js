@@ -4,7 +4,7 @@
  const key='praxis-privacy-choice-v1',duration=180*24*60*60*1000,memory=new Map();
  const essentialKeys=new Set(['praxis-language']);
  const preferenceKeys=new Set(['praxis-sound-enabled','praxis-sound','praxis-course-colors','praxis-course-text-size','praxis-course-touch','praxis-library-board','praxis-library-board-scale','praxis-optica-board-scale','praxis-waves-volume','mr-theme','mr-sound','stare15.sound','termo14.sound','unde-mecanice-dark','ohm-theme','ohm-board','cv-offline','praxis-site-header-hidden','bohr_app_display_settings_v1','pe-puterea-electrica-v1','ftg_prefs','lmBoard','lmZoom','praxis_ac_unit_system','praxis_ac_tour_completed','praxis_ac_playback_speed','praxis_ac_dark_mode','chitara_acustica_virtuala_prefs_v1','chitara_acustica_virtuala_tour_done_v1','praxis-knowledge-graph-progress']);
- const preferencePrefixes=['coarde-tuburi:'];
+ const preferencePrefixes=['coarde-tuburi:','praxis-pref-'];
  const isPreference=name=>preferenceKeys.has(name)||preferencePrefixes.some(prefix=>name.startsWith(prefix));
  const root=new URL('../',document.currentScript.src),url=path=>new URL(path,root).href;
  let storage=null,choice=null,previousFocus=null;
@@ -24,18 +24,19 @@
   if(footer)footer.innerHTML=`<a href="${url('despre/')}">${text.about}</a><a href="${url('contact/')}">${text.contact}</a><a href="${url('termeni/')}">${text.terms}</a><a href="${url('confidentialitate/')}">${text.privacy}</a><button type="button" data-cookie-settings>${text.settings}</button>`;
   if(banner)banner.innerHTML=`<h2 id="privacy-heading">${text.heading}</h2><p>${text.text}</p><div class="privacy-actions"><button type="button" data-privacy-choice="necessary">${text.reject}</button><button type="button" data-privacy-choice="accepted">${text.accept}</button><a href="${url('confidentialitate/')}">${text.more}</a></div>`;
  }
- function show(){if(!banner)return;previousFocus=document.activeElement;banner.hidden=false;document.body.classList.add('privacy-pending');render();banner.querySelector('button')?.focus();}
+ function show(){if(!banner)return;previousFocus=document.activeElement;render();if(!banner.open)banner.showModal();banner.querySelector('button')?.focus();}
  function save(value){
   choice=value;
   if(storage)try{
    native.set.call(storage,key,JSON.stringify({version:1,value,time:Date.now()}));
    for(const name of preferenceKeys){if(value==='necessary')native.remove.call(storage,name);else if(memory.has(name))native.set.call(storage,name,memory.get(name));}
+    for(const [name,preference] of memory){if(!isPreference(name))continue;if(value==='necessary'){memory.delete(name);native.remove.call(storage,name);}else native.set.call(storage,name,preference);}
    if(value==='necessary')for(const name of Object.keys(storage))if(preferencePrefixes.some(prefix=>name.startsWith(prefix)))native.remove.call(storage,name);
    if(value==='necessary')for(const name of ['praxis_ac_measurements','praxis_ac_experiment_notes','praxis_ac_quiz','chitara_physics_challenges_v1'])native.remove.call(storage,name);
    // Imported lesson histories are no longer persisted, including legacy values.
    for(const name of ['mr-probleme','mr-test-lim','mr-teste'])native.remove.call(storage,name);
   }catch{}
-  banner.hidden=true;document.body.classList.remove('privacy-pending');
+  if(banner.open)banner.close();
   if(previousFocus?.isConnected&&previousFocus!==document.body)previousFocus.focus();
   window.dispatchEvent(new CustomEvent('praxis-privacy-change',{detail:{preferences:value==='accepted'}}));
  }
@@ -46,7 +47,7 @@
  document.addEventListener('DOMContentLoaded',()=>{
   footer=document.createElement('nav');footer.className='site-info-links';footer.dataset.noI18n='';footer.setAttribute('aria-label','Praxis Science Lab');
   (document.querySelector('.page-footer')||document.body).append(footer);
-  if(!offline){banner=document.createElement('section');banner.className='privacy-banner';banner.dataset.noI18n='';banner.setAttribute('role','region');banner.setAttribute('aria-labelledby','privacy-heading');banner.hidden=choice!==null;document.body.append(banner);if(!choice)document.body.classList.add('privacy-pending');}
+  if(!offline){banner=document.createElement('dialog');banner.className='privacy-banner';banner.dataset.noI18n='';banner.setAttribute('aria-labelledby','privacy-heading');banner.addEventListener('cancel',event=>event.preventDefault());document.body.append(banner);if(!choice)show();}
   render();
  });
 })();

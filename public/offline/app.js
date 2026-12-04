@@ -36,7 +36,7 @@ async function start(){
  for(const lesson of archives){
   known.set(lesson.sha256,lesson.id);
   const li=document.createElement('li');
-  const download=link(lesson.title,'../'+lesson.path);
+  const download=link(lesson.title,lesson.url);
   download.download='';
   li.append(download);
   $('available').append(li);

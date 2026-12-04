@@ -12,3 +12,9 @@ test('course translation preserves spaces at the edges of captured event fragmen
  const ns='courses/miscarea-rectilinie/mruv',files={};for(const lang of ['ro','en'])files[lang]={[ns]:JSON.parse(await readFile(new URL('../public/locales/'+ns+'/'+lang+'.json',import.meta.url),'utf8'))};
  for(const lang of ['ro','en']){const window={},document={documentElement:{lang:''}};vm.runInNewContext(await readFile(new URL('../public/shared/i18n.js',import.meta.url),'utf8'),{window,document,localStorage:{getItem:()=>lang},location:{href:'file:///offline.html'}});window.PraxisI18n.initEmbedded({namespaceList:[ns],embedded:files});window.PraxisI18n.enableCourseMode();const text=window.PraxisI18n.tr(': corpul se oprește în x = −4,0 m și își schimbă sensul de mișcare.');assert.match(text,/m\s+(și|and)/);assert.ok(!text.includes('mși'));}
 });
+
+test('local HTTP preview skips the Vercel-only language endpoint',async()=>{
+ const source=await readFile(new URL('../public/shared/i18n.js',import.meta.url),'utf8');let requests=0;
+ vm.runInNewContext(source,{window:{},document:{},localStorage:{getItem:()=>null,setItem(){}},location:{protocol:'http:',hostname:'127.0.0.1',href:'http://127.0.0.1:4190/'},navigator:{language:'ro-RO'},fetch(){requests++;return Promise.resolve({ok:false});},AbortController,setTimeout,clearTimeout});
+ assert.equal(requests,0);
+});

@@ -39,6 +39,7 @@ for(const {metadata:{id},offline:{file:zipName},locales,inlineLocales}of selecte
   if(id==='fourier-instrumente')await cp(path.join(source,'audio'),path.join(target,'audio'),{recursive:true});
  }else await cp(source,target,{recursive:true,filter:courseFilter});
  let html=withLinkPresentation(withFavicon(await readFile(path.join(source,'index.html'),'utf8')));
+html=html.replace(/<script\b[^>]*data-praxis-offline-links[^>]*><\/script>/gi,'');
  if(id==='efectul-fotoelectric-extern')html=html.replace('</head>','<script src="../../vendor/lab-libraries/zod.min.js"></script></head>');
  if(id==='chitara-acustica-virtuala'||astronomy){
   const script=html.match(/<script type="module" crossorigin src="([^"]+\.js)"><\/script>/);

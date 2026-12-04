@@ -11,9 +11,13 @@ test('manifest migration preserves every laboratory, chapter and workspace',asyn
  assert.deepEqual(Object.fromEntries(manifest.labs.map(lab=>[lab.metadata.id,lab.workspace])),JSON.parse(await readFile(new URL('../public/design-system/lab-workspaces.json',import.meta.url),'utf8')));
 });
 test('registered lessons ship the offline format declared by their manifest',async()=>{
+ const release=JSON.parse(await readFile(new URL('../offline-archives.release.json',import.meta.url),'utf8'));
  for(const {metadata,offline} of (await readManifest()).labs){
   if(['archive','faraday'].includes(offline.kind)){
-   await access(new URL('../public/simulari/'+metadata.id+'/'+offline.file,import.meta.url));
+   const asset=release.archives.find(entry=>entry.id===metadata.id);
+   assert.equal(asset.sourceFile,offline.file,metadata.id);
+   assert.equal(asset.asset,metadata.id+'.zip',metadata.id);
+   assert.equal(asset.sha256.length,64,metadata.id);
   }else if(offline.kind==='web-only'){
    await access(new URL('../public/'+metadata.href,import.meta.url));
   }else assert.fail('Unsupported offline format for '+metadata.id+': '+offline.kind);

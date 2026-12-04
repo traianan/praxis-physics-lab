@@ -22,3 +22,12 @@ jobs:
       - run: node scripts/check-ci.mjs
       - name: Audit accessibility in Chrome
         run: npm run audit:a11y
+        env:
+          PRAXIS_A11Y_REPORT: accessibility-audit.json
+      - name: Upload accessibility report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: accessibility-audit
+          path: outputs/accessibility-audit.json
+          if-no-files-found: warn
