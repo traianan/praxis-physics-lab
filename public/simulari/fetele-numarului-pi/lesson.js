@@ -1035,12 +1035,32 @@
   var selectedConcept = "pi";
   var jumpBtn = $("#map-jump-btn");
 
+  function renderConceptFormula(formula, concept) {
+    var container = $("#map-detail-formula");
+    var translated = window.PraxisI18n ? window.PraxisI18n.tr(formula) : formula;
+    var groups = concept === "astronomie" ? [translated] : translated.split(/\s*·\s*/u);
+    container.replaceChildren();
+    groups.forEach(function (group) {
+      var part = document.createElement("span");
+      group.split(/(_[\p{L}\p{N}]+)/u).forEach(function (token) {
+        if (token.charAt(0) === "_") {
+          var subscript = document.createElement("sub");
+          subscript.textContent = token.slice(1);
+          part.append(subscript);
+        } else {
+          part.append(document.createTextNode(token));
+        }
+      });
+      container.append(part);
+    });
+  }
+
   function selectConcept(key) {
     selectedConcept = key;
     var info = conceptData[key] || conceptData.pi;
     $("#map-detail-title").textContent = info.title;
     $("#map-detail-desc").textContent = info.desc;
-    $("#map-detail-formula").textContent = info.formula;
+    renderConceptFormula(info.formula, key);
 
     $$("#map-edges line").forEach(function (ln) {
       var active = ln.dataset.node === key;
@@ -1054,6 +1074,10 @@
         ? "Vezi Exemple în fizică"
         : "Vezi în Teorie";
   }
+
+  window.addEventListener("praxis-language-change", function () {
+    selectConcept(selectedConcept);
+  });
 
   $$("#concept-map .concept-node").forEach(function (node) {
     node.setAttribute("role", "button");

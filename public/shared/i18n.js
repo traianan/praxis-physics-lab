@@ -59,6 +59,7 @@
    if(node.parentElement?.closest('script,style,code,pre,.katex,[contenteditable],[data-no-i18n]'))continue;
    let entry=sourceNodes.get(node);if(!entry||node.data!==entry.last)entry={source:node.data,last:node.data};
    const trimmed=entry.source.trim();let translated=trimmed?tr(trimmed):trimmed;
+   if(trimmed&&entry.source!==trimmed){const diacritics=value=>(value.match(/[ăâîșțĂÂÎȘȚ]/g)||[]).length;let quality=diacritics(translated);for(const candidate of [entry.source,entry.source.trimStart(),entry.source.trimEnd(),trimmed]){const exact=tr(candidate).trim(),nextQuality=diacritics(exact);if(exact!==candidate.trim()&&nextQuality<quality){translated=exact;quality=nextQuality;}}}
    if(courseMode){const rule=contexts.find(rule=>rule.source===trimmed&&node.parentElement?.matches(rule.selector));if(rule)translated=rule.translation;}
    const value=trimmed?entry.source.replace(trimmed,translated):entry.source;
    if(node.data!==value)node.data=value;entry.last=value;sourceNodes.set(node,entry);

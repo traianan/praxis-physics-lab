@@ -328,7 +328,8 @@ select {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: 1.75rem;
+  row-gap: 1rem;
   flex-wrap: wrap;
 }
 .frac {
@@ -353,14 +354,27 @@ select {
   vertical-align: middle;
 }
 .sqrt-rad {
-  font-size: 1.25em;
+  display: inline-flex;
+  align-items: center;
+  font-size: 1.35em;
   line-height: 1;
   margin-right: 1px;
 }
-:scope.sqrt- {
-  border-top: 1.5px solid currentColor;
-  padding: 2px 4px 0;
-  display: inline-block;
+.sqrt-body {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 2px;
+}
+.sqrt-body::before,
+.sqrt-body::after {
+  font-size: 1.1em;
+  line-height: 1;
+}
+.sqrt-body::before {
+  content: "(";
+}
+.sqrt-body::after {
+  content: ")";
 }
 .theory-grid {
   display: grid;
@@ -801,6 +815,20 @@ input[type=range]::-moz-range-thumb {
   padding: 14px 16px;
   margin-top: 12px;
 }
+#map-detail-formula {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1.75rem;
+}
+#map-detail-formula > span {
+  white-space: nowrap;
+}
+#map-detail-formula sub {
+  font-size: 0.72em;
+  line-height: 0;
+  vertical-align: sub;
+}
 .footer-note {
   text-align: center;
   font-size: 13px;
@@ -808,6 +836,13 @@ input[type=range]::-moz-range-thumb {
   padding: 28px 0 36px;
 }
 @media (max-width: 960px) {
+  .formula-box {
+    gap: 1rem;
+    row-gap: 0.85rem;
+  }
+  #map-detail-formula {
+    gap: 1rem;
+  }
   .theory-grid,
   .lab-grid,
   .examples-grid,

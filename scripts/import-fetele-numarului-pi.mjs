@@ -22,13 +22,14 @@ html=html.replace('</head>',[
  'design-system/tokens.css','design-system/components.css','design-system/lab-layout.css','design-system/laboratory.css','design-system/compact.css','design-system/whiteboard.css','shared/course.css'
 ].map(path=>'<link rel="stylesheet" href="../../'+path+'">').join('')+
  '<script src="../../shared/i18n.js"></script>'+['sound.js','lab-header.js','canvas-resolution.js','canvas-typography.js','scientific-colors.js','course-localization.js','whiteboard.js'].map(path=>'<script src="../../shared/'+path+'"></script>').join('')+'</head>');
+html=html.replace('<script src="./app.js"></script>','<script src="./lesson.js"></script>');
 html=html.replace('</body>','<script src="../../shared/course.js" data-course="'+id+'" data-title="Fețele numărului π" data-subtitle="Geometria cercului, mișcare periodică, câmpuri sferice și probabilitate"></script></body>');
 html=html.replace(/<title>[\s\S]*?<\/title>/,'<title>Fețele numărului π · Praxis Science Lab</title>');
 const conceptLabels={pi:'Numărul π',geometrie:'Geometrie și Arhimede',cinematica:'Cinematica Rotației',oscilatii:'Oscilații și Unde',campuri:'Câmpuri Sferice 3D',probabilitati:'Probabilități (Buffon)',astronomie:'Astronomie (Kepler)'};
 html=html.replace(/<g class="concept-node" data-node="([^"]+)"/g,(all,key)=>all+' aria-label="'+conceptLabels[key]+'"');
 html=html.replace(/[ \t]+$/gm,'');
 
-let css=sourceCss.replace(/@import\s+[^;]+;/g,'').replace(/:root\b|\bhtml\b|\bbody\b/g,':scope');
+let css=sourceCss.replace(/@import\s+[^;]+;/g,'').replace(/:root\b|(?<![-\w])html\b|(?<![-\w])body\b/g,':scope');
 css+='\n#praxis-original{max-width:96rem;width:100%;min-width:0;margin-inline:auto;padding:0 clamp(.65rem,2vw,1.5rem);color:var(--praxis-color-ink);font-family:var(--praxis-font-ui,Segoe UI,Arial,sans-serif)}\n'+
 '#praxis-original .panel[hidden]{display:none!important}\n'+
 '#praxis-original .tab{min-height:48px;touch-action:manipulation}\n'+
