@@ -113,6 +113,20 @@
         "Graphs"
       ],
       "image": "./assets/functii-trigonometrice-cover-v3-en.svg"
+    },
+    "fetele-numarului-pi": {
+      "title": "The Many Faces of π",
+      "subtitle": "Circle geometry, periodic motion, spherical fields and probability",
+      "description": "See how π appears in circle geometry, rotation, oscillations, fields with spherical symmetry, Buffon’s needle and planetary orbits.",
+      "alt": "A circle, regular polygons and representations of periodic motion",
+      "keywords": "pi number circle circumference archimedes radian circular motion oscillations waves buffon kepler spherical symmetry probability",
+      "tags": [
+        "Mathematics",
+        "Number pi",
+        "Geometry",
+        "Oscillations"
+      ],
+      "image": "./assets/fetele-numarului-pi.svg"
     }
   }
 }

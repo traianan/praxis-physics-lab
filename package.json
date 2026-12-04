@@ -59,6 +59,7 @@
     "import:magnitudes": "node scripts/import-magnitudes.mjs",
     "import:conics": "node scripts/import-conics.mjs",
     "import:trigonometry": "node scripts/import-trigonometry.mjs",
+    "import:pi": "node scripts/import-fetele-numarului-pi.mjs && npm run registry:generate && node scripts/build-courses-offline.mjs --course=fetele-numarului-pi && node scripts/update-pi-offline-release.mjs && node scripts/build-offline-links.mjs && npm run build",
     "import:sound-strings": "node scripts/import-sound-strings.mjs",
     "import:fourier": "npm run registry:generate && node scripts/import-fourier-instrumente.mjs",
     "import:resistor-grouping": "npm run registry:generate && node scripts/import-resistor-grouping.mjs && node scripts/build-courses-offline.mjs --course=gruparea-rezistoarelor && npm run build",

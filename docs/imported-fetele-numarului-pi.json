@@ -1,0 +1,17 @@
+{
+  "id": "fetele-numarului-pi",
+  "source": "sources/fetele-numarului-pi",
+  "sha256": "6ee93d5c77ee2f96561340fed8da6f11c8d0efec9e55367946602921c469ea5e",
+  "languages": [
+    "ro",
+    "en"
+  ],
+  "activities": [
+    "teorie",
+    "animatii",
+    "exemple",
+    "exerseaza",
+    "harta"
+  ],
+  "boardWorkspaces": 5
+}

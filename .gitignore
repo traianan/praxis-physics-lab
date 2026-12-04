@@ -64,3 +64,6 @@ sources/gruparea-generatoarelor-electrice/dist/
 /.gemini/
 /.worktrees/
 /.agent-browser-runtime/
+
+!sources/fetele-numarului-pi/
+!sources/fetele-numarului-pi/**

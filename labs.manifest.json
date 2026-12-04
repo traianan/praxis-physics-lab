@@ -2617,6 +2617,67 @@
     },
     {
       "metadata": {
+        "id": "fetele-numarului-pi",
+        "addedOn": "2026-12-04",
+        "addedOrder": 3,
+        "chapter": "elemente-de-matematica",
+        "title": "Fețele numărului π",
+        "subtitle": "Geometria cercului, mișcare periodică, câmpuri sferice și probabilitate",
+        "description": "Urmărește cum apare π în geometria cercului, rotație, oscilații, câmpuri cu simetrie sferică, experimentul lui Buffon și orbitele planetare.",
+        "alt": "Cerc, poligoane regulate și reprezentări ale mișcării periodice",
+        "tags": [
+          "Matematică",
+          "Numărul pi",
+          "Geometrie",
+          "Oscilații"
+        ],
+        "href": "./simulari/fetele-numarului-pi/index.html",
+        "image": "./assets/fetele-numarului-pi.svg",
+        "keywords": "pi numar cerc circumferinta arhimede radian miscare circulara oscilatii unde buffon kepler simetrie sferica probabilitate",
+        "status": "available"
+      },
+      "workspace": {
+        "workspaces": [
+          {
+            "selector": "#panel-teorie",
+            "layout": "reading"
+          },
+          {
+            "selector": "#panel-animatii",
+            "layout": "native",
+            "scene": ".canvas-wrap",
+            "controls": ".scene-selector"
+          },
+          {
+            "selector": "#panel-exemple",
+            "layout": "native"
+          },
+          {
+            "selector": "#panel-exerseaza",
+            "layout": "native"
+          },
+          {
+            "selector": "#panel-harta",
+            "layout": "native"
+          }
+        ]
+      },
+      "locales": [
+        "common",
+        "chapters/elemente-de-matematica",
+        "courses/shared",
+        "courses/fetele-numarului-pi/ui"
+      ],
+      "inlineLocales": [
+        "courses/fetele-numarului-pi/ui"
+      ],
+      "offline": {
+        "kind": "archive",
+        "file": "fetele-numarului-pi.zip"
+      }
+    },
+    {
+      "metadata": {
         "id": "chitara-acustica-virtuala",
         "addedOn": "2026-11-25",
         "addedOrder": 2,

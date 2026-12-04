@@ -759,6 +759,7 @@
       ],
       "chapters": [
         "electricitate-magnetism-circuite",
+        "elemente-de-matematica",
         "sunete-si-unde"
       ]
     },
@@ -792,6 +793,7 @@
         "lambda"
       ],
       "chapters": [
+        "elemente-de-matematica",
         "lumina-si-radiatii",
         "sunete-si-unde"
       ]
@@ -1262,7 +1264,8 @@
         "Coulomb"
       ],
       "chapters": [
-        "electricitate-magnetism-circuite"
+        "electricitate-magnetism-circuite",
+        "elemente-de-matematica"
       ]
     },
     {
@@ -3009,6 +3012,39 @@
       ]
     },
     {
+      "id": "lesson:fetele-numarului-pi",
+      "type": "lesson",
+      "label": "Fețele numărului π",
+      "href": "./simulari/fetele-numarului-pi/index.html",
+      "chapter": "elemente-de-matematica",
+      "description": "Geometria cercului, mișcare periodică, câmpuri sferice și probabilitate",
+      "tags": [
+        "Matematică",
+        "Numărul pi",
+        "Geometrie",
+        "Oscilații"
+      ],
+      "semantics": {
+        "concepts": [
+          "kinematics",
+          "oscillation",
+          "orbital-motion",
+          "trigonometry"
+        ],
+        "quantities": [
+          "angular-frequency",
+          "period",
+          "wavelength"
+        ],
+        "laws": [
+          "coulomb-law"
+        ]
+      },
+      "chapters": [
+        "elemente-de-matematica"
+      ]
+    },
+    {
       "id": "lesson:chitara-acustica-virtuala",
       "type": "lesson",
       "label": "Chitara acustică virtuală",
@@ -4210,7 +4246,7 @@
       "references": [
         "lesson:legea-lui-coulomb"
       ],
-      "crossChapter": false
+      "crossChapter": true
     },
     {
       "id": "belongs_to|lesson:lucru-mecanic-putere|chapter:lucru-energie-putere",
@@ -9823,6 +9859,159 @@
       "crossChapter": true
     },
     {
+      "id": "belongs_to|lesson:fetele-numarului-pi|chapter:elemente-de-matematica",
+      "source": "lesson:fetele-numarului-pi",
+      "target": "chapter:elemente-de-matematica",
+      "type": "chapter",
+      "relation": "belongs_to",
+      "label": "Aparține capitolului",
+      "labelEn": "Belongs to chapter",
+      "explanation": "Lecția este inclusă în acest capitol al catalogului.",
+      "explanationEn": "The lesson is listed in this catalog chapter.",
+      "directed": true,
+      "validation": "catalog",
+      "references": [
+        "lesson:fetele-numarului-pi"
+      ],
+      "crossChapter": false
+    },
+    {
+      "id": "associated_with|concept:kinematics|lesson:fetele-numarului-pi",
+      "source": "lesson:fetele-numarului-pi",
+      "target": "concept:kinematics",
+      "type": "concept",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:fetele-numarului-pi"
+      ],
+      "crossChapter": true
+    },
+    {
+      "id": "associated_with|concept:oscillation|lesson:fetele-numarului-pi",
+      "source": "lesson:fetele-numarului-pi",
+      "target": "concept:oscillation",
+      "type": "concept",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:fetele-numarului-pi"
+      ],
+      "crossChapter": true
+    },
+    {
+      "id": "associated_with|concept:orbital-motion|lesson:fetele-numarului-pi",
+      "source": "lesson:fetele-numarului-pi",
+      "target": "concept:orbital-motion",
+      "type": "concept",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:fetele-numarului-pi"
+      ],
+      "crossChapter": true
+    },
+    {
+      "id": "associated_with|concept:trigonometry|lesson:fetele-numarului-pi",
+      "source": "lesson:fetele-numarului-pi",
+      "target": "concept:trigonometry",
+      "type": "concept",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:fetele-numarului-pi"
+      ],
+      "crossChapter": false
+    },
+    {
+      "id": "associated_with|lesson:fetele-numarului-pi|quantity:angular-frequency",
+      "source": "lesson:fetele-numarului-pi",
+      "target": "quantity:angular-frequency",
+      "type": "quantity",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:fetele-numarului-pi"
+      ],
+      "crossChapter": true
+    },
+    {
+      "id": "associated_with|lesson:fetele-numarului-pi|quantity:period",
+      "source": "lesson:fetele-numarului-pi",
+      "target": "quantity:period",
+      "type": "quantity",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:fetele-numarului-pi"
+      ],
+      "crossChapter": true
+    },
+    {
+      "id": "associated_with|lesson:fetele-numarului-pi|quantity:wavelength",
+      "source": "lesson:fetele-numarului-pi",
+      "target": "quantity:wavelength",
+      "type": "quantity",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:fetele-numarului-pi"
+      ],
+      "crossChapter": true
+    },
+    {
+      "id": "associated_with|law:coulomb-law|lesson:fetele-numarului-pi",
+      "source": "lesson:fetele-numarului-pi",
+      "target": "law:coulomb-law",
+      "type": "law",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:fetele-numarului-pi"
+      ],
+      "crossChapter": true
+    },
+    {
       "id": "belongs_to|lesson:chitara-acustica-virtuala|chapter:sunete-si-unde",
       "source": "lesson:chitara-acustica-virtuala",
       "target": "chapter:sunete-si-unde",
@@ -11224,6 +11413,108 @@
         "limitsEn": "The comparison concerns phase and propagation of sinusoidal waves. In dispersive media, phase speed may depend on frequency."
       },
       "crossChapter": true
+    },
+    {
+      "id": "uses|lesson:fetele-numarului-pi|concept:kinematics",
+      "source": "lesson:fetele-numarului-pi",
+      "target": "concept:kinematics",
+      "type": "semantic",
+      "relation": "uses",
+      "label": "Folosește",
+      "labelEn": "Uses",
+      "explanation": "Lecția folosește unghiul în radiani și perioada pentru a lega rotația uniformă de accelerația centripetă.",
+      "explanationEn": "The lesson uses radians and period to connect uniform rotation with centripetal acceleration.",
+      "directed": true,
+      "validation": "validated",
+      "references": [
+        "lesson:fetele-numarului-pi"
+      ],
+      "crossChapter": true
+    },
+    {
+      "id": "uses|lesson:fetele-numarului-pi|concept:oscillation",
+      "source": "lesson:fetele-numarului-pi",
+      "target": "concept:oscillation",
+      "type": "semantic",
+      "relation": "uses",
+      "label": "Folosește",
+      "labelEn": "Uses",
+      "explanation": "Proiecția mișcării circulare uniforme explică factorul 2π în perioadele oscilațiilor armonice.",
+      "explanationEn": "Projecting uniform circular motion explains the factor 2π in harmonic-oscillation periods.",
+      "directed": true,
+      "validation": "validated",
+      "references": [
+        "lesson:fetele-numarului-pi"
+      ],
+      "crossChapter": true
+    },
+    {
+      "id": "uses|lesson:fetele-numarului-pi|concept:orbital-motion",
+      "source": "lesson:fetele-numarului-pi",
+      "target": "concept:orbital-motion",
+      "type": "semantic",
+      "relation": "uses",
+      "label": "Folosește",
+      "labelEn": "Uses",
+      "explanation": "Legea a treia a lui Kepler este derivată pentru orbite circulare, unde viteza conține circumferința 2πr.",
+      "explanationEn": "Kepler’s third law is derived for circular orbits, where orbital speed contains the circumference 2πr.",
+      "directed": true,
+      "validation": "validated",
+      "references": [
+        "lesson:fetele-numarului-pi"
+      ],
+      "crossChapter": true
+    },
+    {
+      "id": "uses|lesson:fetele-numarului-pi|law:coulomb-law",
+      "source": "lesson:fetele-numarului-pi",
+      "target": "law:coulomb-law",
+      "type": "semantic",
+      "relation": "uses",
+      "label": "Folosește",
+      "labelEn": "Uses",
+      "explanation": "Exemplul cu legea lui Coulomb arată cum simetria sferică produce factorul 4π.",
+      "explanationEn": "The Coulomb-law example shows how spherical symmetry produces the factor 4π.",
+      "directed": true,
+      "validation": "validated",
+      "references": [
+        "lesson:fetele-numarului-pi"
+      ],
+      "crossChapter": true
+    },
+    {
+      "id": "uses|lesson:fetele-numarului-pi|quantity:angular-frequency",
+      "source": "lesson:fetele-numarului-pi",
+      "target": "quantity:angular-frequency",
+      "type": "semantic",
+      "relation": "uses",
+      "label": "Folosește",
+      "labelEn": "Uses",
+      "explanation": "Viteza unghiulară este ω = 2π/T = 2πν pentru o mișcare periodică.",
+      "explanationEn": "Angular frequency is ω = 2π/T = 2πν for periodic motion.",
+      "directed": true,
+      "validation": "validated",
+      "references": [
+        "lesson:fetele-numarului-pi"
+      ],
+      "crossChapter": true
+    },
+    {
+      "id": "uses|lesson:fetele-numarului-pi|quantity:wavelength",
+      "source": "lesson:fetele-numarului-pi",
+      "target": "quantity:wavelength",
+      "type": "semantic",
+      "relation": "uses",
+      "label": "Folosește",
+      "labelEn": "Uses",
+      "explanation": "Numărul de undă k = 2π/λ exprimă periodicitatea spațială a undei.",
+      "explanationEn": "The wavenumber k = 2π/λ expresses a wave’s spatial periodicity.",
+      "directed": true,
+      "validation": "validated",
+      "references": [
+        "lesson:fetele-numarului-pi"
+      ],
+      "crossChapter": true
     }
   ],
   "pathway": [
@@ -11632,16 +11923,22 @@
           "title": "Funcții trigonometrice",
           "href": "./simulari/functii-trigonometrice/index.html",
           "subtitle": "Sinus, cosinus, tangentă și cotangentă"
+        },
+        {
+          "id": "fetele-numarului-pi",
+          "title": "Fețele numărului π",
+          "href": "./simulari/fetele-numarului-pi/index.html",
+          "subtitle": "Geometria cercului, mișcare periodică, câmpuri sferice și probabilitate"
         }
       ]
     }
   ],
   "statistics": {
-    "nodes": 189,
-    "edges": 462,
-    "crossChapterEdges": 205,
-    "validatedCrossChapterEdges": 9,
-    "sharedNodes": 34,
+    "nodes": 190,
+    "edges": 477,
+    "crossChapterEdges": 219,
+    "validatedCrossChapterEdges": 15,
+    "sharedNodes": 35,
     "validatedAnalogies": 3,
     "validatedPrerequisites": 4
   }

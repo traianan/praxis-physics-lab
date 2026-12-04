@@ -419,6 +419,14 @@
       "sha256": "df13986acd1f2f74c2ff967eae1a3b9dbd15ac4c7aa2e5464fb9473f8ebcd9ae"
     },
     {
+      "id": "fetele-numarului-pi",
+      "title": "Fețele numărului π",
+      "sourceFile": "fetele-numarului-pi.zip",
+      "asset": "fetele-numarului-pi.zip",
+      "bytes": 465047,
+      "sha256": "0cf753940952e3788b6ed298b331f0ca79aee221571fae35fc06784ccd2a1571"
+    },
+    {
       "id": "chitara-acustica-virtuala",
       "title": "Chitara acustică virtuală",
       "sourceFile": "chitara-acustica-virtuala.zip",

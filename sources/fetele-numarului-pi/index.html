@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fețele numărului π · Praxis Science Lab</title>
+  <meta name="description" content="Lecție interactivă pentru liceu (fără calcul diferențial și integral): Fețele numărului π — de la geometria cercului la oscilații, câmpuri și probabilități.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+  <!-- ============ TOP BAR ============ -->
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="#teorie" aria-label="Praxis Science Lab">
+        <span class="mark" aria-hidden="true">π</span>
+        <span class="name">
+          <b>PRAXIS</b>
+          <span>Science Lab</span>
+        </span>
+      </a>
+      <div class="top-actions">
+        <button type="button" class="pill" id="btn-board" aria-pressed="false">
+          <span class="dot" aria-hidden="true"></span>
+          <span>Mod tablă</span>
+        </button>
+        <button type="button" class="pill" id="btn-text" aria-pressed="false">
+          <span>Text mare</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ============ BREADCRUMB ============ -->
+      <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="#teorie">Bibliotecă</a>
+      <span class="sep">/</span>
+      <a href="#teorie">Elemente de matematică</a>
+      <span class="sep">/</span>
+      <span>Fețele numărului π</span>
+    </nav>
+
+    <!-- ============ BANNER ============ -->
+    <section class="banner" aria-labelledby="lesson-title">
+      <div class="bar" aria-hidden="true"></div>
+      <div class="banner-text">
+        <h1 id="lesson-title">Fețele numărului π</h1>
+        <div class="sub">De la geometria cercului la oscilații, câmpuri și probabilități (nivel liceu, fără derivate și integrale)</div>
+      </div>
+    </section>
+
+    <!-- ============ TAB BAR ============ -->
+    <div class="tabbar">
+      <div class="tabs" role="tablist" aria-label="Secțiuni lecție">
+        <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="teorie">Teorie</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="animatii">Animații</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="exemple">Exemple în fizică</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="exerseaza">Exersează</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="harta">Harta conceptelor</button>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: TEORIE                                             -->
+    <!-- ========================================================= -->
+    <section class="panel active" id="panel-teorie" role="tabpanel">
+      <div class="theory-grid">
+
+        <!-- Fața 1 -->
+        <article class="card theory-card">
+          <h2><span class="badge-num">1</span> Geometrie și Aproximație (Metoda lui Arhimede)</h2>
+          <p><strong>Ideea-cheie:</strong> <span class="math">π</span> nu este doar un număr memorat (<span class="math">3,14</span>), ci limita unui proces geometric.</p>
+          <p>Pentru orice cerc de rază <span class="math">R</span> și diametru <span class="math">d = 2R</span>, raportul dintre circumferință și diametru este constant și egal cu <span class="math">π</span>. Arhimede a încadrat cercul între poligoane regulate înscrise și circumscrise cu <span class="math">n</span> laturi: pe măsură ce <span class="math">n</span> crește, perimetrele lor se apropie din ce în ce mai mult de lungimea cercului.</p>
+          <div class="formula-box">
+            <span>C = 2πR</span>
+            <span>·</span>
+            <span>A = πR<sup>2</sup></span>
+            <span>·</span>
+            <span>
+              <span class="frac"><span>p<sub>înscris</sub></span><span>d</span></span>
+              &lt; π &lt;
+              <span class="frac"><span>p<sub>circumscris</sub></span><span>d</span></span>
+            </span>
+          </div>
+        </article>
+
+        <!-- Fața 2 -->
+        <article class="card theory-card">
+          <h2><span class="badge-num">2</span> Cinematica și Dinamica Rotației (Legătura cu Radianul)</h2>
+          <p><strong>Ideea-cheie:</strong> <span class="math">π</span> este unitatea naturală de măsură a unghiurilor și a periodicității în fizică.</p>
+          <p>Un <strong>radian</strong> (<span class="math">1 rad</span>) este unghiul la centru care subîntinde un arc de cerc cu lungimea egală cu raza <span class="math">R</span>. Deoarece circumferința este <span class="math">2πR</span>, un cerc complet măsoară exact <span class="math">2π rad</span> (<span class="math">360°</span>). De aici apar direct viteza unghiulară și accelerația centripetă în mișcarea circulară uniformă:</p>
+          <div class="formula-box">
+            <span>ω = <span class="frac"><span>2π</span><span>T</span></span> = 2πν</span>
+            <span>·</span>
+            <span>a<sub>c</sub> = ω<sup>2</sup>R = <span class="frac"><span>4π<sup>2</sup>R</span><span>T<sup>2</sup></span></span></span>
+          </div>
+        </article>
+
+        <!-- Fața 3 -->
+        <article class="card theory-card">
+          <h2><span class="badge-num">3</span> Oscilații și Unde (Pendulul și Resortul)</h2>
+          <p><strong>Ideea-cheie:</strong> Deși un pendul sau un resort oscilează pe o traiectorie liniară sau arcuită, perioada lor conține factorul <span class="math">2π</span> deoarece oscilația armonică este <em>proiecția unei mișcări circulare uniforme</em> pe o axă.</p>
+          <ul>
+            <li><strong>Pendulul gravitațional</strong> (pentru unghiuri mici): perioada depinde de lungimea firului <span class="math">l</span> și de accelerația gravitațională <span class="math">g</span>.</li>
+            <li><strong>Oscilatorul elastic</strong> (corp de masă <span class="math">m</span> pe resort de constantă <span class="math">k</span>).</li>
+            <li><strong>Unda armonică:</strong> numărul de undă leagă periodicitatea spațială de lungimea de undă <span class="math">λ</span>.</li>
+          </ul>
+          <div class="formula-box">
+            <span>T = 2π<span class="sqrt"><span class="sqrt-rad">√</span><span class="sqrt-body"><span class="frac"><span>l</span><span>g</span></span></span></span></span>
+            <span>·</span>
+            <span>T = 2π<span class="sqrt"><span class="sqrt-rad">√</span><span class="sqrt-body"><span class="frac"><span>m</span><span>k</span></span></span></span></span>
+            <span>·</span>
+            <span>k = <span class="frac"><span>2π</span><span>λ</span></span></span>
+          </div>
+        </article>
+
+        <!-- Fața 4 -->
+        <article class="card theory-card">
+          <h2><span class="badge-num">4</span> Câmpuri și Simetrie Sferică (Coulomb și Gravitația)</h2>
+          <p><strong>Ideea-cheie:</strong> Ori de câte ori o sursă punctiformă radiază izotrop în spațiul 3D (lumină, sunet, câmp electric), energia sau fluxul se distribuie uniform pe suprafața unei sfere (<span class="math">A<sub>sferă</sub> = 4πr<sup>2</sup></span>).</p>
+          <p>De aceea constanta electrică se scrie explicit <span class="math">k<sub>e</sub> = 1/(4πε<sub>0</sub>)</span> în legea lui Coulomb, iar fluxul de putere luminoasă sau acustică <span class="math">I</span> la distanța <span class="math">r</span> de o sursă izotropă de putere <span class="math">P</span> scade cu pătratul distanței (de 4 ori la dublarea razei: <span class="math">4πr<sup>2</sup> → 4π(2r)<sup>2</sup></span>).</p>
+          <div class="formula-box">
+            <span>F = <span class="frac"><span>1</span><span>4πε<sub>0</sub></span></span> · <span class="frac"><span>|q<sub>1</sub>q<sub>2</sub>|</span><span>r<sup>2</sup></span></span></span>
+            <span>·</span>
+            <span>I = <span class="frac"><span>P</span><span>4πr<sup>2</sup></span></span></span>
+          </div>
+        </article>
+
+        <!-- Fața 5 -->
+        <article class="card theory-card span-2">
+          <h2><span class="badge-num">5</span> Hazard, Probabilități și Astronomie (Surprizele lui π)</h2>
+          <p><strong>Ideea-cheie:</strong> <span class="math">π</span> apare chiar și acolo unde nu există niciun cerc evident, legând hazardul statistic de legile mișcării planetelor.</p>
+          <ul>
+            <li><strong>Acul lui Buffon (metoda Monte Carlo):</strong> Dacă aruncăm aleatoriu ace de lungime <span class="math">L</span> pe o podea cu linii paralele aflate la distanța <span class="math">D ≥ L</span>, probabilitatea ca un ac să intersecteze o linie este proporțională cu <span class="math">1/π</span> (deoarece toate orientările posibile ale acului formează un unghi între <span class="math">0</span> și <span class="math">π</span>).</li>
+            <li><strong>Legea a III-a a lui Kepler:</strong> Pătratul perioadei orbitale a unei planete sau a unui satelit este proporțional cu cubul razei orbitei circulare <span class="math">r</span>, factorul <span class="math">4π<sup>2</sup></span> provenind din viteza circulară <span class="math">2πr/T</span>.</li>
+          </ul>
+          <div class="formula-box">
+            <span>P = <span class="frac"><span>2L</span><span>πD</span></span></span>
+            <span>·</span>
+            <span>T<sup>2</sup> = <span class="frac"><span>4π<sup>2</sup></span><span>GM</span></span> · r<sup>3</sup></span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Caseta Știai că? -->
+      <aside class="did-you-know" aria-label="Curiozitate JPL">
+        <div class="dyk-icon" aria-hidden="true">🚀</div>
+        <div>
+          <h3>Știai că? Precizia folosită de NASA</h3>
+          <p>Pentru navigația interplanetară, JPL folosește valoarea <span class="math">π = 3,141592653589793</span> (15 zecimale); chiar și pentru un cerc cu diametrul de 40 de miliarde de mile, rotunjirea la 15 zecimale produce o eroare de aproximativ <strong>0,5 inch</strong> pe circumferință. Separat, pentru un cerc cu raza de 46 de miliarde de ani-lumină, <strong>37 de zecimale</strong> sunt suficiente pentru ca eroarea circumferinței să nu depășească diametrul unui atom de hidrogen.</p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: ANIMAȚII                                           -->
+    <!-- ========================================================= -->
+    <section class="panel" id="panel-animatii" role="tabpanel">
+      <div class="lab-grid">
+        <!-- Stânga (65%): Canvas interactiv -->
+        <div class="card canvas-card">
+          <div class="canvas-wrap">
+            <canvas id="lab-canvas" width="760" height="500" aria-label="Scenă interactivă de simulare pentru numărul pi"></canvas>
+          </div>
+          <div class="canvas-caption" id="canvas-caption">
+            <span>Selectează o scenă și ajustează parametrii din panoul alăturat.</span>
+          </div>
+        </div>
+
+        <!-- Dreapta (35%): Panou de control -->
+        <aside class="card" aria-label="Panou de control animații">
+          <h2>Laborator interactiv</h2>
+          <div class="scene-selector" role="group" aria-label="Selector de scenă">
+            <button type="button" class="scene-btn active" data-scene="archimedes">
+              <strong>1. Metoda lui Arhimede</strong>
+              <span>Poligoane regulate înscrise și circumscrise</span>
+            </button>
+            <button type="button" class="scene-btn" data-scene="radian">
+              <strong>2. Radianul și Nașterea Sinusoidei</strong>
+              <span>Desfășurarea arcului și proiecția sin(ωt)</span>
+            </button>
+            <button type="button" class="scene-btn" data-scene="pendulum">
+              <strong>3. Pendulul vs. Cercul de Referință</strong>
+              <span>Oscilație armonică sincronizată</span>
+            </button>
+            <button type="button" class="scene-btn" data-scene="buffon">
+              <strong>4. Acul lui Buffon (Monte Carlo)</strong>
+              <span>Estimare probabilistică și grafic de convergență</span>
+            </button>
+          </div>
+
+          <!-- Controale Scena 1: Arhimede -->
+          <div class="scene-controls" id="ctrl-archimedes">
+            <div class="ctl">
+              <div class="ctl-head">
+                <span>Număr de laturi (n)</span>
+                <b id="arch-n-val">6</b>
+              </div>
+              <div class="ctl-row">
+                <button type="button" class="step" id="arch-dec" aria-label="Scade numărul de laturi">−</button>
+                <input type="range" id="arch-n" min="3" max="120" value="6" step="1" aria-label="Număr de laturi n">
+                <button type="button" class="step" id="arch-inc" aria-label="Crește numărul de laturi">+</button>
+              </div>
+            </div>
+            <div class="tiles">
+              <div class="tile">
+                <span>p<sub>înscris</sub> / d</span>
+                <b id="arch-in">3,00000</b>
+              </div>
+              <div class="tile">
+                <span>p<sub>circumscris</sub> / d</span>
+                <b id="arch-out">3,46410</b>
+              </div>
+              <div class="tile">
+                <span>Media (estimare π)</span>
+                <b id="arch-avg">3,23205</b>
+              </div>
+              <div class="tile">
+                <span>Lărgime interval</span>
+                <b id="arch-err">0,46410</b>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controale Scena 2: Radianul -->
+          <div class="scene-controls" id="ctrl-radian" style="display:none">
+            <div class="btn-row">
+              <button type="button" class="btn primary" id="rad-toggle">Pauză</button>
+              <button type="button" class="btn" id="rad-reset">Resetează</button>
+            </div>
+            <div class="ctl">
+              <div class="ctl-head">
+                <span>Viteză unghiulară (ω)</span>
+                <b id="rad-omega-val">1,2 rad/s</b>
+              </div>
+              <div class="ctl-row">
+                <input type="range" id="rad-omega" min="0.3" max="3.0" step="0.1" value="1.2" aria-label="Viteză unghiulară">
+              </div>
+            </div>
+            <div class="tiles">
+              <div class="tile">
+                <span>Unghi (radiani)</span>
+                <b id="rad-angle-rad">0,00 rad</b>
+              </div>
+              <div class="tile">
+                <span>Unghi (grade)</span>
+                <b id="rad-angle-deg">0°</b>
+              </div>
+              <div class="tile">
+                <span>Proiecție sin(ωt)</span>
+                <b id="rad-sin">0,000</b>
+              </div>
+              <div class="tile">
+                <span>Repere cheie</span>
+                <b>1 rad ≈ 57,3°</b>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controale Scena 3: Pendulul -->
+          <div class="scene-controls" id="ctrl-pendulum" style="display:none">
+            <div class="btn-row">
+              <button type="button" class="btn primary" id="pend-toggle">Pauză</button>
+              <button type="button" class="btn" id="pend-reset">Resetează</button>
+            </div>
+            <div class="ctl">
+              <div class="ctl-head">
+                <span>Lungime fir (l)</span>
+                <b id="pend-l-val">1,00 m</b>
+              </div>
+              <div class="ctl-row">
+                <input type="range" id="pend-l" min="0.30" max="2.50" step="0.05" value="1.00" aria-label="Lungimea pendulului">
+              </div>
+            </div>
+            <div class="ctl">
+              <div class="ctl-head">
+                <span>Gravitație (g)</span>
+                <b id="pend-g-val">9,81 m/s² (Pământ)</b>
+              </div>
+              <div class="btn-row" style="margin-top:6px;margin-bottom:0">
+                <button type="button" class="chip active" data-g="9.81" data-planet="Pământ">Pământ</button>
+                <button type="button" class="chip" data-g="1.62" data-planet="Lună">Lună</button>
+                <button type="button" class="chip" data-g="3.72" data-planet="Marte">Marte</button>
+              </div>
+            </div>
+            <div class="tiles">
+              <div class="tile">
+                <span>Perioada T = 2π√(l/g)</span>
+                <b id="pend-T">2,01 s</b>
+              </div>
+              <div class="tile">
+                <span>Pulsația ω = 2π/T</span>
+                <b id="pend-w">3,13 rad/s</b>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controale Scena 4: Buffon -->
+          <div class="scene-controls" id="ctrl-buffon" style="display:none">
+            <div class="btn-row">
+              <button type="button" class="btn primary" id="buf-10">+10 ace</button>
+              <button type="button" class="btn primary" id="buf-100">+100 ace</button>
+              <button type="button" class="btn primary" id="buf-1000">+1000 ace</button>
+              <button type="button" class="btn" id="buf-reset">Resetează</button>
+            </div>
+            <p class="muted" style="font-size:13.5px;margin:0 0 10px">
+              Raport fix: lungimea acului <span class="math">L = 0,8 · D</span>, deci <span class="math">π ≈ 1,6 · N / k</span>.
+            </p>
+            <div class="tiles">
+              <div class="tile">
+                <span>Total ace (N)</span>
+                <b id="buf-total">0</b>
+              </div>
+              <div class="tile">
+                <span>Intersecții (k)</span>
+                <b id="buf-hits">0</b>
+              </div>
+              <div class="tile">
+                <span>Estimare π</span>
+                <b id="buf-pi">—</b>
+              </div>
+              <div class="tile">
+                <span>Eroare |π̂ − π|</span>
+                <b id="buf-err">—</b>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: EXEMPLE ÎN FIZICĂ                                  -->
+    <!-- ========================================================= -->
+    <section class="panel" id="panel-exemple" role="tabpanel">
+      <div class="examples-grid">
+
+        <!-- Exemplul 1 -->
+        <article class="card example-card" data-example="0">
+          <span class="ex-tag">Clasa a IX-a · Mișcarea circulară</span>
+          <h2>1. Satelit pe orbită circulară</h2>
+          <p class="ex-problem">Un satelit artificial se rotește uniform în jurul Pământului pe o orbită circulară cu raza <span class="math">R = 6 800 km</span>, având perioada <span class="math">T = 93 min</span>. Calculează viteza sa orbitală.</p>
+          <div class="ex-steps">
+            <div class="ex-step"><strong>Pasul 1 (Circumferința orbitei):</strong> Într-o perioadă completă <span class="math">T</span>, satelitul parcurge lungimea cercului: <span class="math">C = 2πR = 2 · 3,1416 · 6,8·10<sup>6</sup> m ≈ 4,27·10<sup>7</sup> m</span>.</div>
+            <div class="ex-step"><strong>Pasul 2 (Conversia timpului):</strong> <span class="math">T = 93 · 60 s = 5 580 s</span>.</div>
+            <div class="ex-step"><strong>Pasul 3 (Viteza orbitală):</strong> <span class="math">v = 2πR / T ≈ 4,27·10<sup>7</sup> / 5 580 ≈ <strong>7 657 m/s</strong> (≈ 7,66 km/s)</span>.</div>
+          </div>
+          <div class="ex-actions">
+            <button type="button" class="btn primary ex-next">Pasul următor</button>
+            <button type="button" class="btn ex-all">Arată toată rezolvarea</button>
+          </div>
+        </article>
+
+        <!-- Exemplul 2 -->
+        <article class="card example-card" data-example="1">
+          <span class="ex-tag">Clasa a IX-a / a X-a · Oscilații</span>
+          <h2>2. Pendulul unui ceas de perete</h2>
+          <p class="ex-problem">Un ceas mecanic cu pendul bate secundele astfel încât o oscilație completă (dus-întors) durează <span class="math">T = 2 s</span>. Ce lungime <span class="math">l</span> trebuie să aibă pendulul pe Pământ (<span class="math">g = 9,81 m/s²</span>)?</p>
+          <div class="ex-steps">
+            <div class="ex-step"><strong>Pasul 1 (Formula perioadei):</strong> <span class="math">T = 2π√(l / g)</span>. Ridicăm la pătrat ambii membri pentru a elimina radicalul.</div>
+            <div class="ex-step"><strong>Pasul 2 (Izolarea lungimii l):</strong> <span class="math">T<sup>2</sup> = 4π<sup>2</sup> · (l / g) ⇒ l = (g · T<sup>2</sup>) / (4π<sup>2</sup>)</span>.</div>
+            <div class="ex-step"><strong>Pasul 3 (Calcul numeric):</strong> <span class="math">l = (9,81 · 4) / (4 · 9,8696) ≈ <strong>0,994 m</strong> (aproape 1 metru)</span>.</div>
+          </div>
+          <div class="ex-actions">
+            <button type="button" class="btn primary ex-next">Pasul următor</button>
+            <button type="button" class="btn ex-all">Arată toată rezolvarea</button>
+          </div>
+        </article>
+
+        <!-- Exemplul 3 -->
+        <article class="card example-card" data-example="2">
+          <span class="ex-tag">Clasa a X-a · Electrostatică</span>
+          <h2>3. Forța electrostatică dintre două sarcini</h2>
+          <p class="ex-problem">Două sarcini punctiforme <span class="math">q<sub>1</sub> = 2 μC</span> și <span class="math">q<sub>2</sub> = 3 μC</span> se află în vid (<span class="math">ε<sub>0</sub> = 8,85·10<sup>−12</sup> F/m</span>) la distanța <span class="math">r = 0,3 m</span>. De ce apare <span class="math">4π</span> în legea lui Coulomb și cât este forța <span class="math">F</span>?</p>
+          <div class="ex-steps">
+            <div class="ex-step"><strong>Pasul 1 (Rolul lui 4π):</strong> Câmpul electric al unei sarcini punctiforme radiază simetric pe o sferă de arie <span class="math">4πr<sup>2</sup></span>, motiv pentru care constanta <span class="math">k<sub>e</sub> = 1/(4πε<sub>0</sub>) ≈ 9·10<sup>9</sup> N·m²/C²</span>.</div>
+            <div class="ex-step"><strong>Pasul 2 (Substituția în legea lui Coulomb):</strong> <span class="math">F = (1 / 4πε<sub>0</sub>) · (|q<sub>1</sub>q<sub>2</sub>| / r<sup>2</sup>)</span>.</div>
+            <div class="ex-step"><strong>Pasul 3 (Calcul numeric):</strong> <span class="math">F ≈ 9·10<sup>9</sup> · (2·10<sup>−6</sup> · 3·10<sup>−6</sup>) / 0,09 = <strong>0,6 N</strong></span>.</div>
+          </div>
+          <div class="ex-actions">
+            <button type="button" class="btn primary ex-next">Pasul următor</button>
+            <button type="button" class="btn ex-all">Arată toată rezolvarea</button>
+          </div>
+        </article>
+
+        <!-- Exemplul 4 -->
+        <article class="card example-card" data-example="3">
+          <span class="ex-tag">Clasa a IX-a / a X-a · Unde și Optică</span>
+          <h2>4. Răspândirea luminii de la o sursă punctiformă</h2>
+          <p class="ex-problem">Un bec LED emite izotrop o putere radiantă <span class="math">P = 12,56 W</span>. Compară fluxul de putere pe unitatea de suprafață <span class="math">I</span> la distanța <span class="math">r<sub>1</sub> = 1 m</span> cu cel de la distanța <span class="math">r<sub>2</sub> = 2 m</span>.</p>
+          <div class="ex-steps">
+            <div class="ex-step"><strong>Pasul 1 (Distribuția pe sferă):</strong> La distanța <span class="math">r</span>, energia trece prin aria unei sfere <span class="math">A = 4πr<sup>2</sup></span>, deci <span class="math">I = P / (4πr<sup>2</sup>)</span>.</div>
+            <div class="ex-step"><strong>Pasul 2 (Calcul la r<sub>1</sub> = 1 m):</strong> <span class="math">I<sub>1</sub> = 12,56 / (4 · 3,14 · 1<sup>2</sup>) = <strong>1,00 W/m²</strong></span>.</div>
+            <div class="ex-step"><strong>Pasul 3 (Calcul la r<sub>2</sub> = 2 m):</strong> <span class="math">I<sub>2</sub> = 12,56 / (4 · 3,14 · 4) = <strong>0,25 W/m²</strong></span> (scade de <strong>4 ori</strong> când dublăm distanța!).</div>
+          </div>
+          <div class="ex-actions">
+            <button type="button" class="btn primary ex-next">Pasul următor</button>
+            <button type="button" class="btn ex-all">Arată toată rezolvarea</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: EXERSEAZĂ                                          -->
+    <!-- ========================================================= -->
+    <section class="panel" id="panel-exerseaza" role="tabpanel">
+      <div class="card quiz-wrap">
+        <div class="quiz-header">
+          <div>
+            <h2 style="margin:0">Autoevaluare: Fețele numărului π</h2>
+            <p class="muted" style="margin:4px 0 0;font-size:14px">8 întrebări grilă cu dificultate progresivă (fără calcul diferențial/integral).</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <span class="quiz-score" id="quiz-score">Scor: 0 / 8</span>
+            <button type="button" class="btn" id="quiz-reset">Resetează testul</button>
+          </div>
+        </div>
+        <div id="quiz-container"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 5: HARTA CONCEPTELOR                                  -->
+    <!-- ========================================================= -->
+    <section class="panel" id="panel-harta" role="tabpanel">
+      <div class="map-grid">
+        <div class="card">
+          <h2>Harta interactivă a conceptelor</h2>
+          <p class="muted" style="margin:0 0 12px;font-size:14px">Apasă pe oricare nod din diagramă pentru a explora legătura cu numărul <span class="math">π</span>.</p>
+          <div class="map-svg-wrap">
+            <svg id="concept-map" viewBox="0 0 760 480" role="group" aria-label="Harta conceptelor pentru numărul pi">
+              <defs>
+                <filter id="nodeShadow" x="-10%" y="-10%" width="120%" height="120%">
+                  <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.12" />
+                </filter>
+              </defs>
+              <!-- Muchii -->
+              <g id="map-edges" stroke="#94A3B8" stroke-width="2.2" stroke-dasharray="5 4">
+                <line data-node="geometrie" x1="380" y1="240" x2="155" y2="95" />
+                <line data-node="cinematica" x1="380" y1="240" x2="605" y2="95" />
+                <line data-node="oscilatii" x1="380" y1="240" x2="130" y2="245" />
+                <line data-node="campuri" x1="380" y1="240" x2="630" y2="245" />
+                <line data-node="probabilitati" x1="380" y1="240" x2="175" y2="395" />
+                <line data-node="astronomie" x1="380" y1="240" x2="585" y2="395" />
+              </g>
+
+              <!-- Nod central -->
+              <g class="concept-node" data-node="pi" filter="url(#nodeShadow)">
+                <circle cx="380" cy="240" r="62" fill="#134E4A" stroke="#6EE7B7" stroke-width="3" />
+                <text x="380" y="234" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="30" font-weight="bold">π</text>
+                <text x="380" y="258" text-anchor="middle" fill="#CCFBF1" font-size="13" font-weight="600">Numărul π</text>
+              </g>
+
+              <!-- Nod 1: Geometrie -->
+              <g class="concept-node" data-node="geometrie" filter="url(#nodeShadow)">
+                <rect x="55" y="55" width="200" height="72" rx="12" fill="#FFFFFF" stroke="#134E4A" stroke-width="2" />
+                <text x="155" y="84" text-anchor="middle" fill="#0F172A" font-size="14.5" font-weight="700">Geometrie &amp; Arhimede</text>
+                <text x="155" y="108" text-anchor="middle" fill="#475569" font-family="Georgia, serif" font-size="13">C = 2πR · A = πR²</text>
+              </g>
+
+              <!-- Nod 2: Cinematica -->
+              <g class="concept-node" data-node="cinematica" filter="url(#nodeShadow)">
+                <rect x="505" y="55" width="200" height="72" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="2" />
+                <text x="605" y="84" text-anchor="middle" fill="#0F172A" font-size="14.5" font-weight="700">Cinematica Rotației</text>
+                <text x="605" y="108" text-anchor="middle" fill="#475569" font-family="Georgia, serif" font-size="13">ω = 2π/T · 2π rad = 360°</text>
+              </g>
+
+              <!-- Nod 3: Oscilații -->
+              <g class="concept-node" data-node="oscilatii" filter="url(#nodeShadow)">
+                <rect x="25" y="209" width="210" height="72" rx="12" fill="#FFFFFF" stroke="#D97706" stroke-width="2" />
+                <text x="130" y="238" text-anchor="middle" fill="#0F172A" font-size="14.5" font-weight="700">Oscilații și Unde</text>
+                <text x="130" y="262" text-anchor="middle" fill="#475569" font-family="Georgia, serif" font-size="13">T = 2π√(l/g) · k = 2π/λ</text>
+              </g>
+
+              <!-- Nod 4: Câmpuri -->
+              <g class="concept-node" data-node="campuri" filter="url(#nodeShadow)">
+                <rect x="525" y="209" width="210" height="72" rx="12" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2" />
+                <text x="630" y="238" text-anchor="middle" fill="#0F172A" font-size="14.5" font-weight="700">Câmpuri Sferice 3D</text>
+                <text x="630" y="262" text-anchor="middle" fill="#475569" font-family="Georgia, serif" font-size="13">A = 4πr² · 1/(4πε₀)</text>
+              </g>
+
+              <!-- Nod 5: Probabilități -->
+              <g class="concept-node" data-node="probabilitati" filter="url(#nodeShadow)">
+                <rect x="70" y="358" width="210" height="72" rx="12" fill="#FFFFFF" stroke="#E11D48" stroke-width="2" />
+                <text x="175" y="387" text-anchor="middle" fill="#0F172A" font-size="14.5" font-weight="700">Probabilități (Buffon)</text>
+                <text x="175" y="411" text-anchor="middle" fill="#475569" font-family="Georgia, serif" font-size="13">P = 2L / (πD)</text>
+              </g>
+
+              <!-- Nod 6: Astronomie -->
+              <g class="concept-node" data-node="astronomie" filter="url(#nodeShadow)">
+                <rect x="480" y="358" width="210" height="72" rx="12" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" />
+                <text x="585" y="387" text-anchor="middle" fill="#0F172A" font-size="14.5" font-weight="700">Astronomie (Kepler)</text>
+                <text x="585" y="411" text-anchor="middle" fill="#475569" font-family="Georgia, serif" font-size="13">T² = (4π²/GM)·r³</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <aside class="card" id="map-detail-card" aria-live="polite">
+          <h2 id="map-detail-title">Numărul π (Concept central)</h2>
+          <p id="map-detail-desc" class="muted">Constanta fundamentală care măsoară raportul dintre circumferința și diametrul oricărui cerc. Deși pare pur geometrică, apare oriunde există rotație, periodicitate, simetrie sferică sau distribuții uniforme de unghiuri.</p>
+          <div class="concept-detail-box">
+            <span class="muted" style="font-size:12.5px;display:block;margin-bottom:4px">Relație reprezentativă</span>
+            <strong class="math" id="map-detail-formula">π ≈ 3,141592653589793</strong>
+          </div>
+          <div class="btn-row" style="margin-top:16px;margin-bottom:0">
+            <button type="button" class="btn primary" id="map-jump-btn">Deschide în Animații</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      Praxis Science Lab · Lecție interactivă „Fețele numărului π” · Nivel liceu (fără calcul diferențial și integral)
+    </footer>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

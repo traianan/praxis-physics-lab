@@ -817,6 +817,32 @@
       }
     ]
   },
+  "fetele-numarului-pi": {
+    "workspaces": [
+      {
+        "selector": "#panel-teorie",
+        "layout": "reading"
+      },
+      {
+        "selector": "#panel-animatii",
+        "layout": "native",
+        "scene": ".canvas-wrap",
+        "controls": ".scene-selector"
+      },
+      {
+        "selector": "#panel-exemple",
+        "layout": "native"
+      },
+      {
+        "selector": "#panel-exerseaza",
+        "layout": "native"
+      },
+      {
+        "selector": "#panel-harta",
+        "layout": "native"
+      }
+    ]
+  },
   "chitara-acustica-virtuala": {
     "workspaces": [
       {

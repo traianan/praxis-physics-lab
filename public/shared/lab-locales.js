@@ -348,6 +348,12 @@ export const labNamespaces = {
     "courses/shared",
     "courses/functii-trigonometrice/ui"
   ],
+  "fetele-numarului-pi": [
+    "common",
+    "chapters/elemente-de-matematica",
+    "courses/shared",
+    "courses/fetele-numarului-pi/ui"
+  ],
   "chitara-acustica-virtuala": [
     "common",
     "chapters/sunete-si-unde",

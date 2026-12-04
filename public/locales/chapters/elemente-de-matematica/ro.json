@@ -99,6 +99,20 @@
         "Animații"
       ],
       "image": "./assets/conice-cover-v2.svg"
+    },
+    "fetele-numarului-pi": {
+      "title": "Fețele numărului π",
+      "subtitle": "Geometria cercului, mișcare periodică, câmpuri sferice și probabilitate",
+      "description": "Urmărește cum apare π în geometria cercului, rotație, oscilații, câmpuri cu simetrie sferică, experimentul lui Buffon și orbitele planetare.",
+      "alt": "Cerc, poligoane regulate și reprezentări ale mișcării periodice",
+      "keywords": "pi numar cerc circumferinta arhimede radian miscare circulara oscilatii unde buffon kepler simetrie sferica probabilitate",
+      "tags": [
+        "Matematică",
+        "Numărul pi",
+        "Geometrie",
+        "Oscilații"
+      ],
+      "image": "./assets/fetele-numarului-pi.svg"
     }
   }
 }

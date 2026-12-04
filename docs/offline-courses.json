@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-01T14:39:15.628Z",
+  "builtAt": "2026-12-04T18:20:33.599Z",
   "courses": [
     {
       "id": "coarde-tuburi-sonore",
@@ -610,6 +610,17 @@
       "id": "unde-electromagnetice",
       "file": "public/simulari/unde-electromagnetice/unde-electromagnetice.zip",
       "sha256": "5f7300f6f90537d7fb6c2a1f54d85e0efcea56d634b32c8ad59b8fb32743e926",
+      "languages": [
+        "ro",
+        "en"
+      ],
+      "sharedDependencies": "inlined",
+      "localResources": true
+    },
+    {
+      "id": "fetele-numarului-pi",
+      "file": "public/simulari/fetele-numarului-pi/fetele-numarului-pi.zip",
+      "sha256": "0cf753940952e3788b6ed298b331f0ca79aee221571fae35fc06784ccd2a1571",
       "languages": [
         "ro",
         "en"

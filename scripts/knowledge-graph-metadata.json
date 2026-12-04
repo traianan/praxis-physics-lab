@@ -806,6 +806,22 @@
         "period"
       ]
     },
+    "fetele-numarului-pi": {
+      "concepts": [
+        "kinematics",
+        "oscillation",
+        "orbital-motion",
+        "trigonometry"
+      ],
+      "quantities": [
+        "angular-frequency",
+        "period",
+        "wavelength"
+      ],
+      "laws": [
+        "coulomb-law"
+      ]
+    },
     "chitara-acustica-virtuala": {
       "concepts": [
         "sound",

@@ -642,6 +642,54 @@
         "limits": "Se compară faza și propagarea pentru unde sinusoidale. În medii dispersive, viteza de fază poate depinde de frecvență.",
         "limitsEn": "The comparison concerns phase and propagation of sinusoidal waves. In dispersive media, phase speed may depend on frequency."
       }
+    },
+    {
+      "source": "lesson:fetele-numarului-pi",
+      "target": "concept:kinematics",
+      "relation": "uses",
+      "explanation": "Lecția folosește unghiul în radiani și perioada pentru a lega rotația uniformă de accelerația centripetă.",
+      "explanationEn": "The lesson uses radians and period to connect uniform rotation with centripetal acceleration.",
+      "references": ["lesson:fetele-numarului-pi"]
+    },
+    {
+      "source": "lesson:fetele-numarului-pi",
+      "target": "concept:oscillation",
+      "relation": "uses",
+      "explanation": "Proiecția mișcării circulare uniforme explică factorul 2π în perioadele oscilațiilor armonice.",
+      "explanationEn": "Projecting uniform circular motion explains the factor 2π in harmonic-oscillation periods.",
+      "references": ["lesson:fetele-numarului-pi"]
+    },
+    {
+      "source": "lesson:fetele-numarului-pi",
+      "target": "concept:orbital-motion",
+      "relation": "uses",
+      "explanation": "Legea a treia a lui Kepler este derivată pentru orbite circulare, unde viteza conține circumferința 2πr.",
+      "explanationEn": "Kepler’s third law is derived for circular orbits, where orbital speed contains the circumference 2πr.",
+      "references": ["lesson:fetele-numarului-pi"]
+    },
+    {
+      "source": "lesson:fetele-numarului-pi",
+      "target": "law:coulomb-law",
+      "relation": "uses",
+      "explanation": "Exemplul cu legea lui Coulomb arată cum simetria sferică produce factorul 4π.",
+      "explanationEn": "The Coulomb-law example shows how spherical symmetry produces the factor 4π.",
+      "references": ["lesson:fetele-numarului-pi"]
+    },
+    {
+      "source": "lesson:fetele-numarului-pi",
+      "target": "quantity:angular-frequency",
+      "relation": "uses",
+      "explanation": "Viteza unghiulară este ω = 2π/T = 2πν pentru o mișcare periodică.",
+      "explanationEn": "Angular frequency is ω = 2π/T = 2πν for periodic motion.",
+      "references": ["lesson:fetele-numarului-pi"]
+    },
+    {
+      "source": "lesson:fetele-numarului-pi",
+      "target": "quantity:wavelength",
+      "relation": "uses",
+      "explanation": "Numărul de undă k = 2π/λ exprimă periodicitatea spațială a undei.",
+      "explanationEn": "The wavenumber k = 2π/λ expresses a wave’s spatial periodicity.",
+      "references": ["lesson:fetele-numarului-pi"]
     }
   ]
 }

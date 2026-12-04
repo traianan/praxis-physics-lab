@@ -1078,6 +1078,26 @@ export const simulations = [
     "status": "available"
   },
   {
+    "id": "fetele-numarului-pi",
+    "addedOn": "2026-12-04",
+    "addedOrder": 3,
+    "chapter": "elemente-de-matematica",
+    "title": "Fețele numărului π",
+    "subtitle": "Geometria cercului, mișcare periodică, câmpuri sferice și probabilitate",
+    "description": "Urmărește cum apare π în geometria cercului, rotație, oscilații, câmpuri cu simetrie sferică, experimentul lui Buffon și orbitele planetare.",
+    "alt": "Cerc, poligoane regulate și reprezentări ale mișcării periodice",
+    "tags": [
+      "Matematică",
+      "Numărul pi",
+      "Geometrie",
+      "Oscilații"
+    ],
+    "href": "./simulari/fetele-numarului-pi/index.html",
+    "image": "./assets/fetele-numarului-pi.svg",
+    "keywords": "pi numar cerc circumferinta arhimede radian miscare circulara oscilatii unde buffon kepler simetrie sferica probabilitate",
+    "status": "available"
+  },
+  {
     "id": "chitara-acustica-virtuala",
     "addedOn": "2026-11-25",
     "addedOrder": 2,

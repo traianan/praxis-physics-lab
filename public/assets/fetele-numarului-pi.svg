@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">Fețele numărului pi</title>
+  <desc id="desc">Cerc, poligoane regulare și o sinusoidă cu același unghi de fază</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#102c3b"/><stop offset="1" stop-color="#174b50"/></linearGradient>
+    <linearGradient id="ring" x2="1" y2="1"><stop stop-color="#4dd0b0"/><stop offset="1" stop-color="#ffbf69"/></linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="26" fill="url(#bg)"/>
+  <g fill="none" stroke="#80aab0" stroke-opacity=".22" stroke-width="1">
+    <path d="M40 60h560M40 120h560M40 180h560M40 240h560M40 300h560"/>
+    <path d="M100 32v296M160 32v296M220 32v296M280 32v296M340 32v296M400 32v296M460 32v296M520 32v296"/>
+  </g>
+  <circle cx="192" cy="180" r="104" fill="#163a46" stroke="url(#ring)" stroke-width="5"/>
+  <path d="M192 76 283 128 283 232 192 284 101 232 101 128Z" fill="#4dd0b0" fill-opacity=".08" stroke="#4dd0b0" stroke-width="3"/>
+  <path d="M192 76 298 180 192 284 86 180Z" fill="none" stroke="#ffbf69" stroke-width="3"/>
+  <path d="M192 180h104" stroke="#ecf7f4" stroke-width="2" stroke-dasharray="6 6"/>
+  <circle cx="192" cy="180" r="6" fill="#ecf7f4"/>
+  <text x="192" y="196" text-anchor="middle" fill="#f3fbf9" font-family="Georgia,serif" font-size="82">π</text>
+  <path d="M348 180c18-74 38-74 56 0s38 74 56 0 38-74 56 0 38 74 56 0" fill="none" stroke="#70d7f0" stroke-width="5" stroke-linecap="round"/>
+  <path d="M348 180h224" stroke="#a9c5c6" stroke-opacity=".55" stroke-dasharray="4 7"/>
+  <text x="352" y="96" fill="#a9ddd0" font-family="Segoe UI,Arial,sans-serif" font-size="17">2π rad</text>
+  <text x="405" y="282" fill="#e1edef" font-family="Segoe UI,Arial,sans-serif" font-size="16">geometrie · rotație · oscilație</text>
+</svg>
