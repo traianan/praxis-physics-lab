@@ -858,7 +858,7 @@
         "Deoarece firul pendulului are formă circulară",
         "Deoarece oscilația armonică este proiecția unei mișcări circulare uniforme",
         "Deoarece accelerația gravitațională g este proporțională cu π",
-        "Pentru a transforma metrii în secunde"
+        "Pentru a transforma metri în secunde"
       ],
       ans: 1,
       exp: "O oscilație completă corespunde unei rotații complete de 2π radiani pe cercul trigonometric de referință."
@@ -901,7 +901,7 @@
     },
     {
       diff: "Avansat",
-      q: "8. De ce folosește JPL 15 zecimale ale lui π pentru navigația interplanetară?",
+      q: "8. Câte zecimale ale lui π folosește JPL pentru navigația interplanetară?",
       opts: [
         "Doar 3 zecimale",
         "15 zecimale",
