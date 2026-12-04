@@ -9,7 +9,8 @@ const [original,sourceCss,sourceJs,english]=await Promise.all([
  read(base+'index.html'),read(base+'styles.css'),read(base+'app.js'),read('scripts/adaptations/'+id+'-en.json').then(JSON.parse)
 ]);
 let html=original;
-html=html.replace(/<header class="topbar">[\s\S]*?<\/header>/,'<header hidden><button type="button" id="btn-board"></button><button type="button" id="btn-text"></button></header>')
+html=html.replace('href="./styles.css"','href="./style.css"')
+ .replace(/<header class="topbar">[\s\S]*?<\/header>/,'<header hidden><button type="button" id="btn-board"></button><button type="button" id="btn-text"></button></header>')
  .replace(/<nav class="crumbs"[\s\S]*?<\/nav>/,'')
  .replace(/<section class="banner"[\s\S]*?<\/section>/,'')
  .replace('<body>','<body data-praxis-course="'+id+'" data-praxis-laboratory="true">')

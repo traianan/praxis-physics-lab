@@ -316,6 +316,33 @@
         ],
         "createdAt": "2026-12-01T08:12:07.826Z",
         "reason": "Agent: the top accent is the lesson's established category-card marker and matches Praxis course card styling"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "sources/fetele-numarului-pi/index.html"
+        ],
+        "createdAt": "2026-12-04T18:27:08.275Z",
+        "reason": "The flagged spans are mathematical fraction numerators and denominators; compact spacing around a fraction bar is notation, not text against a container edge."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "public/simulari/fetele-numarului-pi/index.html"
+        ],
+        "createdAt": "2026-12-04T18:30:56.956Z",
+        "reason": "The flagged spans are mathematical fraction numerators and denominators; compact spacing around a fraction bar is notation, not text against a container edge."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "public/simulari/fetele-numarului-pi/index.html"
+        ],
+        "createdAt": "2026-12-04T18:30:57.195Z",
+        "reason": "The page inherits the deliberate Praxis canvas token #f7f5ee from public/design-system/tokens.css through the shared course shell."
       }
     ]
   }
