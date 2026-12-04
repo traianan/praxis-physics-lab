@@ -93,6 +93,7 @@
   const name=range.getAttribute('aria-label')||label?.textContent.trim().replace(/\s+/g,' ')||range.id||'valoarea';
   if(!range.getAttribute('aria-label'))range.setAttribute('aria-label',name);
   if(range.closest('.praxis-range-stepper')){for(const [index,button]of [...range.closest('.praxis-range-stepper').querySelectorAll('button')].entries())if(!button.hasAttribute('aria-label'))button.setAttribute('aria-label',(index===0?'Scade ':'Crește ')+name+' cu '+(range.step||1));continue;}
+  if(range.parentElement?.querySelectorAll(':scope > button.step').length===2)continue;
   const number=range.closest('label')?.querySelector('input[type=number]');if(number&&!number.hasAttribute('aria-label'))number.setAttribute('aria-label',name);
   const row=document.createElement('span');row.className='praxis-range-stepper';range.before(row);row.append(range);
   for(const direction of [-1,1]){const button=document.createElement('button');button.type='button';button.textContent=direction<0?'−':'+';button.setAttribute('aria-label',(direction<0?'Scade ':'Crește ')+name+' cu '+(range.step||1));button.dataset.sound='none';button.addEventListener('click',e=>{e.preventDefault();range[direction<0?'stepDown':'stepUp']();range.dispatchEvent(new Event('input',{bubbles:true}));range.dispatchEvent(new Event('change',{bubbles:true}));window.PraxisSound.play('select');});direction<0?row.prepend(button):row.append(button);}

@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-04T19:29:43.226Z",
+  "builtAt": "2026-12-04T19:44:58.360Z",
   "courses": [
     {
       "id": "coarde-tuburi-sonore",
@@ -620,7 +620,7 @@
     {
       "id": "fetele-numarului-pi",
       "file": "public/simulari/fetele-numarului-pi/fetele-numarului-pi.zip",
-      "sha256": "662faf2ed2b8d3682ead50c5e7d4d57c1e01caf778d99b5e74a6e31bf81fbacd",
+      "sha256": "a5f59f59e1c21812309b9923d9c372730fe0b72c8a898160f0261ab0c5b1de0b",
       "languages": [
         "ro",
         "en"
