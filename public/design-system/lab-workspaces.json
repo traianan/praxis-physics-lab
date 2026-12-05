@@ -869,6 +869,15 @@
       }
     ]
   },
+  "kit-pentru-circuite-de-curent-continuu": {
+    "react": true,
+    "workspaces": [
+      {
+        "selector": "#praxis-original",
+        "layout": "native"
+      }
+    ]
+  },
   "circuitul-oscilant": {
     "workspaces": [
       {

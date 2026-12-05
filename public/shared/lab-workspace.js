@@ -103,7 +103,7 @@
    }
   }
   for(const tools of document.querySelectorAll('.praxis-course-tools')){
-   const details=disclosure(tools,'preferences'),nav=document.querySelector('.praxis-lab-nav');
+   const details=disclosure(tools,'preferences'),nav=document.querySelector(body.dataset.praxisPreferencesTarget)||document.querySelector('.praxis-lab-nav');
    if(nav&&details.parentElement!==nav)nav.append(details);
   }
  }

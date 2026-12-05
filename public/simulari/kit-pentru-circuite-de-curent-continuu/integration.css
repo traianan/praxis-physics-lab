@@ -1,0 +1,20 @@
+
+html,body{min-width:0;min-height:100%;margin:0}
+#praxis-original{width:100%;max-width:none;min-width:0;margin-inline:auto;color:var(--praxis-color-ink);font-family:var(--praxis-font-ui,system-ui,sans-serif)}
+#praxis-original *{box-sizing:border-box}
+#praxis-original nav[aria-label="Navigare lecție"]{display:none}
+#praxis-original [data-praxis-course-hero] h1{color:#fff!important}
+body[data-praxis-course="kit-pentru-circuite-de-curent-continuu"] .praxis-lab-intro{display:none}
+#praxis-original button,#praxis-original select,#praxis-original input{font-family:inherit;touch-action:manipulation}
+#praxis-original button{min-width:44px;min-height:44px}
+#praxis-original input[type=range]{min-height:44px;touch-action:pan-x}
+#praxis-original input[type=range]::-webkit-slider-thumb{width:24px;height:24px}
+#praxis-original input[type=range]::-moz-range-thumb{width:24px;height:24px}
+#praxis-original [role=tablist]{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;touch-action:pan-x}
+#praxis-original [role=tab]{min-height:48px}
+#praxis-original main{max-width:1680px;padding-inline:clamp(12px,2vw,32px)}
+#praxis-original :is(button,input,select,a,[tabindex]):focus-visible{outline:3px solid var(--praxis-color-focus,#b46b12);outline-offset:3px}
+html[data-praxis-whiteboard=true] #praxis-original{max-width:none;background:#fff}
+html[data-praxis-whiteboard=true] #praxis-original main{padding-block:8px}
+html[data-course-touch=true] #praxis-original :is(button,[role=tab]){min-height:52px}
+@media(max-width:700px){#praxis-original main{padding-inline:12px}#praxis-original [role=tablist]{width:100%;flex-wrap:nowrap}#praxis-original [role=tab]{flex:0 0 auto;padding-inline:12px}}

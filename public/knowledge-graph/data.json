@@ -3138,6 +3138,41 @@
       ]
     },
     {
+      "id": "lesson:kit-pentru-circuite-de-curent-continuu",
+      "type": "lesson",
+      "label": "Kit pentru circuite de curent continuu",
+      "href": "./simulari/kit-pentru-circuite-de-curent-continuu/index.html",
+      "chapter": "electricitate-magnetism-circuite",
+      "description": "Laborator de circuite, măsurători automate, grafice, teorie Ohm–Kirchhoff și exerciții",
+      "tags": [
+        "Curent continuu",
+        "Circuite electrice",
+        "Legea lui Ohm",
+        "Legea lui Kirchhoff"
+      ],
+      "semantics": {
+        "concepts": [
+          "electric-circuit",
+          "electric-current",
+          "resistance",
+          "electric-field"
+        ],
+        "quantities": [
+          "current",
+          "voltage",
+          "resistance-value",
+          "emf",
+          "power"
+        ],
+        "laws": [
+          "ohm-law"
+        ]
+      },
+      "chapters": [
+        "electricitate-magnetism-circuite"
+      ]
+    },
+    {
       "id": "lesson:circuitul-oscilant",
       "type": "lesson",
       "label": "Circuitul oscilant",
@@ -10420,6 +10455,193 @@
       "crossChapter": true
     },
     {
+      "id": "belongs_to|lesson:kit-pentru-circuite-de-curent-continuu|chapter:electricitate-magnetism-circuite",
+      "source": "lesson:kit-pentru-circuite-de-curent-continuu",
+      "target": "chapter:electricitate-magnetism-circuite",
+      "type": "chapter",
+      "relation": "belongs_to",
+      "label": "Aparține capitolului",
+      "labelEn": "Belongs to chapter",
+      "explanation": "Lecția este inclusă în acest capitol al catalogului.",
+      "explanationEn": "The lesson is listed in this catalog chapter.",
+      "directed": true,
+      "validation": "catalog",
+      "references": [
+        "lesson:kit-pentru-circuite-de-curent-continuu"
+      ],
+      "crossChapter": false
+    },
+    {
+      "id": "associated_with|concept:electric-circuit|lesson:kit-pentru-circuite-de-curent-continuu",
+      "source": "lesson:kit-pentru-circuite-de-curent-continuu",
+      "target": "concept:electric-circuit",
+      "type": "concept",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:kit-pentru-circuite-de-curent-continuu"
+      ],
+      "crossChapter": false
+    },
+    {
+      "id": "associated_with|concept:electric-current|lesson:kit-pentru-circuite-de-curent-continuu",
+      "source": "lesson:kit-pentru-circuite-de-curent-continuu",
+      "target": "concept:electric-current",
+      "type": "concept",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:kit-pentru-circuite-de-curent-continuu"
+      ],
+      "crossChapter": false
+    },
+    {
+      "id": "associated_with|concept:resistance|lesson:kit-pentru-circuite-de-curent-continuu",
+      "source": "lesson:kit-pentru-circuite-de-curent-continuu",
+      "target": "concept:resistance",
+      "type": "concept",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:kit-pentru-circuite-de-curent-continuu"
+      ],
+      "crossChapter": false
+    },
+    {
+      "id": "associated_with|concept:electric-field|lesson:kit-pentru-circuite-de-curent-continuu",
+      "source": "lesson:kit-pentru-circuite-de-curent-continuu",
+      "target": "concept:electric-field",
+      "type": "concept",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:kit-pentru-circuite-de-curent-continuu"
+      ],
+      "crossChapter": false
+    },
+    {
+      "id": "associated_with|lesson:kit-pentru-circuite-de-curent-continuu|quantity:current",
+      "source": "lesson:kit-pentru-circuite-de-curent-continuu",
+      "target": "quantity:current",
+      "type": "quantity",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:kit-pentru-circuite-de-curent-continuu"
+      ],
+      "crossChapter": false
+    },
+    {
+      "id": "associated_with|lesson:kit-pentru-circuite-de-curent-continuu|quantity:voltage",
+      "source": "lesson:kit-pentru-circuite-de-curent-continuu",
+      "target": "quantity:voltage",
+      "type": "quantity",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:kit-pentru-circuite-de-curent-continuu"
+      ],
+      "crossChapter": false
+    },
+    {
+      "id": "associated_with|lesson:kit-pentru-circuite-de-curent-continuu|quantity:resistance-value",
+      "source": "lesson:kit-pentru-circuite-de-curent-continuu",
+      "target": "quantity:resistance-value",
+      "type": "quantity",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:kit-pentru-circuite-de-curent-continuu"
+      ],
+      "crossChapter": false
+    },
+    {
+      "id": "associated_with|lesson:kit-pentru-circuite-de-curent-continuu|quantity:emf",
+      "source": "lesson:kit-pentru-circuite-de-curent-continuu",
+      "target": "quantity:emf",
+      "type": "quantity",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:kit-pentru-circuite-de-curent-continuu"
+      ],
+      "crossChapter": false
+    },
+    {
+      "id": "associated_with|lesson:kit-pentru-circuite-de-curent-continuu|quantity:power",
+      "source": "lesson:kit-pentru-circuite-de-curent-continuu",
+      "target": "quantity:power",
+      "type": "quantity",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:kit-pentru-circuite-de-curent-continuu"
+      ],
+      "crossChapter": true
+    },
+    {
+      "id": "associated_with|law:ohm-law|lesson:kit-pentru-circuite-de-curent-continuu",
+      "source": "lesson:kit-pentru-circuite-de-curent-continuu",
+      "target": "law:ohm-law",
+      "type": "law",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:kit-pentru-circuite-de-curent-continuu"
+      ],
+      "crossChapter": false
+    },
+    {
       "id": "belongs_to|lesson:circuitul-oscilant|chapter:electricitate-magnetism-circuite",
       "source": "lesson:circuitul-oscilant",
       "target": "chapter:electricitate-magnetism-circuite",
@@ -11703,6 +11925,12 @@
           "subtitle": "Rezistor, bobină, condensator, impedanță, rezonanță și putere în curent alternativ — teorie, simulări, probleme și test"
         },
         {
+          "id": "kit-pentru-circuite-de-curent-continuu",
+          "title": "Kit pentru circuite de curent continuu",
+          "href": "./simulari/kit-pentru-circuite-de-curent-continuu/index.html",
+          "subtitle": "Laborator de circuite, măsurători automate, grafice, teorie Ohm–Kirchhoff și exerciții"
+        },
+        {
           "id": "circuitul-oscilant",
           "title": "Circuitul oscilant",
           "href": "./simulari/circuitul-oscilant/index.html",
@@ -11934,9 +12162,9 @@
     }
   ],
   "statistics": {
-    "nodes": 190,
-    "edges": 477,
-    "crossChapterEdges": 219,
+    "nodes": 191,
+    "edges": 488,
+    "crossChapterEdges": 220,
     "validatedCrossChapterEdges": 15,
     "sharedNodes": 35,
     "validatedAnalogies": 3,

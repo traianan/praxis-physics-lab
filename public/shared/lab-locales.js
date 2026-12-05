@@ -371,6 +371,12 @@ export const labNamespaces = {
     "chapters/electricitate-magnetism-circuite",
     "courses/shared"
   ],
+  "kit-pentru-circuite-de-curent-continuu": [
+    "common",
+    "chapters/electricitate-magnetism-circuite",
+    "courses/shared",
+    "courses/kit-pentru-circuite-de-curent-continuu/ui"
+  ],
   "circuitul-oscilant": [
     "common",
     "chapters/electricitate-magnetism-circuite",

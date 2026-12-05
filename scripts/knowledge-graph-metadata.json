@@ -864,6 +864,24 @@
       ],
       "laws": []
     },
+    "kit-pentru-circuite-de-curent-continuu": {
+      "concepts": [
+        "electric-circuit",
+        "electric-current",
+        "resistance",
+        "electric-field"
+      ],
+      "quantities": [
+        "current",
+        "voltage",
+        "resistance-value",
+        "emf",
+        "power"
+      ],
+      "laws": [
+        "ohm-law"
+      ]
+    },
     "circuitul-oscilant": {
       "concepts": [
         "electric-circuit",

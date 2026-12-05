@@ -2798,6 +2798,46 @@
     },
     {
       "metadata": {
+        "id": "kit-pentru-circuite-de-curent-continuu",
+        "addedOn": "2026-12-05",
+        "addedOrder": 1,
+        "chapter": "electricitate-magnetism-circuite",
+        "title": "Kit pentru circuite de curent continuu",
+        "subtitle": "Laborator de circuite, măsurători automate, grafice, teorie Ohm–Kirchhoff și exerciții",
+        "description": "Construiește circuite de curent continuu, schimbă componentele și observă curenții, tensiunile și puterea. Include teoria legilor lui Ohm și Kirchhoff, misiuni practice, probleme rezolvate și evaluare interactivă.",
+        "href": "./simulari/kit-pentru-circuite-de-curent-continuu/index.html",
+        "image": "./assets/kit-pentru-circuite-de-curent-continuu.svg",
+        "alt": "Sursă de curent continuu conectată la rezistoare, întrerupător și instrumente de măsură",
+        "tags": [
+          "Curent continuu",
+          "Circuite electrice",
+          "Legea lui Ohm",
+          "Legea lui Kirchhoff"
+        ],
+        "keywords": "curent continuu CC circuit electric trusă componente rezistor bec sursă baterie ampermetru voltmetru ohm kirchhoff măsurători curent tensiune putere grafic exerciții",
+        "status": "available"
+      },
+      "workspace": {
+        "react": true,
+        "workspaces": [
+          {
+            "selector": "#praxis-original",
+            "layout": "native"
+          }
+        ]
+      },
+      "locales": [
+        "common",
+        "chapters/electricitate-magnetism-circuite",
+        "courses/shared",
+        "courses/kit-pentru-circuite-de-curent-continuu/ui"
+      ],
+      "offline": {
+        "kind": "web-only"
+      }
+    },
+    {
+      "metadata": {
         "id": "circuitul-oscilant",
         "addedOn": "2026-11-30",
         "addedOrder": 1,

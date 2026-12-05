@@ -71,6 +71,7 @@
     "import:acoustics": "npm run registry:generate && node scripts/import-acoustics.mjs && node scripts/build-courses-offline.mjs --course=elemente-de-acustica",
     "import:light-interference": "npm run registry:generate && node scripts/import-interferenta-luminii.mjs && npm run build",
     "import:ac-circuits": "npm run registry:generate && node scripts/import-ac-circuits.mjs && node scripts/build-courses-offline.mjs --course=circuite-de-curent-alternativ",
+    "import:dc-circuits": "node scripts/import-dc-circuits.mjs && npm run registry:generate && npm run build",
     "import:oscillating-circuit": "node scripts/import-circuitul-oscilant.mjs --locales-only && npm run registry:generate && node scripts/import-circuitul-oscilant.mjs && node scripts/build-courses-offline.mjs --course=circuitul-oscilant"
   },
   "devDependencies": {

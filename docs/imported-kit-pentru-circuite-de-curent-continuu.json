@@ -1,0 +1,15 @@
+{
+  "id": "kit-pentru-circuite-de-curent-continuu",
+  "archive": "kit-pentru-circuite-de-curent-continuu-dec-5-2026-2-43-19-pm.zip",
+  "sha256": "ff54f79172e487f0b98214242c841d24df3aa5cb824b69cd0ec142f3ed98dfe5",
+  "source": "sources/kit-pentru-circuite-de-curent-continuu",
+  "activities": [
+    "laborator",
+    "teorie-ohm-kirchhoff",
+    "grafice-timp-real",
+    "misiuni-practice",
+    "probleme-rezolvate",
+    "evaluare"
+  ],
+  "preservedContent": "All files and lesson activities from the original archive are retained, including the circuit solver, presets, theory, interactive checks, missions, numeric exercises, worked problems, evaluation, and original asset."
+}
