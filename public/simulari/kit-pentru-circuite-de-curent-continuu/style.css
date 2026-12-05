@@ -1134,6 +1134,14 @@ input[type=range].lab-slider::-moz-range-thumb {
 body[data-praxis-course=kit-pentru-circuite-de-curent-continuu] .praxis-lab-nav {
   display: none !important;
 }
+.circuit-canvas-toolbar {
+  height: 8rem;
+}
+@media (max-width: 639px) {
+  .circuit-canvas-toolbar {
+    height: 12.5rem;
+  }
+}
 .selection\:bg-\[\#0E4D3A\]\/15 *::-moz-selection {
   background-color: #0e4d3a26;
 }
@@ -1238,6 +1246,9 @@ body[data-praxis-course=kit-pentru-circuite-de-curent-continuu] .praxis-lab-nav 
   }
   .sm\:grid-cols-4 {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .sm\:grid-cols-\[minmax\(0\,1fr\)_max-content\] {
+    grid-template-columns: minmax(0, 1fr) max-content;
   }
   .sm\:px-6 {
     padding-left: 1.5rem;

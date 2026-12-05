@@ -72,3 +72,13 @@ input[type="range"].lab-slider::-moz-range-thumb {
 body[data-praxis-course="kit-pentru-circuite-de-curent-continuu"] .praxis-lab-nav {
   display: none !important;
 }
+
+.circuit-canvas-toolbar {
+  height: 8rem;
+}
+
+@media (max-width: 639px) {
+  .circuit-canvas-toolbar {
+    height: 12.5rem;
+  }
+}

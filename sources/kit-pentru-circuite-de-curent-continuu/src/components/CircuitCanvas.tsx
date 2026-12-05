@@ -997,9 +997,9 @@ export const CircuitCanvas: React.FC<CircuitCanvasProps> = ({
 
         {/* Center: Interactive Circuit Board */}
         <div className="lg:col-span-7 bg-white border border-[#D9E3DD] rounded-xl p-3">
-          <div className="grid gap-1 pb-2 mb-2 border-b border-[#E8EFEA] text-xs text-[#4B665C]">
-            <div className="flex flex-wrap items-center justify-between gap-2 min-h-11">
-              <span className="block leading-5 flex-1 min-w-0">
+          <div className="circuit-canvas-toolbar grid gap-1 pb-2 mb-2 border-b border-[#E8EFEA] text-xs text-[#4B665C]">
+            <div className="grid grid-cols-1 items-center gap-2 min-h-11 sm:grid-cols-[minmax(0,1fr)_max-content]">
+              <span className="block leading-5 min-h-11 min-w-0">
                 {tool === 'select' ? (
                   <NotationText
                     text="Mod Selectare: apasă pe un element pentru a-i modifica valorile sau pe un întrerupător pentru a-l comuta."
@@ -1022,20 +1022,21 @@ export const CircuitCanvas: React.FC<CircuitCanvasProps> = ({
                   />
                 )}
               </span>
-              {tool !== 'select' && tool !== 'delete' && (
-                <button
-                  type="button"
-                  aria-keyshortcuts="Escape"
-                  onClick={() => {
-                    setDragStart(null);
-                    setTool('select');
-                  }}
-                  className="inline-flex items-center justify-center gap-1.5 min-h-11 px-3 rounded-lg border border-[#C6DDD0] bg-white text-[#0E4D3A] font-semibold whitespace-nowrap hover:bg-[#EEF5F0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E4D3A]"
-                >
-                  <X className="w-4 h-4" aria-hidden="true" />
-                  <NotationText text="Încheie plasarea · Esc" textEn="Finish placement · Esc" />
-                </button>
-              )}
+              <button
+                type="button"
+                aria-keyshortcuts="Escape"
+                aria-hidden={tool === 'select' || tool === 'delete'}
+                tabIndex={tool === 'select' || tool === 'delete' ? -1 : 0}
+                disabled={tool === 'select' || tool === 'delete'}
+                onClick={() => {
+                  setDragStart(null);
+                  setTool('select');
+                }}
+                className={`inline-flex items-center justify-center gap-1.5 min-h-11 px-3 rounded-lg border border-[#C6DDD0] bg-white text-[#0E4D3A] font-semibold whitespace-nowrap hover:bg-[#EEF5F0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E4D3A] ${tool === 'select' || tool === 'delete' ? 'invisible pointer-events-none' : ''}`}
+              >
+                <X className="w-4 h-4" aria-hidden="true" />
+                <NotationText text="Încheie plasarea · Esc" textEn="Finish placement · Esc" />
+              </button>
             </div>
             <span className="block min-h-5 whitespace-nowrap font-mono tabular-nums font-semibold text-[#0E4D3A]">
               {hoverNode && hoveredVoltage !== undefined ? (
