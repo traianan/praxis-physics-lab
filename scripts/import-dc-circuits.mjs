@@ -144,7 +144,7 @@ html = html
   .replace(cssLink[0], '<link rel="stylesheet" href="./style.css">')
   .replace('</head>', `${sharedCss}\n${sharedJs}\n<script>window.PraxisI18n.initEmbedded(${JSON.stringify({ namespaceList: localeNamespaces, embedded }).replaceAll('</script', '<\\/script')});</script>\n<link rel="stylesheet" href="./integration.css">\n</head>`)
   .replace(/<body([^>]*)>/, `<body$1 data-praxis-course="${id}" data-praxis-laboratory="true" data-praxis-preferences-target="#praxis-original [data-praxis-course-toolbar]"><div id="praxis-original">`)
-  .replace('</body>', `</div><script src="../../shared/course.js" data-course="${id}" data-title="Kit pentru circuite de curent continuu" data-subtitle="Construiește circuite, verifică legile lui Ohm și Kirchhoff, urmărește măsurători și grafice"></script></body>`);
+  .replace('</body>', `</div><script src="../../shared/course.js" data-course="${id}" data-title="Kit pentru circuite de curent continuu" data-subtitle="Construiește circuite, verifică legile lui Ohm și Kirchhoff, urmărește măsurători și grafice" data-hide-course-tools="true" data-chapter="electricitate-magnetism-circuite" data-chapter-title="Electricitate, magnetism și circuite" data-chapter-title-en="Electricity, magnetism and circuits"></script></body>`);
 html = html.replace(/<title>[\s\S]*?<\/title>/, '<title>Kit pentru circuite de curent continuu · Praxis</title>');
 html = withFavicon(withLinkPresentation(html));
 await writeFile(path.join(target, 'index.html'), html.replace(/[ \t]+$/gm, ''), 'utf8');
