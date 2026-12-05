@@ -40,9 +40,11 @@ async function worker(){
     if(await skip.textContent()!==label)throw new Error('Skip link missing translation: '+language);
     const skipNode=await skip.elementHandle();
     await skipNode.evaluate(link=>{link.dataset.qaClick='none';link.addEventListener('click',event=>{link.dataset.qaClick=String(event.defaultPrevented);},{once:true});});
+    await page.bringToFront();
     await skip.focus({timeout:5000});
+    const focusState=await skip.evaluate(link=>{const style=getComputedStyle(link);return JSON.stringify({connected:link.isConnected,tabIndex:link.tabIndex,href:link.href,activeTag:document.activeElement?.tagName,activeClass:document.activeElement?.className,documentHasFocus:document.hasFocus(),openDialogs:[...document.querySelectorAll('dialog[open]')].map(dialog=>({className:dialog.className,modal:dialog.matches(':modal')})),inertAncestor:link.closest('[inert]')?.tagName||null,display:style.display,visibility:style.visibility,clipPath:style.clipPath});});
     const skipFocused=await skip.evaluate(link=>document.activeElement===link);
-    if(!skipFocused)throw new Error('Skip link could not receive focus');
+    if(!skipFocused)throw new Error('Skip link could not receive focus: '+focusState);
     await page.keyboard.press('Enter');
     const targetId=await skip.evaluate(link=>link.hash.slice(1));
     await page.waitForFunction(id=>document.activeElement?.id===id,targetId,{timeout:1000}).catch(()=>{});
