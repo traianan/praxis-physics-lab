@@ -5,9 +5,9 @@ import { chapters, simulations, findSimulations, getHomeSimulations, getLatestSi
 
 test('latest laboratories follow documented addition dates and the addition order within the same day',()=>{
  const original=simulations.map(sim=>sim.id),latest=getLatestSimulations();
-  assert.deepEqual(latest.map(sim=>sim.id),['fetele-numarului-pi','interferenta-luminii','unde-electromagnetice']);
-  assert.deepEqual(latest.map(sim=>sim.addedOn),['2026-12-04','2026-12-02','2026-12-01']);
- assert.equal(getLatestSimulations(1)[0].id,'fetele-numarului-pi');
+  assert.deepEqual(latest.map(sim=>sim.id),['kit-pentru-circuite-de-curent-continuu','fetele-numarului-pi','interferenta-luminii']);
+  assert.deepEqual(latest.map(sim=>sim.addedOn),['2026-12-05','2026-12-04','2026-12-02']);
+ assert.equal(getLatestSimulations(1)[0].id,'kit-pentru-circuite-de-curent-continuu');
  assert.deepEqual(simulations.map(sim=>sim.id),original);
 });
 test('home previews show at most two per chapter while chapter/search retain the full registry',()=>{
@@ -25,8 +25,8 @@ test('eight chapters including mathematical foundations, with unique stable ids'
  assert.equal(chapters.length,8); assert.equal(new Set(chapters.map(c=>c.id)).size,8);
  assert.deepEqual(chapters.map(c=>c.id),['miscare','sunete-si-unde','lucru-energie-putere','caldura-termodinamica','fenomene-cuantice','lumina-si-radiatii','electricitate-magnetism-circuite','elemente-de-matematica']);
 });
-test('sixty-one real local laboratories include π, the oscillator, AC circuits, electric power, generator grouping, resistor grouping, Bohr and existing science topics', async () => {
-  assert.equal(simulations.length,61);
+test('sixty-two real local laboratories include the DC circuit kit and existing science topics', async () => {
+  assert.equal(simulations.length,62);
  assert.equal(simulations.find(s=>s.id==='functia-gradul-al-doilea').chapter,'elemente-de-matematica');
  assert.equal(simulations.find(s=>s.id==='miscarea-in-camp-gravitational').chapter,'miscare');
  assert.equal(simulations.find(s=>s.id==='polarizarea-luminii').chapter,'lumina-si-radiatii');
