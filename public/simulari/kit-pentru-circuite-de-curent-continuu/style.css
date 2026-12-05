@@ -1208,6 +1208,15 @@ input[type=range].lab-slider::-moz-range-thumb {
   outline: 2px solid transparent;
   outline-offset: 2px;
 }
+.focus-visible\:outline-2:focus-visible {
+  outline-width: 2px;
+}
+.focus-visible\:outline-offset-2:focus-visible {
+  outline-offset: 2px;
+}
+.focus-visible\:outline-\[\#0E4D3A\]:focus-visible {
+  outline-color: #0e4d3a;
+}
 .disabled\:cursor-default:disabled {
   cursor: default;
 }

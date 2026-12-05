@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeftRight,
@@ -15,6 +15,7 @@ import {
   ToggleLeft,
   Trash2,
   Undo2,
+  X,
   Zap,
 } from 'lucide-react';
 import {
@@ -178,6 +179,20 @@ export const CircuitCanvas: React.FC<CircuitCanvasProps> = ({
   const [dragStart, setDragStart] = useState<GridPoint | null>(null);
   const [hoverNode, setHoverNode] = useState<GridPoint | null>(null);
   const svgRef = useRef<SVGSVGElement | null>(null);
+
+  useEffect(() => {
+    if (!dragStart || tool === 'select' || tool === 'delete') return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      setDragStart(null);
+      setTool('select');
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [dragStart, tool]);
 
   const selectedComp = useMemo(
     () => components.find((c) => c.id === selectedId) ?? null,
@@ -983,29 +998,45 @@ export const CircuitCanvas: React.FC<CircuitCanvasProps> = ({
         {/* Center: Interactive Circuit Board */}
         <div className="lg:col-span-7 bg-white border border-[#D9E3DD] rounded-xl p-3">
           <div className="grid gap-1 pb-2 mb-2 border-b border-[#E8EFEA] text-xs text-[#4B665C]">
-            <span className="block leading-5">
-              {tool === 'select' ? (
-                <NotationText
-                  text="Mod Selectare: apasă pe un element pentru a-i modifica valorile sau pe un întrerupător pentru a-l comuta."
-                  textEn="Select mode: tap a component to edit its values, or tap a switch to toggle it."
-                />
-              ) : tool === 'delete' ? (
-                <NotationText
-                  text="Mod Ștergere: apasă pe orice element sau fir pentru a-l elimina de pe placă."
-                  textEn="Delete mode: tap a component or wire to remove it from the board."
-                />
-              ) : dragStart ? (
-                <NotationText
-                  text={`Punct de plecare pe grilă (${dragStart.x}, ${dragStart.y}) selectat — alege al doilea punct pe grilă pentru a plasa piesa.`}
-                  textEn={`Starting grid point (${dragStart.x}, ${dragStart.y}) selected — choose a second grid point to place the component.`}
-                />
-              ) : (
-                <NotationText
-                  text="Trage sau apasă între două puncte ale rețelei pentru a conecta elementul selectat."
-                  textEn="Drag or tap two grid points to connect the selected component."
-                />
+            <div className="flex flex-wrap items-center justify-between gap-2 min-h-11">
+              <span className="block leading-5 flex-1 min-w-0">
+                {tool === 'select' ? (
+                  <NotationText
+                    text="Mod Selectare: apasă pe un element pentru a-i modifica valorile sau pe un întrerupător pentru a-l comuta."
+                    textEn="Select mode: tap a component to edit its values, or tap a switch to toggle it."
+                  />
+                ) : tool === 'delete' ? (
+                  <NotationText
+                    text="Mod Ștergere: apasă pe orice element sau fir pentru a-l elimina de pe placă."
+                    textEn="Delete mode: tap a component or wire to remove it from the board."
+                  />
+                ) : dragStart ? (
+                  <NotationText
+                    text={`Punct de plecare pe grilă (${dragStart.x}, ${dragStart.y}) selectat — alege al doilea punct pe grilă pentru a plasa piesa.`}
+                    textEn={`Starting grid point (${dragStart.x}, ${dragStart.y}) selected — choose a second grid point to place the component.`}
+                  />
+                ) : (
+                  <NotationText
+                    text="Trage sau apasă între două puncte ale grilei pentru a conecta elementul selectat. Apasă „Selectează” ca să închei plasarea."
+                    textEn="Drag or tap two grid points to connect the selected component. Tap “Select” to finish placing components."
+                  />
+                )}
+              </span>
+              {dragStart && tool !== 'select' && tool !== 'delete' && (
+                <button
+                  type="button"
+                  aria-keyshortcuts="Escape"
+                  onClick={() => {
+                    setDragStart(null);
+                    setTool('select');
+                  }}
+                  className="inline-flex items-center justify-center gap-1.5 min-h-11 px-3 rounded-lg border border-[#C6DDD0] bg-white text-[#0E4D3A] font-semibold whitespace-nowrap hover:bg-[#EEF5F0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E4D3A]"
+                >
+                  <X className="w-4 h-4" aria-hidden="true" />
+                  <NotationText text="Anulează plasarea · Esc" textEn="Cancel placement · Esc" />
+                </button>
               )}
-            </span>
+            </div>
             <span className="block min-h-5 whitespace-nowrap font-mono tabular-nums font-semibold text-[#0E4D3A]">
               {hoverNode && hoveredVoltage !== undefined ? (
                 <NotationText
