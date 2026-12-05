@@ -28,6 +28,11 @@ async function worker(){
    await page.waitForTimeout(400);
    const consent=page.getByRole('button',{name:'Doar necesare',exact:true});if(await consent.isVisible())await consent.click();
    await page.evaluate(async language=>{await window.PraxisI18n?.setLanguage(language);if(window.PraxisLoadMathEngine)await window.PraxisLoadMathEngine();},language);
+   if(route.includes('/chitara-acustica-virtuala/')){
+    const skipTour=page.locator('.guitar-tour-card').getByRole('button',{name:'Sari peste',exact:true});
+    await skipTour.waitFor({state:'visible',timeout:5000});
+    await skipTour.click();
+   }
    if(route.startsWith('/simulari/')){
     const skip=page.locator('.praxis-lab-skip');
     await page.getByRole('heading',{level:1}).first().waitFor({state:'visible',timeout:5000});
