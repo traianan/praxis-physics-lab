@@ -15,7 +15,8 @@ const prior=process.env.PRAXIS_A11Y_RECHECK?JSON.parse(await readFile(new URL(pr
 const jobs=prior?prior.pages.filter(p=>routes.includes(p.route)&&p.states.some(s=>s.violations.length)).map(p=>({route:p.route,language:p.language,recheck:p.states.filter(s=>s.violations.length).map(s=>s.route[0]==='expanded disclosures'?[...p.states.at(-2).route,...s.route]:s.route)})):routes.flatMap(route=>['ro','en'].map(language=>({route,language})));
 report.recheckOf=process.env.PRAXIS_A11Y_RECHECK||null;
 await mkdir(new URL('outputs/',root),{recursive:true});
-const output=new URL(`outputs/${process.env.PRAXIS_A11Y_REPORT||('accessibility-'+(deep?'deep':'audit'))}.json`,root);
+const reportName=process.env.PRAXIS_A11Y_REPORT||('accessibility-'+(deep?'deep':'audit'));
+const output=new URL(`outputs/${reportName.endsWith('.json')?reportName:`${reportName}.json`}`,root);
 let checkpoint=Promise.resolve();
 const save=()=>{checkpoint=checkpoint.then(()=>writeFile(output,JSON.stringify(report,null,2)+'\n'));return checkpoint;};
 async function worker(){
