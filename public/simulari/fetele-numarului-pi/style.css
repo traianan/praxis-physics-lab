@@ -343,10 +343,10 @@ select {
 }
 .frac > span:first-child {
   border-bottom: 1.5px solid currentColor;
-  padding: 0 4px 2px;
+  padding: 0 8px 2px;
 }
 .frac > span:last-child {
-  padding: 2px 4px 0;
+  padding: 2px 8px 0;
 }
 .sqrt {
   display: inline-flex;
