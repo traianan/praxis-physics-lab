@@ -181,7 +181,7 @@ export const CircuitCanvas: React.FC<CircuitCanvasProps> = ({
   const svgRef = useRef<SVGSVGElement | null>(null);
 
   useEffect(() => {
-    if (!dragStart || tool === 'select' || tool === 'delete') return;
+    if (tool === 'select' || tool === 'delete') return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return;
@@ -1017,12 +1017,12 @@ export const CircuitCanvas: React.FC<CircuitCanvasProps> = ({
                   />
                 ) : (
                   <NotationText
-                    text="Trage sau apasă între două puncte ale grilei pentru a conecta elementul selectat. Apasă „Selectează” ca să închei plasarea."
-                    textEn="Drag or tap two grid points to connect the selected component. Tap “Select” to finish placing components."
+                    text="Trage sau apasă între două puncte ale grilei pentru a conecta elementul selectat. Apasă „Încheie plasarea” sau Esc ca să revii la Selectare."
+                    textEn="Drag or tap two grid points to connect the selected component. Tap “Finish placement” or press Esc to return to Select."
                   />
                 )}
               </span>
-              {dragStart && tool !== 'select' && tool !== 'delete' && (
+              {tool !== 'select' && tool !== 'delete' && (
                 <button
                   type="button"
                   aria-keyshortcuts="Escape"
@@ -1033,7 +1033,7 @@ export const CircuitCanvas: React.FC<CircuitCanvasProps> = ({
                   className="inline-flex items-center justify-center gap-1.5 min-h-11 px-3 rounded-lg border border-[#C6DDD0] bg-white text-[#0E4D3A] font-semibold whitespace-nowrap hover:bg-[#EEF5F0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E4D3A]"
                 >
                   <X className="w-4 h-4" aria-hidden="true" />
-                  <NotationText text="Anulează plasarea · Esc" textEn="Cancel placement · Esc" />
+                  <NotationText text="Încheie plasarea · Esc" textEn="Finish placement · Esc" />
                 </button>
               )}
             </div>

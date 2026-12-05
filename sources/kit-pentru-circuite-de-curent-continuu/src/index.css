@@ -68,3 +68,7 @@ input[type="range"].lab-slider::-moz-range-thumb {
     animation: none !important;
   }
 }
+
+body[data-praxis-course="kit-pentru-circuite-de-curent-continuu"] .praxis-lab-nav {
+  display: none !important;
+}
