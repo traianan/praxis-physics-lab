@@ -73,7 +73,7 @@ async function worker(){
    });
    await page.evaluate(()=>{window.auditAccessibilityState=async route=>{
     const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice']}});
-    await window.recordAccessibilityState({route,violations:r.violations.map(v=>({id:v.id,impact:v.impact,help:v.help,nodes:v.nodes.map(n=>({target:n.target,html:n.html,summary:n.failureSummary}))})),incomplete:r.incomplete.map(v=>({id:v.id,count:v.nodes.length})),passes:r.passes.length});
+    await window.recordAccessibilityState({route,violations:r.violations.map(v=>({id:v.id,impact:v.impact,help:v.help,nodes:v.nodes.map(n=>({target:n.target,html:n.html,summary:n.failureSummary,relatedNodes:v.id==='target-size'?[...n.any,...n.all,...n.none].flatMap(check=>check.relatedNodes||[]).map(related=>({target:related.target,html:related.html})):undefined}))})),incomplete:r.incomplete.map(v=>({id:v.id,count:v.nodes.length})),passes:r.passes.length});
    };});
    if(recheck){
     await page.addScriptTag({path:fileURLToPath(new URL('scripts/qa/accessibility-navigation.browser.js',root))});
