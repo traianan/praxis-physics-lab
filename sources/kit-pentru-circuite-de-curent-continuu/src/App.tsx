@@ -151,24 +151,8 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#F6F8F5] text-[#142922]">
+    <main className="min-h-screen bg-[#F6F8F5] text-[#142922]">
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 py-5 space-y-4">
-        {/* Subtle Breadcrumb matching Praxis Science Lab */}
-        <nav
-          aria-label="Navigare lecție"
-          className="flex items-center gap-2 text-xs text-[#4B665C]"
-        >
-          <span className="hover:underline cursor-default">Bibliotecă</span>
-          <span aria-hidden="true">/</span>
-          <span className="hover:underline cursor-default">
-            Electricitate și electrocinetică
-          </span>
-          <span aria-hidden="true">/</span>
-          <span className="font-medium text-[#142922]">
-            Kit pentru circuite de curent continuu
-          </span>
-        </nav>
-
         {/* Deep Forest Emerald Lesson Banner */}
         <header data-praxis-course-hero className="bg-[#0D4B39] text-white rounded-2xl px-6 py-4 flex flex-wrap items-center justify-between gap-4 shadow-xs">
           <div>
@@ -283,7 +267,7 @@ export default function App() {
         </div>
 
         {/* Active View Content */}
-        <main>
+        <div>
           {activeTab === 'laborator' && (
             <div className="space-y-4">
               <CircuitCanvas
@@ -342,8 +326,8 @@ export default function App() {
           )}
 
           {activeTab === 'evaluare' && <EvaluationSection />}
-        </main>
+        </div>
       </div>
-    </div>
+    </main>
   );
 }

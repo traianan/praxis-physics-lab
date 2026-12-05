@@ -145,6 +145,42 @@ const TOOL_ITEMS: {
   },
 ];
 
+function hasClosedSourceLoop(components: CircuitComponent[]): boolean {
+  const conductingEdges = components.filter(
+    (component) => !(component.type === 'switch' && component.isClosed === false),
+  );
+
+  for (const source of conductingEdges.filter((component) => component.type === 'source')) {
+    const start = pointKey(source.from);
+    const target = pointKey(source.to);
+    if (start === target) continue;
+
+    const adjacent = new Map<string, string[]>();
+    for (const component of conductingEdges) {
+      if (component.id === source.id) continue;
+      const from = pointKey(component.from);
+      const to = pointKey(component.to);
+      if (from === to) continue;
+      adjacent.set(from, [...(adjacent.get(from) ?? []), to]);
+      adjacent.set(to, [...(adjacent.get(to) ?? []), from]);
+    }
+
+    const visited = new Set([start]);
+    const queue = [start];
+    while (queue.length > 0) {
+      const current = queue.shift()!;
+      if (current === target) return true;
+      for (const next of adjacent.get(current) ?? []) {
+        if (visited.has(next)) continue;
+        visited.add(next);
+        queue.push(next);
+      }
+    }
+  }
+
+  return false;
+}
+
 function nextLabelForType(type: ComponentType, existing: CircuitComponent[]): string {
   const prefixes: Record<ComponentType, string> = {
     source: 'E',
@@ -197,6 +233,10 @@ export const CircuitCanvas: React.FC<CircuitCanvasProps> = ({
   const selectedComp = useMemo(
     () => components.find((c) => c.id === selectedId) ?? null,
     [components, selectedId]
+  );
+  const showOpenCircuitHint = useMemo(
+    () => components.length > 0 && !hasClosedSourceLoop(components),
+    [components],
   );
 
   // Node degree map for solder junction dots
@@ -933,7 +973,7 @@ export const CircuitCanvas: React.FC<CircuitCanvasProps> = ({
         {/* Left: Trusa de scule */}
         <div className="lg:col-span-2 bg-white border border-[#D9E3DD] rounded-xl p-3 space-y-2.5">
           <div className="flex items-center justify-between border-b border-[#E8EFEA] pb-2">
-            <h3 className="text-sm font-bold text-[#142922]">Trusa de scule</h3>
+            <h2 className="text-sm font-bold text-[#142922]">Trusa de scule</h2>
           </div>
 
           <div className="grid grid-cols-3 lg:grid-cols-1 gap-1.5">
@@ -1135,6 +1175,26 @@ export const CircuitCanvas: React.FC<CircuitCanvasProps> = ({
                 .map((c) => renderComponentVisual(c))}
             </svg>
 
+            {showOpenCircuitHint && (
+              <div
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+                className="pointer-events-none absolute right-3 top-3 z-10 flex max-w-[calc(100%-1.5rem)] items-start gap-2 rounded-lg border border-amber-300 bg-amber-50/95 px-3 py-2 text-amber-950 shadow-sm sm:max-w-xs"
+              >
+                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                <span className="text-xs leading-5">
+                  <strong className="block">
+                    <NotationText text="Închide circuitul!" textEn="Close the circuit!" />
+                  </strong>
+                  <NotationText
+                    text="Conectează bornele pentru a forma o buclă închisă."
+                    textEn="Connect the terminals to form a closed loop."
+                  />
+                </span>
+              </div>
+            )}
+
             {components.length === 0 && (
               <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
                 <div className="bg-white/90 border border-[#D9E3DD] rounded-xl px-5 py-3 text-center max-w-sm shadow-xs">
@@ -1158,11 +1218,11 @@ export const CircuitCanvas: React.FC<CircuitCanvasProps> = ({
           {/* Selected Component Card */}
           <div className="bg-white border border-[#D9E3DD] rounded-xl p-4 space-y-3">
             <div className="flex items-center justify-between border-b border-[#E8EFEA] pb-2">
-              <h3 className="text-sm font-bold text-[#142922]">
+              <h2 className="text-sm font-bold text-[#142922]">
                 {selectedComp
                   ? `Inspector: ${selectedComp.label}`
                   : 'Inspector componentă'}
-              </h3>
+              </h2>
               {selectedComp && (
                 <button
                   type="button"
@@ -1178,10 +1238,11 @@ export const CircuitCanvas: React.FC<CircuitCanvasProps> = ({
             {selectedComp ? (
               <div className="space-y-3">
                 <div>
-                  <label className="block text-xs font-medium text-[#4B665C] mb-1">
+                  <label htmlFor="selected-component-label" className="block text-xs font-medium text-[#4B665C] mb-1">
                     Etichetă element
                   </label>
                   <input
+                    id="selected-component-label"
                     type="text"
                     maxLength={10}
                     value={selectedComp.label}
@@ -1194,14 +1255,15 @@ export const CircuitCanvas: React.FC<CircuitCanvasProps> = ({
                   <>
                     <div>
                       <div className="flex items-center justify-between text-xs mb-1">
-                        <span className="font-medium text-[#4B665C]">
+                        <label htmlFor="source-emf-slider" className="font-medium text-[#4B665C]">
                           T.e.m. (E)
-                        </span>
+                        </label>
                         <span className="font-mono tabular-nums font-bold text-[#0E4D3A]">
                           {(selectedComp.emf ?? 12).toFixed(1)} V
                         </span>
                       </div>
                       <input
+                        id="source-emf-slider"
                         type="range"
                         min={0.5}
                         max={24}
@@ -1216,14 +1278,15 @@ export const CircuitCanvas: React.FC<CircuitCanvasProps> = ({
 
                     <div>
                       <div className="flex items-center justify-between text-xs mb-1">
-                        <span className="font-medium text-[#4B665C]">
+                        <label htmlFor="source-resistance-slider" className="font-medium text-[#4B665C]">
                           Rezistență internă (r)
-                        </span>
+                        </label>
                         <span className="font-mono tabular-nums font-bold text-[#0E4D3A]">
                           {(selectedComp.resistance ?? 0).toFixed(1)} Ω
                         </span>
                       </div>
                       <input
+                        id="source-resistance-slider"
                         type="range"
                         min={0}
                         max={10}
@@ -1244,14 +1307,15 @@ export const CircuitCanvas: React.FC<CircuitCanvasProps> = ({
                   selectedComp.type === 'bulb') && (
                   <div>
                     <div className="flex items-center justify-between text-xs mb-1">
-                      <span className="font-medium text-[#4B665C]">
+                      <label htmlFor="load-resistance-slider" className="font-medium text-[#4B665C]">
                         Rezistență (R)
-                      </span>
+                      </label>
                       <span className="font-mono tabular-nums font-bold text-[#0E4D3A]">
                         {selectedComp.resistance ?? 10} Ω
                       </span>
                     </div>
                     <input
+                      id="load-resistance-slider"
                       type="range"
                       min={1}
                       max={150}
@@ -1265,8 +1329,9 @@ export const CircuitCanvas: React.FC<CircuitCanvasProps> = ({
                       className="w-full lab-slider"
                     />
                     <div className="flex items-center gap-2 mt-2">
-                      <span className="text-xs text-[#5A756B]">Valoare exactă:</span>
+                      <label htmlFor="load-resistance-exact" className="text-xs text-[#5A756B]">Valoare exactă:</label>
                       <input
+                        id="load-resistance-exact"
                         type="number"
                         min={1}
                         max={10000}
@@ -1350,9 +1415,9 @@ export const CircuitCanvas: React.FC<CircuitCanvasProps> = ({
 
           {/* Global Circuit Telemetry Summary */}
           <div className="bg-white border border-[#D9E3DD] rounded-xl p-4 space-y-2.5">
-            <h3 className="text-sm font-bold text-[#142922] border-b border-[#E8EFEA] pb-2">
+            <h2 className="text-sm font-bold text-[#142922] border-b border-[#E8EFEA] pb-2">
               Bilanț circuit activ
-            </h3>
+            </h2>
             <div className="space-y-2 text-xs">
               <div className="flex items-center justify-between">
                 <span className="text-[#4B665C]">Curent total surse:</span>

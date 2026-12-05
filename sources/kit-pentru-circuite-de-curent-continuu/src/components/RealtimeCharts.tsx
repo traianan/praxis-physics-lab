@@ -256,9 +256,9 @@ export const RealtimeCharts: React.FC<RealtimeChartsProps> = ({
           <div>
             <div className="flex items-center gap-2">
               <Activity className="w-4 h-4 text-[#0E4D3A]" />
-              <h3 className="text-sm font-bold text-[#142922]">
+              <h2 className="text-sm font-bold text-[#142922]">
                 <NotationText text="Grafic în timp real — Evoluție I(t), U(t), P(t)" textEn="Live chart — I(t), U(t), P(t)" />
-              </h3>
+              </h2>
             </div>
             <p className="text-xs text-[#5A756B] mt-0.5">
               {selectedId && activeComp
