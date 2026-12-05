@@ -16,7 +16,8 @@ body[data-praxis-course=motoare-termice] [hidden]{display:none!important}
 body[data-praxis-course=motoare-termice] .rv{opacity:1;transform:none}
 body[data-praxis-course=motoare-termice] .praxis-lab-nav{display:block;scroll-margin-top:var(--course-header)}
 body[data-praxis-course=motoare-termice] .praxis-course-sections{display:none}
-body[data-praxis-course=motoare-termice] :is(.engine-tabs,.engine-subtabs){display:flex;gap:.5rem;flex-wrap:wrap;width:100%;padding:.25rem;margin:0 0 .75rem;background:var(--praxis-color-primary-soft);border-radius:var(--praxis-radius-card)}
+body[data-praxis-course=motoare-termice] :is(.engine-tabs,.engine-subtabs){display:flex;gap:.25rem;flex-wrap:wrap;width:100%;padding:.25rem;margin:0 0 .75rem;background:var(--praxis-color-primary-soft);border-radius:var(--praxis-radius-card)}
+body[data-praxis-course=motoare-termice] #praxis-original{scroll-margin-top:calc(var(--praxis-header-height,76px) + 24px)}
 body[data-praxis-course=motoare-termice] :is(.engine-tabs,.engine-subtabs) .tab{white-space:normal;flex:0 1 auto;font:600 var(--praxis-text-label)/1.4 var(--praxis-font-ui);padding:.5rem .75rem;min-height:var(--praxis-control-height);border:1px solid var(--praxis-color-border);border-radius:var(--praxis-radius-control);background:var(--praxis-color-surface);color:var(--praxis-color-primary)}
 body[data-praxis-course=motoare-termice] .tab[aria-selected=true]{background:var(--praxis-color-primary);color:white}
 body[data-praxis-course=motoare-termice] :is(.engine-content,.sec,.fig,.text,.cols){min-width:0;max-width:100%}
