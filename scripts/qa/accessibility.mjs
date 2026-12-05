@@ -26,7 +26,7 @@ async function worker(){
    console.log(language,route,'loading');
    const response=await page.goto(base+route,{waitUntil:'load'});if(!response.ok())throw new Error('HTTP '+response.status());
    await page.waitForTimeout(400);
-   const consent=page.getByRole('button',{name:'Doar necesare',exact:true});if(await consent.isVisible())await consent.click();
+   const consent=page.locator('[data-privacy-choice="necessary"]');if(await consent.isVisible())await consent.click();
    await page.evaluate(async language=>{await window.PraxisI18n?.setLanguage(language);if(window.PraxisLoadMathEngine)await window.PraxisLoadMathEngine();},language);
    if(route.includes('/chitara-acustica-virtuala/')){
     const skipTour=page.locator('.guitar-tour-card').getByRole('button',{name:'Sari peste',exact:true});
