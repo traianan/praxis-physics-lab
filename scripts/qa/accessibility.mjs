@@ -37,6 +37,8 @@ async function worker(){
     const skipNode=await skip.elementHandle();
     await skipNode.evaluate(link=>{link.dataset.qaClick='none';link.addEventListener('click',event=>{link.dataset.qaClick=String(event.defaultPrevented);},{once:true});});
     await page.keyboard.press('Enter');
+    const targetId=await skip.evaluate(link=>link.hash.slice(1));
+    await page.waitForFunction(id=>document.activeElement?.id===id,targetId,{timeout:1000}).catch(()=>{});
     const focused=await skip.evaluate(link=>document.activeElement?.id===link.hash.slice(1));
     if(!focused){const state=await skipNode.evaluate(link=>JSON.stringify({connected:link.isConnected,current:document.querySelector('.praxis-lab-skip')===link,href:link.href,hash:link.hash,click:link.dataset.qaClick,activeTag:document.activeElement?.tagName,activeId:document.activeElement?.id,targetTag:document.getElementById(link.hash.slice(1))?.tagName,targetTabIndex:document.getElementById(link.hash.slice(1))?.tabIndex}));throw new Error('Skip link did not focus the main content: '+state);}
     await page.evaluate(()=>document.activeElement?.blur());
