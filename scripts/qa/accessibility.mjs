@@ -31,12 +31,11 @@ async function worker(){
    if(route.startsWith('/simulari/')){
     const skip=page.locator('.praxis-lab-skip');
     await page.getByRole('heading',{level:1}).first().waitFor({state:'visible',timeout:5000});
-    await skip.focus({timeout:5000});
     const label=language==='en'?'Skip to content':'Sari la conținut';
     if(await skip.textContent()!==label)throw new Error('Skip link missing translation: '+language);
     const skipNode=await skip.elementHandle();
     await skipNode.evaluate(link=>{link.dataset.qaClick='none';link.addEventListener('click',event=>{link.dataset.qaClick=String(event.defaultPrevented);},{once:true});});
-    await page.keyboard.press('Enter');
+    await skip.press('Enter',{timeout:5000});
     const targetId=await skip.evaluate(link=>link.hash.slice(1));
     await page.waitForFunction(id=>document.activeElement?.id===id,targetId,{timeout:1000}).catch(()=>{});
     const focused=await skip.evaluate(link=>document.activeElement?.id===link.hash.slice(1));
