@@ -55,6 +55,18 @@ const PAD = 38;
 const SVG_W = (GRID_COLS - 1) * CELL + PAD * 2;
 const SVG_H = (GRID_ROWS - 1) * CELL + PAD * 2;
 
+const CIRCUIT_MODEL_LABELS: Record<string, { ro: string; en: string }> = {
+  'ohm-simplu': { ro: 'Legea lui Ohm', en: 'Ohm’s law' },
+  serie: { ro: 'Rezistoare în serie', en: 'Resistors in series' },
+  paralel: { ro: 'Rezistoare în paralel', en: 'Resistors in parallel' },
+  'kirchhoff-2-ochiuri': {
+    ro: 'Rețea Kirchhoff cu două surse',
+    en: 'Two-source Kirchhoff network',
+  },
+  wheatstone: { ro: 'Puntea Wheatstone', en: 'Wheatstone bridge' },
+  gol: { ro: 'Tablă goală', en: 'Blank workbench' },
+};
+
 function toSvg(p: GridPoint): { x: number; y: number } {
   return { x: PAD + p.x * CELL, y: PAD + p.y * CELL };
 }
@@ -234,6 +246,10 @@ export const CircuitCanvas: React.FC<CircuitCanvasProps> = ({
     () => components.find((c) => c.id === selectedId) ?? null,
     [components, selectedId]
   );
+  const activeCircuitLabel = CIRCUIT_MODEL_LABELS[activePresetId] ?? {
+    ro: 'Circuit personalizat',
+    en: 'Custom circuit',
+  };
   const showOpenCircuitHint = useMemo(
     () => components.length > 0 && !hasClosedSourceLoop(components),
     [components],
@@ -1407,20 +1423,39 @@ export const CircuitCanvas: React.FC<CircuitCanvasProps> = ({
             )}
           </div>
 
-          {/* Global Circuit Telemetry Summary */}
+          {/* Active circuit measurements */}
           <div className="bg-white border border-[#D9E3DD] rounded-xl p-4 space-y-2.5">
-            <h2 className="text-sm font-bold text-[#142922] border-b border-[#E8EFEA] pb-2">
-              Bilanț circuit activ
-            </h2>
+            <div className="border-b border-[#E8EFEA] pb-2">
+              <h2 className="text-sm font-bold text-[#142922]">
+                <NotationText text="Măsurători circuit" textEn="Circuit measurements" />
+              </h2>
+              <p className="mt-0.5 text-[11px] text-[#5A756B]">
+                <NotationText text={activeCircuitLabel.ro} textEn={activeCircuitLabel.en} />
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              <div className="rounded-lg border border-[#DCE6E0] bg-[#F7FAF8] p-2">
+                <div className="text-[11px] text-[#5A756B]">
+                  <NotationText text="Curent total" textEn="Total current" />
+                </div>
+                <div className="font-mono tabular-nums text-sm font-bold text-[#0E4D3A]">
+                  {formatCurrent(solution.totalCurrent)}
+                </div>
+              </div>
+              <div className="rounded-lg border border-[#DCE6E0] bg-[#F7FAF8] p-2">
+                <div className="text-[11px] text-[#5A756B]">
+                  <NotationText text="Putere pe sarcini (disipată)" textEn="Load power (dissipated)" />
+                </div>
+                <div className="font-mono tabular-nums text-sm font-bold text-amber-700">
+                  {formatPower(solution.totalLoadPower)}
+                </div>
+              </div>
+            </div>
             <div className="space-y-2 text-xs">
               <div className="flex items-center justify-between">
-                <span className="text-[#4B665C]">Curent total surse:</span>
-                <span className="font-mono tabular-nums font-bold text-[#0E4D3A]">
-                  {formatCurrent(solution.totalCurrent)}
+                <span className="text-[#4B665C]">
+                  <NotationText text="Rezistență echivalentă:" textEn="Equivalent resistance:" />
                 </span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-[#4B665C]">Rezistență echivalentă:</span>
                 <span className="font-mono tabular-nums font-bold text-[#142922]">
                   {solution.equivalentResistance !== null
                     ? `${solution.equivalentResistance.toFixed(2)} Ω`
@@ -1428,15 +1463,11 @@ export const CircuitCanvas: React.FC<CircuitCanvasProps> = ({
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-[#4B665C]">Putere furnizată:</span>
+                <span className="text-[#4B665C]">
+                  <NotationText text="Putere furnizată:" textEn="Power supplied:" />
+                </span>
                 <span className="font-mono tabular-nums font-bold text-[#142922]">
                   {formatPower(solution.totalSourcePower)}
-                </span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-[#4B665C]">Putere disipată (sarcini):</span>
-                <span className="font-mono tabular-nums font-bold text-amber-700">
-                  {formatPower(solution.totalLoadPower)}
                 </span>
               </div>
             </div>
