@@ -40,7 +40,10 @@ async function worker(){
     if(await skip.textContent()!==label)throw new Error('Skip link missing translation: '+language);
     const skipNode=await skip.elementHandle();
     await skipNode.evaluate(link=>{link.dataset.qaClick='none';link.addEventListener('click',event=>{link.dataset.qaClick=String(event.defaultPrevented);},{once:true});});
-    await skip.press('Enter',{timeout:5000});
+    await skip.focus({timeout:5000});
+    const skipFocused=await skip.evaluate(link=>document.activeElement===link);
+    if(!skipFocused)throw new Error('Skip link could not receive focus');
+    await page.keyboard.press('Enter');
     const targetId=await skip.evaluate(link=>link.hash.slice(1));
     await page.waitForFunction(id=>document.activeElement?.id===id,targetId,{timeout:1000}).catch(()=>{});
     const focused=await skip.evaluate(link=>document.activeElement?.id===link.hash.slice(1));
