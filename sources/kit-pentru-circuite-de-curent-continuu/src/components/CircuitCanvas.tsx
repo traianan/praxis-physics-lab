@@ -1180,18 +1180,12 @@ export const CircuitCanvas: React.FC<CircuitCanvasProps> = ({
                 role="status"
                 aria-live="polite"
                 aria-atomic="true"
-                className="pointer-events-none absolute right-3 top-3 z-10 flex max-w-[calc(100%-1.5rem)] items-start gap-2 rounded-lg border border-amber-300 bg-amber-50/95 px-3 py-2 text-amber-950 shadow-sm sm:max-w-xs"
+                className="pointer-events-none absolute right-2 top-2 z-10 flex w-fit max-w-[calc(100%-1rem)] items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50/95 px-2.5 py-1.5 text-amber-950 shadow-sm sm:max-w-48"
               >
-                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                <span className="text-xs leading-5">
-                  <strong className="block">
-                    <NotationText text="Închide circuitul!" textEn="Close the circuit!" />
-                  </strong>
-                  <NotationText
-                    text="Conectează bornele pentru a forma o buclă închisă."
-                    textEn="Connect the terminals to form a closed loop."
-                  />
-                </span>
+                <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <strong className="text-[11px] leading-4">
+                  <NotationText text="Închide circuitul!" textEn="Close the circuit!" />
+                </strong>
               </div>
             )}
 

@@ -245,25 +245,6 @@ export default function App() {
             })}
           </div>
 
-          <div className="hidden sm:flex items-center gap-3 pr-2 text-xs font-mono tabular-nums text-[#4B665C]">
-            <span>
-              <NotationText text="I_tot:" textEn="I_total:" />{' '}
-              <strong className="text-[#0E4D3A]">
-                {solution.shortCircuit
-                  ? 'SCURTCIRCUIT'
-                  : `${solution.totalCurrent.toFixed(2)} A`}
-              </strong>
-            </span>
-            <span className="w-px h-4 bg-[#D9E3DD]" aria-hidden="true" />
-            <span>
-              <NotationText text="P_sarcină:" textEn="P_load:" />{' '}
-              <strong className="text-amber-700">
-                {solution.shortCircuit
-                  ? '—'
-                  : `${solution.totalLoadPower.toFixed(2)} W`}
-              </strong>
-            </span>
-          </div>
         </div>
 
         {/* Active View Content */}
