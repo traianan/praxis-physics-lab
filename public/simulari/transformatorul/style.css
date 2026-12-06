@@ -813,24 +813,36 @@
   gap: 13px;
 }
 :where(#praxis-original) .toc {
-  padding: 18px;
+  padding: 8px;
+  margin-bottom: 16px;
 }
 :where(#praxis-original) .toc__tabs {
-  list-style: none;
-  display: grid;
-  gap: 2px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
 }
 :where(#praxis-original) .toc__link {
+  flex: 0 0 auto;
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 9px;
-  padding: 8px 9px;
-  border-radius: 7px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
   color: var(--ink-soft);
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.35;
   text-decoration: none;
-  transition: background 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
 }
 :where(#praxis-original) .toc__link span {
   font-family: var(--font-mono);
@@ -841,10 +853,12 @@
 :where(#praxis-original) .toc__link:hover {
   background: var(--paper);
   color: var(--green-800);
+  border-color: var(--line);
 }
 :where(#praxis-original) .toc__link.is-active {
   background: var(--green-50);
   color: var(--green-800);
+  border-color: var(--line);
   font-weight: 650;
 }
 :where(#praxis-original) .toc__link.is-active span {
@@ -3160,11 +3174,8 @@
     grid-template-columns: 1.2fr 1fr 1fr;
     align-items: start;
   }
-  :where(#praxis-original) .toc {
-    grid-row: span 1;
-  }
   :where(#praxis-original) .toc__tabs {
-    grid-template-columns: 1fr 1fr;
+    flex-wrap: nowrap;
   }
   :where(#praxis-original) .hero {
     grid-template-columns: 1fr 0.62fr;
@@ -3232,11 +3243,8 @@
   :where(#praxis-original) .lesson-aside {
     grid-template-columns: 1fr 1fr;
   }
-  :where(#praxis-original) .toc {
-    grid-column: 1 / -1;
-  }
   :where(#praxis-original) .toc__tabs {
-    grid-template-columns: 1fr 1fr 1fr;
+    flex-wrap: nowrap;
   }
   :where(#praxis-original) .construction {
     grid-template-columns: 1fr;
@@ -3323,7 +3331,7 @@
     grid-template-columns: 1fr;
   }
   :where(#praxis-original) .toc__tabs {
-    grid-template-columns: 1fr 1fr;
+    flex-wrap: nowrap;
   }
   :where(#praxis-original) .section-head {
     gap: 10px;
@@ -3572,11 +3580,11 @@ nav.praxis-lab-nav .praxis-course-nav-select{display:none!important}
 #praxis-original .panel-subtitle{max-width:62rem;font-size:1rem;line-height:1.45}
 #praxis-original .panel-head,#praxis-original .lab-head{margin-bottom:.65rem}
 #praxis-original .lesson-grid{display:block}
-#praxis-original .lesson-aside{position:static;display:block;margin-bottom:.6rem}
+#praxis-original .lesson-aside{display:none}
 #praxis-original .toc{padding:.45rem .55rem}
 #praxis-original .toc .card__eyebrow,#praxis-original .keycard,#praxis-original .progress-card{display:none}
-#praxis-original .toc ol{display:flex;grid-template-columns:none;gap:.35rem;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;list-style:none;padding:.1rem}
-#praxis-original .toc li{flex:0 0 auto}
+#praxis-original .toc__tabs{display:flex;grid-template-columns:none;gap:.35rem;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;list-style:none;padding:.1rem}
+#praxis-original .toc__tabs>.toc__link{flex:0 0 auto}
 #praxis-original .toc__link{min-height:48px;display:flex;align-items:center;padding:.5rem .75rem;white-space:nowrap;font-size:.95rem}
 #praxis-original .lesson-body{display:grid;min-width:0}
 #praxis-original .lesson-section{display:none;min-width:0;padding:clamp(1rem,1.8vw,1.6rem)}

@@ -103,11 +103,11 @@ nav.praxis-lab-nav .praxis-course-nav-select{display:none!important}
 #praxis-original .panel-subtitle{max-width:62rem;font-size:1rem;line-height:1.45}
 #praxis-original .panel-head,#praxis-original .lab-head{margin-bottom:.65rem}
 #praxis-original .lesson-grid{display:block}
-#praxis-original .lesson-aside{position:static;display:block;margin-bottom:.6rem}
+#praxis-original .lesson-aside{display:none}
 #praxis-original .toc{padding:.45rem .55rem}
 #praxis-original .toc .card__eyebrow,#praxis-original .keycard,#praxis-original .progress-card{display:none}
-#praxis-original .toc ol{display:flex;grid-template-columns:none;gap:.35rem;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;list-style:none;padding:.1rem}
-#praxis-original .toc li{flex:0 0 auto}
+#praxis-original .toc__tabs{display:flex;grid-template-columns:none;gap:.35rem;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;list-style:none;padding:.1rem}
+#praxis-original .toc__tabs>.toc__link{flex:0 0 auto}
 #praxis-original .toc__link{min-height:48px;display:flex;align-items:center;padding:.5rem .75rem;white-space:nowrap;font-size:.95rem}
 #praxis-original .lesson-body{display:grid;min-width:0}
 #praxis-original .lesson-section{display:none;min-width:0;padding:clamp(1rem,1.8vw,1.6rem)}
