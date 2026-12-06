@@ -22,7 +22,7 @@ for(const lang of ['ro','en']){
 const namespaces=await labNamespaces(id),embedded={ro:{},en:{}};
 for(const lang of ['ro','en'])for(const ns of namespaces){try{embedded[lang][ns]=JSON.parse(await read('public/locales/'+ns+'/'+lang+'.json'));}catch{embedded[lang][ns]={locale:lang,namespace:ns,messages:{}};}}
 
-const original=await read('aplicatie-transformator/index.html');
+const original=(await read('aplicatie-transformator/index.html')).replace(/\r\n/g,'\n');
 let html=original
  .replace(/<header class="topbar">[\s\S]*?<\/header>/,'')
  .replace(/<nav class="breadcrumb"[\s\S]*?<\/nav>/,'')

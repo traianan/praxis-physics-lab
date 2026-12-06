@@ -815,7 +815,7 @@
 :where(#praxis-original) .toc {
   padding: 18px;
 }
-:where(#praxis-original) .toc ol {
+:where(#praxis-original) .toc__tabs {
   list-style: none;
   display: grid;
   gap: 2px;
@@ -3163,7 +3163,7 @@
   :where(#praxis-original) .toc {
     grid-row: span 1;
   }
-  :where(#praxis-original) .toc ol {
+  :where(#praxis-original) .toc__tabs {
     grid-template-columns: 1fr 1fr;
   }
   :where(#praxis-original) .hero {
@@ -3235,7 +3235,7 @@
   :where(#praxis-original) .toc {
     grid-column: 1 / -1;
   }
-  :where(#praxis-original) .toc ol {
+  :where(#praxis-original) .toc__tabs {
     grid-template-columns: 1fr 1fr 1fr;
   }
   :where(#praxis-original) .construction {
@@ -3322,7 +3322,7 @@
   :where(#praxis-original) .lesson-aside {
     grid-template-columns: 1fr;
   }
-  :where(#praxis-original) .toc ol {
+  :where(#praxis-original) .toc__tabs {
     grid-template-columns: 1fr 1fr;
   }
   :where(#praxis-original) .section-head {
@@ -3469,7 +3469,7 @@
   min-width: 44px;
 }
 @media (max-width: 620px) {
-  #praxis-original .toc ol {
+  #praxis-original .toc__tabs {
     display: flex;
     grid-template-columns: none;
     flex-wrap: nowrap;

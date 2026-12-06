@@ -78,14 +78,14 @@ html body a[href]:is(.button.primary,.btn.primary,.tab.active,.tab[aria-selected
           <aside class="lesson-aside">
             <nav class="card toc" aria-label="Cuprinsul lecției">
               <p class="card__eyebrow">Cuprins</p>
-              <ol id="tocList">
-                <li><a class="toc__link is-active" href="#t-ce-este"><span>01</span>Ce este transformatorul</a></li>
-                <li><a class="toc__link" href="#t-constructie"><span>02</span>Construcție</a></li>
-                <li><a class="toc__link" href="#t-principiu"><span>03</span>Principiul de funcționare</a></li>
-                <li><a class="toc__link" href="#t-formule"><span>04</span>Formulele de bază</a></li>
-                <li><a class="toc__link" href="#t-randament"><span>05</span>Randament și pierderi</a></li>
-                <li><a class="toc__link" href="#t-istorie"><span>06</span>De la Faraday la rețea</a></li>
-              </ol>
+              <div class="toc__tabs" id="tocList" role="tablist" aria-label="Secțiunile teoriei">
+                <a class="toc__link is-active" href="#t-ce-este"><span>01</span>Ce este transformatorul</a>
+                <a class="toc__link" href="#t-constructie"><span>02</span>Construcție</a>
+                <a class="toc__link" href="#t-principiu"><span>03</span>Principiul de funcționare</a>
+                <a class="toc__link" href="#t-formule"><span>04</span>Formulele de bază</a>
+                <a class="toc__link" href="#t-randament"><span>05</span>Randament și pierderi</a>
+                <a class="toc__link" href="#t-istorie"><span>06</span>De la Faraday la rețea</a>
+              </div>
             </nav>
             <div class="card keycard">
               <span class="keycard__icon" aria-hidden="true">∇</span>
@@ -100,7 +100,7 @@ html body a[href]:is(.button.primary,.btn.primary,.tab.active,.tab[aria-selected
           </aside>
 
           <div class="lesson-body">
-            <article class="card lesson-section" id="t-ce-este">
+            <div class="card lesson-section" id="t-ce-este">
               <header class="section-head">
                 <span class="section-index">01</span>
                 <div><p class="card__eyebrow">Fundamente</p><h2>Ce este transformatorul?</h2></div>
@@ -142,9 +142,9 @@ html body a[href]:is(.button.primary,.btn.primary,.tab.active,.tab[aria-selected
                   <figcaption>Energia trece prin câmpul magnetic al miezului, nu prin contact electric.</figcaption>
                 </figure>
               </div>
-            </article>
+            </div>
 
-            <article class="card lesson-section" id="t-constructie">
+            <div class="card lesson-section" id="t-constructie">
               <header class="section-head">
                 <span class="section-index">02</span>
                 <div><p class="card__eyebrow">Anatomia dispozitivului</p><h2>Din ce este construit?</h2></div>
@@ -193,9 +193,9 @@ html body a[href]:is(.button.primary,.btn.primary,.tab.active,.tab[aria-selected
                 <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
                 <p><strong>De ce miez de fier?</strong> Fierul are permeabilitate magnetică mare: fluxul se închide aproape complet prin miez, deci cuplajul dintre bobine este puternic.</p>
               </div>
-            </article>
+            </div>
 
-            <article class="card lesson-section" id="t-principiu">
+            <div class="card lesson-section" id="t-principiu">
               <header class="section-head">
                 <span class="section-index">03</span>
                 <div><p class="card__eyebrow">Mecanismul</p><h2>Principiul de funcționare</h2></div>
@@ -285,9 +285,9 @@ html body a[href]:is(.button.primary,.btn.primary,.tab.active,.tab[aria-selected
                   <p id="currentCaption">Fluxul se schimbă continuu, deci becul din secundar luminează. Transformatorul funcționează.</p>
                 </div>
               </div>
-            </article>
+            </div>
 
-            <article class="card lesson-section" id="t-formule">
+            <div class="card lesson-section" id="t-formule">
               <header class="section-head">
                 <span class="section-index">04</span>
                 <div><p class="card__eyebrow">Matematica</p><h2>Formulele de bază</h2></div>
@@ -325,9 +325,9 @@ html body a[href]:is(.button.primary,.btn.primary,.tab.active,.tab[aria-selected
                 <svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg>
                 <p><strong>Atenție!</strong> O tensiune secundară mai mică poate produce un curent mare. Nu atinge circuitele conectate la rețea.</p>
               </div>
-            </article>
+            </div>
 
-            <article class="card lesson-section" id="t-randament">
+            <div class="card lesson-section" id="t-randament">
               <header class="section-head">
                 <span class="section-index">05</span>
                 <div><p class="card__eyebrow">Transformatorul real</p><h2>Randament și pierderi</h2></div>
@@ -345,9 +345,9 @@ html body a[href]:is(.button.primary,.btn.primary,.tab.active,.tab[aria-selected
                 <div class="meter meter--lg"><span style="width:97%"></span></div>
                 <p class="hint">La un transformator de 100 kW, pierderile pot fi doar 1–3 kW. De aceea se încălzește, dar nu „pierde” multă energie.</p>
               </div>
-            </article>
+            </div>
 
-            <article class="card lesson-section" id="t-istorie">
+            <div class="card lesson-section" id="t-istorie">
               <header class="section-head">
                 <span class="section-index">06</span>
                 <div><p class="card__eyebrow">Context</p><h2>De la Faraday la rețeaua electrică</h2></div>
@@ -366,7 +366,7 @@ html body a[href]:is(.button.primary,.btn.primary,.tab.active,.tab[aria-selected
                   <button class="btn btn--quiet" type="button" data-goto-tab="evaluare">Evaluare</button>
                 </div>
               </div>
-            </article>
+            </div>
           </div>
         </div>
       </section>

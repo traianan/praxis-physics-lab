@@ -532,7 +532,7 @@ svg { display: block; }
   gap: 13px;
 }
 .toc { padding: 18px; }
-.toc ol { list-style: none; display: grid; gap: 2px; }
+.toc__tabs { list-style: none; display: grid; gap: 2px; }
 .toc__link {
   display: flex;
   align-items: baseline;
@@ -1525,7 +1525,7 @@ body.reading-mode .hero-ring { animation: none; }
   .lesson-grid { grid-template-columns: 1fr; }
   .lesson-aside { position: static; grid-template-columns: 1.2fr 1fr 1fr; align-items: start; }
   .toc { grid-row: span 1; }
-  .toc ol { grid-template-columns: 1fr 1fr; }
+  .toc__tabs { grid-template-columns: 1fr 1fr; }
   .hero { grid-template-columns: 1fr 0.62fr; padding: 32px; }
   .app-grid { grid-template-columns: 1fr; }
 }
@@ -1547,7 +1547,7 @@ body.reading-mode .hero-ring { animation: none; }
   .eval-aside { grid-template-columns: 1fr 1fr; }
   .lesson-aside { grid-template-columns: 1fr 1fr; }
   .toc { grid-column: 1 / -1; }
-  .toc ol { grid-template-columns: 1fr 1fr 1fr; }
+  .toc__tabs { grid-template-columns: 1fr 1fr 1fr; }
   .construction { grid-template-columns: 1fr; }
   .construction__svg { max-width: 460px; margin: 0 auto; }
   .split { grid-template-columns: 1fr; }
@@ -1576,7 +1576,7 @@ body.reading-mode .hero-ring { animation: none; }
   .lesson-section, .card { padding: 19px 17px; }
   .lesson-section { padding: 22px 18px; }
   .lesson-aside { grid-template-columns: 1fr; }
-  .toc ol { grid-template-columns: 1fr 1fr; }
+  .toc__tabs { grid-template-columns: 1fr 1fr; }
   .section-head { gap: 10px; }
   .section-index { font-size:20px; }
   .formula-grid, .loss-grid { grid-template-columns: 1fr; }
@@ -1632,7 +1632,7 @@ body.reading-mode .hero-ring { animation: none; }
 }
 #praxis-original .switch,#praxis-original .filter { min-width: 44px; }
 @media (max-width: 620px) {
-  #praxis-original .toc ol { display: flex; grid-template-columns: none; flex-wrap: nowrap; gap: 4px; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; }
+  #praxis-original .toc__tabs { display: flex; grid-template-columns: none; flex-wrap: nowrap; gap: 4px; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; }
   #praxis-original .toc__link { white-space: nowrap; min-height: 48px; }
   #praxis-original .steps { gap: 12px; }
   #praxis-original .step p { font-size:14px; line-height: 1.4; }
