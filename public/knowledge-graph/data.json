@@ -1798,6 +1798,40 @@
       ]
     },
     {
+      "id": "lesson:transformatorul",
+      "type": "lesson",
+      "label": "Transformatorul",
+      "href": "./simulari/transformatorul/index.html",
+      "chapter": "electricitate-magnetism-circuite",
+      "description": "Raportul spirelor, inducția și transferul de energie",
+      "tags": [
+        "Transformator",
+        "Inducție electromagnetică",
+        "Touch",
+        "Mod tablă"
+      ],
+      "semantics": {
+        "concepts": [
+          "electromagnetic-induction",
+          "magnetism",
+          "electric-circuit"
+        ],
+        "quantities": [
+          "magnetic-flux",
+          "emf",
+          "current",
+          "voltage",
+          "power"
+        ],
+        "laws": [
+          "faraday-law"
+        ]
+      },
+      "chapters": [
+        "electricitate-magnetism-circuite"
+      ]
+    },
+    {
       "id": "lesson:oglinzi-si-lentile",
       "type": "lesson",
       "label": "Oglinzi și lentile",
@@ -4807,6 +4841,176 @@
       "validation": "catalog",
       "references": [
         "lesson:laboratorul-electromagnetic-faraday"
+      ],
+      "crossChapter": false
+    },
+    {
+      "id": "belongs_to|lesson:transformatorul|chapter:electricitate-magnetism-circuite",
+      "source": "lesson:transformatorul",
+      "target": "chapter:electricitate-magnetism-circuite",
+      "type": "chapter",
+      "relation": "belongs_to",
+      "label": "Aparține capitolului",
+      "labelEn": "Belongs to chapter",
+      "explanation": "Lecția este inclusă în acest capitol al catalogului.",
+      "explanationEn": "The lesson is listed in this catalog chapter.",
+      "directed": true,
+      "validation": "catalog",
+      "references": [
+        "lesson:transformatorul"
+      ],
+      "crossChapter": false
+    },
+    {
+      "id": "associated_with|concept:electromagnetic-induction|lesson:transformatorul",
+      "source": "lesson:transformatorul",
+      "target": "concept:electromagnetic-induction",
+      "type": "concept",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:transformatorul"
+      ],
+      "crossChapter": false
+    },
+    {
+      "id": "associated_with|concept:magnetism|lesson:transformatorul",
+      "source": "lesson:transformatorul",
+      "target": "concept:magnetism",
+      "type": "concept",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:transformatorul"
+      ],
+      "crossChapter": false
+    },
+    {
+      "id": "associated_with|concept:electric-circuit|lesson:transformatorul",
+      "source": "lesson:transformatorul",
+      "target": "concept:electric-circuit",
+      "type": "concept",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:transformatorul"
+      ],
+      "crossChapter": false
+    },
+    {
+      "id": "associated_with|lesson:transformatorul|quantity:magnetic-flux",
+      "source": "lesson:transformatorul",
+      "target": "quantity:magnetic-flux",
+      "type": "quantity",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:transformatorul"
+      ],
+      "crossChapter": false
+    },
+    {
+      "id": "associated_with|lesson:transformatorul|quantity:emf",
+      "source": "lesson:transformatorul",
+      "target": "quantity:emf",
+      "type": "quantity",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:transformatorul"
+      ],
+      "crossChapter": false
+    },
+    {
+      "id": "associated_with|lesson:transformatorul|quantity:current",
+      "source": "lesson:transformatorul",
+      "target": "quantity:current",
+      "type": "quantity",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:transformatorul"
+      ],
+      "crossChapter": false
+    },
+    {
+      "id": "associated_with|lesson:transformatorul|quantity:voltage",
+      "source": "lesson:transformatorul",
+      "target": "quantity:voltage",
+      "type": "quantity",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:transformatorul"
+      ],
+      "crossChapter": false
+    },
+    {
+      "id": "associated_with|lesson:transformatorul|quantity:power",
+      "source": "lesson:transformatorul",
+      "target": "quantity:power",
+      "type": "quantity",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:transformatorul"
+      ],
+      "crossChapter": true
+    },
+    {
+      "id": "associated_with|law:faraday-law|lesson:transformatorul",
+      "source": "lesson:transformatorul",
+      "target": "law:faraday-law",
+      "type": "law",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:transformatorul"
       ],
       "crossChapter": false
     },
@@ -11889,6 +12093,12 @@
           "subtitle": "De la câmp magnetic la transfer de energie"
         },
         {
+          "id": "transformatorul",
+          "title": "Transformatorul",
+          "href": "./simulari/transformatorul/index.html",
+          "subtitle": "Raportul spirelor, inducția și transferul de energie"
+        },
+        {
           "id": "generator-electric",
           "title": "Generatorul electric",
           "href": "./simulari/generator-electric/index.html",
@@ -12162,9 +12372,9 @@
     }
   ],
   "statistics": {
-    "nodes": 191,
-    "edges": 488,
-    "crossChapterEdges": 220,
+    "nodes": 192,
+    "edges": 498,
+    "crossChapterEdges": 221,
     "validatedCrossChapterEdges": 15,
     "sharedNodes": 35,
     "validatedAnalogies": 3,

@@ -72,6 +72,12 @@ export const labNamespaces = {
     "chapters/electricitate-magnetism-circuite",
     "labs/laboratorul-electromagnetic-faraday/ui"
   ],
+  "transformatorul": [
+    "common",
+    "courses/shared",
+    "chapters/electricitate-magnetism-circuite",
+    "labs/transformatorul/ui"
+  ],
   "oglinzi-si-lentile": [
     "common",
     "chapters/lumina-si-radiatii",

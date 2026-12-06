@@ -154,6 +154,17 @@
       }
     ]
   },
+  "transformatorul": {
+    "workspaces": [
+      {
+        "selector": "#panel-experiment .lab-layout",
+        "scene": "#schematic",
+        "controls": ".lab-controls",
+        "graphs": ".scope",
+        "layout": "native"
+      }
+    ]
+  },
   "oglinzi-si-lentile": {
     "workspaces": [
       {

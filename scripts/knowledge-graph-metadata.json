@@ -287,6 +287,23 @@
         "faraday-law"
       ]
     },
+    "transformatorul": {
+      "concepts": [
+        "electromagnetic-induction",
+        "magnetism",
+        "electric-circuit"
+      ],
+      "quantities": [
+        "magnetic-flux",
+        "emf",
+        "current",
+        "voltage",
+        "power"
+      ],
+      "laws": [
+        "faraday-law"
+      ]
+    },
     "oglinzi-si-lentile": {
       "concepts": [
         "geometric-optics",

@@ -12,7 +12,8 @@
     "Condensatorul": "Capacitor",
     "Rezistența unui fir": "Resistance of a wire",
     "Rețele electrice": "Electrical networks",
-    "Gruparea generatoarelor electrice": "Grouping electric generators"
+    "Gruparea generatoarelor electrice": "Grouping electric generators",
+    "Transformatorul": "The transformer"
   },
   "simulations": {
     "generator-electric": {
@@ -127,6 +128,19 @@
       ],
       "keywords": "electric generator grouping real source emf internal resistance series parallel opposition mixed Millman",
       "alt": "Electric generator and source groupings for series, parallel and mixed circuits"
+    },
+    "transformatorul": {
+      "title": "The transformer",
+      "subtitle": "Turns ratio, induction and energy transfer",
+      "description": "An interactive lesson with concise explanations, an oscilloscope simulator, real-world applications and a quiz.",
+      "alt": "A transformer with a magnetic core, primary winding and secondary winding connected to a load",
+      "tags": [
+        "Transformer",
+        "Electromagnetic induction",
+        "Touch",
+        "Board mode"
+      ],
+      "keywords": "transformer turns ratio induction voltage current alternating magnetic flux efficiency"
     }
   }
 }

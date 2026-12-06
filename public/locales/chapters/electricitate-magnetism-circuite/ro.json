@@ -12,7 +12,8 @@
     "Condensatorul": "Condensatorul",
     "Rezistența unui fir": "Rezistența unui fir",
     "Rețele electrice": "Rețele electrice",
-    "Gruparea generatoarelor electrice": "Gruparea generatoarelor electrice"
+    "Gruparea generatoarelor electrice": "Gruparea generatoarelor electrice",
+    "Transformatorul": "Transformatorul"
   },
   "simulations": {
     "legea-lui-ohm": {
@@ -127,6 +128,19 @@
       ],
       "keywords": "gruparea generatoarelor generator real tensiune electromotoare rezistenta interna serie paralel opozitie mixt Millman",
       "alt": "Generator electric și grupări de surse pentru circuite în serie, paralel și mixt"
+    },
+    "transformatorul": {
+      "title": "Transformatorul",
+      "subtitle": "Raportul spirelor, inducția și transferul de energie",
+      "description": "Lecție interactivă cu explicații compacte, simulator cu osciloscop, aplicații reale și evaluare.",
+      "alt": "Transformator cu miez magnetic, bobină primară și bobină secundară conectată la o sarcină",
+      "tags": [
+        "Transformator",
+        "Inducție electromagnetică",
+        "Touch",
+        "Mod tablă"
+      ],
+      "keywords": "transformer turns ratio induction voltage current alternating magnetic flux efficiency"
     }
   }
 }

@@ -599,6 +599,51 @@
     },
     {
       "metadata": {
+        "id": "transformatorul",
+        "addedOn": "2026-12-06",
+        "addedOrder": 1,
+        "chapter": "electricitate-magnetism-circuite",
+        "title": "Transformatorul",
+        "subtitle": "Raportul spirelor, inducția și transferul de energie",
+        "description": "Lecție interactivă cu explicații compacte, simulator cu osciloscop, aplicații reale și evaluare.",
+        "href": "./simulari/transformatorul/index.html",
+        "image": "./assets/transformatorul.svg",
+        "alt": "Transformator cu miez magnetic, bobină primară și bobină secundară conectată la o sarcină",
+        "tags": [
+          "Transformator",
+          "Inducție electromagnetică",
+          "Touch",
+          "Mod tablă"
+        ],
+        "keywords": "transformator bobina primara secundara spire tensiune curent alternativ flux magnetic raport transformare randament pierderi",
+        "status": "available"
+      },
+      "workspace": {
+        "workspaces": [
+          {
+            "selector": "#panel-experiment .lab-layout",
+            "scene": "#schematic",
+            "controls": ".lab-controls",
+            "graphs": ".scope",
+            "layout": "native"
+          }
+        ]
+      },
+      "locales": [
+        "common",
+        "courses/shared",
+        "chapters/electricitate-magnetism-circuite",
+        "labs/transformatorul/ui"
+      ],
+      "offline": {
+        "kind": "web-only"
+      },
+      "inlineLocales": [
+        "labs/transformatorul/ui"
+      ]
+    },
+    {
+      "metadata": {
         "id": "oglinzi-si-lentile",
         "chapter": "lumina-si-radiatii",
         "title": "Oglinzi și lentile",
