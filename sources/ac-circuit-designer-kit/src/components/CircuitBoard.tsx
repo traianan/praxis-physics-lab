@@ -1,4 +1,4 @@
-import { useRef, useState, type DragEvent, type MouseEvent as ReactMouseEvent, type PointerEvent } from 'react'
+import { useMemo, useRef, useState, type DragEvent, type MouseEvent as ReactMouseEvent, type PointerEvent } from 'react'
 import { Sparkles, Trash2 } from 'lucide-react'
 import type {
   CircuitElement,
@@ -95,6 +95,44 @@ export function CircuitBoard({
   const suppressClickRef = useRef(false)
 
   const isBuildTool = activeTool !== 'select'
+  const voltmeterLeadWireIds = useMemo(() => {
+    const wiresByNode = new Map<string, CircuitElement[]>()
+    const circuitNodes = new Set<string>()
+    const voltmeters = elements.filter(element => element.kind === 'voltmeter')
+    const wires = elements.filter(element => element.kind === 'wire')
+    const leadIds = new Set<string>()
+
+    for (const element of elements) {
+      if (element.kind !== 'wire' && element.kind !== 'voltmeter') {
+        circuitNodes.add(element.n1)
+        circuitNodes.add(element.n2)
+      }
+    }
+    for (const wire of wires) {
+      for (const node of [wire.n1, wire.n2]) {
+        const attached = wiresByNode.get(node) ?? []
+        attached.push(wire)
+        wiresByNode.set(node, attached)
+      }
+    }
+
+    for (const meter of voltmeters) {
+      for (const terminal of [meter.n1, meter.n2]) {
+        const visited = new Set<string>()
+        const queue = [terminal]
+        while (queue.length) {
+          const node = queue.shift()!
+          if (visited.has(node) || circuitNodes.has(node)) continue
+          visited.add(node)
+          for (const wire of wiresByNode.get(node) ?? []) {
+            leadIds.add(wire.id)
+            queue.push(wire.n1 === node ? wire.n2 : wire.n1)
+          }
+        }
+      }
+    }
+    return leadIds
+  }, [elements])
 
   const handleNodeClick = (nodeId: string) => {
     if (pendingProbePort) {
@@ -399,7 +437,9 @@ export function CircuitBoard({
               solution.isClosedLoop &&
               el.kind !== 'voltmeter' &&
               !(el.kind === 'switch' && el.closed === false) &&
-              (el.kind === 'wire' ? solution.totalCurrent > 1e-4 : branchI > 1e-4)
+              (el.kind === 'wire'
+                ? !voltmeterLeadWireIds.has(el.id) && solution.totalCurrent > 1e-4
+                : branchI > 1e-4)
 
             const amp = el.kind === 'wire' ? solution.totalCurrent : branchI
             const oscOffset = showCurrent
@@ -466,7 +506,6 @@ export function CircuitBoard({
                         : '#2C473E'
                   }
                   strokeWidth={el.kind === 'wire' ? 3 : 2.5}
-                  strokeDasharray={el.kind === 'voltmeter' ? '4 3' : undefined}
                 />
 
                 {/* Animated AC charge carriers */}
