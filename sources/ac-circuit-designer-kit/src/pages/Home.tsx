@@ -20,9 +20,12 @@ import {
   solveCircuitMNA,
   type CircuitElement,
   type ElementKind,
+  type OscilloscopeDevice,
+  type ScopeProbePort,
   type PresetId,
   type ToolKind,
 } from '../lib/physics'
+import { OSCILLOSCOPE_ID } from '../lib/physics'
 import { PRESETS } from '../lib/presets'
 import { sound } from '../lib/audio'
 import { Toolbox } from '../components/Toolbox'
@@ -54,6 +57,13 @@ const DEFAULT_VALUES: Record<ElementKind, { label: string; value: number; freque
   voltmeter: { label: 'V', value: 0 },
 }
 
+const GRID_COLS = 9
+const GRID_ROWS = 5
+function nodeCoordinates(node: string) {
+  const [gx, gy] = node.split(',').map(Number)
+  return { gx, gy }
+}
+
 export default function Home() {
   const [activeTab, setActiveTab] = useState<MainTab>('lab')
   const [language, setLanguage] = useState<'ro' | 'en'>('ro')
@@ -62,6 +72,8 @@ export default function Home() {
     PRESETS[0].elements.map(e => ({ ...e }))
   )
   const [selectedId, setSelectedId] = useState<string | null>('s1')
+  const [scope, setScope] = useState<OscilloscopeDevice | null>(null)
+  const [pendingProbePort, setPendingProbePort] = useState<ScopeProbePort | null>(null)
   const [activeTool, setActiveTool] = useState<ToolKind>('select')
   const [aspect, setAspect] = useState<'realist' | 'schematic'>('realist')
   const [running, setRunning] = useState(true)
@@ -146,6 +158,76 @@ export default function Home() {
     setElements(prev => prev.map(el => (el.id === id ? { ...el, ...patch } : el)))
   }
 
+  const handleUpdateScope = (patch: Partial<OscilloscopeDevice>) => {
+    setScope(previous => (previous ? { ...previous, ...patch } : previous))
+  }
+
+  const handlePlaceScope = (x: number, y: number) => {
+    if (scope) {
+      setSelectedId(OSCILLOSCOPE_ID)
+      setActiveTool('select')
+      return
+    }
+    setScope({
+      x: Math.max(70, Math.min(690, x)),
+      y: Math.max(55, Math.min(365, y)),
+      rotation: 0,
+      ch1Positive: null,
+      ch1Negative: null,
+      ch2Positive: null,
+      ch2Negative: null,
+    })
+    setSelectedId(OSCILLOSCOPE_ID)
+    setActiveTool('select')
+    setPendingProbePort(null)
+  }
+
+  const handleArmProbe = (port: ScopeProbePort) => {
+    setSelectedId(OSCILLOSCOPE_ID)
+    setActiveTool('select')
+    setPendingProbePort(previous => (previous === port ? null : port))
+  }
+
+  const handleConnectProbe = (port: ScopeProbePort, node: string) => {
+    setScope(previous => (previous ? { ...previous, [port]: node } : previous))
+    setPendingProbePort(null)
+  }
+
+  const handleRotateElement = (id: string, degrees: 90 | 180) => {
+    const element = elements.find(item => item.id === id)
+    if (!element || element.kind === 'wire') return
+    if (degrees === 180) {
+      handleUpdateElement(id, { n1: element.n2, n2: element.n1 })
+      return
+    }
+
+    const start = nodeCoordinates(element.n1)
+    const end = nodeCoordinates(element.n2)
+    const centerX = (start.gx + end.gx) / 2
+    const centerY = (start.gy + end.gy) / 2
+    const rotatedDx = -(end.gy - start.gy)
+    const rotatedDy = end.gx - start.gx
+    let firstX = Math.round(centerX - rotatedDx / 2)
+    let firstY = Math.round(centerY - rotatedDy / 2)
+    let secondX = Math.round(centerX + rotatedDx / 2)
+    let secondY = Math.round(centerY + rotatedDy / 2)
+    const shiftX = firstX < 0 || secondX < 0 ? 1 : firstX >= GRID_COLS || secondX >= GRID_COLS ? -1 : 0
+    const shiftY = firstY < 0 || secondY < 0 ? 1 : firstY >= GRID_ROWS || secondY >= GRID_ROWS ? -1 : 0
+    firstX += shiftX
+    secondX += shiftX
+    firstY += shiftY
+    secondY += shiftY
+    handleUpdateElement(id, {
+      n1: `${firstX},${firstY}`,
+      n2: `${secondX},${secondY}`,
+    })
+  }
+
+  const handleRotateScope = (degrees: 90 | 180) => {
+    if (!scope) return
+    handleUpdateScope({ rotation: ((scope.rotation + degrees) % 360) as OscilloscopeDevice['rotation'] })
+  }
+
   const handleDeleteElement = (id: string) => {
     setElements(prev => prev.filter(el => el.id !== id))
     if (selectedId === id) setSelectedId(null)
@@ -197,6 +279,25 @@ export default function Home() {
   }
 
   const selectedElement = elements.find(e => e.id === selectedId) ?? null
+  const scopeSelected = selectedId === OSCILLOSCOPE_ID
+  const scopeReadings = scope
+    ? {
+        ch1: getScopeReading(scope.ch1Positive, scope.ch1Negative),
+        ch2: getScopeReading(scope.ch2Positive, scope.ch2Negative),
+      }
+    : undefined
+
+  function getScopeReading(positiveNode: string | null, negativeNode: string | null) {
+    if (!positiveNode || !negativeNode) return { connected: false, rms: 0, phase: 0 }
+    const positive = solution.nodeVoltages[positiveNode] ?? { re: 0, im: 0 }
+    const negative = solution.nodeVoltages[negativeNode] ?? { re: 0, im: 0 }
+    const voltage = { re: positive.re - negative.re, im: positive.im - negative.im }
+    return {
+      connected: true,
+      rms: Math.hypot(voltage.re, voltage.im),
+      phase: Math.atan2(voltage.im, voltage.re),
+    }
+  }
 
   const tabs: { id: MainTab; label: string; icon: React.ReactNode }[] = [
     { id: 'lab', label: 'Laborator', icon: <FlaskConical className="w-4 h-4" /> },
@@ -438,9 +539,15 @@ export default function Home() {
               <Toolbox
                 activeTool={activeTool}
                 onSelectTool={setActiveTool}
-                onFocusOscilloscope={() =>
-                  oscRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-                }
+                onFocusOscilloscope={() => {
+                  if (scope) {
+                    setSelectedId(OSCILLOSCOPE_ID)
+                    setActiveTool('select')
+                    oscRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+                  } else {
+                    setActiveTool('oscilloscope')
+                  }
+                }}
               />
 
               <div className="space-y-4 min-w-0">
@@ -455,8 +562,17 @@ export default function Home() {
                   onSelectElement={setSelectedId}
                   onToggleSwitch={handleToggleSwitch}
                   onPlaceElement={handlePlaceElement}
+                  onUpdateElement={handleUpdateElement}
+                  scope={scope}
+                  pendingProbePort={pendingProbePort}
+                  onPlaceOscilloscope={handlePlaceScope}
+                  onUpdateScope={handleUpdateScope}
+                  onArmProbe={handleArmProbe}
+                  onConnectProbe={handleConnectProbe}
                   onClearBoard={() => {
                     setElements([])
+                    setScope(null)
+                    setPendingProbePort(null)
                     setSelectedId(null)
                     setActivePreset('empty')
                   }}
@@ -469,6 +585,7 @@ export default function Home() {
                     running={running}
                     onToggleRunning={() => setRunning(r => !r)}
                     onResetPhase={() => setAnimPhase(0)}
+                    probeReadings={scopeReadings}
                     compact
                   />
                 </div>
@@ -480,6 +597,18 @@ export default function Home() {
                 onUpdateElement={handleUpdateElement}
                 onDeleteElement={handleDeleteElement}
                 onTuneResonance={handleTuneResonance}
+                scope={scope}
+                scopeSelected={scopeSelected}
+                pendingProbePort={pendingProbePort}
+                onArmProbe={handleArmProbe}
+                onRotateElement={handleRotateElement}
+                onRotateScope={handleRotateScope}
+                onDeleteScope={() => {
+                  setScope(null)
+                  setPendingProbePort(null)
+                  setSelectedId(null)
+                  setActiveTool('select')
+                }}
               />
             </div>
           </div>

@@ -88,8 +88,8 @@ const TOOLS: ToolItem[] = [
   {
     id: 'oscilloscope',
     name: 'Osciloscop',
-    subtitle: 'Dual-canal u(t), i(t)',
-    draggable: false,
+    subtitle: 'Instrument cu sonde CH1, CH2',
+    draggable: true,
     icon: <Zap className="w-4 h-4" />,
   },
 ]
@@ -118,6 +118,8 @@ export function Toolbox({ activeTool, onSelectTool, onFocusOscilloscope }: Toolb
               key={tool.id}
               type="button"
               draggable={tool.draggable}
+              aria-pressed={isActive}
+              title={tool.id === 'oscilloscope' ? 'Plasează osciloscopul pe tablă și conectează sondele din Inspector.' : undefined}
               onDragStart={e => {
                 if (!tool.draggable) return
                 e.dataTransfer.setData('application/praxis-tool', tool.id)

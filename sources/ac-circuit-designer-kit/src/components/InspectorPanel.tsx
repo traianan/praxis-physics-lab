@@ -1,5 +1,5 @@
-import { Minus, Plus, Sparkles, Trash2 } from 'lucide-react'
-import type { CircuitElement, CircuitSolution } from '../lib/physics'
+import { Minus, Plus, RotateCcw, RotateCw, Sparkles, Trash2 } from 'lucide-react'
+import type { CircuitElement, CircuitSolution, OscilloscopeDevice, ScopeProbePort } from '../lib/physics'
 import {
   formatCapacitance,
   formatImpedance,
@@ -14,6 +14,13 @@ interface InspectorPanelProps {
   onUpdateElement: (id: string, patch: Partial<CircuitElement>) => void
   onDeleteElement: (id: string) => void
   onTuneResonance: () => void
+  scope: OscilloscopeDevice | null
+  scopeSelected: boolean
+  pendingProbePort: ScopeProbePort | null
+  onArmProbe: (port: ScopeProbePort) => void
+  onRotateElement: (id: string, degrees: 90 | 180) => void
+  onRotateScope: (degrees: 90 | 180) => void
+  onDeleteScope: () => void
 }
 
 function FineSlider({
@@ -89,12 +96,45 @@ function FineSlider({
   )
 }
 
+function RotationControls({ onRotate }: { onRotate: (degrees: 90 | 180) => void }) {
+  return (
+    <div className="space-y-1.5">
+      <div className="text-[12px] font-medium text-[#586D63]">Orientare</div>
+      <div className="grid grid-cols-2 gap-2">
+        <button
+          type="button"
+          onClick={() => onRotate(90)}
+          className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[9px] border border-[#DCE3DC] bg-[#FFFEFA] px-2 text-[12px] font-semibold text-[#18332F] hover:bg-[#F2F5EF]"
+          aria-label="Rotește cu 90 de grade"
+        >
+          <RotateCw className="w-3.5 h-3.5" /> 90°
+        </button>
+        <button
+          type="button"
+          onClick={() => onRotate(180)}
+          className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[9px] border border-[#DCE3DC] bg-[#FFFEFA] px-2 text-[12px] font-semibold text-[#18332F] hover:bg-[#F2F5EF]"
+          aria-label="Rotește cu 180 de grade"
+        >
+          <RotateCcw className="w-3.5 h-3.5" /> 180°
+        </button>
+      </div>
+    </div>
+  )
+}
+
 export function InspectorPanel({
   selectedElement,
   solution,
   onUpdateElement,
   onDeleteElement,
   onTuneResonance,
+  scope,
+  scopeSelected,
+  pendingProbePort,
+  onArmProbe,
+  onRotateElement,
+  onRotateScope,
+  onDeleteScope,
 }: InspectorPanelProps) {
   const meas = selectedElement ? solution.measurements[selectedElement.id] : undefined
   const phaseDeg = (solution.totalPhase * 180) / Math.PI
@@ -103,7 +143,57 @@ export function InspectorPanel({
     <aside className="flex flex-col gap-3.5">
       {/* Inspector Card */}
       <div className="bg-[#FFFEFA] border border-[#DCE3DC] rounded-[14px] p-4 shadow-sm">
-        {selectedElement ? (
+        {scopeSelected && scope ? (
+          <div className="space-y-3.5">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-[16px] font-bold text-[#18332F]">Inspector: Osciloscop</h2>
+              <button
+                type="button"
+                onClick={onDeleteScope}
+                className="p-1.5 rounded-[8px] border border-[#E4EAE3] text-[#586D63] hover:text-[#B42318] hover:bg-[#FEF3F2] transition-colors"
+                title="Scoate osciloscopul de pe tablă"
+                aria-label="Scoate osciloscopul de pe tablă"
+              >
+                <Trash2 className="w-4 h-4" />
+              </button>
+            </div>
+            <p className="text-[12px] leading-snug text-[#586D63]">
+              Conectează fiecare canal la două noduri. Atinge un buton de sondă, apoi nodul dorit de pe tablă.
+            </p>
+            <div className="grid grid-cols-2 gap-1.5">
+              {([
+                ['ch1Positive', 'CH1 +', '#0066ff'],
+                ['ch1Negative', 'CH1 −', '#0066ff'],
+                ['ch2Positive', 'CH2 +', '#ed2929'],
+                ['ch2Negative', 'CH2 −', '#ed2929'],
+              ] as const).map(([port, label, color]) => {
+                const node = scope[port]
+                const armed = pendingProbePort === port
+                return (
+                  <button
+                    key={port}
+                    type="button"
+                    onClick={() => onArmProbe(port)}
+                    className={`min-h-[44px] rounded-[9px] border px-2 text-left transition-colors ${
+                      armed ? 'border-[#103F3B] bg-[#EFF6EC] ring-1 ring-[#103F3B]/20' : 'border-[#DCE3DC] bg-[#FFFEFA] hover:bg-[#F7F9F5]'
+                    }`}
+                    aria-pressed={armed}
+                    style={{ borderInlineStartWidth: 3, borderInlineStartColor: color }}
+                  >
+                    <span className="block text-[12px] font-bold text-[#18332F]">{label}</span>
+                    <span className="block text-[11px] text-[#586D63]">{node ? `Nod ${node}` : 'Neconectată'}</span>
+                  </button>
+                )
+              })}
+            </div>
+            {pendingProbePort && (
+              <p role="status" className="text-[12px] font-semibold text-[#103F3B]">
+                Alege nodul de pe tablă pentru sonda selectată.
+              </p>
+            )}
+            <RotationControls onRotate={onRotateScope} />
+          </div>
+        ) : selectedElement ? (
           <div className="space-y-3.5">
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-[16px] font-bold text-[#18332F] truncate">
@@ -133,6 +223,10 @@ export function InspectorPanel({
                 className="w-full px-2.5 py-1.5 rounded-[8px] border border-[#DCE3DC] bg-[#FFFEFA] text-[13px] font-semibold text-[#18332F]"
               />
             </div>
+
+            {selectedElement.kind !== 'wire' && (
+              <RotationControls onRotate={degrees => onRotateElement(selectedElement.id, degrees)} />
+            )}
 
             {selectedElement.kind === 'ac_source' && (
               <div className="space-y-3.5">

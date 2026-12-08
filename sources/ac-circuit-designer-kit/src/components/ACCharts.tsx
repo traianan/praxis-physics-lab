@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Pause, Play, RotateCcw, Sparkles } from 'lucide-react'
-import type { CircuitElement, CircuitSolution } from '../lib/physics'
+import type { CircuitElement, CircuitSolution, ScopeChannelReading } from '../lib/physics'
 import { formatImpedance, formatNumber, solveCircuitMNA } from '../lib/physics'
 
 const TAU = Math.PI * 2
@@ -12,6 +12,7 @@ interface OscilloscopeProps {
   onToggleRunning: () => void
   onResetPhase: () => void
   compact?: boolean
+  probeReadings?: { ch1: ScopeChannelReading; ch2: ScopeChannelReading }
 }
 
 export function OscilloscopePanel({
@@ -21,10 +22,12 @@ export function OscilloscopePanel({
   onToggleRunning,
   onResetPhase,
   compact = false,
+  probeReadings,
 }: OscilloscopeProps) {
   const [showU, setShowU] = useState(true)
   const [showI, setShowI] = useState(true)
   const [showP, setShowP] = useState(false)
+  const probeMode = Boolean(probeReadings && (probeReadings.ch1.connected || probeReadings.ch2.connected))
 
   const width = 760
   const height = compact ? 235 : 290
@@ -58,13 +61,23 @@ export function OscilloscopePanel({
   const makePath = (key: 'u' | 'i' | 'p', maxVal: number) =>
     points
       .map((pt, idx) => {
-        const y = mid - (pt[key] / maxVal) * (height * 0.36)
+        const reading = key === 'u' ? probeReadings?.ch1 : key === 'i' ? probeReadings?.ch2 : undefined
+        const theta = (idx / (points.length - 1)) * TAU * 2 + animPhase
+        const value = probeMode && reading && key !== 'p'
+          ? reading.connected ? Math.SQRT2 * reading.rms * Math.sin(theta + reading.phase) : 0
+          : pt[key]
+        const scale = probeMode && key === 'u' ? Math.max(0.01, Math.SQRT2 * (probeReadings?.ch1.rms ?? 0))
+          : probeMode && key === 'i' ? Math.max(0.01, Math.SQRT2 * (probeReadings?.ch2.rms ?? 0))
+          : maxVal
+        const y = mid - (value / scale) * (height * 0.36)
         return `${idx === 0 ? 'M' : 'L'}${pt.x.toFixed(1)},${y.toFixed(1)}`
       })
       .join(' ')
 
   const phaseDeg = (solution.totalPhase * 180) / Math.PI
-  const phaseLabel = !solution.isClosedLoop
+  const phaseLabel = probeMode && probeReadings
+    ? `CH1 ${probeReadings.ch1.connected ? `${formatNumber(probeReadings.ch1.rms, 2)} V RMS` : 'neconectat'} · CH2 ${probeReadings.ch2.connected ? `${formatNumber(probeReadings.ch2.rms, 2)} V RMS` : 'neconectat'}`
+    : !solution.isClosedLoop
     ? 'Circuit deschis (i = 0)'
     : Math.abs(phaseDeg) < 1.5
       ? 'Δφ ≈ 0° | În fază (Rezonanță!)'
@@ -83,7 +96,7 @@ export function OscilloscopePanel({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h3 className="text-[15px] font-bold text-[#18332F]">
-            Osciloscop dual-canal — u(t), i(t) &amp; defazaj Δφ
+            {probeMode ? "Osciloscop cu sonde — CH1(t), CH2(t)" : "Osciloscop dual-canal — u(t), i(t) &amp; defazaj Δφ"}
           </h3>
           <p className="text-[12.5px] text-[#586D63]">{phaseLabel}</p>
         </div>
@@ -98,7 +111,7 @@ export function OscilloscopePanel({
                 : 'bg-[#FFFEFA] text-[#586D63] border-[#DCE3DC]'
             }`}
           >
-            u(t)
+            {probeMode ? "CH1(t)" : "u(t)"}
           </button>
           <button
             type="button"
@@ -109,9 +122,9 @@ export function OscilloscopePanel({
                 : 'bg-[#FFFEFA] text-[#586D63] border-[#DCE3DC]'
             }`}
           >
-            i(t)
+            {probeMode ? "CH2(t)" : "i(t)"}
           </button>
-          <button
+          {!probeMode && <button
             type="button"
             onClick={() => setShowP(v => !v)}
             className={`px-2.5 py-1 rounded-[8px] text-[12px] font-semibold border transition-colors ${
@@ -121,7 +134,7 @@ export function OscilloscopePanel({
             }`}
           >
             p(t)
-          </button>
+          </button>}
           <button
             type="button"
             onClick={onToggleRunning}

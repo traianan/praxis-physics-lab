@@ -1,11 +1,14 @@
-import { useState, type DragEvent } from 'react'
+import { useRef, useState, type DragEvent, type MouseEvent as ReactMouseEvent, type PointerEvent } from 'react'
 import { Sparkles, Trash2 } from 'lucide-react'
 import type {
   CircuitElement,
   CircuitSolution,
   ElementKind,
+  OscilloscopeDevice,
+  ScopeProbePort,
   ToolKind,
 } from '../lib/physics'
+import { OSCILLOSCOPE_ID } from '../lib/physics'
 import {
   formatCapacitance,
   formatInductance,
@@ -24,7 +27,25 @@ interface CircuitBoardProps {
   onSelectElement: (id: string | null) => void
   onToggleSwitch: (id: string) => void
   onPlaceElement: (kind: ElementKind, n1: string, n2: string) => void
+  onUpdateElement: (id: string, patch: Partial<CircuitElement>) => void
+  scope: OscilloscopeDevice | null
+  pendingProbePort: ScopeProbePort | null
+  onPlaceOscilloscope: (x: number, y: number) => void
+  onUpdateScope: (patch: Partial<OscilloscopeDevice>) => void
+  onArmProbe: (port: ScopeProbePort) => void
+  onConnectProbe: (port: ScopeProbePort, node: string) => void
   onClearBoard: () => void
+}
+
+type BoardDrag = {
+  pointerId: number
+  startClientX: number
+  startClientY: number
+  moved: boolean
+  target:
+    | { kind: 'element'; id: string; n1: string; n2: string }
+    | { kind: 'wire-endpoint'; id: string; end: 'n1' | 'n2' }
+    | { kind: 'scope'; x: number; y: number }
 }
 
 const COLS = 9
@@ -59,14 +80,32 @@ export function CircuitBoard({
   onSelectElement,
   onToggleSwitch,
   onPlaceElement,
+  onUpdateElement,
+  scope,
+  pendingProbePort,
+  onPlaceOscilloscope,
+  onUpdateScope,
+  onArmProbe,
+  onConnectProbe,
   onClearBoard,
 }: CircuitBoardProps) {
   const [pendingNode, setPendingNode] = useState<string | null>(null)
   const [hoverNode, setHoverNode] = useState<string | null>(null)
+  const dragRef = useRef<BoardDrag | null>(null)
+  const suppressClickRef = useRef(false)
 
-  const isBuildTool = activeTool !== 'select' && activeTool !== 'oscilloscope'
+  const isBuildTool = activeTool !== 'select'
 
   const handleNodeClick = (nodeId: string) => {
+    if (pendingProbePort) {
+      onConnectProbe(pendingProbePort, nodeId)
+      return
+    }
+    if (activeTool === 'oscilloscope') {
+      const { x, y } = parseNode(nodeId)
+      onPlaceOscilloscope(x, y)
+      return
+    }
     if (!isBuildTool) return
     if (!pendingNode) {
       sound.playSelect()
@@ -83,11 +122,16 @@ export function CircuitBoard({
 
   const handleDrop = (e: DragEvent<SVGSVGElement>) => {
     e.preventDefault()
-    const tool = e.dataTransfer.getData('application/praxis-tool') as ElementKind
-    if (!tool) return
+    const tool = e.dataTransfer.getData('application/praxis-tool') as ToolKind
+    if (!tool || tool === 'select') return
     const rect = e.currentTarget.getBoundingClientRect()
     const sx = ((e.clientX - rect.left) / rect.width) * 760
     const sy = ((e.clientY - rect.top) / rect.height) * 420
+    if (tool === 'oscilloscope') {
+      onPlaceOscilloscope(sx, sy)
+      setPendingNode(null)
+      return
+    }
     const gx = Math.max(0, Math.min(COLS - 1, Math.round((sx - PAD_X) / STEP_X)))
     const gy = Math.max(0, Math.min(ROWS - 1, Math.round((sy - PAD_Y) / STEP_Y)))
 
@@ -106,11 +150,101 @@ export function CircuitBoard({
     }
   }
 
-  const hintText = isBuildTool
+  const beginDrag = <T extends SVGElement,>(
+    event: PointerEvent<T>,
+    target: BoardDrag['target']
+  ) => {
+    if (activeTool !== 'select' || event.button !== 0) return
+    event.stopPropagation()
+    event.currentTarget.setPointerCapture(event.pointerId)
+    dragRef.current = {
+      pointerId: event.pointerId,
+      startClientX: event.clientX,
+      startClientY: event.clientY,
+      moved: false,
+      target,
+    }
+  }
+
+  const handlePointerMove = (event: PointerEvent<SVGSVGElement>) => {
+    const drag = dragRef.current
+    if (!drag || drag.pointerId !== event.pointerId) return
+    const rect = event.currentTarget.getBoundingClientRect()
+    if (rect.width <= 0 || rect.height <= 0) return
+    const deltaPxX = event.clientX - drag.startClientX
+    const deltaPxY = event.clientY - drag.startClientY
+    if (!drag.moved && Math.hypot(deltaPxX, deltaPxY) < 6) return
+    drag.moved = true
+    suppressClickRef.current = true
+
+    if (drag.target.kind === 'element') {
+      const start = parseNode(drag.target.n1)
+      const end = parseNode(drag.target.n2)
+      const rawDx = Math.round((deltaPxX * 760) / rect.width / STEP_X)
+      const rawDy = Math.round((deltaPxY * 420) / rect.height / STEP_Y)
+      const dx = Math.max(-Math.min(start.gx, end.gx), Math.min(COLS - 1 - Math.max(start.gx, end.gx), rawDx))
+      const dy = Math.max(-Math.min(start.gy, end.gy), Math.min(ROWS - 1 - Math.max(start.gy, end.gy), rawDy))
+      onUpdateElement(drag.target.id, {
+        n1: `${start.gx + dx},${start.gy + dy}`,
+        n2: `${end.gx + dx},${end.gy + dy}`,
+      })
+      onSelectElement(drag.target.id)
+      return
+    }
+
+    if (drag.target.kind === 'wire-endpoint') {
+      const x = ((event.clientX - rect.left) / rect.width) * 760
+      const y = ((event.clientY - rect.top) / rect.height) * 420
+      const gx = Math.max(0, Math.min(COLS - 1, Math.round((x - PAD_X) / STEP_X)))
+      const gy = Math.max(0, Math.min(ROWS - 1, Math.round((y - PAD_Y) / STEP_Y)))
+      onUpdateElement(drag.target.id, { [drag.target.end]: `${gx},${gy}` })
+      onSelectElement(drag.target.id)
+      return
+    }
+
+    const dx = (deltaPxX * 760) / rect.width
+    const dy = (deltaPxY * 420) / rect.height
+    onUpdateScope({
+      x: Math.max(68, Math.min(692, drag.target.x + dx)),
+      y: Math.max(46, Math.min(374, drag.target.y + dy)),
+    })
+    onSelectElement(OSCILLOSCOPE_ID)
+  }
+
+  const finishDrag = (event: PointerEvent<SVGSVGElement>) => {
+    if (dragRef.current?.pointerId !== event.pointerId) return
+    if (dragRef.current.moved) {
+      suppressClickRef.current = true
+      window.setTimeout(() => {
+        suppressClickRef.current = false
+      }, 0)
+    }
+    dragRef.current = null
+  }
+
+  const handleBoardClick = (event: ReactMouseEvent<SVGSVGElement>) => {
+    if (suppressClickRef.current) {
+      suppressClickRef.current = false
+      return
+    }
+    if (event.target !== event.currentTarget) return
+    if (activeTool === 'oscilloscope') {
+      const rect = event.currentTarget.getBoundingClientRect()
+      onPlaceOscilloscope(((event.clientX - rect.left) / rect.width) * 760, ((event.clientY - rect.top) / rect.height) * 420)
+      return
+    }
+    if (!isBuildTool && !pendingProbePort) onSelectElement(null)
+  }
+
+  const hintText = pendingProbePort
+    ? 'Conectează sonda selectată: apasă nodul circuitului pe care vrei să-l măsori.'
+    : activeTool === 'oscilloscope'
+      ? 'Plasare osciloscop: trage instrumentul pe tablă sau apasă un nod. Apoi selectează bornele CH1/CH2 din Inspector.'
+      : isBuildTool
     ? pendingNode
       ? `Selectează al doilea nod pentru a conecta: ${activeTool.replace('_', ' ')} (click pe același nod pentru anulare).`
       : `Mod Construire: apasă două noduri de pe tablă sau trage un element din Trusa de scule.`
-    : 'Mod Selectare: apasă pe un element pentru a-i modifica valoarea în Inspector sau pe întrerupător pentru a-l comuta.'
+    : 'Mod Selectare: trage o piesă pentru a o muta; selecteaz-o pentru reglaje și rotire. Trage capătul albastru al unui fir ca să-i schimbi lungimea.'
 
   return (
     <div className="bg-[#FFFEFA] border border-[#DCE3DC] rounded-[14px] p-4 shadow-sm flex flex-col gap-3">
@@ -153,11 +287,10 @@ export function CircuitBoard({
           className="block h-auto min-w-[760px] w-full select-none touch-pan-x"
           onDragOver={e => e.preventDefault()}
           onDrop={handleDrop}
-          onClick={e => {
-            if (e.target === e.currentTarget && !isBuildTool) {
-              onSelectElement(null)
-            }
-          }}
+          onPointerMove={handlePointerMove}
+          onPointerUp={finishDrag}
+          onPointerCancel={finishDrag}
+          onClick={handleBoardClick}
         >
           {/* Subtle grid dots */}
           {Array.from({ length: ROWS }, (_, gy) =>
@@ -182,13 +315,13 @@ export function CircuitBoard({
                     }
                     className={isBuildTool ? 'cursor-pointer transition-all' : ''}
                   />
-                  {isBuildTool && (
+                  {(isBuildTool || pendingProbePort) && (
                     <circle
                       cx={cx}
                       cy={cy}
                       r={24}
                       fill="transparent"
-                      className="cursor-pointer"
+                    className="cursor-pointer"
                       onMouseEnter={() => setHoverNode(id)}
                       onMouseLeave={() => setHoverNode(null)}
                       onClick={() => handleNodeClick(id)}
@@ -277,7 +410,13 @@ export function CircuitBoard({
               <g
                 key={el.id}
                 className="cursor-pointer group"
+                style={{ touchAction: activeTool === 'select' ? 'none' : undefined }}
+                onPointerDown={event => beginDrag(event, { kind: 'element', id: el.id, n1: el.n1, n2: el.n2 })}
                 onClick={e => {
+                  if (suppressClickRef.current) {
+                    suppressClickRef.current = false
+                    return
+                  }
                   if (isBuildTool) return
                   e.stopPropagation()
                   if (el.kind === 'switch') {
@@ -597,9 +736,147 @@ export function CircuitBoard({
                     </g>
                   )
                 })()}
+
+                {isSelected && el.kind === 'wire' && ([
+                  { end: 'n1' as const, point: p1 },
+                  { end: 'n2' as const, point: p2 },
+                ].map(({ end, point }) => (
+                  <g key={end}>
+                    <circle
+                      cx={point.x}
+                      cy={point.y}
+                      r="22"
+                      fill="transparent"
+                      className="cursor-grab active:cursor-grabbing"
+                      style={{ touchAction: 'none' }}
+                      onPointerDown={event => {
+                        event.stopPropagation()
+                        beginDrag(event, { kind: 'wire-endpoint', id: el.id, end })
+                      }}
+                      onClick={event => event.stopPropagation()}
+                    />
+                    <circle
+                      cx={point.x}
+                      cy={point.y}
+                      r="7"
+                      fill="#FFFEFA"
+                      stroke="#0066ff"
+                      strokeWidth="3"
+                      pointerEvents="none"
+                    />
+                  </g>
+                )))}
               </g>
             )
           })}
+
+          {scope && ([
+            { port: 'ch1Positive' as const, label: 'CH1 +', color: '#4DA3FF', offsetX: -48 },
+            { port: 'ch1Negative' as const, label: 'CH1 −', color: '#4DA3FF', offsetX: -16 },
+            { port: 'ch2Positive' as const, label: 'CH2 +', color: '#FF5A5A', offsetX: 16 },
+            { port: 'ch2Negative' as const, label: 'CH2 −', color: '#FF5A5A', offsetX: 48 },
+          ].map(({ port, color, offsetX }) => {
+            const node = scope[port]
+            if (!node) return null
+            const point = parseNode(node)
+            const radians = (scope.rotation * Math.PI) / 180
+            const portX = scope.x + offsetX * Math.cos(radians) - 25 * Math.sin(radians)
+            const portY = scope.y + offsetX * Math.sin(radians) + 25 * Math.cos(radians)
+            return (
+              <line
+                key={`${port}-lead`}
+                x1={portX}
+                y1={portY}
+                x2={point.x}
+                y2={point.y}
+                stroke={color}
+                strokeWidth="2.5"
+                strokeDasharray="5 4"
+                opacity="0.85"
+                pointerEvents="none"
+              />
+            )
+          }))}
+
+          {scope && (
+            <g
+              className="cursor-grab active:cursor-grabbing"
+              style={{ touchAction: 'none' }}
+              onPointerDown={event => beginDrag(event, { kind: 'scope', x: scope.x, y: scope.y })}
+              onClick={event => {
+                if (suppressClickRef.current) {
+                  suppressClickRef.current = false
+                  return
+                }
+                event.stopPropagation()
+                onSelectElement(OSCILLOSCOPE_ID)
+              }}
+            >
+              <title>Osciloscop dual-canal. Trage pentru a-l muta; selectează bornele pentru a conecta sondele.</title>
+              <g transform={`translate(${scope.x} ${scope.y}) rotate(${scope.rotation})`}>
+                <rect
+                  x="-72"
+                  y="-50"
+                  width="144"
+                  height="88"
+                  rx="10"
+                  fill="#0F2421"
+                  stroke={selectedId === OSCILLOSCOPE_ID ? '#C5E8A5' : '#2F625A'}
+                  strokeWidth={selectedId === OSCILLOSCOPE_ID ? 3 : 2}
+                />
+                <text x="0" y="-31" textAnchor="middle" fontSize="12" fontWeight="700" fill="#FFFEFA" pointerEvents="none">
+                  OSCILOSCOP
+                </text>
+                <text x="-34" y="-10" textAnchor="middle" fontSize="10" fontWeight="700" fill="#4DA3FF" pointerEvents="none">
+                  CH1 · u(t)
+                </text>
+                <text x="36" y="-10" textAnchor="middle" fontSize="10" fontWeight="700" fill="#FF5A5A" pointerEvents="none">
+                  CH2 · u(t)
+                </text>
+                {([
+                  { port: 'ch1Positive' as const, label: 'CH1 +', color: '#4DA3FF', offsetX: -48 },
+                  { port: 'ch1Negative' as const, label: 'CH1 −', color: '#4DA3FF', offsetX: -16 },
+                  { port: 'ch2Positive' as const, label: 'CH2 +', color: '#FF5A5A', offsetX: 16 },
+                  { port: 'ch2Negative' as const, label: 'CH2 −', color: '#FF5A5A', offsetX: 48 },
+                ]).map(({ port, label, color, offsetX }) => (
+                  <g key={port}>
+                    <circle
+                      cx={offsetX}
+                      cy="25"
+                      r="14"
+                      fill="transparent"
+                      className="cursor-crosshair"
+                      onPointerDown={event => event.stopPropagation()}
+                      onClick={event => {
+                        event.stopPropagation()
+                        onArmProbe(port)
+                      }}
+                    />
+                    <circle
+                      cx={offsetX}
+                      cy="25"
+                      r="5.5"
+                      fill={scope[port] ? color : '#FFFEFA'}
+                      stroke={color}
+                      strokeWidth="2"
+                      pointerEvents="none"
+                    />
+                    <text
+                      x={offsetX}
+                      y="48"
+                      textAnchor="middle"
+                      fontSize="7.5"
+                      fontWeight="700"
+                      fill={color}
+                      pointerEvents="none"
+                    >
+                      {label}
+                    </text>
+                  </g>
+                ))}
+              </g>
+            </g>
+          )}
         </svg>
       </div>
     </div>

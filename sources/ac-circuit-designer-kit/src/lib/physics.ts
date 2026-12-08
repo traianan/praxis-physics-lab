@@ -12,6 +12,25 @@ export type ElementKind =
 
 export type ToolKind = 'select' | ElementKind | 'oscilloscope'
 
+export type ScopeProbePort = 'ch1Positive' | 'ch1Negative' | 'ch2Positive' | 'ch2Negative'
+export const OSCILLOSCOPE_ID = 'oscilloscope-device'
+
+export interface OscilloscopeDevice {
+  x: number
+  y: number
+  rotation: 0 | 90 | 180 | 270
+  ch1Positive: string | null
+  ch1Negative: string | null
+  ch2Positive: string | null
+  ch2Negative: string | null
+}
+
+export interface ScopeChannelReading {
+  connected: boolean
+  rms: number
+  phase: number
+}
+
 export type PresetId = 'rlc-series' | 'rlc-parallel' | 'rc-series' | 'rl-series' | 'empty'
 
 export interface CircuitElement {
