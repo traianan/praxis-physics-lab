@@ -292,16 +292,22 @@ export function CircuitBoard({
 
   return (
     <div className="bg-[#FFFEFA] border border-[#DCE3DC] rounded-[14px] p-4 shadow-sm flex flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-[13px] text-[#586D63] leading-snug">{hintText}</p>
-        <div className="flex items-center gap-2">
-          {solution.isResonant && (
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[12px] font-semibold bg-[#FEF5DF] text-[#8A5A00] border border-[#E8B85C] animate-pulse">
-              <Sparkles className="w-3.5 h-3.5 text-[#D4941A]" />
-              Rezonanță atinsă (f ≈ {formatNumber(solution.resonanceFreq ?? 0, 1)} Hz)
+      <div className="flex flex-col gap-2">
+        <div className="flex h-10 min-w-0 items-center justify-between gap-2">
+          <p className="line-clamp-2 h-10 min-w-0 flex-1 overflow-hidden text-[13px] leading-5 text-[#586D63]">
+            {hintText}
+          </p>
+          {solution.isResonant ? (
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#E8B85C] bg-[#FEF5DF] px-2 py-1 text-[11px] font-semibold text-[#8A5A00]">
+              <Sparkles className="h-3.5 w-3.5 text-[#D4941A]" />
+              f₀ ≈ {formatNumber(solution.resonanceFreq ?? 0, 1)} Hz
             </span>
+          ) : (
+            <span aria-hidden="true" className="hidden sm:block sm:w-[118px]" />
           )}
-          {selectedId && (
+        </div>
+        <div className="grid w-full grid-cols-3 gap-2 sm:flex sm:min-h-11 sm:justify-end">
+          {selectedId ? (
             <button
               type="button"
               onClick={() => {
@@ -309,25 +315,27 @@ export function CircuitBoard({
                 setPendingNode(null)
                 onDeleteSelected()
               }}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-[9px] border border-[#E4C9C6] bg-[#FFFEFA] px-3 text-[12px] font-semibold text-[#9F2D25] hover:bg-[#FEF3F2]"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-[9px] border border-[#E4C9C6] bg-[#FFFEFA] px-2 text-[12px] font-semibold text-[#9F2D25] hover:bg-[#FEF3F2] sm:w-auto sm:px-3"
               title={language === 'en' ? 'Delete selected component' : 'Șterge elementul selectat'}
               aria-label={language === 'en' ? 'Delete selected component' : 'Șterge elementul selectat'}
             >
               <Trash2 className="h-4 w-4" />
               <span>{language === 'en' ? 'Delete' : 'Șterge'}</span>
             </button>
+          ) : (
+            <span aria-hidden="true" className="min-h-11" />
           )}
           <button
             type="button"
             onClick={onOpenHelp}
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-[9px] border border-[#DCE3DC] bg-[#FFFEFA] px-3 text-[12px] font-semibold text-[#18332F] hover:bg-[#F2F5EF]"
+            className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-[9px] border border-[#DCE3DC] bg-[#FFFEFA] px-2 text-[12px] font-semibold text-[#18332F] hover:bg-[#F2F5EF] sm:w-auto sm:px-3"
             title={language === 'en' ? 'Open the interactive kit guide' : 'Deschide ghidul interactiv'}
             aria-label={language === 'en' ? 'Help for the AC circuit kit' : 'Ajutor pentru trusa de circuite AC'}
           >
             <HelpCircle className="h-4 w-4" />
             <span>{language === 'en' ? 'Help' : 'Ajutor'}</span>
           </button>
-          {elements.length > 0 && (
+          {elements.length > 0 ? (
             <button
               type="button"
               onClick={() => {
@@ -335,12 +343,14 @@ export function CircuitBoard({
                 setPendingNode(null)
                 onClearBoard()
               }}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-[9px] border border-[#E4EAE3] px-3 text-[12px] font-medium text-[#586D63] hover:text-[#B42318] hover:bg-[#FEF3F2] transition-colors"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-[9px] border border-[#E4EAE3] bg-[#FFFEFA] px-2 text-[12px] font-medium text-[#586D63] hover:bg-[#FEF3F2] hover:text-[#B42318] sm:w-auto sm:px-3"
               title={language === 'en' ? 'Clear the board' : 'Golește tabla'}
             >
               <Trash2 className="h-4 w-4" />
               {language === 'en' ? 'Clear' : 'Golește'}
             </button>
+          ) : (
+            <span aria-hidden="true" className="min-h-11" />
           )}
         </div>
       </div>
