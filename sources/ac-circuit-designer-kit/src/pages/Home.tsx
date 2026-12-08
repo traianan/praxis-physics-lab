@@ -1,0 +1,585 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import {
+  Activity,
+  Award,
+  BookOpen,
+  CheckSquare,
+  ChevronUp,
+  Eye,
+  FlaskConical,
+  HelpCircle,
+  LineChart,
+  Maximize2,
+  Pause,
+  Play,
+  Volume2,
+  VolumeX,
+  X,
+} from 'lucide-react'
+import {
+  solveCircuitMNA,
+  type CircuitElement,
+  type ElementKind,
+  type PresetId,
+  type ToolKind,
+} from '../lib/physics'
+import { PRESETS } from '../lib/presets'
+import { sound } from '../lib/audio'
+import { Toolbox } from '../components/Toolbox'
+import { CircuitBoard } from '../components/CircuitBoard'
+import { InspectorPanel } from '../components/InspectorPanel'
+import {
+  FrequencyResponseChart,
+  OscilloscopePanel,
+  PhasorDiagram,
+  ReactanceChart,
+} from '../components/ACCharts'
+import {
+  ExercisesSection,
+  QuizSection,
+  SolvedProblemsSection,
+  TheorySection,
+} from '../components/LearningSections'
+
+type MainTab = 'lab' | 'theory' | 'charts' | 'exercises' | 'problems' | 'quiz'
+
+const DEFAULT_VALUES: Record<ElementKind, { label: string; value: number; frequency?: number }> = {
+  wire: { label: 'Fir', value: 0 },
+  ac_source: { label: 'Sursă AC', value: 12, frequency: 50 },
+  resistor: { label: 'R', value: 50 },
+  inductor: { label: 'L', value: 0.1 },
+  capacitor: { label: 'C', value: 100e-6 },
+  switch: { label: 'K', value: 0 },
+  ammeter: { label: 'A', value: 0 },
+  voltmeter: { label: 'V', value: 0 },
+}
+
+export default function Home() {
+  const [activeTab, setActiveTab] = useState<MainTab>('lab')
+  const [language, setLanguage] = useState<'ro' | 'en'>('ro')
+  const [activePreset, setActivePreset] = useState<PresetId>('rlc-series')
+  const [elements, setElements] = useState<CircuitElement[]>(() =>
+    PRESETS[0].elements.map(e => ({ ...e }))
+  )
+  const [selectedId, setSelectedId] = useState<string | null>('s1')
+  const [activeTool, setActiveTool] = useState<ToolKind>('select')
+  const [aspect, setAspect] = useState<'realist' | 'schematic'>('realist')
+  const [running, setRunning] = useState(true)
+  const [soundEnabled, setSoundEnabled] = useState(false)
+  const [boardMode, setBoardMode] = useState(false)
+  const [headerHidden, setHeaderHidden] = useState(false)
+  const [showGuide, setShowGuide] = useState(false)
+  const [animPhase, setAnimPhase] = useState(0)
+
+  useEffect(() => {
+    const sync = (event: Event) => {
+      const next = (event as CustomEvent<{ lang?: string }>).detail?.lang
+      if (next === 'ro' || next === 'en') setLanguage(next)
+    }
+    const message = (event: MessageEvent) => {
+      if (event.origin !== location.origin || event.data?.type !== 'praxis-kit-state') return
+      setLanguage(event.data.lang === 'en' ? 'en' : 'ro')
+      setBoardMode(Boolean(event.data.boardMode))
+      setSoundEnabled(Boolean(event.data.soundEnabled))
+    }
+    const board = (event: Event) => setBoardMode(Boolean((event as CustomEvent<{ enabled: boolean }>).detail?.enabled))
+    const audio = (event: Event) => setSoundEnabled(Boolean((event as CustomEvent<{ enabled: boolean }>).detail?.enabled))
+    window.addEventListener('praxis-kit-language-change', sync)
+    window.addEventListener('message', message)
+    window.addEventListener('praxis-board-mode', board)
+    window.addEventListener('praxis-sound-state', audio)
+    return () => {
+      window.removeEventListener('praxis-kit-language-change', sync)
+      window.removeEventListener('message', message)
+      window.removeEventListener('praxis-board-mode', board)
+      window.removeEventListener('praxis-sound-state', audio)
+    }
+  }, [])
+
+  useEffect(() => {
+    sound.enabled = soundEnabled
+  }, [soundEnabled])
+
+  const oscRef = useRef<HTMLDivElement | null>(null)
+  const wasResonantRef = useRef(false)
+
+  // Solve AC circuit in real time
+  const solution = useMemo(() => solveCircuitMNA(elements), [elements])
+
+  // Play pleasant harmonic chime when entering resonance
+  useEffect(() => {
+    if (solution.isResonant && !wasResonantRef.current) {
+      sound.playResonance()
+    }
+    wasResonantRef.current = solution.isResonant
+  }, [solution.isResonant])
+
+  // Smooth animation loop for AC current carriers, oscilloscope & phasors
+  useEffect(() => {
+    if (!running) return
+    let raf = 0
+    let last = performance.now()
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000)
+      last = now
+      const visualSpeed = 1.6 + Math.min(3.5, solution.frequency / 45)
+      setAnimPhase(p => (p + dt * visualSpeed) % (Math.PI * 200))
+      raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [running, solution.frequency])
+
+  const loadPreset = (id: PresetId) => {
+    const preset = PRESETS.find(p => p.id === id)
+    if (!preset) return
+    sound.playPlace()
+    setActivePreset(id)
+    const cloned = preset.elements.map(e => ({ ...e }))
+    setElements(cloned)
+    setSelectedId(cloned[0]?.id ?? null)
+    setActiveTool('select')
+    setActiveTab('lab')
+  }
+
+  const handleUpdateElement = (id: string, patch: Partial<CircuitElement>) => {
+    setElements(prev => prev.map(el => (el.id === id ? { ...el, ...patch } : el)))
+  }
+
+  const handleDeleteElement = (id: string) => {
+    setElements(prev => prev.filter(el => el.id !== id))
+    if (selectedId === id) setSelectedId(null)
+  }
+
+  const handleToggleSwitch = (id: string) => {
+    setElements(prev =>
+      prev.map(el => (el.id === id ? { ...el, closed: el.closed === false } : el))
+    )
+  }
+
+  const handlePlaceElement = (kind: ElementKind, n1: string, n2: string) => {
+    sound.playPlace()
+    const def = DEFAULT_VALUES[kind]
+    const count = elements.filter(e => e.kind === kind).length + 1
+    const label =
+      kind === 'wire'
+        ? 'Fir'
+        : kind === 'ac_source'
+          ? 'Sursă AC'
+          : `${def.label}${count}`
+    const newEl: CircuitElement = {
+      id: `${kind}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      kind,
+      label,
+      n1,
+      n2,
+      value: def.value,
+      frequency: def.frequency,
+      closed: kind === 'switch' ? true : undefined,
+    }
+    setElements(prev => [...prev, newEl])
+    setSelectedId(newEl.id)
+    setActivePreset('empty')
+  }
+
+  const handleTuneResonance = () => {
+    if (!solution.resonanceFreq) return
+    const src = elements.find(e => e.kind === 'ac_source')
+    if (!src) return
+    handleUpdateElement(src.id, { frequency: Number(solution.resonanceFreq.toFixed(1)) })
+  }
+
+  const toggleSound = () => {
+    const next = !soundEnabled
+    sound.enabled = next
+    setSoundEnabled(next)
+    if (next) sound.playSelect()
+  }
+
+  const selectedElement = elements.find(e => e.id === selectedId) ?? null
+
+  const tabs: { id: MainTab; label: string; icon: React.ReactNode }[] = [
+    { id: 'lab', label: 'Laborator', icon: <FlaskConical className="w-4 h-4" /> },
+    { id: 'theory', label: 'Teorie', icon: <BookOpen className="w-4 h-4" /> },
+    { id: 'charts', label: 'Grafice în timp real', icon: <LineChart className="w-4 h-4" /> },
+    { id: 'exercises', label: 'Exerciții practice', icon: <CheckSquare className="w-4 h-4" /> },
+    { id: 'problems', label: 'Probleme rezolvate', icon: <Activity className="w-4 h-4" /> },
+    { id: 'quiz', label: 'Evaluare', icon: <Award className="w-4 h-4" /> },
+  ]
+
+  return (
+    <div
+      className={`min-h-screen bg-[#F7F5EE] text-[#18332F] font-sans ${
+        boardMode ? 'text-[17px]' : 'text-[15px]'
+      }`}
+    >
+      {/* Top Praxis Header */}
+      {!headerHidden ? (
+        <header className="bg-[#FFFEFA] border-b border-[#DCE3DC] sticky top-0 z-30">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 h-[64px] flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2">
+                <div className="w-8 h-8 rounded-[8px] bg-[#103F3B] text-[#C5E8A5] font-extrabold text-[18px] flex items-center justify-center">
+                  p
+                </div>
+                <div className="leading-none">
+                  <div className="text-[17px] font-extrabold tracking-tight text-[#103F3B]">
+                    praxis
+                  </div>
+                  <div className="text-[9px] font-bold tracking-[0.14em] text-[#586D63] uppercase">
+                    SCIENCE LAB
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setHeaderHidden(true)}
+                className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-[8px] border border-[#DCE3DC] text-[12px] font-medium text-[#586D63] hover:bg-[#F2F5EF]"
+              >
+                <ChevronUp className="w-3.5 h-3.5" />
+                Ascunde antetul
+              </button>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setShowGuide(true)}
+                className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] text-[13px] font-medium text-[#18332F] hover:bg-[#F2F5EF]"
+              >
+                Cum folosești laboratorul
+              </button>
+              <button
+                type="button"
+                onClick={() => setBoardMode(v => !v)}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] border text-[13px] font-semibold transition-colors ${
+                  boardMode
+                    ? 'bg-[#103F3B] text-[#FFFEFA] border-[#103F3B]'
+                    : 'bg-[#FFFEFA] text-[#18332F] border-[#DCE3DC] hover:bg-[#F2F5EF]'
+                }`}
+              >
+                <Maximize2 className="w-3.5 h-3.5" />
+                Mod tablă
+              </button>
+              <button
+                type="button"
+                onClick={toggleSound}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] border text-[13px] font-semibold transition-colors ${
+                  soundEnabled
+                    ? 'bg-[#EFF6EC] text-[#103F3B] border-[#C5E8A5]'
+                    : 'bg-[#FFFEFA] text-[#586D63] border-[#DCE3DC]'
+                }`}
+              >
+                {soundEnabled ? (
+                  <Volume2 className="w-4 h-4 text-[#00a350]" />
+                ) : (
+                  <VolumeX className="w-4 h-4" />
+                )}
+                {soundEnabled ? 'Sunet activ' : 'Sunet inactiv'}
+              </button>
+              <div className="inline-flex rounded-lg border border-[#DCE3DC] bg-[#FFFEFA] p-0.5" role="group" aria-label="Language / Limbă">
+                {(['ro', 'en'] as const).map(code => (
+                  <button key={code} type="button" aria-pressed={language === code}
+                    onClick={() => {
+                      setLanguage(code)
+                      window.parent.postMessage({ type: 'praxis-kit-language', lang: code }, location.origin)
+                      window.dispatchEvent(new CustomEvent('praxis-kit-language-change', { detail: { lang: code } }))
+                    }}
+                    className={`min-h-11 min-w-11 rounded-md px-2 text-xs font-bold ${language === code ? 'bg-[#103F3B] text-white' : 'text-[#18332F]'}`}>
+                    {code.toUpperCase()}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </header>
+      ) : (
+        <div className="max-w-[1440px] mx-auto px-4 pt-2 flex justify-end">
+          <button
+            type="button"
+            onClick={() => setHeaderHidden(false)}
+            className="px-3 py-1 rounded-[8px] bg-[#FFFEFA] border border-[#DCE3DC] text-[12px] font-medium text-[#586D63] shadow-xs"
+          >
+            Arată antetul
+          </button>
+        </div>
+      )}
+
+      {/* Main Content Container */}
+      <main className="max-w-[1400px] mx-auto px-4 sm:px-6 py-4 space-y-4">
+        {/* Breadcrumb */}
+        <nav className="text-[12.5px] text-[#586D63] flex items-center gap-1.5">
+          <span className="text-[#103F3B] font-medium">Bibliotecă</span>
+          <span>/</span>
+          <span className="text-[#103F3B] font-medium">Electricitate, magnetism și circuite</span>
+          <span>/</span>
+          <span className="text-[#18332F] font-semibold">
+            Kit pentru circuite de curent alternativ
+          </span>
+        </nav>
+
+        {/* Petrol Hero Banner */}
+        <section className="bg-[#103F3B] text-[#FFFEFA] rounded-[16px] px-6 py-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <h1 className="text-[24px] sm:text-[28px] font-bold tracking-tight text-[#FFFEFA]">
+              Kit pentru circuite de curent alternativ
+            </h1>
+            <p className="text-[13.5px] sm:text-[14.5px] text-[#C5E8A5]">
+              Laborator interactiv de electrocinetică AC · Impedanță, rezonanță și defazaj · Măsurători automate în timp real
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setShowGuide(true)}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[10px] bg-[#F7F5EE] text-[#103F3B] text-[13.5px] font-semibold hover:bg-[#E7F0DF] transition-colors shrink-0 self-start sm:self-center"
+          >
+            <HelpCircle className="w-4 h-4" />
+            Cum folosești trusa
+          </button>
+        </section>
+
+        {/* Section Tabs */}
+        <div className="bg-[#FFFEFA] border border-[#DCE3DC] rounded-[14px] p-2 shadow-sm flex flex-wrap gap-1.5">
+          {tabs.map(t => {
+            const active = activeTab === t.id
+            return (
+              <button
+                key={t.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => {
+                  sound.playSelect()
+                  setActiveTab(t.id)
+                }}
+                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-[10px] text-[13.5px] font-semibold border transition-all ${
+                  active
+                    ? 'bg-[#EFF6EC] border-[#103F3B] text-[#103F3B]'
+                    : 'bg-transparent border-transparent text-[#586D63] hover:bg-[#F7F9F5] hover:text-[#18332F]'
+                }`}
+              >
+                {t.icon}
+                {t.label}
+              </button>
+            )
+          })}
+        </div>
+
+        {/* TAB 1: LABORATOR */}
+        {activeTab === 'lab' && (
+          <div className="space-y-4">
+            {/* Presets & View Controls Bar */}
+            <div className="bg-[#FFFEFA] border border-[#DCE3DC] rounded-[14px] p-3.5 shadow-sm space-y-2.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-[12.5px] font-semibold text-[#586D63] mr-1">
+                  Circuite model:
+                </span>
+                {PRESETS.map(p => {
+                  const isActive = activePreset === p.id
+                  return (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => loadPreset(p.id)}
+                      className={`px-3 py-1.5 rounded-[9px] text-[13px] font-semibold border transition-colors ${
+                        isActive
+                          ? 'bg-[#EFF6EC] border-[#103F3B] text-[#103F3B]'
+                          : 'bg-[#FFFEFA] border-[#DCE3DC] text-[#18332F] hover:bg-[#F7F9F5]'
+                      }`}
+                    >
+                      {p.name}
+                    </button>
+                  )
+                })}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#EDF2EC]">
+                <button
+                  type="button"
+                  onClick={() => {
+                    sound.playSelect()
+                    setAspect(a => (a === 'realist' ? 'schematic' : 'realist'))
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[9px] border border-[#DCE3DC] bg-[#FFFEFA] text-[12.5px] font-semibold text-[#18332F] hover:bg-[#F2F5EF]"
+                >
+                  <Eye className="w-3.5 h-3.5 text-[#103F3B]" />
+                  Aspect: {aspect === 'realist' ? 'Realist' : 'Schematic'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    sound.playSelect()
+                    setRunning(r => !r)
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[9px] border border-[#DCE3DC] bg-[#FFFEFA] text-[12.5px] font-semibold text-[#18332F] hover:bg-[#F2F5EF]"
+                >
+                  {running ? (
+                    <Pause className="w-3.5 h-3.5 text-[#103F3B]" />
+                  ) : (
+                    <Play className="w-3.5 h-3.5 text-[#103F3B]" />
+                  )}
+                  {running ? 'Pauză flux' : 'Pornește flux'}
+                </button>
+                {solution.resonanceFreq !== null && (
+                  <button
+                    type="button"
+                    onClick={handleTuneResonance}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[9px] border border-[#E8B85C] bg-[#FEF5DF] text-[12.5px] font-semibold text-[#8A5A00] hover:bg-[#FCECC6]"
+                  >
+                    Rezonanță (f₀ = {solution.resonanceFreq.toFixed(1).replace('.', ',')} Hz)
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* 3-Column Workbench */}
+            <div className="grid grid-cols-1 lg:grid-cols-[220px_1fr_300px] gap-4 items-start">
+              <Toolbox
+                activeTool={activeTool}
+                onSelectTool={setActiveTool}
+                onFocusOscilloscope={() =>
+                  oscRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+                }
+              />
+
+              <div className="space-y-4 min-w-0">
+                <CircuitBoard
+                  elements={elements}
+                  solution={solution}
+                  selectedId={selectedId}
+                  activeTool={activeTool}
+                  aspect={aspect}
+                  running={running}
+                  animPhase={animPhase}
+                  onSelectElement={setSelectedId}
+                  onToggleSwitch={handleToggleSwitch}
+                  onPlaceElement={handlePlaceElement}
+                  onClearBoard={() => {
+                    setElements([])
+                    setSelectedId(null)
+                    setActivePreset('empty')
+                  }}
+                />
+
+                <div ref={oscRef}>
+                  <OscilloscopePanel
+                    solution={solution}
+                    animPhase={animPhase}
+                    running={running}
+                    onToggleRunning={() => setRunning(r => !r)}
+                    onResetPhase={() => setAnimPhase(0)}
+                    compact
+                  />
+                </div>
+              </div>
+
+              <InspectorPanel
+                selectedElement={selectedElement}
+                solution={solution}
+                onUpdateElement={handleUpdateElement}
+                onDeleteElement={handleDeleteElement}
+                onTuneResonance={handleTuneResonance}
+              />
+            </div>
+          </div>
+        )}
+
+        {/* TAB 2: TEORIE */}
+        {activeTab === 'theory' && <TheorySection />}
+
+        {/* TAB 3: GRAFICE ÎN TIMP REAL */}
+        {activeTab === 'charts' && (
+          <div className="space-y-4">
+            <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-4 items-start">
+              <OscilloscopePanel
+                solution={solution}
+                animPhase={animPhase}
+                running={running}
+                onToggleRunning={() => setRunning(r => !r)}
+                onResetPhase={() => setAnimPhase(0)}
+              />
+              <PhasorDiagram
+                elements={elements}
+                solution={solution}
+                animPhase={animPhase}
+              />
+            </div>
+
+            <FrequencyResponseChart
+              elements={elements}
+              solution={solution}
+              onSetFrequency={f => {
+                const src = elements.find(e => e.kind === 'ac_source')
+                if (src) handleUpdateElement(src.id, { frequency: f })
+              }}
+            />
+
+            <ReactanceChart elements={elements} solution={solution} />
+          </div>
+        )}
+
+        {/* TAB 4: EXERCIȚII PRACTICE */}
+        {activeTab === 'exercises' && <ExercisesSection />}
+
+        {/* TAB 5: PROBLEME REZOLVATE */}
+        {activeTab === 'problems' && <SolvedProblemsSection onLoadPreset={loadPreset} />}
+
+        {/* TAB 6: EVALUARE */}
+        {activeTab === 'quiz' && <QuizSection />}
+      </main>
+
+      {/* Guide Modal */}
+      {showGuide && (
+        <div
+          className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4"
+          onClick={() => setShowGuide(false)}
+        >
+          <div
+            className="bg-[#FFFEFA] border border-[#DCE3DC] rounded-[16px] max-w-lg w-full p-6 shadow-xl space-y-4"
+            onClick={e => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between">
+              <h2 className="text-[18px] font-bold text-[#103F3B]">
+                Cum folosești Trusa de circuite AC
+              </h2>
+              <button
+                type="button"
+                onClick={() => setShowGuide(false)}
+                className="p-1 rounded-[8px] text-[#586D63] hover:bg-[#F2F5EF]"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <ul className="space-y-2 text-[14px] text-[#18332F] list-disc pl-5">
+              <li>
+                <strong>Circuite model:</strong> Alege <em>RLC serie</em>, <em>RLC paralel</em>,{' '}
+                <em>Circuit RC</em>, <em>Circuit RL</em> sau <em>Tablă goală</em>.
+              </li>
+              <li>
+                <strong>Construiește liber:</strong> Selectează un element din{' '}
+                <em>Trusa de scule</em> și apasă două noduri de pe tablă (sau trage elementul direct pe tablă).
+              </li>
+              <li>
+                <strong>Măsurători și Rezonanță:</strong> Modifică frecvența <em>f</em> din Inspector sau apasă pe graficul <em>Răspuns în frecvență</em>. Când <em>f ≈ f₀</em>, vei observa defazajul <em>Δφ → 0°</em> și vei auzi un semnal sonor plăcut!
+              </li>
+              <li>
+                <strong>Osciloscop &amp; Fazori:</strong> Urmărește defazajul dintre tensiune{' '}
+                <em>u(t)</em> și curent <em>i(t)</em> în timp real.
+              </li>
+            </ul>
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={() => setShowGuide(false)}
+                className="px-4 py-2 rounded-[9px] bg-[#103F3B] text-[#FFFEFA] text-[13.5px] font-semibold"
+              >
+                Am înțeles
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}

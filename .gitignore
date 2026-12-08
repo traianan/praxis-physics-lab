@@ -67,3 +67,9 @@ sources/gruparea-generatoarelor-electrice/dist/
 
 !sources/fetele-numarului-pi/
 !sources/fetele-numarului-pi/**
+
+# Versioned source for the AC circuit designer integrated in Praxis
+!sources/ac-circuit-designer-kit/
+!sources/ac-circuit-designer-kit/**
+sources/ac-circuit-designer-kit/node_modules/
+sources/ac-circuit-designer-kit/dist/

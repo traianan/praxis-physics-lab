@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-05T05:48:34.151Z",
+  "builtAt": "2026-12-08T14:46:32.449Z",
   "courses": [
     {
       "id": "coarde-tuburi-sonore",
@@ -552,17 +552,6 @@
       "localResources": true
     },
     {
-      "id": "circuite-de-curent-alternativ",
-      "file": "public/simulari/circuite-de-curent-alternativ/circuite-de-curent-alternativ.zip",
-      "sha256": "096ccdb3bfaa801f9a4e1632f650657076d051e9a67853d3d668a263bd86c22a",
-      "languages": [
-        "ro",
-        "en"
-      ],
-      "sharedDependencies": "inlined",
-      "localResources": true
-    },
-    {
       "id": "circuitul-oscilant",
       "file": "public/simulari/circuitul-oscilant/circuitul-oscilant.zip",
       "sha256": "3c81d39747135ac2cee65e52cd2fd55a31463cef5e129623954729477bcade00",
@@ -621,6 +610,17 @@
       "id": "fetele-numarului-pi",
       "file": "public/simulari/fetele-numarului-pi/fetele-numarului-pi.zip",
       "sha256": "3a195de35d88b0893bb4db01a911f8d29cfb1cca7dec1db7d5d5e653e81ac518",
+      "languages": [
+        "ro",
+        "en"
+      ],
+      "sharedDependencies": "inlined",
+      "localResources": true
+    },
+    {
+      "id": "circuite-de-curent-alternativ",
+      "file": "public/simulari/circuite-de-curent-alternativ/circuite-de-curent-alternativ.zip",
+      "sha256": "5309711d3271db85ade032c27d91e62fe6bb95379189a897f1d9a4e6d15482b3",
       "languages": [
         "ro",
         "en"

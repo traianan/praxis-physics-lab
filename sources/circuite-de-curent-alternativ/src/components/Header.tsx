@@ -3,6 +3,7 @@ import {
   BookOpen,
   Calculator,
   CheckSquare,
+  CircuitBoard,
   ChevronDown,
   ChevronUp,
   Eye,
@@ -88,6 +89,12 @@ export const Header: React.FC<HeaderProps> = ({
       labelRo: 'Verificare și surse',
       labelEn: 'Quiz & Sources',
       icon: <CheckSquare className="w-4 h-4 shrink-0" />,
+    },
+    {
+      id: 'designer',
+      labelRo: 'Proiectant AC',
+      labelEn: 'AC Designer',
+      icon: <CircuitBoard className="w-4 h-4 shrink-0" />,
     },
   ];
 

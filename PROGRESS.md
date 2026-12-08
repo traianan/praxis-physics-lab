@@ -851,3 +851,9 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 - Verificare după migrare: `npm run build` și 37/37 teste focalizate (cititor ZIP local, checksum/linkurile catalogului, excluderea arhivelor din `dist`, linkuri în toate laboratoarele cu arhive, indexul de căutare, accesibilitate, consimțământ și i18n). `git diff --check` nu a găsit erori de whitespace.
 - Corectat testul de proveniență a cursurilor ca să inverseze adaptările reale ale celor două importuri și să nu mai ceară ZIP-uri șterse din `public/`; verificarea completă `npm run check` trece acum 546/546 cu 529 de fișiere JavaScript verificate. Rularea din sandbox eșuează la loopback (`EACCES`), iar aceeași comandă cu execuție aprobată în afara sandboxului trece integral.
 - Pentru P1.7, biblioteca înregistrează acum `public/sw.js`: precache pentru shell-ul catalogului, cache local pentru resursele și lecțiile de aceeași origine vizitate recent (maximum 500), fără ZIP-uri și endpointuri API. Ghidul explică vizita online inițială și faptul că arhivele externe se descarcă separat. Buildul și verificarea completă trec: 547/547 teste, 531 fișiere JavaScript fără erori; testul serverului local a fost rulat cu permisiuni de loopback aprobate.
+
+## 2026-12-08 — Kit AC în Praxis-Fizica
+
+- Integrarea „Proiectant AC” este construită din sursa Kit versionată în `sources/ac-circuit-designer-kit`, pentru ca bundle-ul RO/EN, touch și tabla digitală să poată fi refăcut din repo.
+- Buildul importerului AC și arhiva offline bilingvă au fost regenerate cu baza GitHub `main` actuală; verificările anterioare au confirmat sincronizarea limbii și tablei și modelul RLC.
+- Publicarea se face pe ramura izolată `codex/integrate-ac-circuit-designer`, păstrând toate modificările neînrudite din checkoutul local.

@@ -50,9 +50,30 @@ export default function App() {
   const [simTimeSec, setSimTimeSec] = useState<number>(0);
 
   // Accessibility & UI Preferences
-  const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
+  const [soundEnabled, setSoundEnabled] = useState<boolean>(false);
   const [acAudioProbe, setAcAudioProbe] = useState<boolean>(false);
   const [boardMode, setBoardMode] = useState<boolean>(false);
+  useEffect(() => {
+    const syncKitFrame = () => {
+      const frame = document.querySelector<HTMLIFrameElement>('[data-ac-kit-frame]');
+      const sharedBoardMode = document.documentElement.dataset.praxisWhiteboard === 'true';
+      frame?.contentWindow?.postMessage({ type: 'praxis-kit-state', lang, boardMode: boardMode || sharedBoardMode, soundEnabled }, location.origin);
+    };
+    syncKitFrame();
+    const observer = new MutationObserver(syncKitFrame);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-praxis-whiteboard'] });
+    const handleKitLanguage = (event: MessageEvent) => {
+      if (event.origin !== location.origin || event.data?.type !== 'praxis-kit-language') return;
+      const next = event.data.lang === 'en' ? 'en' : 'ro';
+      setLang(next);
+      void window.PraxisI18n?.setLanguage(next);
+    };
+    window.addEventListener('message', handleKitLanguage);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('message', handleKitLanguage);
+    };
+  }, [lang, boardMode, soundEnabled]);
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     try {
       return localStorage.getItem('praxis_ac_dark_mode') === 'true';
@@ -429,6 +450,19 @@ export default function App() {
                 onResetQuiz={() => setQuizAnswers({})}
                 onNavigateTab={setActiveTab}
               />
+            )}
+
+            {activeTab === 'designer' && (
+              <section className="overflow-hidden rounded-xl border border-[#DCE3DF] bg-white shadow-sm">
+                <iframe
+                  data-ac-kit-frame
+                  title={lang === 'ro' ? 'Proiectant interactiv de circuite AC' : 'Interactive AC circuit designer'}
+                  src="./kit/index.html"
+                  onLoad={(event) => event.currentTarget.contentWindow?.postMessage({ type: 'praxis-kit-state', lang, boardMode, soundEnabled }, location.origin)}
+                  className="block h-[min(1500px,calc(100vh-150px))] min-h-[900px] w-full border-0 max-sm:min-h-[1100px]"
+                  allow="fullscreen"
+                />
+              </section>
             )}
           </motion.div>
         </AnimatePresence>

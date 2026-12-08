@@ -1,6 +1,6 @@
 export type Language = 'ro' | 'en';
 
-export type MainTab = 'experiment' | 'theory' | 'problems' | 'quiz';
+export type MainTab = 'experiment' | 'theory' | 'problems' | 'quiz' | 'designer';
 
 export type CircuitTopology =
   | 'rlc-series'

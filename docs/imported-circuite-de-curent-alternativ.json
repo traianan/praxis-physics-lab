@@ -2,6 +2,7 @@
   "id": "circuite-de-curent-alternativ",
   "archive": "circuite-de-curent-alternativ-nov-29-2026-4-18-49-pm.zip",
   "sha256": "0270b2db2f70f9ad0605376c00cf49633848bec26c07cfd560d30a65e8448def",
+  "archiveStatus": "available",
   "source": "sources/circuite-de-curent-alternativ",
   "activities": [
     "experiment",
@@ -9,7 +10,8 @@
     "equivalent-calculators",
     "solved-exercises",
     "quiz-10-questions",
-    "references"
+    "references",
+    "ac-circuit-designer-kit"
   ],
   "preservedContent": "All source files, theory chapters, circuit simulations, oscilloscope/phaser/frequency/spectrum tools, exercises, quiz questions, sources and assets are retained. Long question/problem content is navigated in focused selections."
 }

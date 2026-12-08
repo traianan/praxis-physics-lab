@@ -13,6 +13,8 @@ const source = path.join(root, 'sources', id);
 const target = path.join(root, 'public', 'simulari', id);
 const archive = path.join(root, 'circuite-de-curent-alternativ-nov-29-2026-4-18-49-pm.zip');
 const viteCli = path.resolve(root, '..', 'Fizica-Interactiva', 'node_modules', 'vite', 'bin', 'vite.js');
+const kitSource = path.join(root, 'sources', 'ac-circuit-designer-kit');
+const kitViteCli = path.join(kitSource, 'node_modules', 'vite', 'bin', 'vite.js');
 
 const build = spawnSync(process.execPath, [viteCli, 'build', '--config', path.join(root, 'scripts', 'adaptations', 'ac-circuits', 'vite.config.mjs')], {
   cwd: source,
@@ -22,8 +24,17 @@ const build = spawnSync(process.execPath, [viteCli, 'build', '--config', path.jo
 if (build.error) throw build.error;
 if (build.status !== 0) process.exit(build.status ?? 1);
 
+const kitBuild = spawnSync(process.execPath, [kitViteCli, 'build', '--base=./'], {
+  cwd: kitSource,
+  stdio: 'inherit',
+  env: process.env,
+});
+if (kitBuild.error) throw kitBuild.error;
+if (kitBuild.status !== 0) process.exit(kitBuild.status ?? 1);
+
 await rm(target, { recursive: true, force: true });
 await mkdir(target, { recursive: true });
+await cp(path.join(kitSource, 'dist'), path.join(target, 'kit'), { recursive: true });
 await cp(path.join(source, 'dist', 'assets'), path.join(target, 'assets'), { recursive: true });
 let html = await readFile(path.join(source, 'dist', 'index.html'), 'utf8');
 const namespaces = await labNamespaces(id);
@@ -77,12 +88,22 @@ html[data-praxis-whiteboard=true] #praxis-original{background:#fff}
 html[data-praxis-whiteboard=true] #praxis-original main{padding-block:8px}
 `);
 
+let archiveSha256 = null;
+let archiveStatus = 'available';
+try {
+  archiveSha256 = createHash('sha256').update(await readFile(archive)).digest('hex');
+} catch (error) {
+  if (error.code !== 'ENOENT') throw error;
+  archiveStatus = 'source archive missing from current checkout; no new archive hash was computed';
+  console.warn(`Arhiva-sursă lipsește din checkout: ${path.basename(archive)}; hashul nu a fost recalculat.`);
+}
 await writeFile(path.join(root, 'docs', `imported-${id}.json`), JSON.stringify({
   id,
   archive: path.basename(archive),
-  sha256: createHash('sha256').update(await readFile(archive)).digest('hex'),
+  sha256: archiveSha256,
+  archiveStatus,
   source: `sources/${id}`,
-  activities: ['experiment', 'theory-7-chapters', 'equivalent-calculators', 'solved-exercises', 'quiz-10-questions', 'references'],
+  activities: ['experiment', 'theory-7-chapters', 'equivalent-calculators', 'solved-exercises', 'quiz-10-questions', 'references', 'ac-circuit-designer-kit'],
   preservedContent: 'All source files, theory chapters, circuit simulations, oscilloscope/phaser/frequency/spectrum tools, exercises, quiz questions, sources and assets are retained. Long question/problem content is navigated in focused selections.',
 }, null, 2) + '\n');
 console.log('Integrată lecția despre circuitele de curent alternativ.');
