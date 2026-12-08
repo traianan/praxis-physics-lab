@@ -1,4 +1,4 @@
-const SHELL_CACHE='praxis-library-shell-v1';
+const SHELL_CACHE='praxis-library-shell-v2';
 const VISITED_CACHE='praxis-library-visited-v1';
 const MAX_VISITED_ENTRIES=500;
 const SHELL=[
@@ -31,7 +31,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
 })()));
 
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
- for(const name of await caches.keys())if(name.startsWith('praxis-library-')&&!['praxis-library-shell-v1',VISITED_CACHE].includes(name))await caches.delete(name);
+ for(const name of await caches.keys())if(name.startsWith('praxis-library-')&&![SHELL_CACHE,VISITED_CACHE].includes(name))await caches.delete(name);
  await self.clients.claim();
 })()));
 
@@ -47,6 +47,14 @@ async function saveVisited(request,response){
  if(keys.length>MAX_VISITED_ENTRIES)for(const old of keys.slice(0,keys.length-MAX_VISITED_ENTRIES))await cache.delete(old);
 }
 
+async function saveShell(request,response){
+ if(!response?.ok||response.type!=='basic'||response.status===206)return;
+ const length=Number(response.headers.get('content-length'));
+ if(Number.isFinite(length)&&length>5*1024*1024)return;
+ const cache=await caches.open(SHELL_CACHE);
+ await cache.put(request,response.clone());
+}
+
 self.addEventListener('fetch',event=>{
  const request=event.request;
  if(request.method!=='GET'||request.headers.has('range'))return;
@@ -56,17 +64,18 @@ self.addEventListener('fetch',event=>{
  if(url.pathname.startsWith('/api/')||/\.zip$/i.test(url.pathname)||url.pathname.includes('/releases/download/'))return;
  const shellUrl=SHELL.some(path=>new URL(path,scope).href===url.href);
  event.respondWith((async()=>{
-  const cached=await caches.match(request,{ignoreSearch:false});
+  const shellCache=shellUrl?await caches.open(SHELL_CACHE):null;
+  const cached=shellCache?await shellCache.match(request,{ignoreSearch:false}):await caches.match(request,{ignoreSearch:false});
   if(cached){
-   void fetch(request).then(response=>saveVisited(request,response)).catch(()=>{});
+   void fetch(request).then(response=>shellUrl?saveShell(request,response):saveVisited(request,response)).catch(()=>{});
    return cached;
   }
   try{
    const response=await fetch(request);
-   if(!shellUrl)await saveVisited(request,response);
+   if(shellUrl)await saveShell(request,response);else await saveVisited(request,response);
    return response;
   }catch(error){
-   const fallback=await caches.match(request,{ignoreSearch:true});
+   const fallback=shellUrl?await shellCache.match(request,{ignoreSearch:true}):await caches.match(request,{ignoreSearch:true});
    if(fallback)return fallback;
    throw error;
   }
