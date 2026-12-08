@@ -79,7 +79,8 @@ export default function Home() {
   const [running, setRunning] = useState(true)
   const [soundEnabled, setSoundEnabled] = useState(false)
   const [boardMode, setBoardMode] = useState(false)
-  const [headerHidden, setHeaderHidden] = useState(false)
+  const [embeddedMode] = useState(() => window.self !== window.top)
+  const [headerHidden, setHeaderHidden] = useState(embeddedMode)
   const [showGuide, setShowGuide] = useState(false)
   const [animPhase, setAnimPhase] = useState(0)
 
@@ -395,7 +396,7 @@ export default function Home() {
             </div>
           </div>
         </header>
-      ) : (
+      ) : !embeddedMode ? (
         <div className="max-w-[1440px] mx-auto px-4 pt-2 flex justify-end">
           <button
             type="button"
@@ -405,7 +406,7 @@ export default function Home() {
             Arată antetul
           </button>
         </div>
-      )}
+      ) : null}
 
       {/* Main Content Container */}
       <main className="max-w-[1400px] mx-auto px-4 sm:px-6 py-4 space-y-4">
