@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState, type DragEvent, type MouseEvent as ReactMouseEvent, type PointerEvent } from 'react'
-import { Sparkles, Trash2 } from 'lucide-react'
+import { HelpCircle, Sparkles, Trash2 } from 'lucide-react'
 import type {
   CircuitElement,
   CircuitSolution,
@@ -20,6 +20,7 @@ interface CircuitBoardProps {
   elements: CircuitElement[]
   solution: CircuitSolution
   selectedId: string | null
+  language: 'ro' | 'en'
   activeTool: ToolKind
   aspect: 'realist' | 'schematic'
   running: boolean
@@ -35,6 +36,8 @@ interface CircuitBoardProps {
   onArmProbe: (port: ScopeProbePort) => void
   onConnectProbe: (port: ScopeProbePort, node: string) => void
   onClearBoard: () => void
+  onDeleteSelected: () => void
+  onOpenHelp: () => void
 }
 
 type BoardDrag = {
@@ -73,6 +76,7 @@ export function CircuitBoard({
   elements,
   solution,
   selectedId,
+  language,
   activeTool,
   aspect,
   running,
@@ -88,6 +92,8 @@ export function CircuitBoard({
   onArmProbe,
   onConnectProbe,
   onClearBoard,
+  onDeleteSelected,
+  onOpenHelp,
 }: CircuitBoardProps) {
   const [pendingNode, setPendingNode] = useState<string | null>(null)
   const [hoverNode, setHoverNode] = useState<string | null>(null)
@@ -295,6 +301,32 @@ export function CircuitBoard({
               Rezonanță atinsă (f ≈ {formatNumber(solution.resonanceFreq ?? 0, 1)} Hz)
             </span>
           )}
+          {selectedId && (
+            <button
+              type="button"
+              onClick={() => {
+                sound.playRemove()
+                setPendingNode(null)
+                onDeleteSelected()
+              }}
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-[9px] border border-[#E4C9C6] bg-[#FFFEFA] px-3 text-[12px] font-semibold text-[#9F2D25] hover:bg-[#FEF3F2]"
+              title={language === 'en' ? 'Delete selected component' : 'Șterge elementul selectat'}
+              aria-label={language === 'en' ? 'Delete selected component' : 'Șterge elementul selectat'}
+            >
+              <Trash2 className="h-4 w-4" />
+              <span>{language === 'en' ? 'Delete' : 'Șterge'}</span>
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={onOpenHelp}
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-[9px] border border-[#DCE3DC] bg-[#FFFEFA] px-3 text-[12px] font-semibold text-[#18332F] hover:bg-[#F2F5EF]"
+            title={language === 'en' ? 'Open the interactive kit guide' : 'Deschide ghidul interactiv'}
+            aria-label={language === 'en' ? 'Help for the AC circuit kit' : 'Ajutor pentru trusa de circuite AC'}
+          >
+            <HelpCircle className="h-4 w-4" />
+            <span>{language === 'en' ? 'Help' : 'Ajutor'}</span>
+          </button>
           {elements.length > 0 && (
             <button
               type="button"
@@ -303,11 +335,11 @@ export function CircuitBoard({
                 setPendingNode(null)
                 onClearBoard()
               }}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[8px] text-[12px] font-medium text-[#586D63] hover:text-[#B42318] hover:bg-[#FEF3F2] border border-[#E4EAE3] transition-colors"
-              title="Golește tabla"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-[9px] border border-[#E4EAE3] px-3 text-[12px] font-medium text-[#586D63] hover:text-[#B42318] hover:bg-[#FEF3F2] transition-colors"
+              title={language === 'en' ? 'Clear the board' : 'Golește tabla'}
             >
-              <Trash2 className="w-3.5 h-3.5" />
-              Golește
+              <Trash2 className="h-4 w-4" />
+              {language === 'en' ? 'Clear' : 'Golește'}
             </button>
           )}
         </div>

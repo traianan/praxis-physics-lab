@@ -113,6 +113,15 @@ export default function Home() {
     sound.enabled = soundEnabled
   }, [soundEnabled])
 
+  useEffect(() => {
+    if (!showGuide) return
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setShowGuide(false)
+    }
+    window.addEventListener('keydown', closeOnEscape)
+    return () => window.removeEventListener('keydown', closeOnEscape)
+  }, [showGuide])
+
   const oscRef = useRef<HTMLDivElement | null>(null)
   const wasResonantRef = useRef(false)
 
@@ -234,6 +243,14 @@ export default function Home() {
     if (selectedId === id) setSelectedId(null)
   }
 
+  const handleSelectTool = (tool: ToolKind) => {
+    setActiveTool(tool)
+    if (tool === 'select') {
+      setSelectedId(null)
+      setPendingProbePort(null)
+    }
+  }
+
   const handleToggleSwitch = (id: string) => {
     setElements(prev =>
       prev.map(el => (el.id === id ? { ...el, closed: el.closed === false } : el))
@@ -281,6 +298,16 @@ export default function Home() {
 
   const selectedElement = elements.find(e => e.id === selectedId) ?? null
   const scopeSelected = selectedId === OSCILLOSCOPE_ID
+  const handleDeleteSelected = () => {
+    if (scopeSelected) {
+      setScope(null)
+      setPendingProbePort(null)
+      setSelectedId(null)
+      setActiveTool('select')
+      return
+    }
+    if (selectedElement) handleDeleteElement(selectedElement.id)
+  }
   const scopeReadings = scope
     ? {
         ch1: getScopeReading(scope.ch1Positive, scope.ch1Negative),
@@ -539,7 +566,7 @@ export default function Home() {
             <div className="grid grid-cols-1 lg:grid-cols-[220px_1fr_300px] gap-4 items-start">
               <Toolbox
                 activeTool={activeTool}
-                onSelectTool={setActiveTool}
+                onSelectTool={handleSelectTool}
                 onFocusOscilloscope={() => {
                   if (scope) {
                     setSelectedId(OSCILLOSCOPE_ID)
@@ -556,6 +583,7 @@ export default function Home() {
                   elements={elements}
                   solution={solution}
                   selectedId={selectedId}
+                  language={language}
                   activeTool={activeTool}
                   aspect={aspect}
                   running={running}
@@ -570,6 +598,8 @@ export default function Home() {
                   onUpdateScope={handleUpdateScope}
                   onArmProbe={handleArmProbe}
                   onConnectProbe={handleConnectProbe}
+                  onDeleteSelected={handleDeleteSelected}
+                  onOpenHelp={() => setShowGuide(true)}
                   onClearBoard={() => {
                     setElements([])
                     setScope(null)
@@ -659,52 +689,63 @@ export default function Home() {
         {activeTab === 'quiz' && <QuizSection />}
       </main>
 
-      {/* Guide Modal */}
+      {/* Responsive guide modal for mouse, touch and keyboard use. */}
       {showGuide && (
         <div
-          className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3 sm:p-5"
           onClick={() => setShowGuide(false)}
         >
           <div
-            className="bg-[#FFFEFA] border border-[#DCE3DC] rounded-[16px] max-w-lg w-full p-6 shadow-xl space-y-4"
-            onClick={e => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="ac-kit-help-title"
+            className="flex max-h-[88dvh] w-full max-w-2xl flex-col overflow-hidden rounded-[16px] border border-[#DCE3DC] bg-[#FFFEFA] shadow-xl"
+            onClick={event => event.stopPropagation()}
           >
-            <div className="flex items-center justify-between">
-              <h2 className="text-[18px] font-bold text-[#103F3B]">
-                Cum folosești Trusa de circuite AC
+            <div className="flex items-center justify-between gap-3 border-b border-[#E4EAE3] px-4 py-3 sm:px-6">
+              <h2 id="ac-kit-help-title" className="text-[18px] font-bold text-[#103F3B]">
+                {language === 'en' ? 'AC Circuit Kit Help' : 'Ajutor pentru trusa de circuite AC'}
               </h2>
               <button
                 type="button"
                 onClick={() => setShowGuide(false)}
-                className="p-1 rounded-[8px] text-[#586D63] hover:bg-[#F2F5EF]"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[9px] text-[#586D63] hover:bg-[#F2F5EF]"
+                aria-label={language === 'en' ? 'Close help' : 'Închide ajutorul'}
+                autoFocus
               >
-                <X className="w-5 h-5" />
+                <X className="h-5 w-5" />
               </button>
             </div>
-            <ul className="space-y-2 text-[14px] text-[#18332F] list-disc pl-5">
-              <li>
-                <strong>Circuite model:</strong> Alege <em>RLC serie</em>, <em>RLC paralel</em>,{' '}
-                <em>Circuit RC</em>, <em>Circuit RL</em> sau <em>Tablă goală</em>.
-              </li>
-              <li>
-                <strong>Construiește liber:</strong> Selectează un element din{' '}
-                <em>Trusa de scule</em> și apasă două noduri de pe tablă (sau trage elementul direct pe tablă).
-              </li>
-              <li>
-                <strong>Măsurători și Rezonanță:</strong> Modifică frecvența <em>f</em> din Inspector sau apasă pe graficul <em>Răspuns în frecvență</em>. Când <em>f ≈ f₀</em>, vei observa defazajul <em>Δφ → 0°</em> și vei auzi un semnal sonor plăcut!
-              </li>
-              <li>
-                <strong>Osciloscop &amp; Fazori:</strong> Urmărește defazajul dintre tensiune{' '}
-                <em>u(t)</em> și curent <em>i(t)</em> în timp real.
-              </li>
-            </ul>
-            <div className="flex justify-end">
+            <div className="overflow-y-auto overscroll-contain px-4 py-4 sm:px-6">
+              <ul className="list-disc space-y-3 pl-5 text-[14px] leading-relaxed text-[#18332F]">
+                {language === 'en' ? (
+                  <>
+                    <li><strong>Build on touch:</strong> Tap a tool, then tap two board nodes to place a component or wire. On a computer you can also drag a tool onto the board.</li>
+                    <li><strong>Move and rotate:</strong> Choose Select, then drag a component. Select a wire and drag a blue endpoint to change its length. Use the Inspector buttons to rotate components by 90° or 180°.</li>
+                    <li><strong>Delete:</strong> Select a component; use the Delete button beside the board or the trash button in the Inspector. Clear removes the whole circuit.</li>
+                    <li><strong>Measure:</strong> Place a voltmeter in parallel and an ammeter in series. Place the oscilloscope, select CH1 or CH2 probe terminals, then tap the circuit nodes to connect each probe.</li>
+                    <li><strong>Use the oscilloscope:</strong> Drag it to move it. Its channels display the differential voltage between each channel’s + and − probe points.</li>
+                    <li><strong>Presets and analysis:</strong> Choose a circuit preset, then adjust frequency and inspect the live charts, phasors and measurements.</li>
+                  </>
+                ) : (
+                  <>
+                    <li><strong>Construire pe touch:</strong> Atinge o unealtă, apoi atinge două noduri de pe tablă pentru a plasa piesa sau firul. Cu mouse-ul poți și trage unealta pe tablă.</li>
+                    <li><strong>Mutare și rotire:</strong> Alege Selectează și trage piesa. Selectează un fir și trage un capăt albastru pentru a-i schimba lungimea. Rotește piesele cu 90° sau 180° din Inspector.</li>
+                    <li><strong>Ștergere:</strong> Selectează piesa și folosește butonul Șterge de lângă tablă sau coșul din Inspector. Golește șterge întregul circuit.</li>
+                    <li><strong>Măsurare:</strong> Leagă voltmetrul în paralel și ampermetrul în serie. Plasează osciloscopul, alege bornele CH1 sau CH2 și apoi atinge nodurile circuitului pentru a conecta sondele.</li>
+                    <li><strong>Osciloscop:</strong> Trage instrumentul pentru a-l muta. Canalele afișează tensiunea dintre punctele sondei + și − ale fiecărui canal.</li>
+                    <li><strong>Modele și analiză:</strong> Alege un circuit model, modifică frecvența și urmărește graficele, fazorii și măsurătorile în timp real.</li>
+                  </>
+                )}
+              </ul>
+            </div>
+            <div className="flex justify-end border-t border-[#E4EAE3] px-4 py-3 sm:px-6">
               <button
                 type="button"
                 onClick={() => setShowGuide(false)}
-                className="px-4 py-2 rounded-[9px] bg-[#103F3B] text-[#FFFEFA] text-[13.5px] font-semibold"
+                className="min-h-11 rounded-[9px] bg-[#103F3B] px-4 text-[13.5px] font-semibold text-[#FFFEFA]"
               >
-                Am înțeles
+                {language === 'en' ? 'Got it' : 'Am înțeles'}
               </button>
             </div>
           </div>
