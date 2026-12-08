@@ -1,4 +1,5 @@
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
@@ -12,9 +13,15 @@ const id = 'circuite-de-curent-alternativ';
 const source = path.join(root, 'sources', id);
 const target = path.join(root, 'public', 'simulari', id);
 const archive = path.join(root, 'circuite-de-curent-alternativ-nov-29-2026-4-18-49-pm.zip');
-const viteCli = path.resolve(root, '..', 'Fizica-Interactiva', 'node_modules', 'vite', 'bin', 'vite.js');
+const viteCli = [
+  path.resolve(root, '..', 'Fizica-Interactiva', 'node_modules', 'vite', 'bin', 'vite.js'),
+  path.resolve(root, '..', '..', 'Fizica-Interactiva', 'node_modules', 'vite', 'bin', 'vite.js'),
+].find(candidate => existsSync(candidate) && existsSync(path.join(path.dirname(candidate), '..', 'package.json')));
 const kitSource = path.join(root, 'sources', 'ac-circuit-designer-kit');
 const kitViteCli = path.join(kitSource, 'node_modules', 'vite', 'bin', 'vite.js');
+
+if (!viteCli) throw new Error('Vite CLI for the parent lesson was not found in the repository workspace.');
+if (!existsSync(kitViteCli)) throw new Error(`Vite CLI for the canonical AC kit was not found: ${kitViteCli}`);
 
 const build = spawnSync(process.execPath, [viteCli, 'build', '--config', path.join(root, 'scripts', 'adaptations', 'ac-circuits', 'vite.config.mjs')], {
   cwd: source,
@@ -84,6 +91,9 @@ html,body{min-width:0;min-height:100%;margin:0}
 #praxis-original input[type=range]::-webkit-slider-thumb{width:24px;height:24px}
 #praxis-original input[type=range]::-moz-range-thumb{width:24px;height:24px}
 #praxis-original [role=tablist]{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;touch-action:pan-x}
+#praxis-original [role=region][aria-label^="Selectorul secțiunilor lecției"],#praxis-original [role=region][aria-label^="Lesson section selector"]{box-sizing:border-box;width:calc(100% - 48px);max-width:calc(var(--praxis-lesson-max-width,1500px) - 48px);min-width:0;margin-inline:auto}
+#praxis-original [role=region][aria-label^="Selectorul secțiunilor lecției"] [role=tablist],#praxis-original [role=region][aria-label^="Lesson section selector"] [role=tablist]{box-sizing:border-box;display:flex;flex:1 1 900px;flex-wrap:wrap;min-width:0;width:auto;max-width:100%;overflow:visible}
+#praxis-original [role=region][aria-label^="Selectorul secțiunilor lecției"] [role=tablist]>[role=tab],#praxis-original [role=region][aria-label^="Lesson section selector"] [role=tablist]>[role=tab]{box-sizing:border-box;flex:1 1 190px;min-width:0;max-width:100%;white-space:normal}
 #praxis-original [role=tab]{min-height:48px}
 #praxis-original [role=tab][aria-selected="true"],#praxis-original button[aria-pressed="true"],#praxis-original .praxis-subview-button[aria-pressed="true"],#praxis-original .praxis-chapter-button[aria-current="step"]{background-color:var(--praxis-color-primary,#115E4B)!important;border-color:var(--praxis-color-primary,#115E4B)!important;color:#fff!important;box-shadow:0 1px 3px rgba(17,94,75,.22)!important}
 #praxis-original [class~="text-xs"],#praxis-original [class~="text-[13px]"]{font-size:.875rem;line-height:1.25}
@@ -94,9 +104,12 @@ html,body{min-width:0;min-height:100%;margin:0}
 html[data-praxis-whiteboard=true] #praxis-original{background:#fff}
 html[data-praxis-whiteboard=true] #praxis-original main{padding-block:8px}
 
-body[data-praxis-course="circuite-de-curent-alternativ"] .praxis-lab-intro{justify-content:center;text-align:center}
+body[data-praxis-course="circuite-de-curent-alternativ"] .praxis-lab-intro{box-sizing:border-box;width:calc(100% - 48px);max-width:calc(var(--praxis-lesson-max-width,1500px) - 48px);margin-inline:auto;justify-content:center;text-align:center}
 body[data-praxis-course="circuite-de-curent-alternativ"] .praxis-lab-intro>div{display:flex;flex-direction:column;align-items:center;gap:0;width:100%;margin-inline:auto}
 body[data-praxis-course="circuite-de-curent-alternativ"] .praxis-lab-intro h1,body[data-praxis-course="circuite-de-curent-alternativ"] .praxis-lab-intro p{width:100%;text-align:center}
+body[data-praxis-course="circuite-de-curent-alternativ"] .praxis-lab-nav{box-sizing:border-box;width:calc(100% - 48px);max-width:calc(var(--praxis-lesson-max-width,1500px) - 48px);min-width:0;margin-inline:auto}
+body[data-praxis-course="circuite-de-curent-alternativ"] .praxis-lab-nav>.tabs{box-sizing:border-box;display:flex;flex:1 1 0;flex-wrap:wrap;min-width:0;max-width:100%}
+body[data-praxis-course="circuite-de-curent-alternativ"] .praxis-lab-nav>.tabs>.tab{box-sizing:border-box;flex:1 1 145px;min-width:0;max-width:100%}
 body[data-praxis-course="circuite-de-curent-alternativ"] .praxis-lab-nav,body[data-praxis-course="circuite-de-curent-alternativ"] .praxis-course-tools{display:none!important}
 `);
 

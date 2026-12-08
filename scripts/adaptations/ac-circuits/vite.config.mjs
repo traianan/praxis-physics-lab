@@ -1,11 +1,18 @@
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { existsSync } from 'node:fs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../');
 const source = path.join(root, 'sources', 'circuite-de-curent-alternativ');
-const sharedModules = path.resolve(root, '..', 'Fizica-Interactiva', 'node_modules');
-const projectModules = path.join(root, 'node_modules');
+const sharedModules = [
+  path.resolve(root, '..', 'Fizica-Interactiva', 'node_modules'),
+  path.resolve(root, '..', '..', 'Fizica-Interactiva', 'node_modules'),
+].find(candidate => existsSync(path.join(candidate, 'vite', 'package.json')));
+if (!sharedModules) throw new Error('Shared Vite dependencies for the AC lesson were not found in the repository workspace.');
+const projectModules = existsSync(path.join(root, 'node_modules', 'react', 'package.json'))
+  ? path.join(root, 'node_modules')
+  : sharedModules;
 const require = createRequire(path.join(sharedModules, 'package.json'));
 const { defineConfig } = require('vite');
 const react = require('@vitejs/plugin-react').default;
@@ -36,8 +43,8 @@ export default defineConfig({
   },
   resolve: {
     alias: [
-      { find: /^react$/, replacement: path.join(projectModules, 'react') },
-      { find: /^react-dom$/, replacement: path.join(projectModules, 'react-dom') },
+      { find: /^react(?=\/|$)/, replacement: path.join(projectModules, 'react') },
+      { find: /^react-dom(?=\/|$)/, replacement: path.join(projectModules, 'react-dom') },
       { find: /^motion\/react$/, replacement: path.join(sharedModules, 'motion', 'dist', 'es', 'react.mjs') },
       { find: /^lucide-react$/, replacement: path.join(sharedModules, 'lucide-react', 'dist', 'esm', 'lucide-react.js') },
     ],
