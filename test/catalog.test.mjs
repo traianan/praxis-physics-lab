@@ -5,9 +5,9 @@ import { chapters, simulations, findSimulations, getHomeSimulations, getLatestSi
 
 test('latest laboratories follow documented addition dates and the addition order within the same day',()=>{
  const original=simulations.map(sim=>sim.id),latest=getLatestSimulations();
-  assert.deepEqual(latest.map(sim=>sim.id),['transformatorul','kit-pentru-circuite-de-curent-continuu','fetele-numarului-pi']);
-  assert.deepEqual(latest.map(sim=>sim.addedOn),['2026-12-06','2026-12-05','2026-12-04']);
- assert.equal(getLatestSimulations(1)[0].id,'transformatorul');
+  assert.deepEqual(latest.map(sim=>sim.id),['circuite-de-curent-alternativ','transformatorul','kit-pentru-circuite-de-curent-continuu']);
+  assert.deepEqual(latest.map(sim=>sim.addedOn),['2026-12-08','2026-12-06','2026-12-05']);
+ assert.equal(getLatestSimulations(1)[0].id,'circuite-de-curent-alternativ');
  assert.deepEqual(simulations.map(sim=>sim.id),original);
 });
 test('home previews show at most two per chapter while chapter/search retain the full registry',()=>{
