@@ -35,6 +35,8 @@ if (kitBuild.status !== 0) process.exit(kitBuild.status ?? 1);
 await rm(target, { recursive: true, force: true });
 await mkdir(target, { recursive: true });
 await cp(path.join(kitSource, 'dist'), path.join(target, 'kit'), { recursive: true });
+const kitIndex = path.join(target, 'kit', 'index.html');
+await writeFile(kitIndex, withFavicon(withLinkPresentation(await readFile(kitIndex, 'utf8'))), 'utf8');
 await cp(path.join(source, 'dist', 'assets'), path.join(target, 'assets'), { recursive: true });
 let html = await readFile(path.join(source, 'dist', 'index.html'), 'utf8');
 const namespaces = await labNamespaces(id);
@@ -64,6 +66,11 @@ html = html
   .replace('<body ', `<body data-praxis-course="${id}" data-praxis-laboratory="true" `)
   .replace('<div id="root">', '<div id="praxis-original"><div id="root">')
   .replace('</body>', `<a hidden data-offline-download href="${id}.zip" download>Offline (ZIP)</a></div><script type="module">await new Promise(resolve=>{if(document.querySelector('#root [role="tablist"]'))return resolve();const observer=new MutationObserver(()=>{if(document.querySelector('#root [role="tablist"]')){observer.disconnect();resolve();}});observer.observe(document.getElementById('root'),{childList:true,subtree:true});setTimeout(()=>{observer.disconnect();resolve();},5000);});const script=document.createElement('script');script.src='../../shared/course.js';script.dataset.course='${id}';script.dataset.title='Circuite de curent alternativ';script.dataset.subtitle='Rezistor, bobină, condensator, impedanță, rezonanță și putere în curent alternativ — teorie, simulări, probleme și test';document.body.append(script);</script></body>`);
+const release = JSON.parse(await readFile(path.join(root, 'offline-archives.release.json'), 'utf8'));
+const offlineAsset = release.archives.find(entry => entry.id === id);
+if (!offlineAsset || offlineAsset.sourceFile !== `${id}.zip`) throw new Error(`Offline release manifest mismatch for ${id}`);
+const offlineLink = `<script defer src="../../shared/offline-links.js" data-praxis-offline-links data-asset="${offlineAsset.asset}" data-repository="${release.repository}" data-release="${release.tag}"></script>`;
+html = html.replace('</body>', `${offlineLink}</body>`);
 html = withFavicon(withLinkPresentation(html));
 html = html.replace(/[ \t]+$/gm, '');
 await writeFile(path.join(target, 'index.html'), html, 'utf8');
