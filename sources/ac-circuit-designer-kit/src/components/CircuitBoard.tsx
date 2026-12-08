@@ -101,6 +101,7 @@ export function CircuitBoard({
   const suppressClickRef = useRef(false)
 
   const isBuildTool = activeTool !== 'select'
+  const hasSelectedItem = selectedId === OSCILLOSCOPE_ID ? Boolean(scope) : elements.some(element => element.id === selectedId)
   const voltmeterLeadWireIds = useMemo(() => {
     const wiresByNode = new Map<string, CircuitElement[]>()
     const circuitNodes = new Set<string>()
@@ -307,24 +308,28 @@ export function CircuitBoard({
           )}
         </div>
         <div className="grid w-full grid-cols-3 gap-2 sm:flex sm:min-h-11 sm:justify-end">
-          {selectedId ? (
-            <button
-              type="button"
-              onClick={() => {
-                sound.playRemove()
-                setPendingNode(null)
-                onDeleteSelected()
-              }}
-              className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-[9px] border border-[#E4C9C6] bg-[#FFFEFA] px-2 text-[12px] font-semibold text-[#9F2D25] hover:bg-[#FEF3F2] sm:w-auto sm:px-3"
-              title={language === 'en' ? 'Delete selected component' : 'Șterge elementul selectat'}
-              aria-label={language === 'en' ? 'Delete selected component' : 'Șterge elementul selectat'}
-            >
-              <Trash2 className="h-4 w-4" />
-              <span>{language === 'en' ? 'Delete' : 'Șterge'}</span>
-            </button>
-          ) : (
-            <span aria-hidden="true" className="min-h-11" />
-          )}
+          <button
+            type="button"
+            onClick={() => {
+              if (hasSelectedItem) sound.playRemove()
+              setPendingNode(null)
+              onDeleteSelected()
+            }}
+            className={`inline-flex min-h-11 w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-[9px] border px-2 text-[12px] font-semibold sm:w-auto sm:px-3 ${
+              hasSelectedItem
+                ? 'border-[#E4C9C6] bg-[#FFFEFA] text-[#9F2D25] hover:bg-[#FEF3F2]'
+                : 'border-[#DCE3DC] bg-[#FFFEFA] text-[#586D63] hover:bg-[#F2F5EF]'
+            }`}
+            title={hasSelectedItem
+              ? (language === 'en' ? 'Delete selected component' : 'Șterge elementul selectat')
+              : (language === 'en' ? 'Switch to Select, then tap a component to delete it' : 'Activează Selectează, apoi atinge elementul de șters')}
+            aria-label={hasSelectedItem
+              ? (language === 'en' ? 'Delete selected component' : 'Șterge elementul selectat')
+              : (language === 'en' ? 'Select a component to delete' : 'Selectează un element pentru ștergere')}
+          >
+            <Trash2 className="h-4 w-4" />
+            <span>{hasSelectedItem ? (language === 'en' ? 'Delete' : 'Șterge') : (language === 'en' ? 'Select' : 'Selectează')}</span>
+          </button>
           <button
             type="button"
             onClick={onOpenHelp}

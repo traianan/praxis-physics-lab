@@ -299,6 +299,10 @@ export default function Home() {
   const selectedElement = elements.find(e => e.id === selectedId) ?? null
   const scopeSelected = selectedId === OSCILLOSCOPE_ID
   const handleDeleteSelected = () => {
+    if (!selectedId) {
+      handleSelectTool('select')
+      return
+    }
     if (scopeSelected) {
       setScope(null)
       setPendingProbePort(null)
