@@ -770,6 +770,31 @@ export function CircuitBoard({
             )
           })}
 
+          {/* Keep build/probe node hit targets above component terminals and their transparent hit strokes. */}
+          {(isBuildTool || pendingProbePort) && Array.from({ length: ROWS * COLS }, (_, index) => {
+            const gx = index % COLS
+            const gy = Math.floor(index / COLS)
+            const id = `${gx},${gy}`
+            return (
+              <circle
+                key={`node-hit-${id}`}
+                cx={PAD_X + gx * STEP_X}
+                cy={PAD_Y + gy * STEP_Y}
+                r={24}
+                fill="transparent"
+                pointerEvents="all"
+                className="cursor-pointer"
+                style={{ touchAction: 'none' }}
+                onMouseEnter={() => setHoverNode(id)}
+                onMouseLeave={() => setHoverNode(null)}
+                onClick={event => {
+                  event.stopPropagation()
+                  handleNodeClick(id)
+                }}
+              />
+            )
+          })}
+
           {scope && ([
             { port: 'ch1Positive' as const, label: 'CH1 +', color: '#4DA3FF', offsetX: -48 },
             { port: 'ch1Negative' as const, label: 'CH1 −', color: '#4DA3FF', offsetX: -16 },
