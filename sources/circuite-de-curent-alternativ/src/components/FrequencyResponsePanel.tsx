@@ -202,8 +202,8 @@ export const FrequencyResponsePanel: React.FC<FrequencyResponsePanelProps> = ({
             <p className="text-xs text-[#5A6C65] dark:text-[#98ABA3] break-words">
               {hasResonance
                 ? lang === 'ro'
-                  ? `Frecvență de rezonanță: ν₀ = ${metrics.resonanceFreqHz.toFixed(1)} Hz · Atinge graficul pentru a regla ν.`
-                  : `Resonance frequency: ν₀ = ${metrics.resonanceFreqHz.toFixed(1)} Hz · Click graph to tune ν.`
+                  ? `Frecvență de rezonanță: ν₀ = ${metrics.resonanceFreqHz.toFixed(1)} Hz | Atinge graficul pentru a regla ν.`
+                  : `Resonance frequency: ν₀ = ${metrics.resonanceFreqHz.toFixed(1)} Hz | Click graph to tune ν.`
                 : lang === 'ro'
                 ? 'Element individual: nu prezintă rezonanță; atinge graficul pentru a explora dependența de ν.'
                 : 'Single element: no resonance peak; click graph to explore frequency response.'}

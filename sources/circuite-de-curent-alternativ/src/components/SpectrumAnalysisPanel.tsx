@@ -135,7 +135,7 @@ export const SpectrumAnalysisPanel: React.FC<SpectrumAnalysisPanelProps> = ({
         lang === 'ro'
           ? `Analiză spectră FFT — ${getTopologyLabel(params.topology, 'ro')}`
           : `FFT Spectrum Analysis — ${getTopologyLabel(params.topology, 'en')}`,
-      subtitle: `${lang === 'ro' ? activeModeMeta.labelRo : activeModeMeta.labelEn} (${nonlinearMode === 'linear' ? '0%' : `${distortionPct}%`}) · THD = ${spectrum.thdPercent.toFixed(1)}% · PF = ${spectrum.truePowerFactor.toFixed(3)}`,
+subtitle: `${lang === 'ro' ? activeModeMeta.labelRo : activeModeMeta.labelEn} (${nonlinearMode === 'linear' ? '0%' : `${distortionPct}%`}) | THD = ${spectrum.thdPercent.toFixed(1)}% | PF = ${spectrum.truePowerFactor.toFixed(3)}`,
       footerLines: [
         `U = ${params.voltageRms} V | ν = ${params.frequencyHz} Hz | R = ${formatOhm(params.resistanceOhm, unitSystem)} | L = ${formatInductance(params.inductanceMh, unitSystem)} | C = ${formatCapacitance(params.capacitanceUf, unitSystem)}`,
         `I₁ = ${formatCurrent(spectrum.fundamentalRmsA, unitSystem)} | Iᵣₘₛ = ${formatCurrent(spectrum.totalRmsA, unitSystem)} | THD = ${spectrum.thdPercent.toFixed(2)}% | k₍d₎ = ${spectrum.distortionFactor.toFixed(3)}`,
@@ -164,7 +164,7 @@ export const SpectrumAnalysisPanel: React.FC<SpectrumAnalysisPanelProps> = ({
               }`}
             >
               {getTopologyLabel(params.topology, lang)} ·{' '}
-              {lang === 'ro' ? activeModeMeta.labelRo : activeModeMeta.labelEn} · ν₁ ={' '}
+              {lang === 'ro' ? activeModeMeta.labelRo : activeModeMeta.labelEn} | ν₁ ={' '}
               {params.frequencyHz} Hz
             </p>
           </div>

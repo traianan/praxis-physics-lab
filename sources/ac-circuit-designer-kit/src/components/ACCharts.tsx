@@ -67,10 +67,10 @@ export function OscilloscopePanel({
   const phaseLabel = !solution.isClosedLoop
     ? 'Circuit deschis (i = 0)'
     : Math.abs(phaseDeg) < 1.5
-      ? 'Δφ ≈ 0° · În fază (Rezonanță!)'
+      ? 'Δφ ≈ 0° | În fază (Rezonanță!)'
       : phaseDeg > 0
-        ? `Δφ = +${formatNumber(phaseDeg, 1)}° · Curentul întârzie (inductiv)`
-        : `Δφ = ${formatNumber(phaseDeg, 1)}° · Curentul precede (capacitiv)`
+        ? `Δφ = +${formatNumber(phaseDeg, 1)}° | Curentul întârzie (inductiv)`
+        : `Δφ = ${formatNumber(phaseDeg, 1)}° | Curentul precede (capacitiv)`
 
   // Visual phase-shift bracket between first positive zero-crossing of u and i
   const zeroUPhase = ((-animPhase % TAU) + TAU) % TAU
@@ -230,7 +230,7 @@ export function OscilloscopePanel({
           )}
 
           <text x={padX + 6} y={24} fontSize="11" fill="#9BC0B7">
-            U_max = {formatNumber(Math.SQRT2 * solution.sourceVoltage, 1)} V · I_max ={' '}
+            U_max = {formatNumber(Math.SQRT2 * solution.sourceVoltage, 1)} V | I_max ={' '}
             {formatNumber(Math.SQRT2 * solution.totalCurrent, 2)} A
           </text>
           <text x={width - padX} y={height - 10} textAnchor="end" fontSize="11" fill="#9BC0B7">
@@ -531,7 +531,7 @@ export function FrequencyResponseChart({
               fontSize="11"
               fill="#FFFEFA"
             >
-              I = {formatNumber(hovPoint.current, 2)} A · Z = {formatImpedance(hovPoint.impedance)}
+              I = {formatNumber(hovPoint.current, 2)} A | Z = {formatImpedance(hovPoint.impedance)}
             </text>
           </g>
         )}

@@ -17,3 +17,8 @@ html,body{min-width:0;min-height:100%;margin:0}
 @media(min-width:701px){html[data-praxis-whiteboard=true] #praxis-original{max-width:none}}
 html[data-praxis-whiteboard=true] #praxis-original{background:#fff}
 html[data-praxis-whiteboard=true] #praxis-original main{padding-block:8px}
+
+body[data-praxis-course="circuite-de-curent-alternativ"] .praxis-lab-intro{justify-content:center;text-align:center}
+body[data-praxis-course="circuite-de-curent-alternativ"] .praxis-lab-intro>div{display:flex;flex-direction:column;align-items:center;gap:0;width:100%;margin-inline:auto}
+body[data-praxis-course="circuite-de-curent-alternativ"] .praxis-lab-intro h1,body[data-praxis-course="circuite-de-curent-alternativ"] .praxis-lab-intro p{width:100%;text-align:center}
+body[data-praxis-course="circuite-de-curent-alternativ"] .praxis-lab-nav,body[data-praxis-course="circuite-de-curent-alternativ"] .praxis-course-tools{display:none!important}

@@ -304,7 +304,7 @@ export const DualOscilloscope: React.FC<DualOscilloscopeProps> = ({
                 : 'Dual-Channel Oscilloscope (CH1 & CH2)'}
             </span>
             <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded-md bg-[#E8F3EE] dark:bg-[#15362C] text-[#115E4B] dark:text-[#34D399] whitespace-normal break-words">
-              {formatTimebase(msPerDiv, unitSystem)} · {ch1VPerDiv} V/div · {formatScaleA(ch2APerDiv, unitSystem)}
+              {formatTimebase(msPerDiv, unitSystem)} | {ch1VPerDiv} V/div | {formatScaleA(ch2APerDiv, unitSystem)}
             </span>
             {playbackSpeed <= 0.55 && (
               <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded-md border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 whitespace-normal break-words">
@@ -644,7 +644,7 @@ export const DualOscilloscope: React.FC<DualOscilloscopeProps> = ({
                 {lang === 'ro' ? 'Vârf-la-vârf (Uvv / Ivv)' : 'Peak-to-Peak'}
               </span>
               <strong className="font-mono text-xs text-[#14201C] dark:text-[#E8EFEA] tabular-nums break-words leading-snug">
-                {(metrics.voltagePeak * 2).toFixed(1)}V · {formatCurrent(metrics.currentPeak * 2, unitSystem)}
+                {(metrics.voltagePeak * 2).toFixed(1)}V | {formatCurrent(metrics.currentPeak * 2, unitSystem)}
               </strong>
             </div>
 

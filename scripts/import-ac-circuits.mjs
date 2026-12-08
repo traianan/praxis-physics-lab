@@ -65,7 +65,7 @@ html = html
   .replace('</head>', `${sharedCss}\n<link rel="stylesheet" href="./integration.css">\n${sharedJs}\n<script>window.PraxisI18n.initEmbedded(${JSON.stringify({ namespaceList: namespaces, embedded }).replaceAll('</script', '<\\/script')});</script>\n</head>`)
   .replace('<body ', `<body data-praxis-course="${id}" data-praxis-laboratory="true" `)
   .replace('<div id="root">', '<div id="praxis-original"><div id="root">')
-  .replace('</body>', `<a hidden data-offline-download href="${id}.zip" download>Offline (ZIP)</a></div><script type="module">await new Promise(resolve=>{if(document.querySelector('#root [role="tablist"]'))return resolve();const observer=new MutationObserver(()=>{if(document.querySelector('#root [role="tablist"]')){observer.disconnect();resolve();}});observer.observe(document.getElementById('root'),{childList:true,subtree:true});setTimeout(()=>{observer.disconnect();resolve();},5000);});const script=document.createElement('script');script.src='../../shared/course.js';script.dataset.course='${id}';script.dataset.title='Circuite de curent alternativ';script.dataset.subtitle='Rezistor, bobină, condensator, impedanță, rezonanță și putere în curent alternativ — teorie, simulări, probleme și test';document.body.append(script);</script></body>`);
+  .replace('</body>', `<a hidden data-offline-download href="${id}.zip" download>Offline (ZIP)</a></div><script type="module">await new Promise(resolve=>{if(document.querySelector('#root [role="tablist"]'))return resolve();const observer=new MutationObserver(()=>{if(document.querySelector('#root [role="tablist"]')){observer.disconnect();resolve();}});observer.observe(document.getElementById('root'),{childList:true,subtree:true});setTimeout(()=>{observer.disconnect();resolve();},5000);});const script=document.createElement('script');script.src='../../shared/course.js';script.dataset.course='${id}';script.dataset.title='Circuite de curent alternativ';script.dataset.hideCourseTools='true';script.dataset.subtitle='Rezistor, bobină, condensator, impedanță, rezonanță și putere în curent alternativ — teorie, simulări, probleme și test';document.body.append(script);</script></body>`);
 const release = JSON.parse(await readFile(path.join(root, 'offline-archives.release.json'), 'utf8'));
 const offlineAsset = release.archives.find(entry => entry.id === id);
 if (!offlineAsset || offlineAsset.sourceFile !== `${id}.zip`) throw new Error(`Offline release manifest mismatch for ${id}`);
@@ -93,6 +93,11 @@ html,body{min-width:0;min-height:100%;margin:0}
 @media(min-width:701px){html[data-praxis-whiteboard=true] #praxis-original{max-width:none}}
 html[data-praxis-whiteboard=true] #praxis-original{background:#fff}
 html[data-praxis-whiteboard=true] #praxis-original main{padding-block:8px}
+
+body[data-praxis-course="circuite-de-curent-alternativ"] .praxis-lab-intro{justify-content:center;text-align:center}
+body[data-praxis-course="circuite-de-curent-alternativ"] .praxis-lab-intro>div{display:flex;flex-direction:column;align-items:center;gap:0;width:100%;margin-inline:auto}
+body[data-praxis-course="circuite-de-curent-alternativ"] .praxis-lab-intro h1,body[data-praxis-course="circuite-de-curent-alternativ"] .praxis-lab-intro p{width:100%;text-align:center}
+body[data-praxis-course="circuite-de-curent-alternativ"] .praxis-lab-nav,body[data-praxis-course="circuite-de-curent-alternativ"] .praxis-course-tools{display:none!important}
 `);
 
 let archiveSha256 = null;

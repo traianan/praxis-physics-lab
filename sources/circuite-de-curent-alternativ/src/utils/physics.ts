@@ -440,8 +440,8 @@ export function detectCircuitAnomalies(
     anomalies.push({
       id: 'resonance-overvoltage',
       severity: maxReactiveV >= 1000 || ratio >= 15 ? 'critical' : 'warning',
-      titleRo: `Supratensiune reactivă periculoasă (${maxReactiveV.toFixed(0)} V · ${ratio.toFixed(1)}×U)`,
-      titleEn: `Dangerous Reactive Overvoltage (${maxReactiveV.toFixed(0)} V · ${ratio.toFixed(1)}×U)`,
+      titleRo: `Supratensiune reactivă periculoasă (${maxReactiveV.toFixed(0)} V | ${ratio.toFixed(1)}×U)`,
+      titleEn: `Dangerous Reactive Overvoltage (${maxReactiveV.toFixed(0)} V | ${ratio.toFixed(1)}×U)`,
       descriptionRo: `În serie, UL = ${metrics.uL.toFixed(0)} V și UC = ${metrics.uC.toFixed(0)} V depășesc de ${ratio.toFixed(1)} ori tensiunea sursei (${params.voltageRms} V), riscând străpungerea dielectricului și comprimarea fazorului UR.`,
       descriptionEn: `In series, UL = ${metrics.uL.toFixed(0)} V and UC = ${metrics.uC.toFixed(0)} V exceed source voltage (${params.voltageRms} V) by ${ratio.toFixed(1)}×, risking breakdown and compressing UR visually.`,
       recommendationRo: 'Crește rezistența R sau redu raportul L/C pentru a limita supratensiunea.',

@@ -36,7 +36,8 @@ Obiectiv: elevul sau profesorul trebuie să poată controla experimentul, observ
 - Nu întinde o scenă doar pentru că există lățime liberă. Mărirea Canvasului mărește și etichetele desenate în el și poate produce exact aspectul de interfață supradimensionată semnalat de utilizator.
 - Folosește rolurile tipografice comune și unități relative unde interfața trebuie să urmeze preferința de text. Verifică separat antetul, care are geometrie comună și nu trebuie să se deformeze odată cu lecția.
 - Păstrează valorile numerice proporționale cu etichetele lor. În optică s-au ales 22 px pentru valorile celor trei carduri și 13 px pentru unități; acestea sunt un reper pentru acele carduri, nu o dimensiune obligatorie pentru orice rezultat.
-- Evită separatorul punct între mărimi sau între o valoare și faza ei, când poate fi confundat cu înmulțirea. Folosește spațiere suficientă, o bară verticală sau rânduri distincte.
+- Nu folosi punctul median (`·`) ca separator între formule sau mărimi afișate alăturat; folosește o bară verticală (`|`) ori rânduri distincte. Păstrează punctul median numai când reprezintă înmulțirea în interiorul unei formule.
+- Rezervă o lățime stabilă pentru formulele cu valori dinamice și folosește cifre cu lățime tabulară, astfel încât actualizarea numerelor să nu deplaseze elementele vecine.
 - Nu introduce bare de derulare în formulele scurte afișate în text. Formulele bloc prea lungi și scenele care necesită o lățime minimă pot avea derulare locală, fără să lărgească pagina întreagă.
 - Pentru formule noi, reutilizează `PraxisMath` din antetul comun: notație simplă sau TeX, fracții suprapuse și indici structurali. Păstrează sistemele KaTeX, fracțiile CSS și indicii existenți când sunt corecți.
 - La compactarea antetului, păstrează marcajele `praxis:math-runtime`: exportul autonom le folosește pentru a include motorul matematic și fonturile. Verifică exportul din `file://` cu HTTP blocat, nu doar pagina servită local.

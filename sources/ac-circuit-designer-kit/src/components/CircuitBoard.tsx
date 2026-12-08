@@ -40,7 +40,7 @@ function parseNode(n: string): { gx: number; gy: number; x: number; y: number } 
 }
 
 function elementSubtitle(el: CircuitElement): string {
-  if (el.kind === 'ac_source') return `${formatNumber(el.value, 0)} V · ${formatNumber(el.frequency ?? 50, 1)} Hz`
+  if (el.kind === 'ac_source') return `${formatNumber(el.value, 0)} V | ${formatNumber(el.frequency ?? 50, 1)} Hz`
   if (el.kind === 'resistor') return `${formatNumber(el.value, 0)} Ω`
   if (el.kind === 'inductor') return formatInductance(el.value)
   if (el.kind === 'capacitor') return formatCapacitance(el.value)
@@ -580,7 +580,7 @@ export function CircuitBoard({
                         fontWeight="700"
                         fill="#18332F"
                       >
-                        {el.label} · {elementSubtitle(el)}
+                        {el.label} | {elementSubtitle(el)}
                       </text>
                       {el.kind !== 'switch' && meas && solution.isClosedLoop && (
                         <text
@@ -591,7 +591,7 @@ export function CircuitBoard({
                           fontWeight="600"
                           fill="#0066ff"
                         >
-                          U = {formatNumber(meas.voltageRms, 2)} V · I = {formatNumber(meas.currentRms, 2)} A
+                          U = {formatNumber(meas.voltageRms, 2)} V | I = {formatNumber(meas.currentRms, 2)} A
                         </text>
                       )}
                     </g>

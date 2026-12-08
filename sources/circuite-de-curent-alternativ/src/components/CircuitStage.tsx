@@ -49,7 +49,7 @@ export const CircuitStage: React.FC<CircuitStageProps> = ({
         lang === 'ro'
           ? `Diagramă fazorială — ${getTopologyLabel(params.topology, 'ro')}`
           : `Phasor Diagram — ${getTopologyLabel(params.topology, 'en')}`,
-      subtitle: `φ = ${metrics.phaseDeg >= 0 ? '+' : ''}${metrics.phaseDeg.toFixed(1)}° · XL = ${formatOhm(metrics.xl, unitSystem)} · XC = ${formatOhm(metrics.xc, unitSystem)}`,
+      subtitle: `φ = ${metrics.phaseDeg >= 0 ? '+' : ''}${metrics.phaseDeg.toFixed(1)}° | XL = ${formatOhm(metrics.xl, unitSystem)} | XC = ${formatOhm(metrics.xc, unitSystem)}`,
       footerLines: [
         `U = ${params.voltageRms} V | ν = ${params.frequencyHz} Hz | R = ${formatOhm(params.resistanceOhm, unitSystem)} | L = ${formatInductance(params.inductanceMh, unitSystem)} | C = ${formatCapacitance(params.capacitanceUf, unitSystem)}`,
         `Z = ${formatOhm(metrics.impedance, unitSystem)} | I = ${formatCurrent(metrics.currentRms, unitSystem)} | Q = ${metrics.qualityFactor.toFixed(2)} | cos φ = ${metrics.powerFactor.toFixed(3)}`,
@@ -65,7 +65,7 @@ export const CircuitStage: React.FC<CircuitStageProps> = ({
         lang === 'ro'
           ? `Osciloscop u(t), i(t) — ${getTopologyLabel(params.topology, 'ro')}`
           : `Oscilloscope u(t), i(t) — ${getTopologyLabel(params.topology, 'en')}`,
-      subtitle: `2 perioade · T = ${formatPeriod(1000 / Math.max(0.1, params.frequencyHz), unitSystem)} · Δφ = ${metrics.phaseDeg >= 0 ? '+' : ''}${metrics.phaseDeg.toFixed(1)}°`,
+      subtitle: `2 perioade | T = ${formatPeriod(1000 / Math.max(0.1, params.frequencyHz), unitSystem)} | Δφ = ${metrics.phaseDeg >= 0 ? '+' : ''}${metrics.phaseDeg.toFixed(1)}°`,
       footerLines: [
         `U = ${params.voltageRms} V | ν = ${params.frequencyHz} Hz | R = ${formatOhm(params.resistanceOhm, unitSystem)} | L = ${formatInductance(params.inductanceMh, unitSystem)} | C = ${formatCapacitance(params.capacitanceUf, unitSystem)}`,
         `I = ${formatCurrent(metrics.currentRms, unitSystem)} | Z = ${formatOhm(metrics.impedance, unitSystem)} | P = ${metrics.activePowerW.toFixed(2)} W | cos φ = ${metrics.powerFactor.toFixed(3)}`,
@@ -330,8 +330,9 @@ export const CircuitStage: React.FC<CircuitStageProps> = ({
                     ? 'Schemă animată — Montaj serie'
                     : 'Live Circuit — Series'}
                 </span>
-                <span className="font-mono tabular-nums whitespace-nowrap shrink-0">
-                  u(t) = {instU.toFixed(1)} V · i(t) = {formatCurrent(instI, unitSystem)}
+                <span className="grid w-[31ch] max-w-full grid-cols-2 gap-3 text-right font-mono text-xs tabular-nums">
+                  <span className="whitespace-nowrap">u(t) = {instU.toFixed(1)} V</span>
+                  <span className="whitespace-nowrap">i(t) = {formatCurrent(instI, unitSystem)}</span>
                 </span>
               </div>
 

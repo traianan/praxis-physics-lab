@@ -443,7 +443,7 @@ export const ProblemsTab: React.FC<ProblemsTabProps> = ({ lang, onLaunchPreset }
             <div className="rounded-xl border border-[#E2E8E5] dark:border-[#263832] bg-[#FAFBF9] dark:bg-[#101917] p-4 space-y-3">
               <div className="text-xs font-mono text-[#4C5E57] dark:text-[#C4D3CC] space-y-1">
                 <div>ω = 2πν = {impMetrics.omega.toFixed(2)} rad/s</div>
-                <div>XL = ω·L = {impMetrics.xl.toFixed(2)} Ω · XC = 1/(ω·C) = {impMetrics.xc.toFixed(2)} Ω</div>
+                <div>XL = ω·L = {impMetrics.xl.toFixed(2)} Ω | XC = 1/(ω·C) = {impMetrics.xc.toFixed(2)} Ω</div>
                 <div>
                   {impTopology === 'rlc-series'
                     ? `Z = √[R² + (XL − XC)²] = ${impMetrics.impedance.toFixed(2)} Ω`

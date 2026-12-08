@@ -104,13 +104,13 @@ export const PowerAnalysisPanel: React.FC<PowerAnalysisPanelProps> = ({
     }
     if (params.topology === 'r-only' || isAtResonance) {
       return lang === 'ro'
-        ? 'Transfer pur activ (cos φ ≈ 1 · Q ≈ 0 VAR)'
-        : 'Pure active power transfer (cos φ ≈ 1 · Q ≈ 0 VAR)';
+        ? 'Transfer pur activ (cos φ ≈ 1 | Q ≈ 0 VAR)'
+        : 'Pure active power transfer (cos φ ≈ 1 | Q ≈ 0 VAR)';
     }
     if (params.topology === 'l-only' || params.topology === 'c-only') {
       return lang === 'ro'
-        ? 'Schimb pur reactiv (P = 0 W · cos φ = 0)'
-        : 'Pure reactive exchange (P = 0 W · cos φ = 0)';
+        ? 'Schimb pur reactiv (P = 0 W | cos φ = 0)'
+        : 'Pure reactive exchange (P = 0 W | cos φ = 0)';
     }
     if (Q > 0) {
       return lang === 'ro'
@@ -487,7 +487,7 @@ export const PowerAnalysisPanel: React.FC<PowerAnalysisPanelProps> = ({
                 {lang === 'ro' ? 'Factor de putere cos φ = P / S' : 'Power Factor cos φ = P / S'}
               </span>
               <span className="font-mono font-bold text-[#115E4B] dark:text-[#34D399] tabular-nums shrink-0">
-                {cosPhi.toFixed(3)} · φ = {phaseDeg >= 0 ? '+' : ''}
+                {cosPhi.toFixed(3)} | φ = {phaseDeg >= 0 ? '+' : ''}
                 {phaseDeg.toFixed(1)}°
               </span>
             </div>

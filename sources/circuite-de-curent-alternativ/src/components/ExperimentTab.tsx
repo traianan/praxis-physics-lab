@@ -820,7 +820,7 @@ export const ExperimentTab: React.FC<ExperimentTabProps> = ({
                     </span>
                   </div>
                   <span className="text-center whitespace-nowrap shrink-0 font-mono text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#E4F2EC] dark:bg-[#173A2F] text-[#0E5443] dark:text-[#6EE7B7]">
-                    {lang === 'ro' ? 'STABIL' : 'STABLE'} · Q={metrics.qualityFactor.toFixed(1)}
+                    {lang === 'ro' ? 'STABIL' : 'STABLE'} | Q={metrics.qualityFactor.toFixed(1)}
                   </span>
                 </div>
                 <div className="min-h-[34px] flex items-center">
@@ -1013,7 +1013,7 @@ export const ExperimentTab: React.FC<ExperimentTabProps> = ({
             <div className="rounded-xl border border-[#E2E8E5] dark:border-[#263832] bg-[#FAFBF9] dark:bg-[#192622] p-2.5 min-h-[102px] flex flex-col justify-start gap-1">
               <div className="flex items-center justify-between gap-1 text-[11px] text-[#4C5E57] dark:text-[#C4D3CC]">
                 <span className="font-semibold break-words">
-                  {params.topology === 'rlc-parallel' ? 'I(ν) · Min la ν₀' : 'I(ν) · Rezonanță'}
+                  {params.topology === 'rlc-parallel' ? 'I(ν) | Min la ν₀' : 'I(ν) | Rezonanță'}
                 </span>
                 <span className="font-mono tabular-nums text-[#115E4B] dark:text-[#34D399] whitespace-nowrap shrink-0">
                   ν₀={metrics.resonanceFreqHz.toFixed(0)}Hz
@@ -1946,7 +1946,7 @@ export const ExperimentTab: React.FC<ExperimentTabProps> = ({
                 precision={unitSystem === 'scientific' ? 6 : 1}
                 secondaryText={
                   unitSystem === 'scientific'
-                    ? `${formatSci(params.capacitanceUf * 1e-6, 3)} F · XC = ${metrics.xc.toFixed(2)} Ω`
+                    ? `${formatSci(params.capacitanceUf * 1e-6, 3)} F | XC = ${metrics.xc.toFixed(2)} Ω`
                     : undefined
                 }
                 onChange={(val) =>
@@ -2039,7 +2039,7 @@ export const ExperimentTab: React.FC<ExperimentTabProps> = ({
                       : 'Standard Lab Units'}
                   </span>
                   <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-white dark:bg-[#141F1C] border border-[#DCE3DF] dark:border-[#263832] text-[#115E4B] dark:text-[#34D399]">
-                    mH · μF · mA · ms
+                    mH, μF, mA, ms
                   </span>
                 </div>
                 <p className="text-xs text-[#4C5E57] dark:text-[#98ABA3] mt-1 leading-relaxed">
@@ -2065,7 +2065,7 @@ export const ExperimentTab: React.FC<ExperimentTabProps> = ({
                       : 'Scientific / Derived SI Units'}
                   </span>
                   <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-white dark:bg-[#141F1C] border border-[#DCE3DF] dark:border-[#263832] text-[#115E4B] dark:text-[#34D399]">
-                    H · F · A · s · rad
+                    H, F, A, s, rad
                   </span>
                 </div>
                 <p className="text-xs text-[#4C5E57] dark:text-[#98ABA3] mt-1 leading-relaxed">

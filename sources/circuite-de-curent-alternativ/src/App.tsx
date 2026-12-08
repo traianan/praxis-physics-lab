@@ -180,10 +180,10 @@ export default function App() {
             ? `Rezonanță atinsă la ν₀ ≈ ${metrics.resonanceFreqHz.toFixed(1)} Hz`
             : `Resonance reached at ν₀ ≈ ${metrics.resonanceFreqHz.toFixed(1)} Hz`,
           lang === 'ro'
-            ? `XL = XC · φ = ${metrics.phaseDeg.toFixed(1)}° · I = ${formatCurrent(
+            ? `XL = XC | φ = ${metrics.phaseDeg.toFixed(1)}° | I = ${formatCurrent(
                 metrics.currentRms
               )}`
-            : `XL = XC · φ = ${metrics.phaseDeg.toFixed(1)}° · I = ${formatCurrent(
+            : `XL = XC | φ = ${metrics.phaseDeg.toFixed(1)}° | I = ${formatCurrent(
                 metrics.currentRms
               )}`,
           4200
@@ -349,7 +349,7 @@ export default function App() {
       lang === 'ro'
         ? `Măsurătoare înregistrată (#${Math.min(25, measurements.length + 1)})`
         : `Measurement recorded (#${Math.min(25, measurements.length + 1)})`,
-      `ν = ${params.frequencyHz} Hz · I = ${formatCurrent(metrics.currentRms)} · Z = ${formatOhm(
+      `ν = ${params.frequencyHz} Hz | I = ${formatCurrent(metrics.currentRms)} | Z = ${formatOhm(
         metrics.impedance
       )}`
     );
