@@ -1159,7 +1159,7 @@ export const simulations = [
   },
   {
     "id": "circuite-de-curent-alternativ",
-    "addedOn": "2026-11-29",
+    "addedOn": "2026-12-08",
     "addedOrder": 1,
     "chapter": "electricitate-magnetism-circuite",
     "title": "Circuite de curent alternativ",
