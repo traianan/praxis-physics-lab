@@ -96,7 +96,7 @@ export function OscilloscopePanel({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h3 className="text-[15px] font-bold text-[#18332F]">
-            {probeMode ? "Osciloscop cu sonde — CH1(t), CH2(t)" : "Osciloscop dual-canal — u(t), i(t) &amp; defazaj Δφ"}
+            {probeMode ? "Osciloscop cu sonde — CH1(t), CH2(t)" : "Osciloscop dual-canal — u(t), i(t) & defazaj Δφ"}
           </h3>
           <p className="text-[12.5px] text-[#586D63]">{phaseLabel}</p>
         </div>
