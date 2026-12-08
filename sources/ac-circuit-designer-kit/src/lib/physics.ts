@@ -144,6 +144,100 @@ function solveComplexLinearSystem(A: Complex[][], b: Complex[]): Complex[] | nul
   return x
 }
 
+/** Distributes the already-solved branch currents across ideal wires/meters/switches.
+ * Equal unit conductance is used only to choose a stable display flow where ideal
+ * parallel paths make the physical current division indeterminate. It does not
+ * affect the MNA solution. */
+function calculateIdealConnectionCurrents(
+  elements: CircuitElement[],
+  branchCurrents: Map<string, Complex>
+): Map<string, Complex> {
+  const zero: Complex = { re: 0, im: 0 }
+  const idealEdges = elements.filter(
+    el => el.kind === 'wire' || el.kind === 'ammeter' || (el.kind === 'switch' && el.closed !== false)
+  )
+  const currents = new Map(idealEdges.map(edge => [edge.id, { ...zero }]))
+  const edgesByNode = new Map<string, CircuitElement[]>()
+  const externalCurrent = new Map<string, Complex>()
+  const addCurrent = (node: string, value: Complex) => {
+    const current = externalCurrent.get(node) ?? { ...zero }
+    externalCurrent.set(node, cAdd(current, value))
+  }
+
+  for (const edge of idealEdges) {
+    if (edge.n1 === edge.n2) continue
+    edgesByNode.set(edge.n1, [...(edgesByNode.get(edge.n1) ?? []), edge])
+    edgesByNode.set(edge.n2, [...(edgesByNode.get(edge.n2) ?? []), edge])
+  }
+
+  for (const el of elements) {
+    if (
+      el.kind === 'wire' ||
+      el.kind === 'ammeter' ||
+      (el.kind === 'switch' && el.closed !== false) ||
+      el.kind === 'voltmeter' ||
+      el.kind === 'switch'
+    ) continue
+    const current = branchCurrents.get(el.id) ?? zero
+    addCurrent(el.n1, current)
+    addCurrent(el.n2, { re: -current.re, im: -current.im })
+  }
+
+  const visited = new Set<string>()
+  for (const start of edgesByNode.keys()) {
+    if (visited.has(start)) continue
+    const nodes: string[] = []
+    const componentEdges = new Map<string, CircuitElement>()
+    const queue = [start]
+    visited.add(start)
+    while (queue.length) {
+      const node = queue.shift()!
+      nodes.push(node)
+      for (const edge of edgesByNode.get(node) ?? []) {
+        componentEdges.set(edge.id, edge)
+        const other = edge.n1 === node ? edge.n2 : edge.n1
+        if (!visited.has(other)) {
+          visited.add(other)
+          queue.push(other)
+        }
+      }
+    }
+
+    const reference = nodes[0]
+    const unknownNodes = nodes.slice(1)
+    const indices = new Map(unknownNodes.map((node, index) => [node, index]))
+    const matrix: Complex[][] = unknownNodes.map(() =>
+      unknownNodes.map(() => ({ ...zero }))
+    )
+    const rhs = unknownNodes.map(node => {
+      const injection = externalCurrent.get(node) ?? zero
+      return { re: -injection.re, im: -injection.im }
+    })
+
+    for (const edge of componentEdges.values()) {
+      const i1 = indices.get(edge.n1)
+      const i2 = indices.get(edge.n2)
+      if (i1 !== undefined) matrix[i1][i1].re += 1
+      if (i2 !== undefined) matrix[i2][i2].re += 1
+      if (i1 !== undefined && i2 !== undefined) {
+        matrix[i1][i2].re -= 1
+        matrix[i2][i1].re -= 1
+      }
+    }
+
+    const solved = solveComplexLinearSystem(matrix, rhs) ?? unknownNodes.map(() => ({ ...zero }))
+    const potentials = new Map<string, Complex>([[reference, zero]])
+    unknownNodes.forEach((node, index) => potentials.set(node, solved[index]))
+    for (const edge of componentEdges.values()) {
+      const v1 = potentials.get(edge.n1) ?? zero
+      const v2 = potentials.get(edge.n2) ?? zero
+      currents.set(edge.id, cSub(v1, v2))
+    }
+  }
+
+  return currents
+}
+
 export function solveCircuitMNA(
   elements: CircuitElement[],
   overrideFreq?: number
@@ -356,6 +450,7 @@ export function solveCircuitMNA(
   let totalR = 0
   let totalXL = 0
   let totalXC = 0
+  const branchCurrents = new Map<string, Complex>()
 
   // Compute branch current through ammeters via KCL on connected components or adjacent elements
   for (const el of elements) {
@@ -391,6 +486,8 @@ export function solveCircuitMNA(
       current = iOut
       impedance = equivalentImpedance
     }
+
+    branchCurrents.set(el.id, current)
 
     const iRms = cAbs(current)
     const iPhase = cArg(current)
@@ -434,6 +531,14 @@ export function solveCircuitMNA(
         emptyMeasurements[el.id].currentPhase = -totalPhase
       }
     }
+  }
+
+  // Ideal conductors share a potential in MNA, so their individual currents are
+  // recovered from KCL for display. This makes open-ended wire branches carry 0 A.
+  const idealCurrents = calculateIdealConnectionCurrents(elements, branchCurrents)
+  for (const [id, current] of idealCurrents) {
+    emptyMeasurements[id].currentRms = cAbs(current)
+    emptyMeasurements[id].currentPhase = cArg(current)
   }
 
   const apparentPower = sourceVoltage * totalCurrent

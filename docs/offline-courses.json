@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-08T19:16:43.058Z",
+  "builtAt": "2026-12-08T19:38:57.028Z",
   "courses": [
     {
       "id": "coarde-tuburi-sonore",
@@ -620,7 +620,7 @@
     {
       "id": "circuite-de-curent-alternativ",
       "file": "public/simulari/circuite-de-curent-alternativ/circuite-de-curent-alternativ.zip",
-      "sha256": "a71830f4bb62e72af01078f5b4429f2a056070673162d126c95aff8e17ec98da",
+      "sha256": "ffe6d68a1244da054b8d6b75f0e3fd94b9cd2d5cf8623b8e39c10585054a18a9",
       "languages": [
         "ro",
         "en"

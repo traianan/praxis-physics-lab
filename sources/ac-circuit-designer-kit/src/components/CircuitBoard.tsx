@@ -484,11 +484,10 @@ export function CircuitBoard({
               solution.isClosedLoop &&
               el.kind !== 'voltmeter' &&
               !(el.kind === 'switch' && el.closed === false) &&
-              (el.kind === 'wire'
-                ? !voltmeterLeadWireIds.has(el.id) && solution.totalCurrent > 1e-4
-                : branchI > 1e-4)
+              !(el.kind === 'wire' && voltmeterLeadWireIds.has(el.id)) &&
+              branchI > 1e-4
 
-            const amp = el.kind === 'wire' ? solution.totalCurrent : branchI
+            const amp = branchI
             const oscOffset = showCurrent
               ? Math.sin(animPhase - branchPhase) * Math.min(14, 4 + amp * 28)
               : 0
