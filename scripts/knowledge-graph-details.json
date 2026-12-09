@@ -690,6 +690,86 @@
       "explanation": "Numărul de undă k = 2π/λ exprimă periodicitatea spațială a undei.",
       "explanationEn": "The wavenumber k = 2π/λ expresses a wave’s spatial periodicity.",
       "references": ["lesson:fetele-numarului-pi"]
+    },
+    {
+      "source": "lesson:circuite-de-curent-alternativ",
+      "target": "lesson:legea-lui-ohm",
+      "relation": "requires",
+      "explanation": "Analiza circuitelor de curent alternativ folosește relațiile dintre tensiune, curent și impedanță construite pe legea lui Ohm.",
+      "explanationEn": "Alternating-current circuit analysis builds on the relationships between voltage, current and impedance introduced by Ohm’s law.",
+      "references": ["lesson:circuite-de-curent-alternativ"]
+    },
+    {
+      "source": "lesson:transformatorul",
+      "target": "lesson:laboratorul-electromagnetic-faraday",
+      "relation": "requires",
+      "explanation": "Transformatorul aplică inducția electromagnetică: variația fluxului magnetic produce tensiune indusă.",
+      "explanationEn": "A transformer applies electromagnetic induction: changing magnetic flux produces induced voltage.",
+      "references": ["lesson:transformatorul"]
+    },
+    {
+      "source": "lesson:transformatorul",
+      "target": "lesson:circuite-de-curent-alternativ",
+      "relation": "requires",
+      "explanation": "Studiul tensiunilor și curenților alternativi oferă contextul pentru raportul de transformare și valorile efective.",
+      "explanationEn": "Studying alternating voltages and currents provides context for the transformation ratio and RMS values.",
+      "references": ["lesson:transformatorul"]
+    },
+    {
+      "source": "lesson:kit-pentru-circuite-de-curent-continuu",
+      "target": "lesson:legea-lui-ohm",
+      "relation": "requires",
+      "explanation": "Analiza circuitelor și interpretarea măsurătorilor de tensiune și curent folosesc legea lui Ohm.",
+      "explanationEn": "Circuit analysis and interpretation of voltage and current measurements use Ohm’s law.",
+      "references": ["lesson:kit-pentru-circuite-de-curent-continuu"]
+    },
+    {
+      "source": "lesson:fetele-numarului-pi",
+      "target": "lesson:functii-trigonometrice",
+      "relation": "requires",
+      "explanation": "Folosirea unghiurilor în radiani și a funcțiilor trigonometrice susține descrierea rotației și a oscilațiilor din lecție.",
+      "explanationEn": "Radians and trigonometric functions support the lesson’s treatment of rotation and oscillations.",
+      "references": ["lesson:fetele-numarului-pi"]
+    },
+    {
+      "source": "lesson:fetele-numarului-pi",
+      "target": "lesson:miscarea-circulara-uniforma",
+      "relation": "requires",
+      "explanation": "Legătura dintre perioadă, viteză unghiulară și mișcare circulară este necesară pentru aplicațiile rotației.",
+      "explanationEn": "The relation between period, angular speed and circular motion supports the lesson’s rotation applications.",
+      "references": ["lesson:fetele-numarului-pi"]
+    },
+    {
+      "source": "lesson:interferenta-luminii",
+      "target": "lesson:unde-electromagnetice",
+      "relation": "requires",
+      "explanation": "Interferența luminii folosește modelul ondulatoriu electromagnetic și relațiile dintre frecvență și lungime de undă.",
+      "explanationEn": "Light interference uses the electromagnetic wave model and the relationships between frequency and wavelength.",
+      "references": ["lesson:interferenta-luminii"]
+    },
+    {
+      "source": "lesson:unde-electromagnetice",
+      "target": "lesson:unde-mecanice",
+      "relation": "requires",
+      "explanation": "Noțiunile de frecvență, perioadă, lungime de undă și propagare introduse pentru undele mecanice susțin studiul undelor electromagnetice.",
+      "explanationEn": "Frequency, period, wavelength and propagation introduced for mechanical waves support the study of electromagnetic waves.",
+      "references": ["lesson:unde-electromagnetice"]
+    },
+    {
+      "source": "lesson:elemente-de-acustica",
+      "target": "lesson:unde-mecanice",
+      "relation": "requires",
+      "explanation": "Sunetul este o undă mecanică; cunoașterea propagării și a mărimilor unei unde pregătește studiul acusticii.",
+      "explanationEn": "Sound is a mechanical wave; understanding wave propagation and quantities prepares students for acoustics.",
+      "references": ["lesson:elemente-de-acustica"]
+    },
+    {
+      "source": "lesson:luna-faze-maree",
+      "target": "lesson:interactiunea-gravitationala",
+      "relation": "requires",
+      "explanation": "Explicarea orbitării, a mareelor și a variației forței gravitaționale cere baza despre interacțiunea gravitațională.",
+      "explanationEn": "Explaining orbits, tides and the variation of gravitational force requires the foundations of gravitational interaction.",
+      "references": ["lesson:luna-faze-maree"]
     }
   ]
 }

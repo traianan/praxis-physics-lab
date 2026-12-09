@@ -11941,6 +11941,176 @@
         "lesson:fetele-numarului-pi"
       ],
       "crossChapter": true
+    },
+    {
+      "id": "requires|lesson:circuite-de-curent-alternativ|lesson:legea-lui-ohm",
+      "source": "lesson:circuite-de-curent-alternativ",
+      "target": "lesson:legea-lui-ohm",
+      "type": "semantic",
+      "relation": "requires",
+      "label": "Are ca prerechizit",
+      "labelEn": "Requires prior study of",
+      "explanation": "Analiza circuitelor de curent alternativ folosește relațiile dintre tensiune, curent și impedanță construite pe legea lui Ohm.",
+      "explanationEn": "Alternating-current circuit analysis builds on the relationships between voltage, current and impedance introduced by Ohm’s law.",
+      "directed": true,
+      "validation": "validated",
+      "references": [
+        "lesson:circuite-de-curent-alternativ"
+      ],
+      "crossChapter": false
+    },
+    {
+      "id": "requires|lesson:transformatorul|lesson:laboratorul-electromagnetic-faraday",
+      "source": "lesson:transformatorul",
+      "target": "lesson:laboratorul-electromagnetic-faraday",
+      "type": "semantic",
+      "relation": "requires",
+      "label": "Are ca prerechizit",
+      "labelEn": "Requires prior study of",
+      "explanation": "Transformatorul aplică inducția electromagnetică: variația fluxului magnetic produce tensiune indusă.",
+      "explanationEn": "A transformer applies electromagnetic induction: changing magnetic flux produces induced voltage.",
+      "directed": true,
+      "validation": "validated",
+      "references": [
+        "lesson:transformatorul"
+      ],
+      "crossChapter": false
+    },
+    {
+      "id": "requires|lesson:transformatorul|lesson:circuite-de-curent-alternativ",
+      "source": "lesson:transformatorul",
+      "target": "lesson:circuite-de-curent-alternativ",
+      "type": "semantic",
+      "relation": "requires",
+      "label": "Are ca prerechizit",
+      "labelEn": "Requires prior study of",
+      "explanation": "Studiul tensiunilor și curenților alternativi oferă contextul pentru raportul de transformare și valorile efective.",
+      "explanationEn": "Studying alternating voltages and currents provides context for the transformation ratio and RMS values.",
+      "directed": true,
+      "validation": "validated",
+      "references": [
+        "lesson:transformatorul"
+      ],
+      "crossChapter": false
+    },
+    {
+      "id": "requires|lesson:kit-pentru-circuite-de-curent-continuu|lesson:legea-lui-ohm",
+      "source": "lesson:kit-pentru-circuite-de-curent-continuu",
+      "target": "lesson:legea-lui-ohm",
+      "type": "semantic",
+      "relation": "requires",
+      "label": "Are ca prerechizit",
+      "labelEn": "Requires prior study of",
+      "explanation": "Analiza circuitelor și interpretarea măsurătorilor de tensiune și curent folosesc legea lui Ohm.",
+      "explanationEn": "Circuit analysis and interpretation of voltage and current measurements use Ohm’s law.",
+      "directed": true,
+      "validation": "validated",
+      "references": [
+        "lesson:kit-pentru-circuite-de-curent-continuu"
+      ],
+      "crossChapter": false
+    },
+    {
+      "id": "requires|lesson:fetele-numarului-pi|lesson:functii-trigonometrice",
+      "source": "lesson:fetele-numarului-pi",
+      "target": "lesson:functii-trigonometrice",
+      "type": "semantic",
+      "relation": "requires",
+      "label": "Are ca prerechizit",
+      "labelEn": "Requires prior study of",
+      "explanation": "Folosirea unghiurilor în radiani și a funcțiilor trigonometrice susține descrierea rotației și a oscilațiilor din lecție.",
+      "explanationEn": "Radians and trigonometric functions support the lesson’s treatment of rotation and oscillations.",
+      "directed": true,
+      "validation": "validated",
+      "references": [
+        "lesson:fetele-numarului-pi"
+      ],
+      "crossChapter": false
+    },
+    {
+      "id": "requires|lesson:fetele-numarului-pi|lesson:miscarea-circulara-uniforma",
+      "source": "lesson:fetele-numarului-pi",
+      "target": "lesson:miscarea-circulara-uniforma",
+      "type": "semantic",
+      "relation": "requires",
+      "label": "Are ca prerechizit",
+      "labelEn": "Requires prior study of",
+      "explanation": "Legătura dintre perioadă, viteză unghiulară și mișcare circulară este necesară pentru aplicațiile rotației.",
+      "explanationEn": "The relation between period, angular speed and circular motion supports the lesson’s rotation applications.",
+      "directed": true,
+      "validation": "validated",
+      "references": [
+        "lesson:fetele-numarului-pi"
+      ],
+      "crossChapter": true
+    },
+    {
+      "id": "requires|lesson:interferenta-luminii|lesson:unde-electromagnetice",
+      "source": "lesson:interferenta-luminii",
+      "target": "lesson:unde-electromagnetice",
+      "type": "semantic",
+      "relation": "requires",
+      "label": "Are ca prerechizit",
+      "labelEn": "Requires prior study of",
+      "explanation": "Interferența luminii folosește modelul ondulatoriu electromagnetic și relațiile dintre frecvență și lungime de undă.",
+      "explanationEn": "Light interference uses the electromagnetic wave model and the relationships between frequency and wavelength.",
+      "directed": true,
+      "validation": "validated",
+      "references": [
+        "lesson:interferenta-luminii"
+      ],
+      "crossChapter": false
+    },
+    {
+      "id": "requires|lesson:unde-electromagnetice|lesson:unde-mecanice",
+      "source": "lesson:unde-electromagnetice",
+      "target": "lesson:unde-mecanice",
+      "type": "semantic",
+      "relation": "requires",
+      "label": "Are ca prerechizit",
+      "labelEn": "Requires prior study of",
+      "explanation": "Noțiunile de frecvență, perioadă, lungime de undă și propagare introduse pentru undele mecanice susțin studiul undelor electromagnetice.",
+      "explanationEn": "Frequency, period, wavelength and propagation introduced for mechanical waves support the study of electromagnetic waves.",
+      "directed": true,
+      "validation": "validated",
+      "references": [
+        "lesson:unde-electromagnetice"
+      ],
+      "crossChapter": true
+    },
+    {
+      "id": "requires|lesson:elemente-de-acustica|lesson:unde-mecanice",
+      "source": "lesson:elemente-de-acustica",
+      "target": "lesson:unde-mecanice",
+      "type": "semantic",
+      "relation": "requires",
+      "label": "Are ca prerechizit",
+      "labelEn": "Requires prior study of",
+      "explanation": "Sunetul este o undă mecanică; cunoașterea propagării și a mărimilor unei unde pregătește studiul acusticii.",
+      "explanationEn": "Sound is a mechanical wave; understanding wave propagation and quantities prepares students for acoustics.",
+      "directed": true,
+      "validation": "validated",
+      "references": [
+        "lesson:elemente-de-acustica"
+      ],
+      "crossChapter": false
+    },
+    {
+      "id": "requires|lesson:luna-faze-maree|lesson:interactiunea-gravitationala",
+      "source": "lesson:luna-faze-maree",
+      "target": "lesson:interactiunea-gravitationala",
+      "type": "semantic",
+      "relation": "requires",
+      "label": "Are ca prerechizit",
+      "labelEn": "Requires prior study of",
+      "explanation": "Explicarea orbitării, a mareelor și a variației forței gravitaționale cere baza despre interacțiunea gravitațională.",
+      "explanationEn": "Explaining orbits, tides and the variation of gravitational force requires the foundations of gravitational interaction.",
+      "directed": true,
+      "validation": "validated",
+      "references": [
+        "lesson:luna-faze-maree"
+      ],
+      "crossChapter": false
     }
   ],
   "pathway": [
@@ -12373,11 +12543,11 @@
   ],
   "statistics": {
     "nodes": 192,
-    "edges": 498,
-    "crossChapterEdges": 221,
-    "validatedCrossChapterEdges": 15,
+    "edges": 508,
+    "crossChapterEdges": 223,
+    "validatedCrossChapterEdges": 17,
     "sharedNodes": 35,
     "validatedAnalogies": 3,
-    "validatedPrerequisites": 4
+    "validatedPrerequisites": 14
   }
 }
