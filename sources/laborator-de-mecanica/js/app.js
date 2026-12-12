@@ -832,13 +832,13 @@
       '</div>';
   }
 
-  function rangeRow(kind, id, field, value, min, max, step, unit, label) {
+  function rangeRow(kind, id, field, value, min, max, step, unit, label, withNumberStepper) {
     return '<div class="slider-row">' +
       '<input type="range" min="' + min + '" max="' + max + '" step="' + step + '" value="' + value + '"' +
       ' data-kind="' + kind + '" data-id="' + esc(id) + '" data-field="' + field + '"' +
       (label ? ' aria-label="' + esc(label) + '"' : '') + '>' +
       '<span class="insp-value" data-live="' + field + '">' + num(value, 2) + ' ' + esc(unit || '') + '</span>' +
-      stepper(kind, id, field, value, min, max, step, unit) +
+      (withNumberStepper === false ? '' : stepper(kind, id, field, value, min, max, step, unit)) +
       '</div>';
   }
 
@@ -900,7 +900,7 @@
         '</div>' +
         '<div class="insp-section">' +
           '<label class="insp-label">' + esc(t('insp.length')) + ' <span class="unit">m</span></label>' +
-          rangeRow('plane', item.id, 'lengthM', item.lengthM.toFixed(2), 0.8, 3.2, 0.05, 'm') +
+          rangeRow('plane', item.id, 'lengthM', item.lengthM.toFixed(2), 0.8, 3.2, 0.05, 'm', null, false) +
         '</div>' +
         '<div class="insp-section">' +
           '<label class="insp-label">' + esc(t('insp.surface')) + '</label>' +

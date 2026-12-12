@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-12T20:01:23.020Z",
+  "builtAt": "2026-12-12T20:10:18.395Z",
   "courses": [
     {
       "id": "unde-electromagnetice",
@@ -631,7 +631,7 @@
     {
       "id": "laborator-de-mecanica",
       "file": "public/simulari/laborator-de-mecanica/laborator-de-mecanica.zip",
-      "sha256": "6c9d95fdb66ea46f17de8a3f5ce0188a6a86995d6f32725bac8e925499732dec",
+      "sha256": "27effea4a514d00109c3493c9cae74c41a22d32255ee5e928c8bd8fd2720252f",
       "languages": [
         "ro",
         "en"
