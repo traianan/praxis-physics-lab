@@ -31,7 +31,7 @@ css=css.replace(/:scope\.board-mode\s+\.page/g,':scope.board-mode > #main.page')
  .replace(/:scope\.board-mode\s+\.scene-card/g,':scope.board-mode .scene-card');
 const adaptation=`
 :scope{--petrol:var(--praxis-color-petrol,#103f3b);--petrol-2:var(--praxis-color-primary,#17685f);--mint:var(--praxis-color-success-soft,#c5e8a5);--ivory:var(--praxis-color-canvas,#f7f5ee);--surface:var(--praxis-color-surface,#fffefa);--surface-2:var(--praxis-color-surface-2,#f2f5ef);--ink:var(--praxis-color-ink,#18332f);--muted:var(--praxis-color-muted,#586d63);--border:var(--praxis-color-border,#dce3dc);--border-strong:var(--praxis-color-border-strong,#c5d0c8);--focus:var(--praxis-color-focus,#297f75);font-family:var(--praxis-font-sans,"Segoe UI",Arial,sans-serif);}
-#main.page{width:100%;max-width:none;min-width:0;margin:0 auto;padding:6px clamp(8px,1.2vw,20px) 12px;}
+#main.page{width:100%;max-width:var(--praxis-lesson-max-width,1400px);min-width:0;margin:0 auto;padding:6px clamp(8px,1.2vw,20px) 12px;}
 .tabs-shell{display:none!important;}
 .tabs{width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--border-strong) transparent;}
 .tab{flex:0 0 auto;min-height:46px;white-space:nowrap;}
@@ -48,7 +48,7 @@ const adaptation=`
 #scene-canvas{touch-action:none;max-height:min(36vh,420px);object-fit:contain;}
 #mini-chart{max-height:150px;object-fit:contain;}
 .tool-btn,.ctl,.icon-btn,.model-btn,.text-btn,.tab,.speed-control select{touch-action:manipulation;}
-#main.page{max-width:none;}
+
 :scope.board-mode > #main.page{max-width:none;padding:4px 10px 10px;}
 :scope.board-mode .workbench{grid-template-columns:minmax(0,1fr) minmax(280px,.38fr);}
 :scope.board-mode .stage-col{grid-template-columns:minmax(0,1fr);}
@@ -62,8 +62,8 @@ const adaptation=`
 @media(max-width:480px){.tool-list{grid-template-columns:repeat(2,minmax(0,1fr));}.tab{font-size:.78rem;padding-inline:10px;}}
 `;
 const compiledCSS=await flattenScopedCSS(`@scope (#mecanica-root){${css}\n${adaptation}}\n`);
-await write('public/shared/mechanics.css',compiledCSS+'\n#praxis-original > .topbar:not(.praxis-lab-header),#praxis-original > .reveal-header{display:none!important}\n#praxis-original{width:100%;max-width:none!important;margin:0 auto}\n.praxis-lab-nav{width:min(calc(100% - 24px),1880px);max-width:none!important;min-height:52px;margin:6px auto 4px;display:flex;align-items:center;gap:10px}\n.praxis-lab-nav .tabs{display:flex;min-width:0;width:100%;height:auto;gap:4px;overflow-x:auto;align-items:center;padding:0;flex-wrap:nowrap}\n.praxis-lab-nav .tab{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:46px;padding:7px 12px;font-size:.84rem;white-space:nowrap}\n.praxis-lab-nav .tab svg{width:18px;height:18px;flex:none}\n.praxis-lab-nav .tab span{display:inline;font-size:inherit}\n.praxis-lab-nav>details{display:none!important}\n.praxis-course-tools{display:none!important}\n@media(max-width:760px){.praxis-lab-nav{width:100%;min-height:50px;margin:4px auto;padding-inline:8px}.praxis-lab-nav .tabs{gap:4px}.praxis-lab-nav .tab{min-height:48px;padding-inline:11px;font-size:.78rem}}\nbody.board-mode .praxis-lab-nav{display:none!important}\n');
-await cp(path.join(source,'assets'),path.join(out,'assets'),{recursive:true,force:true});
+await write('public/shared/mechanics.css',compiledCSS+'\n#praxis-original > .topbar:not(.praxis-lab-header),#praxis-original > .reveal-header{display:none!important}\n#praxis-original{width:100%;max-width:none!important;margin:0 auto}\n.praxis-lab-nav{width:min(calc(100% - 48px),1500px);max-width:1500px;min-height:52px;margin:6px auto 4px;display:flex;align-items:center;gap:10px}\n.praxis-lab-nav .tabs{display:flex;min-width:0;width:100%;height:auto;gap:4px;overflow-x:auto;align-items:center;padding:0;flex-wrap:nowrap}\n.praxis-lab-nav .tab{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:46px;padding:7px 12px;font-size:.84rem;white-space:nowrap}\n.praxis-lab-nav .tab svg{width:18px;height:18px;flex:none}\n.praxis-lab-nav .tab span{display:inline;font-size:inherit}\n.praxis-lab-nav>details{display:none!important}\n.praxis-course-tools{display:none!important}\n@media(max-width:760px){.praxis-lab-nav{width:100%;min-height:50px;margin:4px auto;padding-inline:8px}.praxis-lab-nav .tabs{gap:4px}.praxis-lab-nav .tab{min-height:48px;padding-inline:11px;font-size:.78rem}}\nbody.board-mode .praxis-lab-nav{display:none!important}\n');
+const assets=path.join(source,'assets');try{await cp(assets,path.join(out,'assets'),{recursive:true,force:true});}catch(error){if(error.code!=='ENOENT')throw error;}
 for(const file of ['physics.js','presets.js','i18n.js','content.js','audio.js','render.js','charts.js','app.js']){
  let contents=await read('js/'+file);
  if(file==='app.js')contents=contents.replace("source.postMessage(payload, '*')","source.postMessage(payload, root.location.origin)");
