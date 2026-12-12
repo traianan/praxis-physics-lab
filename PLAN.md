@@ -1,3 +1,10 @@
+# Clarificare trusă și layout — Laborator de mecanică — 2026-12-12
+
+1. [x] Compară cerința cu kitul AC și identifică de ce adaptorul integrat mută trusa deasupra scenei.
+2. [x] Păstrează trusa în coloana stângă pe desktop și tabletă lată; pe ecrane înguste, afișeaz-o înaintea scenei, într-un rând compact.
+3. [x] Explică în RO/EN adăugarea prin selectare + click/atingere sau drag cu mouse-ul, mutarea prin selectare + drag și eliminarea individuală/separată față de „Golește”.
+4. [x] Regenerează distribuția și verifică adăugarea, mutarea, ștergerea, layoutul responsive, RO/EN și consola în browser; fără schimbări de fizică.
+
 # Integrare „Laborator de mecanică” — 2026-12-12
 
 1. [x] Auditează sursa și modelul, apoi păstrează o copie reproductibilă în `sources/laborator-de-mecanica/`.

@@ -1481,7 +1481,7 @@
       pulley: t('scene.hint.place'),
       string: t('toast.selectTwoBodies'),
       erase: t('scene.hint.place'),
-      select: ''
+      select: t('scene.hint.drag')
     };
     showSceneHint(hints[id] || '');
     if (id === 'string') connectTool();

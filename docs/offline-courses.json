@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-12T16:04:25.036Z",
+  "builtAt": "2026-12-12T17:38:50.580Z",
   "courses": [
     {
       "id": "coarde-tuburi-sonore",
@@ -631,7 +631,7 @@
     {
       "id": "laborator-de-mecanica",
       "file": "public/simulari/laborator-de-mecanica/laborator-de-mecanica.zip",
-      "sha256": "859cdc3ccb525453c82a04cf7d13981d8cb2736c64de2251d3e2767613c15294",
+      "sha256": "207b184ccff1373c5107af28fb8ad77b5752b6e2f4d5024557242a88376a5cb5",
       "languages": [
         "ro",
         "en"

@@ -2957,8 +2957,9 @@
   outline-offset: -3px;
 }
 :where(#mecanica-root) .workbench {
-  grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr);
+  grid-template-columns: minmax(176px, 210px) minmax(0, 1fr) minmax(290px, 360px);
   gap: 8px;
+  align-items: start;
 }
 :where(#mecanica-root) .stage-col {
   display: grid;
@@ -2973,9 +2974,9 @@
   min-width: 0;
 }
 :where(#mecanica-root) .inspector-col {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
   gap: 8px;
   min-width: 0;
 }
@@ -2985,18 +2986,29 @@
   min-width: 0;
 }
 :where(#mecanica-root) .toolbox {
-  grid-column: 1/-1;
-  padding-bottom: 4px;
+  grid-column: 1;
+  min-width: 0;
+  padding-bottom: 8px;
 }
 :where(#mecanica-root) .tool-list {
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
 }
 :where(#mecanica-root) .tool-btn {
-  min-height: 62px;
-  justify-content: center;
+  min-width: 0;
+  min-height: 56px;
+  justify-content: flex-start;
+}
+:where(#mecanica-root) .toolbox .card-head {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 8px 10px 6px;
+}
+:where(#mecanica-root) .toolbox .card-head h2 {
+  width: 100%;
 }
 :where(#mecanica-root) .toolbox-note {
-  display: none;
+  display: block;
 }
 :where(#mecanica-root) #scene-canvas {
   touch-action: none;
@@ -3006,6 +3018,9 @@
 :where(#mecanica-root) #mini-chart {
   max-height: 150px;
   object-fit: contain;
+}
+:where(#mecanica-root) .chart-tabs button {
+  white-space: nowrap;
 }
 :where(#mecanica-root) .tool-btn,
 :where(#mecanica-root) .ctl,
@@ -3021,16 +3036,18 @@
   padding: 4px 10px 10px;
 }
 :where(#mecanica-root).board-mode .workbench {
-  grid-template-columns: minmax(0, 1fr) minmax(280px, .38fr);
+  grid-template-columns: minmax(176px, 210px) minmax(0, 1fr) minmax(290px, 360px);
 }
 :where(#mecanica-root).board-mode .stage-col {
   grid-template-columns: minmax(0, 1fr);
 }
 :where(#mecanica-root).board-mode .inspector-col {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-direction: column;
 }
 :where(#mecanica-root).board-mode .toolbox {
-  grid-column: 1/-1;
+  display: block;
+  grid-column: 1;
 }
 :where(#mecanica-root).board-mode .tabs-shell {
   margin-bottom: 4px;
@@ -3046,19 +3063,50 @@
     padding-inline: 10px;
   }
   :where(#mecanica-root) .workbench {
-    grid-template-columns: minmax(0, 1.2fr) minmax(270px, .8fr);
+    grid-template-columns: minmax(168px, 188px) minmax(0, 1fr);
+  }
+  :where(#mecanica-root) .toolbox {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+  :where(#mecanica-root) .tool-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :where(#mecanica-root) .tool-btn {
+    min-width: 0;
+    min-height: 52px;
+    padding: 4px 6px;
   }
   :where(#mecanica-root) .stage-col {
+    grid-column: 2;
     grid-template-columns: 1fr;
+  }
+  :where(#mecanica-root) .inspector-col {
+    grid-column: 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  :where(#mecanica-root) .workbench {
+    grid-template-columns: 1fr;
+  }
+  :where(#mecanica-root) .toolbox {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  :where(#mecanica-root) .tool-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  :where(#mecanica-root) .stage-col,
+  :where(#mecanica-root) .inspector-col {
+    grid-column: 1;
   }
   :where(#mecanica-root) .inspector-col {
     grid-template-columns: 1fr;
   }
-  :where(#mecanica-root) .toolbox {
-    grid-column: 1/-1;
-  }
-  :where(#mecanica-root) .tool-list {
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+  :where(#mecanica-root) .toolbox-note {
+    display: block;
   }
 }
 @media (max-width: 760px) {
@@ -3080,6 +3128,9 @@
   :where(#mecanica-root) .stage-col,
   :where(#mecanica-root) .inspector-col {
     grid-template-columns: 1fr;
+  }
+  :where(#mecanica-root) .board-mode .toolbox {
+    display: block;
   }
   :where(#mecanica-root) #main.page {
     padding-inline: 8px;

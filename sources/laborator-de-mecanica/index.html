@@ -178,15 +178,15 @@
     </div>
 
     <div class="workbench">
-      <aside class="toolbox card" id="toolbox" aria-label="Trusa de scule" data-i18n-aria-label="a11y.toolbox">
+      <aside class="toolbox card" id="toolbox" aria-label="Trusa de elemente" data-i18n-aria-label="a11y.toolbox" aria-describedby="toolbox-tip">
         <div class="card-head">
           <h2 data-i18n="toolbox.title">Trusa de scule</h2>
-          <span class="hint-badge" data-i18n="toolbox.hint">Click / trage</span>
+          <span class="hint-badge" data-i18n="toolbox.hint">Alege, apoi plasează</span>
         </div>
         <div class="tool-list" id="tool-list"></div>
-        <div class="toolbox-note">
+        <div class="toolbox-note" role="note" aria-label="Cum adaugi, muți și elimini elemente" data-i18n-aria-label="toolbox.instructions">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a7 7 0 0 0-4 12.7V18h8v-2.3A7 7 0 0 0 12 3Z"/><path d="M9 21h6"/></svg>
-          <p data-i18n="toolbox.tip">Trage de corpuri și de mânerul unghiului. Apasă pe un element pentru a-l inspecta.</p>
+          <p id="toolbox-tip" data-i18n="toolbox.tip">Adaugă: alege unealta, apoi apasă/atinge tabla sau trage unealta cu mouse-ul. Mută: selectează elementul și trage-l. Șterge: alege „Șterge element” și atinge elementul sau folosește butonul din Inspector. „Golește” elimină toate elementele.</p>
         </div>
       </aside>
 

@@ -1,5 +1,13 @@
 # PROGRESS
 
+# Trusa și layoutul Laboratorului de mecanică — 2026-12-12
+
+- Adaptorul Praxis păstrează acum trusa în coloana stângă, scena și graficele în centru, iar Inspectorul și măsurătorile în dreapta. La 1024 px trusa rămâne laterală; sub 900 px se așază înaintea scenei într-o grilă compactă.
+- Etichetele RO/EN spun direct cum adaugi, muți și ștergi un element; ștergerea individuală este distinctă de „Golește”. Hintul explică și plasarea prin drag cu mouse-ul. Nu s-a schimbat modelul fizic.
+- `npm run import:mechanics` și `npm run build` au reușit; registrul s-a validat la 193 noduri/521 muchii, iar arhiva offline bilingvă s-a regenerat.
+- Agent Browser: la 1264×569, 1920×1080, 1024×768, 390×844 și 3840×2160 fără overflow orizontal; layout inspectat vizual la 1024, 390 și în modul tablă 4K. RO/EN și instrucțiunile din ambele limbi au fost verificate. Clickurile reale în browser au confirmat adăugarea unui corp pe plan, mutarea cu drag și ștergerea individuală din Inspector. Consola nu a raportat erori.
+- Emularea telefonului a confirmat aspectul mobil; un eveniment tactil hardware nu a fost verificat. Nu s-au rulat suite de teste.
+
 # Laborator de mecanică — 2026-12-12
 
 - Copiată sursa autonomă a lecției în `sources/laborator-de-mecanica/` și adăugat importator reproductibil în catalogul Praxis; lecția este în capitolul Mișcare, cu toate cele șase secțiuni și conținut RO/EN.

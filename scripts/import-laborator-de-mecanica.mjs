@@ -36,29 +36,33 @@ const adaptation=`
 .tabs{width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--border-strong) transparent;}
 .tab{flex:0 0 auto;min-height:46px;white-space:nowrap;}
 .tab:focus-visible{outline:3px solid var(--focus);outline-offset:-3px;}
-.workbench{grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:8px;}
+.workbench{grid-template-columns:minmax(176px,210px) minmax(0,1fr) minmax(290px,360px);gap:8px;align-items:start;}
 .stage-col{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(250px,.65fr);align-items:start;gap:8px;min-width:0;}
 .stage-col>*{width:100%;max-width:none;min-width:0;}
-.inspector-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:8px;min-width:0;}
+.inspector-col{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:0;}
 .inspector-col>*{width:100%;max-width:none;min-width:0;}
-.toolbox{grid-column:1/-1;padding-bottom:4px;}
-.tool-list{grid-template-columns:repeat(7,minmax(0,1fr));}
-.tool-btn{min-height:62px;justify-content:center;}
-.toolbox-note{display:none;}
+.toolbox{grid-column:1;min-width:0;padding-bottom:8px;}
+.tool-list{grid-template-columns:minmax(0,1fr);}
+.tool-btn{min-width:0;min-height:56px;justify-content:flex-start;}
+.toolbox .card-head{flex-direction:column;align-items:flex-start;gap:4px;padding:8px 10px 6px;}
+.toolbox .card-head h2{width:100%;}
+.toolbox-note{display:block;}
 #scene-canvas{touch-action:none;max-height:min(36vh,420px);object-fit:contain;}
 #mini-chart{max-height:150px;object-fit:contain;}
+.chart-tabs button{white-space:nowrap;}
 .tool-btn,.ctl,.icon-btn,.model-btn,.text-btn,.tab,.speed-control select{touch-action:manipulation;}
 
 :scope.board-mode > #main.page{max-width:none;padding:4px 10px 10px;}
-:scope.board-mode .workbench{grid-template-columns:minmax(0,1fr) minmax(280px,.38fr);}
+:scope.board-mode .workbench{grid-template-columns:minmax(176px,210px) minmax(0,1fr) minmax(290px,360px);}
 :scope.board-mode .stage-col{grid-template-columns:minmax(0,1fr);}
-:scope.board-mode .inspector-col{grid-template-columns:repeat(2,minmax(0,1fr));}
-:scope.board-mode .toolbox{grid-column:1/-1;}
+:scope.board-mode .inspector-col{display:flex;flex-direction:column;}
+:scope.board-mode .toolbox{display:block;grid-column:1;}
 :scope.board-mode .tabs-shell{margin-bottom:4px;}
 :scope.board-mode .tabs{justify-content:center;}
 :scope.board-mode #scene-canvas{max-height:min(54vh,620px);}
-@media(max-width:1100px){#main.page{padding-inline:10px;}.workbench{grid-template-columns:minmax(0,1.2fr) minmax(270px,.8fr);}.stage-col{grid-template-columns:1fr;}.inspector-col{grid-template-columns:1fr;}.toolbox{grid-column:1/-1;}.tool-list{grid-template-columns:repeat(7,minmax(0,1fr));}}
-@media(max-width:760px){.tab{min-height:48px;padding-inline:12px;font-size:.82rem;}.tool-btn{min-height:60px;}.tool-list{grid-template-columns:repeat(3,minmax(0,1fr));}.workbench{grid-template-columns:1fr;gap:8px;}.stage-col,.inspector-col{grid-template-columns:1fr;}#main.page{padding-inline:8px;}}
+@media(max-width:1100px){#main.page{padding-inline:10px;}.workbench{grid-template-columns:minmax(168px,188px) minmax(0,1fr);}.toolbox{grid-column:1;grid-row:1 / span 2;}.tool-list{grid-template-columns:minmax(0,1fr);}.tool-btn{min-width:0;min-height:52px;padding:4px 6px;}.stage-col{grid-column:2;grid-template-columns:1fr;}.inspector-col{grid-column:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:900px){.workbench{grid-template-columns:1fr;}.toolbox{grid-column:1;grid-row:auto;}.tool-list{grid-template-columns:repeat(3,minmax(0,1fr));}.stage-col,.inspector-col{grid-column:1;}.inspector-col{grid-template-columns:1fr;}.toolbox-note{display:block;}}
+@media(max-width:760px){.tab{min-height:48px;padding-inline:12px;font-size:.82rem;}.tool-btn{min-height:60px;}.tool-list{grid-template-columns:repeat(3,minmax(0,1fr));}.workbench{grid-template-columns:1fr;gap:8px;}.stage-col,.inspector-col{grid-template-columns:1fr;}.board-mode .toolbox{display:block;}#main.page{padding-inline:8px;}}
 @media(max-width:480px){.tool-list{grid-template-columns:repeat(2,minmax(0,1fr));}.tab{font-size:.78rem;padding-inline:10px;}}
 `;
 const compiledCSS=await flattenScopedCSS(`@scope (#mecanica-root){${css}\n${adaptation}}\n`);
