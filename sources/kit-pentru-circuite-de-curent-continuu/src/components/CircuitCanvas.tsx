@@ -54,6 +54,7 @@ const CELL = 68;
 const PAD = 38;
 const SVG_W = (GRID_COLS - 1) * CELL + PAD * 2;
 const SVG_H = (GRID_ROWS - 1) * CELL + PAD * 2;
+const CIRCUIT_TOOL_DRAG_TYPE = 'application/x-praxis-circuit-tool';
 
 const CIRCUIT_MODEL_LABELS: Record<string, { ro: string; en: string }> = {
   'ohm-simplu': { ro: 'Legea lui Ohm', en: 'Ohm’s law' },
@@ -156,6 +157,12 @@ const TOOL_ITEMS: {
     icon: <Trash2 className="w-4 h-4" />,
   },
 ];
+
+function isPlaceableTool(value: string): value is ComponentType {
+  return TOOL_ITEMS.some(
+    (item) => item.id === value && item.id !== 'select' && item.id !== 'delete',
+  );
+}
 
 function hasClosedSourceLoop(components: CircuitComponent[]): boolean {
   const conductingEdges = components.filter(
@@ -309,6 +316,36 @@ export const CircuitCanvas: React.FC<CircuitCanvasProps> = ({
 
     onUpdateComponents([...components, newComp], true);
     onSelectComponent(id);
+  };
+
+  const handlePaletteDragStart = (
+    e: React.DragEvent<HTMLButtonElement>,
+    type: ToolMode,
+  ) => {
+    if (type === 'select' || type === 'delete') {
+      e.preventDefault();
+      return;
+    }
+    e.dataTransfer.effectAllowed = 'copy';
+    e.dataTransfer.setData(CIRCUIT_TOOL_DRAG_TYPE, type);
+  };
+
+  const handleSvgDragOver = (e: React.DragEvent<SVGSVGElement>) => {
+    if (!Array.from(e.dataTransfer.types).includes(CIRCUIT_TOOL_DRAG_TYPE)) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'copy';
+  };
+
+  const handleSvgDrop = (e: React.DragEvent<SVGSVGElement>) => {
+    const droppedTool = e.dataTransfer.getData(CIRCUIT_TOOL_DRAG_TYPE);
+    if (!isPlaceableTool(droppedTool)) return;
+    e.preventDefault();
+    const point = getNearestGridPoint(e.clientX, e.clientY);
+    if (!point) return;
+    setTool(droppedTool);
+    setDragStart(point);
+    setHoverNode(point);
+    onSelectComponent(null);
   };
 
   const handleSvgPointerDown = (e: React.PointerEvent<SVGSVGElement>) => {
@@ -987,23 +1024,29 @@ export const CircuitCanvas: React.FC<CircuitCanvasProps> = ({
       {/* Main 3-Column Lab Workspace: Toolbox | SVG Canvas | Inspector */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         {/* Left: Trusa de scule */}
-        <div className="lg:col-span-2 bg-white border border-[#D9E3DD] rounded-xl p-3 space-y-2.5">
+        <div className="lg:col-span-12 2xl:col-span-2 bg-white border border-[#D9E3DD] rounded-xl p-3 space-y-2.5">
           <div className="flex items-center justify-between border-b border-[#E8EFEA] pb-2">
             <h2 className="text-sm font-bold text-[#142922]">Trusa de scule</h2>
           </div>
 
-          <div className="grid grid-cols-3 lg:grid-cols-1 gap-1.5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 2xl:grid-cols-1 gap-1.5">
             {TOOL_ITEMS.map((item) => {
               const active = tool === item.id;
               return (
                 <button
                   key={item.id}
                   type="button"
+                  draggable={item.id !== 'select' && item.id !== 'delete'}
+                  onDragStart={(event) => handlePaletteDragStart(event, item.id)}
                   onClick={() => {
                     setTool(item.id);
                     setDragStart(null);
                   }}
-                  className={`flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left transition-colors cursor-pointer ${
+                  className={`flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left transition-colors ${
+                    item.id === 'select' || item.id === 'delete'
+                      ? 'cursor-pointer'
+                      : 'cursor-grab active:cursor-grabbing'
+                  } ${
                     active
                       ? item.id === 'delete'
                         ? 'bg-rose-700 text-white'
@@ -1052,7 +1095,7 @@ export const CircuitCanvas: React.FC<CircuitCanvasProps> = ({
         </div>
 
         {/* Center: Interactive Circuit Board */}
-        <div className="lg:col-span-7 bg-white border border-[#D9E3DD] rounded-xl p-3">
+        <div className="lg:col-span-8 2xl:col-span-7 bg-white border border-[#D9E3DD] rounded-xl p-3">
           <div className="circuit-canvas-toolbar grid gap-1 pb-2 mb-2 border-b border-[#E8EFEA] text-xs text-[#4B665C]">
             <div className="grid grid-cols-1 items-center gap-2 min-h-11 sm:grid-cols-[minmax(0,1fr)_max-content]">
               <span className="block leading-5 min-h-11 min-w-0">
@@ -1073,8 +1116,8 @@ export const CircuitCanvas: React.FC<CircuitCanvasProps> = ({
                   />
                 ) : (
                   <NotationText
-                    text="Trage sau apasă între două puncte ale grilei pentru a conecta elementul selectat. Apasă „Încheie plasarea” sau Esc ca să revii la Selectare."
-                    textEn="Drag or tap two grid points to connect the selected component. Tap “Finish placement” or press Esc to return to Select."
+                    text="Trage o piesă din Trusa de scule pe un punct al grilei, apoi alege al doilea punct. Sau selectează piesa și alege două puncte. Apasă „Încheie plasarea” sau Esc ca să revii la Selectare."
+                    textEn="Drag a component from the toolbox to a grid point, then choose a second point. Or select a component and choose two points. Tap “Finish placement” or press Esc to return to Select."
                   />
                 )}
               </span>
@@ -1117,6 +1160,8 @@ export const CircuitCanvas: React.FC<CircuitCanvasProps> = ({
                     ? 'cursor-not-allowed'
                     : 'cursor-crosshair'
               }`}
+              onDragOver={handleSvgDragOver}
+              onDrop={handleSvgDrop}
               onPointerDown={handleSvgPointerDown}
               onPointerMove={handleSvgPointerMove}
               onPointerUp={handleSvgPointerUp}
@@ -1212,8 +1257,10 @@ export const CircuitCanvas: React.FC<CircuitCanvasProps> = ({
                     Tabla de montaj este goală
                   </p>
                   <p className="text-xs text-[#4B665C] mt-1">
-                    Selectează o piesă din Trusa de scule și conectează două puncte
-                    ale rețelei, sau alege un circuit model de sus.
+                    <NotationText
+                      text="Trage o piesă din Trusa de scule pe un punct al grilei, apoi alege al doilea punct; sau alege un circuit model de sus."
+                      textEn="Drag a component from the toolbox to a grid point, then choose a second point; or choose a circuit preset above."
+                    />
                   </p>
                 </div>
               </div>
@@ -1224,7 +1271,7 @@ export const CircuitCanvas: React.FC<CircuitCanvasProps> = ({
         </div>
 
         {/* Right: Component Inspector & Global Summary */}
-        <div className="lg:col-span-3 space-y-3">
+        <div className="lg:col-span-4 2xl:col-span-3 space-y-3">
           {/* Selected Component Card */}
           <div className="bg-white border border-[#D9E3DD] rounded-xl p-4 space-y-3">
             <div className="flex items-center justify-between border-b border-[#E8EFEA] pb-2">
