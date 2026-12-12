@@ -148,6 +148,9 @@
   text-decoration: none;
   font-weight: 600;
 }
+:where(#mecanica-root) .skip-link:hover {
+  color: #fff;
+}
 :where(#mecanica-root) .skip-link:focus {
   top: 12px;
 }
@@ -229,8 +232,8 @@
 :where(#mecanica-root) .brand-word small {
   display: block;
   margin-top: 3px;
-  font-size: .46rem;
-  letter-spacing: .16em;
+  font-size: .6875rem;
+  letter-spacing: .12em;
   color: var(--muted);
   font-weight: 700;
 }
@@ -516,7 +519,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 22px;
-  box-shadow: 0 2px 10px rgba(16, 63, 59, .12);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .1);
   position: relative;
   overflow: hidden;
 }
@@ -692,7 +695,7 @@
   color: var(--ink);
 }
 :where(#mecanica-root) .hint-badge {
-  font-size: .67rem;
+  font-size: .7rem;
   font-weight: 600;
   color: var(--muted);
   background: var(--surface-2);
@@ -1058,7 +1061,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: .67rem;
+  font-size: .7rem;
   color: var(--muted);
   background: var(--surface);
   border: 1px solid var(--border);
@@ -1124,33 +1127,34 @@
 }
 :where(#mecanica-root) .empty-card {
   max-width: 390px;
-  background: rgba(255, 254, 250, .96);
-  border: 1px dashed var(--border-strong);
-  border-radius: 14px;
-  padding: 18px 20px;
+  padding: 14px 18px;
   text-align: center;
-  box-shadow: var(--shadow-sm);
   pointer-events: auto;
 }
+:where(#mecanica-root) .empty-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 5px;
+}
 :where(#mecanica-root) .empty-icon {
-  display: grid;
+  display: inline-grid;
   place-items: center;
-  width: 54px;
-  height: 54px;
-  margin: 0 auto 8px;
-  border-radius: 13px;
-  background: #eff6ec;
+  width: 24px;
+  height: 24px;
+  flex: none;
   color: var(--petrol);
 }
 :where(#mecanica-root) .empty-icon svg {
-  width: 31px;
-  height: 31px;
+  width: 24px;
+  height: 24px;
 }
 :where(#mecanica-root) .empty-card h3 {
   font-size: 1rem;
 }
 :where(#mecanica-root) .empty-card p {
-  margin: 4px 0 11px;
+  margin: 0 0 11px;
   font-size: .76rem;
   color: var(--muted);
   line-height: 1.45;
@@ -1252,7 +1256,7 @@
 }
 :where(#mecanica-root) .chart-tabs button {
   min-height: 27px;
-  font-size: .68rem;
+  font-size: .7rem;
   min-width: 38px;
 }
 :where(#mecanica-root) .mini-canvas-wrap {
@@ -1437,7 +1441,7 @@
   padding-bottom: 10px;
 }
 :where(#mecanica-root) .measure-badge {
-  font-size: .65rem;
+  font-size: .7rem;
   font-weight: 700;
   color: var(--muted);
   background: var(--surface-2);
@@ -1503,7 +1507,7 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 8px;
-  font-size: .68rem;
+  font-size: .7rem;
   font-weight: 700;
   color: var(--muted);
 }
@@ -1538,7 +1542,7 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: 2px;
-  font-size: .66rem;
+  font-size: .7rem;
   color: var(--muted);
 }
 :where(#mecanica-root) .energy-legend span {
@@ -2252,7 +2256,7 @@
 }
 :where(#mecanica-root) .charts-toolbar p {
   margin-top: 2px;
-  font-size: .74rem;
+  font-size: .75rem;
   color: var(--muted);
   max-width: 70ch;
 }
@@ -2348,7 +2352,7 @@
   padding: 0;
   background: var(--surface);
   color: var(--ink);
-  box-shadow: 0 30px 100px rgba(16, 63, 59, .3);
+  box-shadow: 0 30px 100px rgba(0, 0, 0, .25);
 }
 :where(#mecanica-root) .dialog.wide {
   width: min(920px, calc(100vw - 28px));
@@ -2371,9 +2375,9 @@
 }
 :where(#mecanica-root) .eyebrow {
   display: block;
-  font-size: .62rem;
+  font-size: .7rem;
   font-weight: 800;
-  letter-spacing: .13em;
+  letter-spacing: .1em;
   color: var(--muted);
   margin-bottom: 3px;
 }

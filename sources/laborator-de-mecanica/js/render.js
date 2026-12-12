@@ -407,6 +407,40 @@
   }
 
   /* ---------- fire ---------- */
+  function stringEndpoint(geometry, pulleyGeometry) {
+    var towardPulley;
+    var anchor;
+    if (geometry.type === 'plane' && geometry.plane) {
+      var plane = geometry.plane;
+      var projection = (pulleyGeometry.x - geometry.x) * plane.dir.x + (pulleyGeometry.y - geometry.y) * plane.dir.y;
+      var direction = projection >= 0 ? plane.dir : { x: -plane.dir.x, y: -plane.dir.y };
+      towardPulley = direction;
+      anchor = {
+        x: geometry.x + direction.x * geometry.w / 2,
+        y: geometry.y + direction.y * geometry.w / 2
+      };
+    } else {
+      towardPulley = { x: 0, y: -1 };
+      anchor = { x: geometry.x, y: geometry.y - geometry.h / 2 };
+    }
+
+    var normal = { x: -towardPulley.y, y: towardPulley.x };
+    var signedDistance = (pulleyGeometry.x - anchor.x) * normal.x + (pulleyGeometry.y - anchor.y) * normal.y;
+    var side = signedDistance >= 0 ? 1 : -1;
+    var ropeRadius = Math.max(1, pulleyGeometry.r - 1);
+    var offset = signedDistance - side * ropeRadius;
+    anchor.x += normal.x * offset;
+    anchor.y += normal.y * offset;
+
+    return {
+      anchor: anchor,
+      tangent: {
+        x: pulleyGeometry.x - normal.x * side * ropeRadius,
+        y: pulleyGeometry.y - normal.y * side * ropeRadius
+      }
+    };
+  }
+
   function drawString(ctx, state, string, ui) {
     var A = P.findById(state.bodies, string.bodyA);
     var B = P.findById(state.bodies, string.bodyB);
@@ -415,12 +449,12 @@
     var pg = P.pulleyGeometry(state, pulley);
     var ga = P.bodyGeometry(state, A);
     var gb = P.bodyGeometry(state, B);
-    var da = norm(ga.x - pg.x, ga.y - pg.y);
-    var db = norm(gb.x - pg.x, gb.y - pg.y);
-    var ra = { x: pg.x + da.x * (pg.r - 1), y: pg.y + da.y * (pg.r - 1) };
-    var rb = { x: pg.x + db.x * (pg.r - 1), y: pg.y + db.y * (pg.r - 1) };
-    var a1 = Math.atan2(da.y, da.x);
-    var a2 = Math.atan2(db.y, db.x);
+    var endA = stringEndpoint(ga, pg);
+    var endB = stringEndpoint(gb, pg);
+    var ra = endA.tangent;
+    var rb = endB.tangent;
+    var a1 = Math.atan2(ra.y - pg.y, ra.x - pg.x);
+    var a2 = Math.atan2(rb.y - pg.y, rb.x - pg.x);
     var delta = a2 - a1;
     while (delta > Math.PI) delta -= Math.PI * 2;
     while (delta < -Math.PI) delta += Math.PI * 2;
@@ -436,10 +470,10 @@
     ctx.lineWidth = selected ? 2.6 : 1.9;
     ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.moveTo(ga.x, ga.y);
+    ctx.moveTo(endA.anchor.x, endA.anchor.y);
     ctx.lineTo(ra.x, ra.y);
     ctx.arc(pg.x, pg.y, pg.r - 1, a1, a2, delta < 0);
-    ctx.lineTo(gb.x, gb.y);
+    ctx.lineTo(endB.anchor.x, endB.anchor.y);
     ctx.stroke();
     ctx.restore();
     string._anchorA = ra;

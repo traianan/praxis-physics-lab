@@ -343,6 +343,15 @@
         ],
         "createdAt": "2026-12-04T18:30:57.195Z",
         "reason": "The page inherits the deliberate Praxis canvas token #f7f5ee from public/design-system/tokens.css through the shared course shell."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "public/simulari/laborator-de-mecanica/index.html"
+        ],
+        "createdAt": "2026-12-12T19:52:39.318Z",
+        "reason": "Agent: existing Praxis palette names #F7F5EE as ivory in the source stylesheet; preserve the established lesson identity."
       }
     ]
   }

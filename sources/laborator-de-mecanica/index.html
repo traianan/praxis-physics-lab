@@ -161,6 +161,8 @@
         <label class="speed-control">
           <span data-i18n="lab.speed">Viteză</span>
           <select id="speed-select" aria-label="Viteza simulării" data-i18n-aria-label="a11y.speed">
+            <option value="0.05" data-i18n="speed.twentieth">0,05×</option>
+            <option value="0.1" data-i18n="speed.tenth">0,1×</option>
             <option value="0.25" data-i18n="speed.quarter">0,25×</option>
             <option value="0.5">0,5×</option>
             <option value="1" selected>1×</option>
@@ -209,10 +211,12 @@
             <canvas id="scene-canvas" width="1000" height="560" role="img" aria-label="Scena laboratorului de mecanică" data-i18n-aria-label="a11y.sceneCanvas"></canvas>
             <div class="empty-overlay" id="empty-overlay">
               <div class="empty-card">
+                <div class="empty-card-head">
                 <span class="empty-icon" aria-hidden="true">
                   <svg viewBox="0 0 64 64"><path d="M8 50 40 18h16v32H8Z" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="27" y="31" width="12" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2.5" transform="rotate(-45 33 36)"/><circle cx="50" cy="25" r="4" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
                 </span>
                 <h3 data-i18n="lab.emptyTitle">Tabla de lucru este goală</h3>
+                </div>
                 <p data-i18n="lab.emptyText">Alege un sistem model sau adaugă un plan înclinat din trusa de scule.</p>
                 <button type="button" class="btn btn-primary btn-sm" id="empty-start" data-i18n="lab.emptyCta">Deschide planul înclinat</button>
               </div>

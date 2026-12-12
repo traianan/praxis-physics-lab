@@ -1,3 +1,10 @@
+# Controlul masei, traseul firului și viteza simulării — Laborator de mecanică — 2026-12-12
+
+1. [x] Adaugă slider pentru masă, păstrează valoarea numerică și butoanele ±, și sincronizează controlul cu Inspectorul.
+2. [x] Desenează segmentele firului tangente la scripete, paralele cu planul de sprijin sau verticale pentru corpurile suspendate.
+3. [x] Adaugă viteze 0,1× și 0,05× în selector și în ambele limbi.
+4. [x] Regenerează lecția Praxis și arhiva offline; verifică geometric, în browser și pe layout mobil.
+
 # Verificarea montajului și a scenariului experimental — Laborator de mecanică — 2026-12-12
 
 1. [x] Reproduce suportul de tavan și clarifică montarea scripetelui în Inspector.

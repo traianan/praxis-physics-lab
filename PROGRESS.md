@@ -9,6 +9,15 @@
 
 # PROGRESS
 
+## Controlul masei, traseul firului și viteza simulării — 2026-12-12
+
+- Inspectorul include acum slider pentru masă cu pași de 0,1 kg, valoare numerică și butoane ± sincronizate. Corectat și formatul numeric la generarea câmpurilor `type=number`, ca să nu fie goale în limba română.
+- Traseul vizual al firului folosește puncte de tangență la scripete: segment paralel cu planul la corpul sprijinit și segment vertical la corpul suspendat. Modelul și ecuațiile de mișcare au rămas neschimbate.
+- Selectorul oferă 0,05× și 0,1×, cu etichete RO/EN; la 0,05×, simularea a avansat aproximativ 0,07 s în 1,4 s reale.
+- Importul Praxis și arhiva offline au fost regenerate. Chrome DevTools: controlul sliderului și butonul + au modificat masa 2,0 → 3,4 → 3,5 kg; fir verificat vizual la plan înclinat, masă orizontală și montaj Atwood. La viewportul mobil simulat de 500×844 nu apare overflow orizontal; consola nu are erori.
+- `node --check` și `git diff --check` trec. Verificarea geometrică confirmă tangenta la scripete și paralelismul la 0°, 30° și 90°. Nu s-au rulat suite de teste. Artefactele au folosit `esbuild` 0.28.0 existent în checkoutul de bază; nu s-au instalat pachete.
+- Remediate constatările Impeccable: contrastul hover al linkului de salt la conținut (11,69:1 verificat în browser), texte funcționale sub 11 px, glow colorat și cardul imbricat din starea „Tabla goală”. Detectorul nu mai raportează constatări pe sursă sau pagina integrată; pentru fundalul crem deja numit „ivory” în paleta Praxis există doar o excepție restrânsă la regula și fișierul generate.
+
 ## Laborator de mecanică — restructurare layout — 2026-12-12
 
 - Coloana centrală folosește acum întreaga lățime pentru scenă; graficele se așază sub tablă. Înălțimea maximă a scenei crește la 65vh/680 px și la 70vh/1200 px în modul tablă.

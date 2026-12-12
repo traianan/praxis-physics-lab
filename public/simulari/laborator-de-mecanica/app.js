@@ -826,16 +826,17 @@
   function stepper(kind, id, field, value, min, max, step, unit) {
     return '<div class="stepper">' +
       '<button type="button" data-step="-' + step + '" aria-label="−">−</button>' +
-      '<input type="number" inputmode="decimal" value="' + num(value, 2).replace(/\u00a0/g, '') + '" min="' + min + '" max="' + max + '" step="' + step + '"' +
+      '<input type="number" inputmode="decimal" value="' + Number(value).toFixed(2) + '" min="' + min + '" max="' + max + '" step="' + step + '"' +
       ' data-kind="' + kind + '" data-id="' + esc(id) + '" data-field="' + field + '" aria-label="' + esc(unit || field) + '">' +
       '<button type="button" data-step="' + step + '" aria-label="+">+</button>' +
       '</div>';
   }
 
-  function rangeRow(kind, id, field, value, min, max, step, unit) {
+  function rangeRow(kind, id, field, value, min, max, step, unit, label) {
     return '<div class="slider-row">' +
       '<input type="range" min="' + min + '" max="' + max + '" step="' + step + '" value="' + value + '"' +
-      ' data-kind="' + kind + '" data-id="' + esc(id) + '" data-field="' + field + '">' +
+      ' data-kind="' + kind + '" data-id="' + esc(id) + '" data-field="' + field + '"' +
+      (label ? ' aria-label="' + esc(label) + '"' : '') + '>' +
       '<span class="insp-value" data-live="' + field + '">' + num(value, 2) + ' ' + esc(unit || '') + '</span>' +
       stepper(kind, id, field, value, min, max, step, unit) +
       '</div>';
@@ -950,7 +951,7 @@
         '</div>' +
         '<div class="insp-section">' +
           '<label class="insp-label">' + esc(t('insp.mass')) + ' <span class="unit">kg</span></label>' +
-          stepper('body', item.id, 'mass', item.mass, 0.1, 20, 0.1, 'kg') +
+          rangeRow('body', item.id, 'mass', item.mass, 0.1, 20, 0.1, 'kg', t('insp.mass')) +
         '</div>' +
         '<div class="insp-section">' +
           '<label class="insp-label">' + esc(t('insp.material')) + '</label>' +
@@ -1068,6 +1069,9 @@
     }
     if (found.kind === 'body') {
       var b = found.item;
+      setLive('mass', num(b.mass, 2) + ' kg');
+      var massField = els.inspectorBody.querySelector('input[type="number"][data-field="mass"]');
+      if (massField && document.activeElement !== massField) massField.value = Number(b.mass).toFixed(2);
       setLive('mode', modeLabel(b.mode));
       setLive('a', num(b.a, 2) + ' m/s²');
       setLive('v', num(b.v, 2) + ' m/s');
