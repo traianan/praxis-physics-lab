@@ -832,13 +832,16 @@
       '</div>';
   }
 
-  function rangeRow(kind, id, field, value, min, max, step, unit, label, withNumberStepper) {
+  function rangeRow(kind, id, field, value, min, max, step, unit, label) {
     return '<div class="slider-row">' +
-      '<input type="range" min="' + min + '" max="' + max + '" step="' + step + '" value="' + value + '"' +
-      ' data-kind="' + kind + '" data-id="' + esc(id) + '" data-field="' + field + '"' +
-      (label ? ' aria-label="' + esc(label) + '"' : '') + '>' +
+      '<span class="praxis-range-stepper">' +
+        '<button type="button" data-range-step="-1" aria-label="' + esc(label + ' −') + '">−</button>' +
+        '<input type="range" min="' + min + '" max="' + max + '" step="' + step + '" value="' + value + '"' +
+        ' data-kind="' + kind + '" data-id="' + esc(id) + '" data-field="' + field + '"' +
+        (label ? ' aria-label="' + esc(label) + '"' : '') + '>' +
+        '<button type="button" data-range-step="1" aria-label="' + esc(label + ' +') + '">+</button>' +
+      '</span>' +
       '<span class="insp-value" data-live="' + field + '">' + num(value, 2) + ' ' + esc(unit || '') + '</span>' +
-      (withNumberStepper === false ? '' : stepper(kind, id, field, value, min, max, step, unit)) +
       '</div>';
   }
 
@@ -896,11 +899,11 @@
         '</div>' +
         '<div class="insp-section">' +
           '<label class="insp-label">' + esc(t('insp.angle')) + ' <span class="unit">°</span></label>' +
-          rangeRow('plane', item.id, 'angleDeg', item.angleDeg.toFixed(1), 0, 60, 1, '°') +
+          rangeRow('plane', item.id, 'angleDeg', item.angleDeg.toFixed(1), 0, 60, 1, '°', t('insp.angle')) +
         '</div>' +
         '<div class="insp-section">' +
           '<label class="insp-label">' + esc(t('insp.length')) + ' <span class="unit">m</span></label>' +
-          rangeRow('plane', item.id, 'lengthM', item.lengthM.toFixed(2), 0.8, 3.2, 0.05, 'm', null, false) +
+          rangeRow('plane', item.id, 'lengthM', item.lengthM.toFixed(2), 0.8, 3.2, 0.05, 'm', t('insp.length')) +
         '</div>' +
         '<div class="insp-section">' +
           '<label class="insp-label">' + esc(t('insp.surface')) + '</label>' +
@@ -959,15 +962,15 @@
         '</div>' +
         '<div class="insp-section">' +
           '<label class="insp-label">' + esc(t('insp.position')) + ' <span class="unit">m</span></label>' +
-          rangeRow('body', item.id, 's', item.s.toFixed(2), lim.min, lim.max, 0.01, 'm') +
+          rangeRow('body', item.id, 's', item.s.toFixed(2), lim.min, lim.max, 0.01, 'm', t('insp.position')) +
         '</div>' +
         '<div class="insp-section">' +
           '<label class="insp-label">' + esc(t('insp.velocity')) + ' <span class="unit">m/s</span></label>' +
-          rangeRow('body', item.id, 'v', item.v.toFixed(2), -6, 6, 0.05, 'm/s') +
+          rangeRow('body', item.id, 'v', item.v.toFixed(2), -6, 6, 0.05, 'm/s', t('insp.velocity')) +
         '</div>' +
         '<div class="insp-section">' +
           '<label class="insp-label">' + esc(t('insp.force')) + ' <span class="unit">N</span></label>' +
-          rangeRow('body', item.id, 'appliedForce', item.appliedForce || 0, -30, 30, 0.5, 'N') +
+          rangeRow('body', item.id, 'appliedForce', item.appliedForce || 0, -30, 30, 0.5, 'N', t('insp.force')) +
         '</div>' +
         '<div class="insp-section">' +
           '<label class="switch-row"><span>' + esc(t('insp.held')) + '</span>' +
@@ -1015,7 +1018,7 @@
         '</div>' +
         '<div class="insp-section">' +
           '<label class="insp-label">' + esc(t('insp.radius')) + ' <span class="unit">px</span></label>' +
-          rangeRow('pulley', item.id, 'radiusPx', item.radiusPx, 12, 32, 1, 'px') +
+          rangeRow('pulley', item.id, 'radiusPx', item.radiusPx, 12, 32, 1, 'px', t('insp.radius')) +
         '</div>' +
         '<div class="insp-section"><div class="insp-kv">' +
           kv('x', num(pg.x, 0) + ' px', 'posX') +
@@ -2004,6 +2007,16 @@
       commitInspector(el, null);
     });
     els.inspectorBody.addEventListener('click', function (ev) {
+      var rangeStepBtn = ev.target.closest('[data-range-step]');
+      if (rangeStepBtn) {
+        var range = rangeStepBtn.closest('.praxis-range-stepper')?.querySelector('input[type="range"]');
+        if (range) {
+          range[Number(rangeStepBtn.getAttribute('data-range-step')) < 0 ? 'stepDown' : 'stepUp']();
+          range.dispatchEvent(new Event('input', { bubbles: true }));
+          range.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        return;
+      }
       var stepBtn = ev.target.closest('[data-step]');
       if (stepBtn) {
         var wrap = stepBtn.closest('.stepper');

@@ -1368,6 +1368,39 @@
   gap: 5px 7px;
   align-items: center;
 }
+:where(#mecanica-root) .slider-row .praxis-range-stepper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+}
+:where(#mecanica-root) .slider-row .praxis-range-stepper input[type=range] {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+}
+:where(#mecanica-root) .slider-row .praxis-range-stepper button {
+  flex: 0 0 44px;
+  min-height: 44px;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--petrol-2);
+  font-size: 1.15rem;
+  font-weight: 700;
+  touch-action: manipulation;
+}
+:where(#mecanica-root) .slider-row .praxis-range-stepper button:hover {
+  background: var(--surface-2);
+}
+@media (pointer: coarse) {
+  :where(#mecanica-root) .slider-row .praxis-range-stepper button {
+    flex-basis: 52px;
+    min-height: 52px;
+  }
+}
 :where(#mecanica-root) .slider-row input[type=range] {
   width: 100%;
   accent-color: var(--petrol-2);
