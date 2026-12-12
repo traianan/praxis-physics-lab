@@ -858,3 +858,10 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 - Integrarea „Proiectant AC” este construită din sursa Kit versionată în `sources/ac-circuit-designer-kit`, pentru ca bundle-ul RO/EN, touch și tabla digitală să poată fi refăcut din repo.
 - Buildul importerului AC și arhiva offline bilingvă au fost regenerate cu baza GitHub `main` actuală; verificările anterioare au confirmat sincronizarea limbii și tablei și modelul RLC.
 - Publicarea se face pe ramura izolată `codex/integrate-ac-circuit-designer`, păstrând toate modificările neînrudite din checkoutul local.
+
+## 2026-12-12 — Kit pentru circuite de curent continuu
+
+- Bara cu taburile lecției rămâne derulabilă orizontal pe ecrane înguste; trusa, tabla și inspectorul se rearanjează pentru mobil/tabletă și desktop.
+- Reparat drag-and-drop din trusă: piesa poate fi lăsată pe primul nod, apoi al doilea nod o conectează. Modul de selectare și plasarea prin două apăsări rămân disponibile pentru touch/keyboard.
+- Importerul lecției a regenerat bundle-ul și localele RO/EN. Chrome DevTools: verificat la lățimile efective 500, 768, 1920 și 2564 px (fereastra nu a permis 3840 px), navigarea Laborator/Teorie, limba EN, drag-and-drop real, fără erori/consolă.
+- Nu a fost rulată suita de teste; validarea de build a importerului și verificarea în browser au reușit.

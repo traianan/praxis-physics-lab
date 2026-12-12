@@ -12,7 +12,7 @@
   "Laborator interactiv de electrocinetică · Legile lui Ohm și Kirchhoff · Măsurători automate în timp real": "Interactive direct-current lab · Ohm’s and Kirchhoff’s laws · Automatic real-time measurements",
   "Cum folosești trusa": "How to use the kit",
   "1. Construiește din Trusa de scule": "1. Build with the component palette",
-  "Selectează o piesă (Sursă CC, Rezistor, Bec, Întrerupător, Ampermetru, Voltmetru sau Conductor) și apasă pe două puncte ale rețelei pentru a o conecta.": "Choose a component (DC source, resistor, bulb, switch, ammeter, voltmeter, or wire), then select two grid points to connect it.",
+  "Trage o piesă din Trusa de scule pe un punct al grilei, apoi alege al doilea punct al rețelei; sau selectează piesa și apasă pe două puncte pentru a o conecta.": "Drag a component from the toolbox to a grid point, then choose the second grid point; or select the component and click two grid points to connect it.",
   "2. Măsurători și calcule automate": "2. Automatic measurements and calculations",
   "Ampermetrele (în serie) și voltmetrele (în paralel) calculează instantaneu valorile prin analiză nodală exactă. Apasă pe orice piesă pentru a-i schimba valorile R, E sau r.": "Ammeters (in series) and voltmeters (in parallel) calculate readings instantly using exact nodal analysis. Select a component to change its R, E, or r values.",
   "3. Grafice, Teorie și Misiuni": "3. Charts, theory, and missions",

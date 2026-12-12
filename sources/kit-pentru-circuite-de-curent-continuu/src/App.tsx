@@ -152,7 +152,7 @@ export default function App() {
 
   return (
     <main className="min-h-screen bg-[#F6F8F5] text-[#142922]">
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 py-5 space-y-4">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 py-5 space-y-4">
         {/* Deep Forest Emerald Lesson Banner */}
         <header data-praxis-course-hero className="bg-[#0D4B39] text-white rounded-2xl px-6 py-4 flex flex-wrap items-center justify-between gap-4 shadow-xs">
           <div>
@@ -184,9 +184,7 @@ export default function App() {
                   1. Construiește din Trusa de scule
                 </div>
                 <p>
-                  Selectează o piesă (Sursă CC, Rezistor, Bec, Întrerupător,
-                  Ampermetru, Voltmetru sau Conductor) și apasă pe două puncte
-                  ale rețelei pentru a o conecta.
+                  Trage o piesă din Trusa de scule pe un punct al grilei, apoi alege al doilea punct al rețelei; sau selectează piesa și apasă pe două puncte pentru a o conecta.
                 </p>
               </div>
               <div>
@@ -222,8 +220,8 @@ export default function App() {
         )}
 
         {/* Primary Segmented Tab Bar */}
-        <div data-praxis-course-toolbar className="bg-white border border-[#D9E3DD] rounded-xl p-1.5 flex flex-wrap items-center justify-between gap-2 shadow-2xs">
-          <div className="flex flex-wrap items-center gap-1">
+        <div data-praxis-course-toolbar className="bg-white border border-[#D9E3DD] rounded-xl p-1.5 flex min-w-0 flex-wrap items-center justify-between gap-2 shadow-2xs">
+          <div className="flex min-w-0 flex-nowrap items-center gap-1 overflow-x-auto overscroll-x-contain touch-pan-x">
             {PRIMARY_TABS.map((tab) => {
               const active = activeTab === tab.id;
               return (
