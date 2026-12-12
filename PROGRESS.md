@@ -5,6 +5,7 @@
 - Chrome DevTools: modal vizual verificat la desktop; trusa are buton de 44 px desktop și 52 px în emularea mobilă, fără overflow orizontal la 390×844. Etichetele de suport și ghidul au fost verificate RO/EN. Consola nu a raportat erori.
 - Montaj construit pe tabla goală: plan orizontal, scripete pe cadrul fix, corp pe plan, corp suspendat și fir. La rulare, `t=0,31 s`, 6 eșantioane, `a=±3,924 m/s²`, `T=5,886 N`, viteze opuse; simularea a fost pusă pe pauză după observație.
 - `node --check` pentru JS și `git diff --check` au trecut; testele fizicii existente au trecut 9/9 într-o copie CommonJS izolată (testul direct este incompatibil cu `type: module`). `npm run import:mechanics`, generarea arhivelor offline (58 lecții), pregătirea release-ului (59 active) și `npm run build` au reușit.
+- GitHub: commitul 819cafe este pe main; Vercel și workflow-ul „Validate application” au reușit. Workflow-ul offline a publicat 59 arhive, iar manifestul și catalogul sunt sincronizate cu release-ul (59/59 hashuri verificate).
 
 # PROGRESS
 
