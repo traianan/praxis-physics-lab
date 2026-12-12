@@ -345,9 +345,9 @@ input:focus-visible + .switch { outline: 3px solid var(--focus); outline-offset:
 .tool-copy { min-width: 0; }
 .tool-name { display: block; font-size: .77rem; font-weight: 700; line-height: 1.2; }
 .tool-sub { display: block; font-size: .67rem; color: var(--muted); line-height: 1.2; margin-top: 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.toolbox-note { display: flex; gap: 7px; margin: 8px 9px 0; padding: 8px; border-radius: 9px; background: #f7f9f5; color: var(--muted); }
-.toolbox-note svg { width: 15px; height: 15px; flex: none; margin-top: 1px; color: var(--petrol-2); }
-.toolbox-note p { font-size: .67rem; line-height: 1.4; }
+.toolbox-guide { display: flex; align-items: center; gap: 7px; width: calc(100% - 18px); min-height: 40px; margin: 8px 9px 0; padding: 7px 8px; border: 1px solid var(--border); border-radius: 9px; background: #f7f9f5; color: var(--petrol-2); cursor: pointer; font: inherit; font-size: .75rem; font-weight: 700; text-align: left; }
+.toolbox-guide:hover { border-color: var(--petrol); background: #eff6ec; }
+.toolbox-guide svg { width: 15px; height: 15px; flex: none; }
 
 /* ---------- Scene ---------- */
 .scene-card { overflow: hidden; }
@@ -742,7 +742,6 @@ body.reduce-motion .live-dot.on { animation: none; }
   .tool-btn { flex-direction: column; align-items: flex-start; gap: 4px; min-height: 64px; padding: 6px; }
   .tool-icon { width: 25px; height: 25px; }
   .tool-sub { white-space: normal; }
-  .toolbox-note { display: none; }
   .stage-col { grid-column: 1; }
   .inspector-col { grid-column: 2; }
   .theory-layout { grid-template-columns: 190px minmax(0, 1fr); }

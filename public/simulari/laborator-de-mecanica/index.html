@@ -154,16 +154,16 @@ html body a[href]:is(.button.primary,.btn.primary,.tab.active,.tab[aria-selected
     </div>
 
     <div class="workbench">
-      <aside class="toolbox card" id="toolbox" aria-label="Trusa de elemente" data-i18n-aria-label="a11y.toolbox" aria-describedby="toolbox-tip">
+      <aside class="toolbox card" id="toolbox" aria-label="Trusa de elemente" data-i18n-aria-label="a11y.toolbox">
         <div class="card-head">
           <h2 data-i18n="toolbox.title">Trusa de scule</h2>
           <span class="hint-badge" data-i18n="toolbox.hint">Alege, apoi plasează</span>
         </div>
         <div class="tool-list" id="tool-list"></div>
-        <div class="toolbox-note" role="note" aria-label="Cum adaugi, muți și elimini elemente" data-i18n-aria-label="toolbox.instructions">
+        <button type="button" class="toolbox-guide" data-action="open-guide">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a7 7 0 0 0-4 12.7V18h8v-2.3A7 7 0 0 0 12 3Z"/><path d="M9 21h6"/></svg>
-          <p id="toolbox-tip" data-i18n="toolbox.tip">Adaugă: alege unealta, apoi apasă/atinge tabla sau trage unealta cu mouse-ul. Mută: selectează elementul și trage-l. Șterge: alege „Șterge element” și atinge elementul sau folosește butonul din Inspector. „Golește” elimină toate elementele.</p>
-        </div>
+          <span data-i18n="toolbox.instructions">Ajutor la construire</span>
+        </button>
       </aside>
 
       <div class="stage-col">
@@ -335,7 +335,7 @@ html body a[href]:is(.button.primary,.btn.primary,.tab.active,.tab[aria-selected
     <span data-i18n="footer.motto">Observă. Formulează o ipoteză. Verifică.</span>
     <span data-i18n="footer.credit">Laborator interactiv · Praxis Science Lab</span>
   </footer>
-</main></div>
+</main>
 
 <dialog id="guide-dialog" class="dialog" aria-labelledby="guide-title">
   <div class="dialog-head">
@@ -378,4 +378,4 @@ html body a[href]:is(.button.primary,.btn.primary,.tab.active,.tab[aria-selected
 
 
 
-</div><script src="./physics.js"></script><script src="./presets.js"></script><script src="./i18n.js"></script><script src="./content.js"></script><script src="./audio.js"></script><script src="./render.js"></script><script src="./charts.js"></script><script src="./app.js"></script><script src="./integration.js"></script><script src="../../shared/course.js" data-course="laborator-de-mecanica" data-title="Laboratorul de mecanică" data-subtitle="Plan înclinat, frecare, scripeți, măsurători și energie"></script><script defer src="../../shared/offline-links.js" data-praxis-offline-links data-asset="laborator-de-mecanica.zip" data-repository="traianan/praxis-physics-lab" data-release="offline-archives-v1"></script></body></html>
+</div></div><script src="./physics.js"></script><script src="./presets.js"></script><script src="./i18n.js"></script><script src="./content.js"></script><script src="./audio.js"></script><script src="./render.js"></script><script src="./charts.js"></script><script src="./app.js"></script><script src="./integration.js"></script><script src="../../shared/course.js" data-course="laborator-de-mecanica" data-title="Laboratorul de mecanică" data-subtitle="Plan înclinat, frecare, scripeți, măsurători și energie"></script><script defer src="../../shared/offline-links.js" data-praxis-offline-links data-asset="laborator-de-mecanica.zip" data-repository="traianan/praxis-physics-lab" data-release="offline-archives-v1"></script></body></html>

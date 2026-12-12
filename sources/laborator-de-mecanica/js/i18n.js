@@ -64,8 +64,7 @@
 
       'toolbox.title': 'Trusa de scule',
       'toolbox.hint': 'Alege, apoi plasează',
-      'toolbox.instructions': 'Instrucțiuni pentru trusa de elemente',
-      'toolbox.tip': 'Adaugă: alege unealta și apasă/atinge tabla (sau trage unealta cu mouse-ul). Mută: selectează și trage elementul. Șterge: alege „Șterge element” și atinge-l sau folosește butonul din Inspector. Golește: elimină toate elementele.',
+      'toolbox.instructions': 'Ajutor la construire',
 
       'tools.select': 'Selectează / mută',
       'tools.select.sub': 'Inspectează sau trage elementul',
@@ -136,7 +135,7 @@
       'guide.title': 'Cum folosești laboratorul',
       'guide.ok': 'Am înțeles',
       'guide.step1.title': 'Alege un sistem sau construiește',
-      'guide.step1.text': 'Butoanele „Sisteme model” încarcă un experiment gata pregătit. Din trusa de scule poți adăuga planuri, corpuri, scripeți și fire.',
+      'guide.step1.text': 'Butoanele „Sisteme model” încarcă un experiment gata făcut. Pentru un montaj propriu, alege o unealtă și atinge tabla. Selectează un corp, apoi „Conectează corpuri”; partenerul se alege automat. Scripetele liber se prinde de cadrul fix, iar lângă un plan se montează pe acesta.',
       'guide.step2.title': 'Reglează elementele',
       'guide.step2.text': 'Apasă pe un plan, corp sau scripete. Inspectorul din dreapta arată proprietățile: unghi, lungime, masă, material, frecare, poziție și viteză inițială.',
       'guide.step3.title': 'Pornește și observă',
@@ -174,6 +173,8 @@
       'footer.credit': 'Laborator interactiv · Praxis Science Lab',
 
       'insp.system': 'Sistem',
+      'insp.mounting': 'Suport montaj',
+      'insp.fixedFrame': 'Cadru fix',
       'insp.emptyTitle': 'Nimic selectat',
       'insp.emptyText': 'Apasă pe un plan, corp, scripete sau fir din scenă. Poți modifica unghiul, masa, materialul și poziția inițială.',
       'insp.plane': 'Plan',
@@ -466,8 +467,7 @@
 
       'toolbox.title': 'Toolbox',
       'toolbox.hint': 'Choose, then place',
-      'toolbox.instructions': 'Toolbox instructions',
-      'toolbox.tip': 'Add: choose a tool, then click/tap the board (or drag the tool with a mouse). Move: select and drag an element. Delete: choose “Delete element” and tap it, or use the Inspector button. Clear: removes every element.',
+      'toolbox.instructions': 'Build help',
 
       'tools.select': 'Select / move',
       'tools.select.sub': 'Inspect or drag an element',
@@ -538,7 +538,7 @@
       'guide.title': 'How to use the lab',
       'guide.ok': 'Got it',
       'guide.step1.title': 'Pick a system or build one',
-      'guide.step1.text': 'The “Model systems” buttons load a ready-made experiment. From the toolbox you can add planes, bodies, pulleys and strings.',
+      'guide.step1.text': 'The “Model systems” buttons load a ready-made experiment. To build your own setup, choose a tool and tap the board. Select a body, then choose “Connect bodies”; the best partner is picked automatically. A free pulley mounts to the fixed frame, or to a plane when placed close to one.',
       'guide.step2.title': 'Adjust the elements',
       'guide.step2.text': 'Click a plane, body or pulley. The inspector on the right shows its properties: angle, length, mass, material, friction, position and initial velocity.',
       'guide.step3.title': 'Run and observe',
@@ -576,6 +576,8 @@
       'footer.credit': 'Interactive lab · Praxis Science Lab',
 
       'insp.system': 'System',
+      'insp.mounting': 'Mounting support',
+      'insp.fixedFrame': 'Fixed frame',
       'insp.emptyTitle': 'Nothing selected',
       'insp.emptyText': 'Click a plane, body, pulley or string in the scene. You can change the angle, mass, material and initial position.',
       'insp.plane': 'Plane',

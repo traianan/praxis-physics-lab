@@ -16,14 +16,15 @@ const html=await read('index.html');
 let body=html.match(/<body[^>]*>([\s\S]*?)<\/body>/i)?.[1];
 if(!body)throw Error('Nu am găsit corpul HTML al lecției.');
 body=body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'').replace(/<script\b[^>]*><\/script>/gi,'');
-body=body.replace(/<main id="main" class="page"/,'<div id="mecanica-root"><main id="main" class="page"').replace(/<\/main>/,'</main></div>');
+body=body.replace(/<main id="main" class="page"/,'<div id="mecanica-root"><main id="main" class="page"');
 body=body.replace(/<section class="hero"[\s\S]*?<\/section>/,'').replace(/<nav class="breadcrumb"[\s\S]*?<\/nav>/,'');
 body=body.replace(/<noscript>[\s\S]*?<\/noscript>/,'');
 body=body.replace(/id="main" class="page"/,'id="main" class="page"');
 body=body.replace(/[ \t]+(?=\r?$)/gm,'');
+body += '</div>';
 
 let css=await read('css/styles.css');
-css=css.replace(/:root\b/g,':scope').replace(/\bhtml\b/g,':scope').replace(/\bbody\b/g,':scope');
+css=css.replace(/:root\b/g,':scope').replace(/(^|[,\s>+~])html(?=[\s.#:[>+~{])/gm,'$1:scope').replace(/(^|[,\s>+~])body(?=[\s.#:[>+~{])/gm,'$1:scope');
 css=css.replace(/:scope\.board-mode\s+\.page/g,':scope.board-mode > #main.page')
  .replace(/:scope\.board-mode\s+\.workbench/g,':scope.board-mode .workbench')
  .replace(/:scope\.board-mode\s+\.toolbox/g,':scope.board-mode .toolbox')

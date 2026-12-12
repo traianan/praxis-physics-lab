@@ -98,24 +98,6 @@
     }
     ctx.restore();
 
-    if (hasCeilingPulley(state)) {
-      var beam = ctx.createLinearGradient(0, 26, 0, 44);
-      beam.addColorStop(0, '#ded8c6');
-      beam.addColorStop(1, '#b9b4a1');
-      ctx.fillStyle = beam;
-      ctx.fillRect(70, 28, S.w - 140, 14);
-      ctx.fillStyle = 'rgba(24,51,47,.14)';
-      ctx.fillRect(70, 42, S.w - 140, 3);
-      ctx.strokeStyle = 'rgba(24,51,47,.18)';
-      ctx.lineWidth = 1;
-      for (var bx = 96; bx < S.w - 80; bx += 52) {
-        ctx.beginPath();
-        ctx.moveTo(bx, 30);
-        ctx.lineTo(bx + 9, 40);
-        ctx.stroke();
-      }
-    }
-
     var floor = ctx.createLinearGradient(0, S.baseY - 4, 0, S.h);
     floor.addColorStop(0, '#e7e2d2');
     floor.addColorStop(1, '#dcd6c3');
@@ -140,13 +122,6 @@
     }
   }
 
-  function hasCeilingPulley(state) {
-    for (var i = 0; i < state.pulleys.length; i++) {
-      var pg = P.pulleyGeometry(state, state.pulleys[i]);
-      if (pg.ceiling) return true;
-    }
-    return false;
-  }
 
   /* ---------- planuri ---------- */
   function planePolygon(plane, g) {
@@ -345,20 +320,39 @@
     var realistic = ui.aspect !== 'schematic';
 
     ctx.save();
-    /* suport */
-    ctx.strokeStyle = realistic ? '#8f9a90' : '#4a5f56';
+    /* Montajul liber folosește un jug rigid compact, nu un fir suspendat de un plafon fictiv. */
+    ctx.save();
+    ctx.strokeStyle = realistic ? '#66786c' : '#4a5f56';
+    ctx.fillStyle = realistic ? '#899b8c' : '#9aab9e';
     ctx.lineWidth = realistic ? 5 : 3;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
+    ctx.lineCap = 'square';
+    ctx.lineJoin = 'round';
     if (pg.ceiling) {
-      ctx.moveTo(pg.x, 42);
-      ctx.lineTo(pg.x, pg.y - pg.r - 2);
+      var mountTop = pg.y - pg.r - 15;
+      var mountSide = pg.r + 4;
+      ctx.beginPath();
+      ctx.moveTo(pg.x - mountSide, mountTop + 4);
+      ctx.lineTo(pg.x - mountSide, pg.y);
+      ctx.moveTo(pg.x + mountSide, mountTop + 4);
+      ctx.lineTo(pg.x + mountSide, pg.y);
+      ctx.stroke();
+      ctx.fillRect(pg.x - mountSide - 5, mountTop, mountSide * 2 + 10, 7);
+      ctx.fillRect(pg.x - mountSide - 2, pg.y - 2, 4, 5);
+      ctx.fillRect(pg.x + mountSide - 2, pg.y - 2, 4, 5);
+      ctx.fillStyle = realistic ? '#3d5d50' : '#41594d';
+      for (var bolt = -1; bolt <= 1; bolt += 2) {
+        ctx.beginPath();
+        ctx.arc(pg.x + bolt * (mountSide + 1), mountTop + 3.5, 1.7, 0, Math.PI * 2);
+        ctx.fill();
+      }
     } else {
       var support = { x: pg.x + 0.55 * (pg.x - (pg.plane ? pg.plane.apex.x : pg.x)), y: pg.y + 0.55 * (pg.y - (pg.plane ? pg.plane.apex.y : pg.y)) };
+      ctx.beginPath();
       ctx.moveTo(support.x, support.y);
       ctx.lineTo(pg.x, pg.y);
+      ctx.stroke();
     }
-    ctx.stroke();
+    ctx.restore();
 
     if (realistic) {
       ctx.shadowColor = 'rgba(24,51,47,.3)';

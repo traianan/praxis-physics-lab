@@ -1,38 +1,4 @@
 :where(#mecanica-root) {
-  .measure-&-row {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 6px;
-    border: 1px solid #e7eee7;
-    border-radius: 8px;
-    font-size: .68rem;
-  }
-  .measure-&-row .name {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-weight: 700;
-    color: var(--ink);
-  }
-  .measure-&-row .series {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-  }
-  .measure-&-row .vals {
-    display: flex;
-    gap: 8px;
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
-  }
-  .measure-&-row .vals strong {
-    color: var(--ink);
-    font-weight: 700;
-  }
-}
-:where(#mecanica-root) {
   --petrol: #103f3b;
   --petrol-2: #17685f;
   --mint: #c5e8a5;
@@ -65,7 +31,7 @@
     Georgia,
     "Times New Roman",
     serif;
-  --fs-&: .9375rem;
+  --fs-body: .9375rem;
   --fs-small: .8125rem;
   --fs-label: .875rem;
   --fs-h1: 1.75rem;
@@ -79,9 +45,9 @@
   --sci-tension: #922de0;
   --sci-velocity: #00a2be;
   --sci-accent: #ed2929;
-  --&-a: #007f8f;
-  --&-b: #7a35b8;
-  --&-c: #b26a00;
+  --body-a: #007f8f;
+  --body-b: #7a35b8;
+  --body-c: #b26a00;
 }
 :where(#mecanica-root) {
   font-size: calc(16px * var(--text-scale));
@@ -92,7 +58,7 @@
 :where(#mecanica-root) *::after {
   box-sizing: border-box;
 }
-:where(#mecanica-root),
+:where(#mecanica-root) html,
 :where(#mecanica-root) {
   min-height: 100%;
 }
@@ -101,7 +67,7 @@
   background: var(--ivory);
   color: var(--ink);
   font-family: var(--font-ui);
-  font-size: var(--fs-&);
+  font-size: var(--fs-body);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -1042,25 +1008,32 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-:where(#mecanica-root) .toolbox-note {
+:where(#mecanica-root) .toolbox-guide {
   display: flex;
+  align-items: center;
   gap: 7px;
+  width: calc(100% - 18px);
+  min-height: 40px;
   margin: 8px 9px 0;
-  padding: 8px;
+  padding: 7px 8px;
+  border: 1px solid var(--border);
   border-radius: 9px;
   background: #f7f9f5;
-  color: var(--muted);
+  color: var(--petrol-2);
+  cursor: pointer;
+  font: inherit;
+  font-size: .75rem;
+  font-weight: 700;
+  text-align: left;
 }
-:where(#mecanica-root) .toolbox-note svg {
+:where(#mecanica-root) .toolbox-guide:hover {
+  border-color: var(--petrol);
+  background: #eff6ec;
+}
+:where(#mecanica-root) .toolbox-guide svg {
   width: 15px;
   height: 15px;
   flex: none;
-  margin-top: 1px;
-  color: var(--petrol-2);
-}
-:where(#mecanica-root) .toolbox-note p {
-  font-size: .67rem;
-  line-height: 1.4;
 }
 :where(#mecanica-root) .scene-card {
   overflow: hidden;
@@ -1303,7 +1276,7 @@
 :where(#mecanica-root) #inspector-name {
   color: var(--petrol-2);
 }
-:where(#mecanica-root)#inspector- {
+:where(#mecanica-root) #inspector-body {
   padding: 10px 12px 12px;
 }
 :where(#mecanica-root) .insp-empty {
@@ -1598,6 +1571,38 @@
   display: grid;
   gap: 4px;
   padding: 0 12px;
+}
+:where(#mecanica-root) .measure-body-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 6px;
+  border: 1px solid #e7eee7;
+  border-radius: 8px;
+  font-size: .68rem;
+}
+:where(#mecanica-root) .measure-body-row .name {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+  color: var(--ink);
+}
+:where(#mecanica-root) .measure-body-row .series {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+:where(#mecanica-root) .measure-body-row .vals {
+  display: flex;
+  gap: 8px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+:where(#mecanica-root) .measure-body-row .vals strong {
+  color: var(--ink);
+  font-weight: 700;
 }
 :where(#mecanica-root) .measure-link {
   padding: 6px 12px 0;
@@ -1901,13 +1906,13 @@
   color: var(--muted);
   font-weight: 600;
 }
-:where(#mecanica-root).exercise- {
+:where(#mecanica-root) .exercise-body {
   margin-top: 8px;
   color: #2a433e;
   font-size: .82rem;
   line-height: 1.55;
 }
-:where(#mecanica-root).exercise- .formula {
+:where(#mecanica-root) .exercise-body .formula {
   font-size: .92rem;
 }
 :where(#mecanica-root) .exercise-answer {
@@ -2029,23 +2034,23 @@
 :where(#mecanica-root) .problem-card[open] .problem-chevron {
   transform: rotate(180deg);
 }
-:where(#mecanica-root).problem- {
+:where(#mecanica-root) .problem-body {
   padding: 12px 16px 15px;
   color: #2a433e;
   font-size: .82rem;
   line-height: 1.58;
 }
-:where(#mecanica-root).problem- h4 {
+:where(#mecanica-root) .problem-body h4 {
   margin: 10px 0 4px;
   font-size: .78rem;
   letter-spacing: .04em;
   text-transform: uppercase;
   color: var(--muted);
 }
-:where(#mecanica-root).problem- p {
+:where(#mecanica-root) .problem-body p {
   margin: 4px 0;
 }
-:where(#mecanica-root).problem- .formula {
+:where(#mecanica-root) .problem-body .formula {
   display: block;
   margin: 5px 0;
   font-size: .94rem;
@@ -2379,7 +2384,7 @@
   padding: 11px 18px 15px;
   border-top: 1px solid #edf2ec;
 }
-:where(#mecanica-root).guide- {
+:where(#mecanica-root) .guide-body {
   padding: 13px 18px;
   max-height: min(66vh, 560px);
   overflow-y: auto;
@@ -2439,7 +2444,7 @@
   font-family: var(--font-ui);
   color: var(--ink);
 }
-:where(#mecanica-root).details- {
+:where(#mecanica-root) .details-body {
   padding: 13px 18px 16px;
   max-height: min(70vh, 620px);
   overflow: auto;
@@ -2702,9 +2707,6 @@
   :where(#mecanica-root) .tool-sub {
     white-space: normal;
   }
-  :where(#mecanica-root) .toolbox-note {
-    display: none;
-  }
   :where(#mecanica-root) .stage-col {
     grid-column: 1;
   }
@@ -2860,9 +2862,9 @@
     padding: 14px;
   }
   :where(#mecanica-root) .dialog-head,
-  :where(#mecanica-root).guide-,
+  :where(#mecanica-root) .guide-body,
   :where(#mecanica-root) .dialog-foot,
-  :where(#mecanica-root).details- {
+  :where(#mecanica-root) .details-body {
     padding-left: 13px;
     padding-right: 13px;
   }

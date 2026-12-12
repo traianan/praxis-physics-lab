@@ -7,472 +7,472 @@
       "title": "Unde electromagnetice",
       "sourceFile": "unde-electromagnetice.zip",
       "asset": "unde-electromagnetice.zip",
-      "bytes": 506689,
-      "sha256": "5f7300f6f90537d7fb6c2a1f54d85e0efcea56d634b32c8ad59b8fb32743e926"
+      "bytes": 507472,
+      "sha256": "3ebf7c37c2f85ad6b7b1e4602f13466a1a11215907611c4d0a44be589a2e7895"
     },
     {
       "id": "elemente-de-acustica",
       "title": "Elemente de acustică",
       "sourceFile": "elemente-de-acustica.zip",
       "asset": "elemente-de-acustica.zip",
-      "bytes": 1203118,
-      "sha256": "2613011447483375c8a2d3c3a3ee6ca614244e69bd4708d64667ea3f3a123a35"
+      "bytes": 1203824,
+      "sha256": "36d131c528ce1ab9357efc3775932e32aca2ef07795a9884f85153164fbda07c"
     },
     {
       "id": "coarde-tuburi-sonore",
       "title": "Coarde și tuburi sonore",
       "sourceFile": "coarde-tuburi-sonore.zip",
       "asset": "coarde-tuburi-sonore.zip",
-      "bytes": 3360574,
-      "sha256": "8dcf52381ca0f94dc2103fede11ac07565f972bb3515bb93ee653ba9fc67c4ca"
+      "bytes": 3361560,
+      "sha256": "ef90cab909ff290c1cf2f2e93688c3f0565edc87ebbd407b60b932af314e287a"
     },
     {
       "id": "fourier-instrumente",
       "title": "Analiza Fourier a instrumentelor",
       "sourceFile": "fourier-instrumente.zip",
       "asset": "fourier-instrumente.zip",
-      "bytes": 2967473,
-      "sha256": "d0b8a7f3944935f413719db9612210ad470d1c6a09ad434341708386faf35a4f"
+      "bytes": 2968215,
+      "sha256": "51d6208163841b1a7dccae7b84201922ba5df55be38a82233ed3981dfdf578d5"
     },
     {
       "id": "legea-lui-ohm",
       "title": "Legile lui Ohm",
       "sourceFile": "legea-lui-ohm.zip",
       "asset": "legea-lui-ohm.zip",
-      "bytes": 982980,
-      "sha256": "101699fce257053a058450df1dd166099fecb97a873a5633e6e3ac9a7a96f8ed"
+      "bytes": 983274,
+      "sha256": "2d78ca954b72a5bcca2e338b7b2b72114c1e4199b8b17930c43063e941fe02f5"
     },
     {
       "id": "rezistenta-unui-fir",
       "title": "Rezistența unui fir",
       "sourceFile": "rezistenta-unui-fir.zip",
       "asset": "rezistenta-unui-fir.zip",
-      "bytes": 906782,
-      "sha256": "40404efeed0b41298a25eb9f0e250a8e7e545c3894ada7f4a2baacb1864957f5"
+      "bytes": 907136,
+      "sha256": "560309cae9aec5fa807588521c7a422a11ae923ed3d8eae228e56899de244aaf"
     },
     {
       "id": "condensatorul",
       "title": "Condensatorul",
       "sourceFile": "condensatorul.zip",
       "asset": "condensatorul.zip",
-      "bytes": 472766,
-      "sha256": "55b5091659484d6eaa59bf501daa05853d3b6794fbf02f152a63792b8102b7f7"
+      "bytes": 473098,
+      "sha256": "b9eee3d072b4c828f392660881bb733a51310e8da930ababd1ef50f3e453c332"
     },
     {
       "id": "legea-lui-coulomb",
       "title": "Legea lui Coulomb",
       "sourceFile": "legea-lui-coulomb.zip",
       "asset": "legea-lui-coulomb.zip",
-      "bytes": 420127,
-      "sha256": "28212d38e789009a917fbb7add787abeb48af9b693f2b5c9716567fddf4b8618"
+      "bytes": 420373,
+      "sha256": "9f99835bc5d289f48d748181ba397dd06eb5ef609c085e7c5258f34d94aad83c"
     },
     {
       "id": "lucru-mecanic-putere",
       "title": "Lucrul mecanic. Puterea",
       "sourceFile": "lucru-mecanic-putere.zip",
       "asset": "lucru-mecanic-putere.zip",
-      "bytes": 466485,
-      "sha256": "cbc6204e4eb337d5a7259a462f464ac77217fede7d7dbfa4e56ca81307a6dcd1"
+      "bytes": 467362,
+      "sha256": "0feeb4c33487e49c51dbd47925a95c322707458892f642f4c8dcb147b9055588"
     },
     {
       "id": "legea-lui-hooke",
       "title": "Legea lui Hooke",
       "sourceFile": "legea-lui-hooke.zip",
       "asset": "legea-lui-hooke.zip",
-      "bytes": 425430,
-      "sha256": "69beb37b21bd00459d58678d10e1b8a5904447d97aa5177a20590ea49c13d98c"
+      "bytes": 430122,
+      "sha256": "b4d48c375d52b5663d9b8ab31ba5f6436a37f5eb0aca9904c68b2729eb6882c4"
     },
     {
       "id": "pila-daniell",
       "title": "Pila Daniell",
       "sourceFile": "pila-daniell.zip",
       "asset": "pila-daniell.zip",
-      "bytes": 432334,
-      "sha256": "eba616fd478a214385c6fb7660ea7bf1de1b2c3391134487372483054400cb1c"
+      "bytes": 436855,
+      "sha256": "acdecbfdff19970ac6c9ad211419b08862a2284a7adc3572cde477f463ae1380"
     },
     {
       "id": "laboratorul-electromagnetic-faraday",
       "title": "Laboratorul electromagnetic Faraday",
       "sourceFile": "faraday-offline.zip",
       "asset": "laboratorul-electromagnetic-faraday.zip",
-      "bytes": 593855,
-      "sha256": "891fddc75392820488a996c2945f0873219b4fcd4681b02a6b9565de09bbe15d"
+      "bytes": 597374,
+      "sha256": "4fb06fa7113978bbec12008012afbd2caabe8afe317e05e2aa0b9a363d7a9604"
     },
     {
       "id": "oglinzi-si-lentile",
       "title": "Oglinzi și lentile",
       "sourceFile": "oglinzi-si-lentile.zip",
       "asset": "oglinzi-si-lentile.zip",
-      "bytes": 460488,
-      "sha256": "2bc1eac40361bf690acf4a452858599f1912b092b92f0a13566af374e2bf1fad"
+      "bytes": 460496,
+      "sha256": "c5cfcbcc4af8edc3268c075cb894fe9a5bec9b221d74936007584b8b302f8c83"
     },
     {
       "id": "miscarea-rectilinie",
       "title": "Mișcarea rectilinie",
       "sourceFile": "miscarea-rectilinie-offline.zip",
       "asset": "miscarea-rectilinie.zip",
-      "bytes": 815147,
-      "sha256": "ea6a0f944f40e0b9a728f295ceea607e70c255d6534745ac7f79f078302fc2fc"
+      "bytes": 815407,
+      "sha256": "ec4a5117536c354b2f47f8719dabb26615ed3e28cc89fd33dc1fa35a431416d4"
     },
     {
       "id": "unde-mecanice",
       "title": "Unde mecanice",
       "sourceFile": "unde-mecanice-offline.zip",
       "asset": "unde-mecanice.zip",
-      "bytes": 926041,
-      "sha256": "85c970f38fa8e6e638ae2ee93fbfac51989557fcc7f90c155f4115c603aadc03"
+      "bytes": 926331,
+      "sha256": "c1de806cb4e31dc782bdcff78640aeae78fcf0c7c0bdbdf193066ab73476e5c1"
     },
     {
       "id": "calcul-vectorial",
       "title": "Calcul vectorial",
       "sourceFile": "calcul-vectorial.zip",
       "asset": "calcul-vectorial.zip",
-      "bytes": 1708404,
-      "sha256": "8fb23078d8bfc28a81d6f876fdb57af5605b91f4a0a23c4434538c5c0642fdec"
+      "bytes": 1708668,
+      "sha256": "1df9712e104a18d6f76226948587b83b0b1bfb2ba8f977d60c8fe025204d22e1"
     },
     {
       "id": "viteza-si-acceleratia",
       "title": "Viteza și accelerația",
       "sourceFile": "viteza-si-acceleratia-offline.zip",
       "asset": "viteza-si-acceleratia.zip",
-      "bytes": 456877,
-      "sha256": "3aef4ad0a614f096dfbadb6a9cecf6a64972b05907afdba92e00386994c6f69a"
+      "bytes": 457093,
+      "sha256": "4bab08b5914583b488c553a1848a41c3108781b196c7a53e43ed36082570e887"
     },
     {
       "id": "miscarea-curbilinie-plana",
       "title": "Mișcarea curbilinie plană",
       "sourceFile": "miscarea-curbilinie-plana-offline.zip",
       "asset": "miscarea-curbilinie-plana.zip",
-      "bytes": 456995,
-      "sha256": "f289b97ac73bf6a3a80992b0513631a13af2ce8f404c58010cf04b34a0cabacd"
+      "bytes": 457229,
+      "sha256": "c85d8c0745f79c8953a684afc8293e2950e40e120ec24adc52726f86968c1c6e"
     },
     {
       "id": "notiuni-termodinamice",
       "title": "Noțiuni termodinamice de bază",
       "sourceFile": "notiuni-termodinamice.zip",
       "asset": "notiuni-termodinamice.zip",
-      "bytes": 1956577,
-      "sha256": "60e23419560683fbf40bb8b343c8c6b5ae036215f997648bbba5d318977f1d11"
+      "bytes": 1956914,
+      "sha256": "290d802487da4e5ab97840e0c1a95cfbb8d403c44fbd222484148470923a1e25"
     },
     {
       "id": "calorimetrie",
       "title": "Calorimetrie",
       "sourceFile": "calorimetrie.zip",
       "asset": "calorimetrie.zip",
-      "bytes": 1685378,
-      "sha256": "6584b4014651e4d91e8bd77a8bc2bb96cad6397e06f3dd641842b7fceb1d79f0"
+      "bytes": 1685682,
+      "sha256": "42aecdc9fb5e7bafa1a974321374796c79b48cc9be40715f51c129d9948091d0"
     },
     {
       "id": "principiul-i-al-termodinamicii",
       "title": "Principiul I al termodinamicii",
       "sourceFile": "principiul-i-al-termodinamicii.zip",
       "asset": "principiul-i-al-termodinamicii.zip",
-      "bytes": 437968,
-      "sha256": "40abb62b84fbf053756fef731b602d1c75ac387f73ae40a0eaa5163c6d618457"
+      "bytes": 438318,
+      "sha256": "56a102331ea4b423363eb9fe289b9566188dd765a8ddbc23f2d72bcdfa592446"
     },
     {
       "id": "interactii-atomice",
       "title": "Interacții atomice",
       "sourceFile": "interactii-atomice.zip",
       "asset": "interactii-atomice.zip",
-      "bytes": 427820,
-      "sha256": "8ab9c770fc34af2a37cfd32d2f9360bafbbd61481aa74f065fbbe4cad6e9ed82"
+      "bytes": 428265,
+      "sha256": "bb56ee139365cb091e64fec61fd18bd40abb68af92e16fcbfaf607e4281626be"
     },
     {
       "id": "principiul-i-aplicatii",
       "title": "Aplicații ale principiului I al termodinamicii",
       "sourceFile": "principiul-i-aplicatii.zip",
       "asset": "principiul-i-aplicatii.zip",
-      "bytes": 836479,
-      "sha256": "95ce0dcf8c1088caa19132d83334999f982653a7eba8f0f913df85987d70f4a1"
+      "bytes": 836879,
+      "sha256": "dbe5fde03586d98d2282207109b10e4bc9e085f505f0e083696223f8aa846996"
     },
     {
       "id": "transformari-stare-agregare",
       "title": "Transformări de stare de agregare",
       "sourceFile": "transformari-stare-agregare.zip",
       "asset": "transformari-stare-agregare.zip",
-      "bytes": 1655312,
-      "sha256": "02e8266e5468476e156aa35c8e4fec602ca8d2d355d2e36c7c3f63ae29033133"
+      "bytes": 1655694,
+      "sha256": "7784f9a8f8349f96b789d7aaca348b43d4abbb22c201321ff3f507e199e88c75"
     },
     {
       "id": "oscilator-mecanic",
       "title": "Oscilatorul mecanic",
       "sourceFile": "oscilator-mecanic.zip",
       "asset": "oscilator-mecanic.zip",
-      "bytes": 1613830,
-      "sha256": "6d783319e9a6cb2acdf21359b6dc75384a8aa333b0528e3675aa45987789c75f"
+      "bytes": 1614260,
+      "sha256": "3df21840cc5fc72b7750747c052c03e93ebff531962d25d113a786eb875c5798"
     },
     {
       "id": "oscilatori-mecanici-cuplati",
       "title": "Oscilatori mecanici cuplați",
       "sourceFile": "oscilatori-mecanici-cuplati.zip",
       "asset": "oscilatori-mecanici-cuplati.zip",
-      "bytes": 1564440,
-      "sha256": "8061e64838dd0e42786a0b6b0e6ddb421c61c6993179a061feb4bb52fa79840b"
+      "bytes": 1564856,
+      "sha256": "9ba13f4c4eb64111ae484728cd51c377f341232bd3f1552d957b735d2646d5a0"
     },
     {
       "id": "compunerea-oscilatiilor",
       "title": "Compunerea oscilațiilor",
       "sourceFile": "compunerea-oscilatiilor.zip",
       "asset": "compunerea-oscilatiilor.zip",
-      "bytes": 446082,
-      "sha256": "3549bc3a156598fe51ab06fc739a01fc4df61919cd3737f1325d89b4197f93b7"
+      "bytes": 446398,
+      "sha256": "e2e6bdf3778119397df31732e891561d6f984ed9795a10aaa11b20c556f836c2"
     },
     {
       "id": "unde-seismice",
       "title": "Unde seismice",
       "sourceFile": "unde-seismice.zip",
       "asset": "unde-seismice.zip",
-      "bytes": 431992,
-      "sha256": "8a0c84710719854a7d0d4c228351be3279b4fa9dee4645d40ce4e4672462df5b"
+      "bytes": 437662,
+      "sha256": "348bdaa193035e55f2e6eb3e5a15cd5de636d421cb0c3c40e8dffcc4f14420a3"
     },
     {
       "id": "reflexia-refractia",
       "title": "Reflexia și refracția undelor mecanice",
       "sourceFile": "reflexia-refractia.zip",
       "asset": "reflexia-refractia.zip",
-      "bytes": 699603,
-      "sha256": "95674163ba056a6b56eec97b891c8b2380aad32b15a78051b4cbf48e7fb05799"
+      "bytes": 700002,
+      "sha256": "140fdcd0bc230f11e2e326faaae137fc0e7c856cb535b464736ba97c2fe044dc"
     },
     {
       "id": "figuri-chladni",
       "title": "Figuri Chladni",
       "sourceFile": "figuri-chladni.zip",
       "asset": "figuri-chladni.zip",
-      "bytes": 428472,
-      "sha256": "9de9899cf9145f39e957d620356dc6f7ecbc44832e1c154aafbfee491c65e5a5"
+      "bytes": 428873,
+      "sha256": "dfbc93774f2e38dd493a0328de39e4f405aeb9b86e617b248c8013f7e21111ad"
     },
     {
       "id": "miscarea-circulara-uniforma",
       "title": "Mișcarea circulară uniformă",
       "sourceFile": "miscarea-circulara-uniforma.zip",
       "asset": "miscarea-circulara-uniforma.zip",
-      "bytes": 519506,
-      "sha256": "053ed5c89ea6bd1b0d7787d33d7aef11e01c7aa8b422c70b5595da57300921f7"
+      "bytes": 519812,
+      "sha256": "a885223a8055ecab31270158aea3adf2c4e74b1ebeefe47b044ba69fddff2a40"
     },
     {
       "id": "principiile-mecanicii-newtoniene",
       "title": "Principiile mecanicii newtoniene",
       "sourceFile": "principiile-mecanicii-newtoniene.zip",
       "asset": "principiile-mecanicii-newtoniene.zip",
-      "bytes": 446935,
-      "sha256": "efbb41690a23a7d5a7b6acb3ebe874d44b608f6f142a7437b59b17bd37f98073"
+      "bytes": 447186,
+      "sha256": "56d285843ae24907d2c31158541a470083a8ecfc107efa0a5737f477bb3c551f"
     },
     {
       "id": "motoare-termice",
       "title": "Motoare termice",
       "sourceFile": "motoare-termice.zip",
       "asset": "motoare-termice.zip",
-      "bytes": 2536526,
-      "sha256": "a7df365ea26745e7e99748cb4de48a8de1cf07910a466688f9bd9874259ce03e"
+      "bytes": 2536752,
+      "sha256": "f1818bf93e84c4810db06a148690fb0b2fb6aa5a6dfc55357f6fecc26c12ea21"
     },
     {
       "id": "generator-electric",
       "title": "Generatorul electric",
       "sourceFile": "generator-electric.zip",
       "asset": "generator-electric.zip",
-      "bytes": 618825,
-      "sha256": "19890919e5378b136945f52eda4203911d7caf3fb7e96d1cdf497e92e32aa6c0"
+      "bytes": 622288,
+      "sha256": "dea48d13b1f66c2f8c1c13ccdf163cd28d023ea2e15dd8d07384dfb0936e8144"
     },
     {
       "id": "pendulul-gravitational",
       "title": "Pendulul gravitațional",
       "sourceFile": "pendulul-gravitational.zip",
       "asset": "pendulul-gravitational.zip",
-      "bytes": 473020,
-      "sha256": "5dd1e5054e442affccc0384d156da3af31e84bea79c7dfd64a66cc129ac6603b"
+      "bytes": 473311,
+      "sha256": "0d69e3e7df7b778b12571ad6d33ad93fccb752f24d2da483eef33d506f0d962b"
     },
     {
       "id": "transformarea-politropa",
       "title": "Transformarea politropă",
       "sourceFile": "transformarea-politropa.zip",
       "asset": "transformarea-politropa.zip",
-      "bytes": 884597,
-      "sha256": "8cb2fd3a0fd1ceab1a7c1631c8afed1d78eb1f288321080d5492412ee90e8e5b"
+      "bytes": 884785,
+      "sha256": "e2a291ea51f7f250992e12cd069e92247d7ccdfeb38e35d178db5f87f05f2226"
     },
     {
       "id": "interactiunea-gravitationala",
       "title": "Interacțiunea gravitațională",
       "sourceFile": "interactiunea-gravitationala.zip",
       "asset": "interactiunea-gravitationala.zip",
-      "bytes": 443518,
-      "sha256": "cb4eef7515883379e82afb57fb6af92be0ec520f38aebcb36997295e8acada3d"
+      "bytes": 443834,
+      "sha256": "c6da43e7d35c5391d55991838906c4fafe2534055d82496dd6fecc508e225862"
     },
     {
       "id": "mecanica-cereasca",
       "title": "Mecanica cerească",
       "sourceFile": "mecanica-cereasca.zip",
       "asset": "mecanica-cereasca.zip",
-      "bytes": 438543,
-      "sha256": "cf1fe63c02cd67b582745d2c490340509a94015e461ef65c1bd21766d9db30ed"
+      "bytes": 443690,
+      "sha256": "4f6a030c3bd5cb23ad7cbdb252442006c11f5aee66114fcf5b9043a6172db405"
     },
     {
       "id": "retele-electrice",
       "title": "Rețele electrice",
       "sourceFile": "retele-electrice.zip",
       "asset": "retele-electrice.zip",
-      "bytes": 491830,
-      "sha256": "db5dcdbd708ba6908cd1556becf2b8de5984d3d9a82b21b67713190d5743a94e"
+      "bytes": 492105,
+      "sha256": "47763826c2be491a9f925133848c6798b061d6432ca5aab00c6be8b31e0f064f"
     },
     {
       "id": "gruparea-generatoarelor-electrice",
       "title": "Gruparea generatoarelor electrice",
       "sourceFile": "gruparea-generatoarelor-electrice.zip",
       "asset": "gruparea-generatoarelor-electrice.zip",
-      "bytes": 735197,
-      "sha256": "5545d4be243e0a38076b0429a5c7e42de2e8059de1ed415b5e66e33c8ddb7817"
+      "bytes": 735585,
+      "sha256": "af98905e4bdf8d835bc61c587d5dfa7cff3c3eb971865c2a18cb53a93a05e227"
     },
     {
       "id": "gruparea-rezistoarelor",
       "title": "Gruparea rezistoarelor",
       "sourceFile": "gruparea-rezistoarelor.zip",
       "asset": "gruparea-rezistoarelor.zip",
-      "bytes": 860813,
-      "sha256": "5bb48d509b5c8d15bcb15cce7ddb4ebd0004360fbecd5df65f103d9f209a4eea"
+      "bytes": 861197,
+      "sha256": "bbfa1ce2d4cbb14952d6d2789ceab541a0067f1d61eef706de2e5b8d19365918"
     },
     {
       "id": "polarizarea-luminii",
       "title": "Polarizarea luminii",
       "sourceFile": "polarizarea-luminii.zip",
       "asset": "polarizarea-luminii.zip",
-      "bytes": 430352,
-      "sha256": "54bef2bced7b606352a630d5f0503c481ec4e2e086e4b0be893b46cd22061213"
+      "bytes": 435827,
+      "sha256": "efa2ae2da872b2131b3a97cc7f2c7bde2131f975038f03e417352aa5f2efcab8"
     },
     {
       "id": "miscarea-in-camp-gravitational",
       "title": "Mișcarea în câmp gravitațional",
       "sourceFile": "miscarea-in-camp-gravitational.zip",
       "asset": "miscarea-in-camp-gravitational.zip",
-      "bytes": 462145,
-      "sha256": "a7bc83058e6b2ee20d44e9dd5c4a2475ab9c82ca147159f0dcefe898af090256"
+      "bytes": 467515,
+      "sha256": "49288cb43019d77687f3355e1216eee451d0063b285271c8f2ed03945a25d780"
     },
     {
       "id": "efectul-fotoelectric-extern",
       "title": "Efectul fotoelectric extern",
       "sourceFile": "efectul-fotoelectric-extern.zip",
       "asset": "efectul-fotoelectric-extern.zip",
-      "bytes": 556393,
-      "sha256": "c23c2945143c23c10f8c25fad0cee0e1c826e49a80d253647744445d3e1b334b"
+      "bytes": 561369,
+      "sha256": "ba6dcf6c7f3ec21e09f1a3decfddc788de7cecf53f011d158e0ebb0ff1c32f19"
     },
     {
       "id": "efectul-compton",
       "title": "Efectul Compton",
       "sourceFile": "efectul-compton.zip",
       "asset": "efectul-compton.zip",
-      "bytes": 425003,
-      "sha256": "c76650559829d0551fc5a0b8a53ef329dad84a44c643c6d7aa0e15855f4b0c7e"
+      "bytes": 430047,
+      "sha256": "9e8fd50aa45adde69f66ea3e1e92de07bfc039cd4a451fb2ad99d713fc6de7c6"
     },
     {
       "id": "dualismul-unda-corpuscul",
       "title": "Dualismul undă–corpuscul",
       "sourceFile": "dualismul-unda-corpuscul.zip",
       "asset": "dualismul-unda-corpuscul.zip",
-      "bytes": 428261,
-      "sha256": "586de3cee501a8aec18806ff64ff03c0fa92223de939aaa8c6f7191830179cf5"
+      "bytes": 433256,
+      "sha256": "c949a228c074e618d3b0071828120a2940bb417d942d6ee770ea2d64b4882393"
     },
     {
       "id": "masurarea-unghiurilor",
       "title": "Măsurarea unghiurilor",
       "sourceFile": "masurarea-unghiurilor.zip",
       "asset": "masurarea-unghiurilor.zip",
-      "bytes": 439587,
-      "sha256": "8873da5b3cfab2996f39241ffb95afda7b82fa6c65a7b211cd31659569e0e79b"
+      "bytes": 444612,
+      "sha256": "5ebe349ea494baca34246e9356c8dca136119eb40221d2b94c76fd325985f88b"
     },
     {
       "id": "functia-gradul-intai",
       "title": "Funcția de gradul întâi",
       "sourceFile": "functia-gradul-intai.zip",
       "asset": "functia-gradul-intai.zip",
-      "bytes": 460548,
-      "sha256": "8c1221e52c42fa9b3e9c965cfc7cdf7120779278e109a133db97020fcf7f4734"
+      "bytes": 460916,
+      "sha256": "6fcc3c73a05970b1a56a5800cf7f1f533e76aaf2ddfdcc03e11416dbe5c935ba"
     },
     {
       "id": "functia-gradul-al-doilea",
       "title": "Funcția de gradul al doilea",
       "sourceFile": "functia-gradul-al-doilea.zip",
       "asset": "functia-gradul-al-doilea.zip",
-      "bytes": 450617,
-      "sha256": "a90c251dd344cfd606a26a7fa5b327ffc30837a78bf41218036eb9dfc8f1f256"
+      "bytes": 450953,
+      "sha256": "1ecc679860661ad98d3562ce8c6962ea572bf2d6f44b304433065bccc573cf4c"
     },
     {
       "id": "marimi-fizice-unitati",
       "title": "Mărimi fizice și unități de măsură",
       "sourceFile": "marimi-fizice-unitati.zip",
       "asset": "marimi-fizice-unitati.zip",
-      "bytes": 497234,
-      "sha256": "a9f62de8f73c8c7f2605dd930d28a4da1b43a000b0bc3cb28d85f05c049d3d49"
+      "bytes": 497602,
+      "sha256": "08e105ef03f2b11ef2f40f041d6eb8540bfb6e8918f8bb313969d9374b1577f8"
     },
     {
       "id": "conice",
       "title": "Conicele",
       "sourceFile": "conice.zip",
       "asset": "conice.zip",
-      "bytes": 455456,
-      "sha256": "9c85439e4164b2ef6f957a777455d9253cb3afe6828a4509b6cdca62f787d2ec"
+      "bytes": 455839,
+      "sha256": "c64311a28043e4900b7c8cf18ad5c9f98fe6cf513dad6ca6099fc60c4b211797"
     },
     {
       "id": "functii-trigonometrice",
       "title": "Funcții trigonometrice",
       "sourceFile": "functii-trigonometrice.zip",
       "asset": "functii-trigonometrice.zip",
-      "bytes": 469137,
-      "sha256": "df13986acd1f2f74c2ff967eae1a3b9dbd15ac4c7aa2e5464fb9473f8ebcd9ae"
+      "bytes": 469462,
+      "sha256": "d2022ab52b63e8f0371e4a02b8916c4069b3355f56151886026a964161c206a8"
     },
     {
       "id": "fetele-numarului-pi",
       "title": "Fețele numărului π",
       "sourceFile": "fetele-numarului-pi.zip",
       "asset": "fetele-numarului-pi.zip",
-      "bytes": 465912,
-      "sha256": "3a195de35d88b0893bb4db01a911f8d29cfb1cca7dec1db7d5d5e653e81ac518"
+      "bytes": 466349,
+      "sha256": "29ee63c011cd497941e0c11d449a714d81cae318617baf3aa2b8cf082e1409ba"
     },
     {
       "id": "chitara-acustica-virtuala",
       "title": "Chitara acustică virtuală",
       "sourceFile": "chitara-acustica-virtuala.zip",
       "asset": "chitara-acustica-virtuala.zip",
-      "bytes": 1741548,
-      "sha256": "b600f5c9c9c088f53aef163e9536ef525a7f508e93e63ec267bc7df6377dbba4"
+      "bytes": 1745353,
+      "sha256": "660944bd6aedcc616040daadedbdb9ad79755b0b38586996e322f261cb72b96d"
     },
     {
       "id": "circuite-de-curent-alternativ",
       "title": "Circuite de curent alternativ",
       "sourceFile": "circuite-de-curent-alternativ.zip",
       "asset": "circuite-de-curent-alternativ.zip",
-      "bytes": 621604,
-      "sha256": "096ccdb3bfaa801f9a4e1632f650657076d051e9a67853d3d668a263bd86c22a"
+      "bytes": 894461,
+      "sha256": "660c19e75edf5507f1d85448efcb679328ef205525a525a2f44bfeecd283d2a6"
     },
     {
       "id": "circuitul-oscilant",
       "title": "Circuitul oscilant",
       "sourceFile": "circuitul-oscilant.zip",
       "asset": "circuitul-oscilant.zip",
-      "bytes": 1036427,
-      "sha256": "3c81d39747135ac2cee65e52cd2fd55a31463cef5e129623954729477bcade00"
+      "bytes": 1037463,
+      "sha256": "c48da47d181fe8b1814aa52dc566d9e43b11bd26defb763bb22b7d3ce1cf260c"
     },
     {
       "id": "miscarile-pamantului",
       "title": "Mișcările Pământului",
       "sourceFile": "miscarile-pamantului.zip",
       "asset": "miscarile-pamantului.zip",
-      "bytes": 2064379,
-      "sha256": "d33410788b0a64f728924488189d429e85759c4bb1214d7fb1b236a776d0dee7"
+      "bytes": 2065304,
+      "sha256": "f509824903ed85addee3077c096164647b6cc605b74f8890bbdee0ea90f8b745"
     },
     {
       "id": "luna-faze-maree",
       "title": "Luna: faze și maree",
       "sourceFile": "luna-faze-maree.zip",
       "asset": "luna-faze-maree.zip",
-      "bytes": 2414617,
-      "sha256": "f3bc40a2066fab5f1e3810c4cecb54d99c45ffd0e1490f7ced89f848cd57bcd5"
+      "bytes": 2415518,
+      "sha256": "c47774b1b5f8a68fd4d7c83352fd606b5bfb5aa41d7a4ee2cc83bc548fba8544"
     },
     {
       "id": "laborator-de-mecanica",
       "title": "Laboratorul de mecanică",
       "sourceFile": "laborator-de-mecanica.zip",
       "asset": "laborator-de-mecanica.zip",
-      "bytes": 520807,
-      "sha256": "679eaf01fbe05c6ba00044faad6c3b7db7f275eaeb2b85bd5252d3acdf25091a"
+      "bytes": 521354,
+      "sha256": "73b2fab6648f8cb866d7e818f7f70acd8c72f3b5b7bd66d31f0bf369adc6b90d"
     }
   ]
 }

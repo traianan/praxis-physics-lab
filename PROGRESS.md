@@ -1,3 +1,11 @@
+## Laborator de mecanică — montaj și scenariu experimental — 2026-12-12
+
+- Scripetele liber folosește acum un suport rigid compact pe cadrul fix; nu mai apare grinda pe toată scena sau tija lungă care părea fir de suspendare. Inspectorul numește suportul clar în română și engleză.
+- Trusa are butonul compact „Ajutor la construire”; îl conectez explicit la ghidul modal. Importatorul păstrează dialogurile în containerul cu stiluri și înlocuiește doar selectorii `html`/`body`, nu clase precum `.guide-body`.
+- Chrome DevTools: modal vizual verificat la desktop; trusa are buton de 44 px desktop și 52 px în emularea mobilă, fără overflow orizontal la 390×844. Etichetele de suport și ghidul au fost verificate RO/EN. Consola nu a raportat erori.
+- Montaj construit pe tabla goală: plan orizontal, scripete pe cadrul fix, corp pe plan, corp suspendat și fir. La rulare, `t=0,31 s`, 6 eșantioane, `a=±3,924 m/s²`, `T=5,886 N`, viteze opuse; simularea a fost pusă pe pauză după observație.
+- `node --check` pentru JS și `git diff --check` au trecut; testele fizicii existente au trecut 9/9 într-o copie CommonJS izolată (testul direct este incompatibil cu `type: module`). `npm run import:mechanics`, generarea arhivelor offline (58 lecții), pregătirea release-ului (59 active) și `npm run build` au reușit.
+
 # PROGRESS
 
 ## Laborator de mecanică — restructurare layout — 2026-12-12

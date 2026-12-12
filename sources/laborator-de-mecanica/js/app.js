@@ -999,16 +999,16 @@
 
     if (kind === 'pulley') {
       var pg = P.pulleyGeometry(state, item);
-      var attached = item.planeId ? (P.findById(state.planes, item.planeId) || {}).label : t('insp.system');
+      var attached = item.planeId ? (P.findById(state.planes, item.planeId) || {}).label : t('insp.fixedFrame');
       els.inspectorBody.innerHTML =
         '<div class="insp-section">' +
           '<label class="insp-label">' + esc(t('insp.pulley')) + '</label>' +
           '<input class="input" type="text" value="' + esc(item.label || '') + '" maxlength="24" data-kind="pulley" data-id="' + esc(item.id) + '" data-field="label">' +
         '</div>' +
         '<div class="insp-section">' +
-          '<label class="insp-label">' + esc(t('insp.connectedBodies')) + '</label>' +
+          '<label class="insp-label">' + esc(t('insp.mounting')) + '</label>' +
           '<select class="select" data-kind="pulley" data-id="' + esc(item.id) + '" data-field="support">' +
-            option('ceiling', t('insp.system'), !item.planeId) +
+            option('ceiling', t('insp.fixedFrame'), !item.planeId) +
             state.planes.map(function (pl) { return option('plane:' + pl.id, pl.label || pl.id, item.planeId === pl.id); }).join('') +
           '</select>' +
         '</div>' +
@@ -1732,6 +1732,8 @@
 
   /* ---------- trusa ---------- */
   function bindToolbox() {
+    var guideButton = document.querySelector('.toolbox-guide');
+    if (guideButton) guideButton.addEventListener('click', openGuide);
     els.toolList.addEventListener('click', function (ev) {
       var btn = ev.target.closest('[data-tool]');
       if (!btn) return;

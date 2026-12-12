@@ -1,3 +1,10 @@
+# Verificarea montajului și a scenariului experimental — Laborator de mecanică — 2026-12-12
+
+1. [x] Reproduce suportul de tavan și clarifică montarea scripetelui în Inspector.
+2. [x] Înlocuiește montajul care arată ca un fir cu o prindere rigidă compactă; explică opțiunile.
+3. [x] Înlocuiește paragraful din trusă cu un buton compact care deschide ghidul modal în RO/EN.
+4. [x] Construiește și rulează un scenariu cu corpuri, scripete și fir; verifică viteza, tensiunea și actualizarea scenei.
+
 # Restructurare suprafață de lucru — Laborator de mecanică — 2026-12-12
 
 1. [x] Păstrează trusa și Inspectorul pe laterale; oferă coloana centrală integral scenei.
