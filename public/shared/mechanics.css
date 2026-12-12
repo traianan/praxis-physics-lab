@@ -1719,9 +1719,9 @@
 :where(#mecanica-root) .theory-note {
   margin: 12px 0 2px;
   padding: 9px 11px;
-  border-left: 3px solid var(--gold);
+  border: 1px solid #ead8aa;
   background: #fdf9ee;
-  border-radius: 0 8px 8px 0;
+  border-radius: 8px;
   font-size: .78rem;
   color: #5b4a25;
 }

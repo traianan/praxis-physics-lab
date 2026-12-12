@@ -500,8 +500,8 @@ input:focus-visible + .switch { outline: 3px solid var(--focus); outline-offset:
 .theory-card strong { color: var(--ink); }
 .theory-card a { font-weight: 600; }
 .theory-note {
-  margin: 12px 0 2px; padding: 9px 11px; border-left: 3px solid var(--gold);
-  background: #fdf9ee; border-radius: 0 8px 8px 0; font-size: .78rem; color: #5b4a25;
+  margin: 12px 0 2px; padding: 9px 11px; border: 1px solid #ead8aa;
+  background: #fdf9ee; border-radius: 8px; font-size: .78rem; color: #5b4a25;
 }
 .theory-note strong { color: #6f541b; }
 .formula-block {
