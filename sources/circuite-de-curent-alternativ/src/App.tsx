@@ -514,7 +514,7 @@ export default function App() {
           >
             <div className="flex items-center justify-between pb-3 border-b border-[#EAEEEC] dark:border-[#24342F]">
               <h2 className="font-display font-bold text-lg text-[#14201C] dark:text-[#E8EFEA]">
-                {lang === 'ro' ? 'Preferințe laborator' : 'Lab Preferences'}
+                {lang === 'ro' ? 'Setări simulare' : 'Simulation settings'}
               </h2>
               <button
                 type="button"

@@ -73,6 +73,12 @@ export const Header: React.FC<HeaderProps> = ({
       icon: <FlaskConical className="w-4 h-4 shrink-0" />,
     },
     {
+      id: 'designer',
+      labelRo: 'Proiectant AC',
+      labelEn: 'AC Designer',
+      icon: <CircuitBoard className="w-4 h-4 shrink-0" />,
+    },
+    {
       id: 'theory',
       labelRo: 'Explicații și formule',
       labelEn: 'Theory & Formulas',
@@ -89,12 +95,6 @@ export const Header: React.FC<HeaderProps> = ({
       labelRo: 'Verificare și surse',
       labelEn: 'Quiz & Sources',
       icon: <CheckSquare className="w-4 h-4 shrink-0" />,
-    },
-    {
-      id: 'designer',
-      labelRo: 'Proiectant AC',
-      labelEn: 'AC Designer',
-      icon: <CircuitBoard className="w-4 h-4 shrink-0" />,
     },
   ];
 
@@ -418,7 +418,7 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
 
         {/* Main Navigation Tabs + Preferences Button */}
-        <div role="region" aria-label={lang === 'ro' ? 'Selectorul secțiunilor lecției' : 'Lesson section selector'} className="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div role="region" aria-label={lang === 'ro' ? 'Selectorul secțiunilor lecției' : 'Lesson section selector'} className="mt-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
           <div
             role="tablist"
             aria-label={lang === 'ro' ? 'Secțiuni lecție' : 'Lesson sections'}
@@ -433,7 +433,7 @@ export const Header: React.FC<HeaderProps> = ({
                   aria-selected={isActive}
                   type="button"
                   onClick={() => handleTabClick(t.id)}
-                  className={`inline-flex flex-1 basis-[145px] min-w-0 items-center gap-2 px-3.5 sm:px-4 py-2.5 sm:py-2 rounded-lg text-[13px] font-semibold transition-all whitespace-normal text-left cursor-pointer min-h-[44px] ${
+                  className={`inline-flex flex-1 basis-[132px] min-w-0 items-center gap-2 px-3.5 sm:px-4 py-2.5 sm:py-2 rounded-lg text-[13px] font-semibold transition-all whitespace-normal text-left cursor-pointer min-h-[44px] ${
                     isActive
                       ? 'bg-[#115E4B] text-white shadow-xs'
                       : 'text-[#31433C] dark:text-[#B9CBC4] hover:text-[#115E4B] dark:hover:text-white hover:bg-white/70 dark:hover:bg-[#22342E]'
@@ -452,10 +452,10 @@ export const Header: React.FC<HeaderProps> = ({
               soundEngine.playClick();
               onOpenLabPrefs();
             }}
-            className="inline-flex self-start sm:self-auto items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-[#141F1C] border border-[#D7E0DB] dark:border-[#263832] text-xs font-semibold text-[#23322D] dark:text-[#D5E1DC] hover:bg-[#F3F6F4] dark:hover:bg-[#1B2A25] transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[40px]"
+            className="inline-flex self-start lg:self-auto items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-[#141F1C] border border-[#D7E0DB] dark:border-[#263832] text-xs font-semibold text-[#23322D] dark:text-[#D5E1DC] hover:bg-[#F3F6F4] dark:hover:bg-[#1B2A25] transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[40px]"
           >
             <Play className="w-3 h-3 fill-current text-[#115E4B] dark:text-[#34D399]" />
-            <span>{lang === 'ro' ? 'Preferințe laborator' : 'Lab preferences'}</span>
+            <span>{lang === 'ro' ? 'Setări simulare' : 'Simulation settings'}</span>
           </button>
         </div>
       </div>
