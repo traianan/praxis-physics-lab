@@ -1,3 +1,9 @@
+# Restructurare suprafață de lucru — Laborator de mecanică — 2026-12-12
+
+1. [x] Păstrează trusa și Inspectorul pe laterale; oferă coloana centrală integral scenei.
+2. [x] Mută graficele sub scenă și mărește limitele de afișare ale tablei pentru ecrane late și modul tablă.
+3. [x] Verifică desktop, tabletă, telefon, 4K, adăugarea unui element și absența overflow-ului; păstrează modelul fizic neschimbat.
+
 # Clarificare trusă și layout — Laborator de mecanică — 2026-12-12
 
 1. [x] Compară cerința cu kitul AC și identifică de ce adaptorul integrat mută trusa deasupra scenei.

@@ -1,5 +1,11 @@
 # PROGRESS
 
+## Laborator de mecanică — restructurare layout — 2026-12-12
+
+- Coloana centrală folosește acum întreaga lățime pentru scenă; graficele se așază sub tablă. Înălțimea maximă a scenei crește la 65vh/680 px și la 70vh/1200 px în modul tablă.
+- Agent Browser: scena a crescut de la aproximativ 524×294 la 802×449 px la 1600×1000; fără overflow la 1920×1080, 1600×1000, 1024×768, 390×844 și 3840×2160. Adăugarea unui corp pe plan a rămas funcțională.
+- Buildul complet și importul mecanicii au fost rulate în checkoutul de lucru. Detectorul Impeccable nu a putut fi relansat în această sesiune (executabilul nu este în PATH); emularea touch nu reprezintă test pe dispozitiv fizic.
+
 # Trusa și layoutul Laboratorului de mecanică — 2026-12-12
 
 - Adaptorul Praxis păstrează acum trusa în coloana stângă, scena și graficele în centru, iar Inspectorul și măsurătorile în dreapta. La 1024 px trusa rămâne laterală; sub 900 px se așază înaintea scenei într-o grilă compactă.
