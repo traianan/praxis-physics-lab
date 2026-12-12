@@ -465,6 +465,14 @@
       "asset": "luna-faze-maree.zip",
       "bytes": 2414617,
       "sha256": "f3bc40a2066fab5f1e3810c4cecb54d99c45ffd0e1490f7ced89f848cd57bcd5"
+    },
+    {
+      "id": "laborator-de-mecanica",
+      "title": "Laboratorul de mecanică",
+      "sourceFile": "laborator-de-mecanica.zip",
+      "asset": "laborator-de-mecanica.zip",
+      "bytes": 520987,
+      "sha256": "859cdc3ccb525453c82a04cf7d13981d8cb2736c64de2251d3e2767613c15294"
     }
   ]
 }
