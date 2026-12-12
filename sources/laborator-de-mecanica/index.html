@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103f3b">
+  <meta name="description" content="Laboratorul de mecanică — plan înclinat, frecare, scripete ideal și fir ideal. Simulare Newtoniană cu măsurători, energii, lucru mecanic și grafice în timp real.">
+  <title>Laboratorul de mecanică — Praxis Science Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23103f3b'/%3E%3Cpath d='M16 46V18h18a9 9 0 0 1 0 18H23' fill='none' stroke='%23c5e8a5' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='48' cy='46' r='5' fill='%23e8b85c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Sari la conținut</a>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top" aria-label="Praxis Science Lab — începutul lecției">
+      <span class="brand-mark" aria-hidden="true"><span>p</span><i></i></span>
+      <span class="brand-word">praxis<small>SCIENCE LAB</small></span>
+    </a>
+    <button type="button" class="hide-header" id="hide-header">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>
+      <span data-i18n="header.hide">Ascunde antetul</span>
+    </button>
+    <nav class="top-actions" aria-label="Navigare și preferințe">
+      <div class="menu-wrap">
+        <button type="button" class="top-btn" id="display-button" aria-expanded="false" aria-controls="display-popover">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5h16v2M12 5v14M8 19h8"/></svg>
+          <span data-i18n="header.display">Text / afișare</span>
+        </button>
+        <div class="popover display-popover" id="display-popover" hidden>
+          <p class="popover-title" data-i18n="display.title">Text și afișare</p>
+          <div class="field-row">
+            <span data-i18n="display.textSize">Mărimea textului</span>
+            <div class="segmented" role="group" aria-label="Mărimea textului">
+              <button type="button" data-text-scale="100" aria-pressed="true">A</button>
+              <button type="button" data-text-scale="115" aria-pressed="false">A+</button>
+              <button type="button" data-text-scale="130" aria-pressed="false">A++</button>
+            </div>
+          </div>
+          <label class="switch-row"><span data-i18n="display.contrast">Contrast ridicat</span><input type="checkbox" id="contrast-toggle"><span class="switch" aria-hidden="true"></span></label>
+          <label class="switch-row"><span data-i18n="display.motion">Mișcare redusă</span><input type="checkbox" id="motion-toggle"><span class="switch" aria-hidden="true"></span></label>
+          <label class="switch-row"><span data-i18n="display.forces">Arată forțele</span><input type="checkbox" id="forces-toggle" checked><span class="switch" aria-hidden="true"></span></label>
+          <label class="switch-row"><span data-i18n="display.velocity">Arată viteza</span><input type="checkbox" id="velocity-toggle" checked><span class="switch" aria-hidden="true"></span></label>
+        </div>
+      </div>
+      <a class="top-btn top-link" id="library-link" href="https://praxis-physics-lab.vercel.app/" target="_blank" rel="noopener">
+        <span data-i18n="header.library">Bibliotecă</span>
+      </a>
+      <a class="top-btn top-link" id="lessons-link" href="https://praxis-physics-lab.vercel.app/lectii/" target="_blank" rel="noopener">
+        <span data-i18n="header.lessons">Toate lecțiile</span>
+      </a>
+      <button type="button" class="top-btn" id="guide-button">
+        <span data-i18n="header.guide">Cum folosești laboratorul</span>
+      </button>
+      <button type="button" class="top-btn" id="board-button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3m13 5h3a2 2 0 0 0 2-2v-3"/></svg>
+        <span data-i18n="header.board">Mod tablă</span>
+      </button>
+      <button type="button" class="top-btn sound-btn" id="sound-button" aria-pressed="false">
+        <span class="sound-icon" aria-hidden="true">
+          <svg class="icon-muted" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m17 9 4 6m0-6-4 6"/></svg>
+          <svg class="icon-on" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>
+        </span>
+        <span id="sound-label" data-i18n="header.soundOff">Sunet inactiv</span>
+      </button>
+      <div class="menu-wrap">
+        <button type="button" class="top-btn lang-btn" id="lang-button" aria-expanded="false" aria-controls="lang-popover">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+          <span id="lang-label">RO</span>
+        </button>
+        <div class="popover lang-popover" id="lang-popover" hidden>
+          <button type="button" data-lang="ro" class="lang-option"><span>RO</span> Română</button>
+          <button type="button" data-lang="en" class="lang-option"><span>EN</span> English</button>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+<button type="button" class="reveal-header" id="reveal-header" hidden>
+  <span data-i18n="header.show">Arată antetul</span>
+</button>
+
+<main id="main" class="page" tabindex="-1">
+  <nav class="breadcrumb" aria-label="Traseu">
+    <a href="https://praxis-physics-lab.vercel.app/" target="_blank" rel="noopener" data-i18n="breadcrumb.library">Bibliotecă</a>
+    <span aria-hidden="true">/</span>
+    <a href="https://praxis-physics-lab.vercel.app/?chapter=1#capitol/miscare" target="_blank" rel="noopener" data-i18n="breadcrumb.chapter">Mișcare</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page" data-i18n="breadcrumb.current">Laboratorul de mecanică</span>
+  </nav>
+
+  <section class="hero" aria-labelledby="page-title">
+    <div class="hero-copy">
+      <h1 id="page-title" data-i18n="hero.title">Laboratorul de mecanică</h1>
+      <p data-i18n="hero.subtitle">Plan înclinat · frecare · scripete ideal · fir ideal — măsurători, energii și lucru mecanic în timp real</p>
+    </div>
+    <div class="hero-actions">
+      <button type="button" class="btn btn-ghost" id="hero-guide">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.1 1.9c-.9.7-1.7 1.2-1.7 2.6M12 17h.01"/></svg>
+        <span data-i18n="hero.guide">Cum folosești trusa</span>
+      </button>
+      <button type="button" class="btn btn-primary" id="hero-start" data-i18n="hero.start">Începe experimentul</button>
+    </div>
+  </section>
+
+  <div class="tabs-shell">
+    <div class="tabs" role="tablist" aria-label="Secțiunile lecției" data-i18n-aria-label="a11y.tabs">
+      <button type="button" class="tab active" id="tab-lab" role="tab" aria-selected="true" aria-controls="panel-lab" data-tab="lab">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M8 15h8"/></svg>
+        <span data-i18n="tabs.lab">Laborator</span>
+      </button>
+      <button type="button" class="tab" id="tab-theory" role="tab" aria-selected="false" aria-controls="panel-theory" data-tab="theory" tabindex="-1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5Z"/><path d="M4 5.5v16"/></svg>
+        <span data-i18n="tabs.theory">Teorie</span>
+      </button>
+      <button type="button" class="tab" id="tab-charts" role="tab" aria-selected="false" aria-controls="panel-charts" data-tab="charts" tabindex="-1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m6 16 4-5 3 3 5-7"/></svg>
+        <span data-i18n="tabs.charts">Grafice în timp real</span>
+      </button>
+      <button type="button" class="tab" id="tab-exercises" role="tab" aria-selected="false" aria-controls="panel-exercises" data-tab="exercises" tabindex="-1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/><path d="M4 19h7"/></svg>
+        <span data-i18n="tabs.exercises">Exerciții practice</span>
+      </button>
+      <button type="button" class="tab" id="tab-problems" role="tab" aria-selected="false" aria-controls="panel-problems" data-tab="problems" tabindex="-1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v5l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/></svg>
+        <span data-i18n="tabs.problems">Probleme rezolvate</span>
+      </button>
+      <button type="button" class="tab" id="tab-quiz" role="tab" aria-selected="false" aria-controls="panel-quiz" data-tab="quiz" tabindex="-1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="m8.5 12-1.5 9 5-3 5 3-1.5-9"/></svg>
+        <span data-i18n="tabs.quiz">Evaluare</span>
+      </button>
+    </div>
+  </div>
+
+  <section class="panel active" id="panel-lab" role="tabpanel" aria-labelledby="tab-lab">
+    <div class="model-bar">
+      <div class="model-row">
+        <span class="model-label" data-i18n="lab.models">Sisteme model:</span>
+        <div class="model-buttons" id="preset-buttons"></div>
+        <span class="custom-badge" id="custom-badge" hidden data-i18n="lab.custom">Sistem personalizat</span>
+      </div>
+      <div class="control-row">
+        <button type="button" class="ctl" id="aspect-button" title="Realist / schematic" data-i18n-title="a11y.aspect">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></svg>
+          <span id="aspect-label" data-i18n="lab.aspectReal">Aspect: Realist</span>
+        </button>
+        <button type="button" class="ctl" id="play-button" aria-pressed="false">
+          <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z"/></svg>
+          <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+          <span id="play-label" data-i18n="lab.play">Pornește</span>
+        </button>
+        <button type="button" class="ctl" id="step-button" title="Pas de 0,02 s" data-i18n-title="a11y.step">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 9 7-9 7V5ZM18 5v14"/></svg>
+          <span data-i18n="lab.step">Pas</span>
+        </button>
+        <button type="button" class="ctl" id="reset-button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          <span data-i18n="lab.reset">Resetează</span>
+        </button>
+        <label class="speed-control">
+          <span data-i18n="lab.speed">Viteză</span>
+          <select id="speed-select" aria-label="Viteza simulării" data-i18n-aria-label="a11y.speed">
+            <option value="0.25" data-i18n="speed.quarter">0,25×</option>
+            <option value="0.5">0,5×</option>
+            <option value="1" selected>1×</option>
+            <option value="2">2×</option>
+          </select>
+        </label>
+        <div class="control-spacer"></div>
+        <label class="mini-switch"><input type="checkbox" id="show-forces" checked><span class="switch" aria-hidden="true"></span><span data-i18n="lab.forces">Forțe</span></label>
+        <label class="mini-switch"><input type="checkbox" id="show-velocity" checked><span class="switch" aria-hidden="true"></span><span data-i18n="lab.velocity">Viteză</span></label>
+        <button type="button" class="ctl ctl-danger" id="clear-button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15M10 10v7M14 10v7"/></svg>
+          <span data-i18n="lab.clear">Golește</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="workbench">
+      <aside class="toolbox card" id="toolbox" aria-label="Trusa de scule" data-i18n-aria-label="a11y.toolbox">
+        <div class="card-head">
+          <h2 data-i18n="toolbox.title">Trusa de scule</h2>
+          <span class="hint-badge" data-i18n="toolbox.hint">Click / trage</span>
+        </div>
+        <div class="tool-list" id="tool-list"></div>
+        <div class="toolbox-note">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a7 7 0 0 0-4 12.7V18h8v-2.3A7 7 0 0 0 12 3Z"/><path d="M9 21h6"/></svg>
+          <p data-i18n="toolbox.tip">Trage de corpuri și de mânerul unghiului. Apasă pe un element pentru a-l inspecta.</p>
+        </div>
+      </aside>
+
+      <div class="stage-col">
+        <section class="scene-card card" id="scene-card" aria-label="Tabla laboratorului" data-i18n-aria-label="a11y.scene">
+          <div class="scene-hud">
+            <div class="hud-chips">
+              <span class="hud-chip"><i class="live-dot" id="live-dot"></i><span id="hud-status" data-i18n="lab.paused">În pauză</span></span>
+              <span class="hud-chip">t = <strong id="hud-time">0,00 s</strong></span>
+              <span class="hud-chip">g = <strong id="hud-g">9,81 m/s²</strong></span>
+              <span class="hud-chip hud-system" id="hud-system">—</span>
+            </div>
+            <div class="hud-actions">
+              <button type="button" class="icon-btn" id="fullscreen-button" aria-label="Mărește scena" title="Mărește scena" data-i18n-aria-label="a11y.fullscreen" data-i18n-title="a11y.fullscreen">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="canvas-wrap" id="canvas-wrap">
+            <canvas id="scene-canvas" width="1000" height="560" role="img" aria-label="Scena laboratorului de mecanică" data-i18n-aria-label="a11y.sceneCanvas"></canvas>
+            <div class="empty-overlay" id="empty-overlay">
+              <div class="empty-card">
+                <span class="empty-icon" aria-hidden="true">
+                  <svg viewBox="0 0 64 64"><path d="M8 50 40 18h16v32H8Z" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="27" y="31" width="12" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2.5" transform="rotate(-45 33 36)"/><circle cx="50" cy="25" r="4" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
+                </span>
+                <h3 data-i18n="lab.emptyTitle">Tabla de lucru este goală</h3>
+                <p data-i18n="lab.emptyText">Alege un sistem model sau adaugă un plan înclinat din trusa de scule.</p>
+                <button type="button" class="btn btn-primary btn-sm" id="empty-start" data-i18n="lab.emptyCta">Deschide planul înclinat</button>
+              </div>
+            </div>
+            <div class="scene-hint" id="scene-hint" aria-live="polite"></div>
+          </div>
+          <div class="scene-footer">
+            <div class="legend" id="legend" aria-label="Legenda vectorilor" data-i18n-aria-label="a11y.legend"></div>
+            <div class="scene-footer-right">
+              <button type="button" class="text-btn" id="scene-guide" data-i18n="lab.howTo">Cum se folosește scena</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="mini-chart-card card" aria-labelledby="mini-chart-title">
+          <div class="mini-chart-head">
+            <div>
+              <h2 id="mini-chart-title" data-i18n="graphs.realtime">Grafice în timp real</h2>
+              <p id="mini-chart-caption" data-i18n="graphs.realtimeCaption">Monitorizare sincronizată cu simularea</p>
+            </div>
+            <div class="mini-chart-tools">
+              <div class="segmented chart-tabs" id="mini-tabs" role="group" aria-label="Mărimea afișată" data-i18n-aria-label="a11y.chartMetric">
+                <button type="button" data-metric="v" aria-pressed="true">v(t)</button>
+                <button type="button" data-metric="a" aria-pressed="false">a(t)</button>
+                <button type="button" data-metric="T" aria-pressed="false">T(t)</button>
+                <button type="button" data-metric="E" aria-pressed="false">E(t)</button>
+              </div>
+              <button type="button" class="icon-btn small" id="mini-reset" aria-label="Resetează graficul" title="Resetează graficul" data-i18n-aria-label="a11y.resetChart" data-i18n-title="a11y.resetChart">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              </button>
+              <button type="button" class="text-btn" id="open-charts" data-i18n="graphs.open">Deschide graficele</button>
+            </div>
+          </div>
+          <div class="mini-canvas-wrap">
+            <canvas id="mini-chart" width="900" height="190" role="img" aria-label="Grafic în timp real" data-i18n-aria-label="a11y.miniChart"></canvas>
+          </div>
+        </section>
+      </div>
+
+      <aside class="inspector-col">
+        <section class="inspector card" id="inspector" aria-labelledby="inspector-title">
+          <div class="card-head inspector-head">
+            <h2 id="inspector-title">Inspector: <span id="inspector-name">Sistem</span></h2>
+            <button type="button" class="icon-btn small danger" id="delete-button" aria-label="Șterge elementul selectat" title="Șterge elementul selectat" data-i18n-aria-label="a11y.delete" data-i18n-title="a11y.delete" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15M10 10v7M14 10v7"/></svg>
+            </button>
+          </div>
+          <div id="inspector-body"></div>
+        </section>
+
+        <section class="measure card" aria-labelledby="measure-title">
+          <div class="card-head">
+            <h2 id="measure-title" data-i18n="measure.title">Măsurători în timp real</h2>
+            <span class="measure-badge" id="measure-state" data-i18n="measure.ready">Pregătit</span>
+          </div>
+          <div class="measure-grid" id="measure-grid"></div>
+          <div class="energy-block">
+            <div class="energy-head">
+              <span data-i18n="measure.energy">Bilanț energetic</span>
+              <span id="energy-total">E = 0,00 J</span>
+            </div>
+            <div class="energy-bar" aria-hidden="true"><i id="bar-k"></i><i id="bar-u"></i><i id="bar-w"></i></div>
+            <div class="energy-legend">
+              <span><i class="dot k"></i><span data-i18n="measure.kinetic">Cinetică K</span> <strong id="val-k">0,00 J</strong></span>
+              <span><i class="dot u"></i><span data-i18n="measure.potential">Potențială U</span> <strong id="val-u">0,00 J</strong></span>
+              <span><i class="dot w"></i><span data-i18n="measure.dissipated">Disipată W<sub>f</sub></span> <strong id="val-w">0,00 J</strong></span>
+            </div>
+          </div>
+          <div class="measure-rows" id="measure-rows"></div>
+          <button type="button" class="text-btn measure-link" id="measure-details" data-i18n="measure.details">Vezi toate mărimile</button>
+        </section>
+      </aside>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-theory" role="tabpanel" aria-labelledby="tab-theory" hidden>
+    <div class="content-shell" id="theory-content"></div>
+  </section>
+
+  <section class="panel" id="panel-charts" role="tabpanel" aria-labelledby="tab-charts" hidden>
+    <div class="charts-shell">
+      <div class="charts-toolbar card">
+        <div>
+          <h2 data-i18n="charts.title">Grafice în timp real</h2>
+          <p data-i18n="charts.subtitle">Aceleași date ca în laborator; fereastra de timp se poate schimba fără a opri simularea.</p>
+        </div>
+        <div class="charts-actions">
+          <label class="select-label"><span data-i18n="charts.window">Fereastră</span>
+            <select id="chart-window">
+              <option value="5">5 s</option>
+              <option value="10" selected>10 s</option>
+              <option value="30">30 s</option>
+              <option value="0" data-i18n="charts.all">tot</option>
+            </select>
+          </label>
+          <button type="button" class="btn btn-secondary btn-sm" id="export-csv">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg>
+            <span data-i18n="charts.export">Export CSV</span>
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" id="charts-reset" data-i18n="charts.reset">Resetează datele</button>
+        </div>
+      </div>
+      <div class="charts-grid">
+        <article class="chart-card card">
+          <header><h3 data-i18n="charts.v">Viteză v(t)</h3><span class="chart-value" id="chart-v-now">—</span></header>
+          <div class="chart-wrap"><canvas id="chart-v" width="720" height="300" role="img" aria-label="Grafic viteză-timp" data-i18n-aria-label="a11y.chartV"></canvas></div>
+        </article>
+        <article class="chart-card card">
+          <header><h3 data-i18n="charts.a">Accelerație a(t)</h3><span class="chart-value" id="chart-a-now">—</span></header>
+          <div class="chart-wrap"><canvas id="chart-a" width="720" height="300" role="img" aria-label="Grafic accelerație-timp" data-i18n-aria-label="a11y.chartA"></canvas></div>
+        </article>
+        <article class="chart-card card">
+          <header><h3 data-i18n="charts.tension">Tensiune în fir T(t)</h3><span class="chart-value" id="chart-T-now">—</span></header>
+          <div class="chart-wrap"><canvas id="chart-T" width="720" height="300" role="img" aria-label="Grafic tensiune-timp" data-i18n-aria-label="a11y.chartT"></canvas></div>
+        </article>
+        <article class="chart-card card">
+          <header><h3 data-i18n="charts.energy">Energii E(t)</h3><span class="chart-value" id="chart-E-now">—</span></header>
+          <div class="chart-wrap"><canvas id="chart-E" width="720" height="300" role="img" aria-label="Grafic energii-timp" data-i18n-aria-label="a11y.chartE"></canvas></div>
+        </article>
+      </div>
+      <div class="card data-card">
+        <div class="card-head">
+          <h3 data-i18n="charts.summary">Rezumatul experimentului</h3>
+          <span class="hint-badge" id="sample-count">0 eșantioane</span>
+        </div>
+        <div id="experiment-summary" class="summary-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-exercises" role="tabpanel" aria-labelledby="tab-exercises" hidden>
+    <div class="content-shell" id="exercises-content"></div>
+  </section>
+
+  <section class="panel" id="panel-problems" role="tabpanel" aria-labelledby="tab-problems" hidden>
+    <div class="content-shell" id="problems-content"></div>
+  </section>
+
+  <section class="panel" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+    <div class="content-shell" id="quiz-content"></div>
+  </section>
+
+  <footer class="page-footer">
+    <span data-i18n="footer.motto">Observă. Formulează o ipoteză. Verifică.</span>
+    <span data-i18n="footer.credit">Laborator interactiv · Praxis Science Lab</span>
+  </footer>
+</main>
+
+<dialog id="guide-dialog" class="dialog" aria-labelledby="guide-title">
+  <div class="dialog-head">
+    <div>
+      <span class="eyebrow" data-i18n="guide.eyebrow">GHID RAPID</span>
+      <h2 id="guide-title" data-i18n="guide.title">Cum folosești laboratorul</h2>
+    </div>
+    <button type="button" class="icon-btn" data-close-dialog aria-label="Închide ghidul" data-i18n-aria-label="a11y.closeGuide">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="guide-body" id="guide-body"></div>
+  <div class="dialog-foot">
+    <button type="button" class="btn btn-primary" data-close-dialog data-i18n="guide.ok">Am înțeles</button>
+  </div>
+</dialog>
+
+<dialog id="details-dialog" class="dialog wide" aria-labelledby="details-title">
+  <div class="dialog-head">
+    <div>
+      <span class="eyebrow" data-i18n="details.eyebrow">MĂRIMI DETALIATE</span>
+      <h2 id="details-title" data-i18n="details.title">Toate mărimile măsurate</h2>
+    </div>
+    <button type="button" class="icon-btn" data-close-dialog aria-label="Închide" data-i18n-aria-label="a11y.close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="details-body" id="details-body"></div>
+</dialog>
+
+<div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+<noscript>
+  <div class="noscript">Această lecție are nevoie de JavaScript pentru simulare. Activează JavaScript și reîncarcă pagina.</div>
+</noscript>
+
+<script defer src="js/physics.js"></script>
+<script defer src="js/presets.js"></script>
+<script defer src="js/i18n.js"></script>
+<script defer src="js/content.js"></script>
+<script defer src="js/audio.js"></script>
+<script defer src="js/render.js"></script>
+<script defer src="js/charts.js"></script>
+<script defer src="js/app.js"></script>
+</body>
+</html>

@@ -117,7 +117,8 @@
       "type": "concept",
       "label": "Lucru mecanic și energie",
       "chapters": [
-        "lucru-energie-putere"
+        "lucru-energie-putere",
+        "miscare"
       ]
     },
     {
@@ -664,7 +665,8 @@
       "label": "Lucru mecanic",
       "chapters": [
         "caldura-termodinamica",
-        "lucru-energie-putere"
+        "lucru-energie-putere",
+        "miscare"
       ]
     },
     {
@@ -681,7 +683,8 @@
       "chapters": [
         "caldura-termodinamica",
         "electricitate-magnetism-circuite",
-        "lucru-energie-putere"
+        "lucru-energie-putere",
+        "miscare"
       ]
     },
     {
@@ -3328,6 +3331,43 @@
       "chapters": [
         "lumina-si-radiatii"
       ]
+    },
+    {
+      "id": "lesson:laborator-de-mecanica",
+      "type": "lesson",
+      "label": "Laboratorul de mecanică",
+      "href": "./simulari/laborator-de-mecanica/index.html",
+      "chapter": "miscare",
+      "description": "Plan înclinat, frecare, scripeți, măsurători și energie",
+      "tags": [
+        "Mecanică",
+        "Simulare",
+        "Experimente",
+        "RO/EN"
+      ],
+      "semantics": {
+        "concepts": [
+          "mechanics",
+          "dynamics",
+          "gravity",
+          "work-energy"
+        ],
+        "quantities": [
+          "displacement",
+          "velocity",
+          "acceleration",
+          "mass",
+          "force",
+          "work",
+          "energy"
+        ],
+        "laws": [
+          "newton-laws"
+        ]
+      },
+      "chapters": [
+        "miscare"
+      ]
     }
   ],
   "edges": [
@@ -4349,7 +4389,7 @@
       "references": [
         "lesson:lucru-mecanic-putere"
       ],
-      "crossChapter": false
+      "crossChapter": true
     },
     {
       "id": "associated_with|concept:mechanics|lesson:lucru-mecanic-putere",
@@ -11492,6 +11532,227 @@
       "crossChapter": false
     },
     {
+      "id": "belongs_to|lesson:laborator-de-mecanica|chapter:miscare",
+      "source": "lesson:laborator-de-mecanica",
+      "target": "chapter:miscare",
+      "type": "chapter",
+      "relation": "belongs_to",
+      "label": "Aparține capitolului",
+      "labelEn": "Belongs to chapter",
+      "explanation": "Lecția este inclusă în acest capitol al catalogului.",
+      "explanationEn": "The lesson is listed in this catalog chapter.",
+      "directed": true,
+      "validation": "catalog",
+      "references": [
+        "lesson:laborator-de-mecanica"
+      ],
+      "crossChapter": false
+    },
+    {
+      "id": "associated_with|concept:mechanics|lesson:laborator-de-mecanica",
+      "source": "lesson:laborator-de-mecanica",
+      "target": "concept:mechanics",
+      "type": "concept",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:laborator-de-mecanica"
+      ],
+      "crossChapter": true
+    },
+    {
+      "id": "associated_with|concept:dynamics|lesson:laborator-de-mecanica",
+      "source": "lesson:laborator-de-mecanica",
+      "target": "concept:dynamics",
+      "type": "concept",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:laborator-de-mecanica"
+      ],
+      "crossChapter": false
+    },
+    {
+      "id": "associated_with|concept:gravity|lesson:laborator-de-mecanica",
+      "source": "lesson:laborator-de-mecanica",
+      "target": "concept:gravity",
+      "type": "concept",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:laborator-de-mecanica"
+      ],
+      "crossChapter": true
+    },
+    {
+      "id": "associated_with|concept:work-energy|lesson:laborator-de-mecanica",
+      "source": "lesson:laborator-de-mecanica",
+      "target": "concept:work-energy",
+      "type": "concept",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:laborator-de-mecanica"
+      ],
+      "crossChapter": true
+    },
+    {
+      "id": "associated_with|lesson:laborator-de-mecanica|quantity:displacement",
+      "source": "lesson:laborator-de-mecanica",
+      "target": "quantity:displacement",
+      "type": "quantity",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:laborator-de-mecanica"
+      ],
+      "crossChapter": true
+    },
+    {
+      "id": "associated_with|lesson:laborator-de-mecanica|quantity:velocity",
+      "source": "lesson:laborator-de-mecanica",
+      "target": "quantity:velocity",
+      "type": "quantity",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:laborator-de-mecanica"
+      ],
+      "crossChapter": true
+    },
+    {
+      "id": "associated_with|lesson:laborator-de-mecanica|quantity:acceleration",
+      "source": "lesson:laborator-de-mecanica",
+      "target": "quantity:acceleration",
+      "type": "quantity",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:laborator-de-mecanica"
+      ],
+      "crossChapter": true
+    },
+    {
+      "id": "associated_with|lesson:laborator-de-mecanica|quantity:mass",
+      "source": "lesson:laborator-de-mecanica",
+      "target": "quantity:mass",
+      "type": "quantity",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:laborator-de-mecanica"
+      ],
+      "crossChapter": true
+    },
+    {
+      "id": "associated_with|lesson:laborator-de-mecanica|quantity:force",
+      "source": "lesson:laborator-de-mecanica",
+      "target": "quantity:force",
+      "type": "quantity",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:laborator-de-mecanica"
+      ],
+      "crossChapter": true
+    },
+    {
+      "id": "associated_with|lesson:laborator-de-mecanica|quantity:work",
+      "source": "lesson:laborator-de-mecanica",
+      "target": "quantity:work",
+      "type": "quantity",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:laborator-de-mecanica"
+      ],
+      "crossChapter": true
+    },
+    {
+      "id": "associated_with|lesson:laborator-de-mecanica|quantity:energy",
+      "source": "lesson:laborator-de-mecanica",
+      "target": "quantity:energy",
+      "type": "quantity",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:laborator-de-mecanica"
+      ],
+      "crossChapter": true
+    },
+    {
+      "id": "associated_with|law:newton-laws|lesson:laborator-de-mecanica",
+      "source": "lesson:laborator-de-mecanica",
+      "target": "law:newton-laws",
+      "type": "law",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:laborator-de-mecanica"
+      ],
+      "crossChapter": false
+    },
+    {
       "id": "requires|lesson:oscilator-mecanic|lesson:legea-lui-hooke",
       "source": "lesson:oscilator-mecanic",
       "target": "lesson:legea-lui-hooke",
@@ -12405,6 +12666,12 @@
           "title": "Luna: faze și maree",
           "href": "./simulari/luna-faze-maree/index.html",
           "subtitle": "Fazele Lunii, mareele și sistemul Pământ–Lună"
+        },
+        {
+          "id": "laborator-de-mecanica",
+          "title": "Laboratorul de mecanică",
+          "href": "./simulari/laborator-de-mecanica/index.html",
+          "subtitle": "Plan înclinat, frecare, scripeți, măsurători și energie"
         }
       ]
     },
@@ -12542,11 +12809,11 @@
     }
   ],
   "statistics": {
-    "nodes": 192,
-    "edges": 508,
-    "crossChapterEdges": 223,
+    "nodes": 193,
+    "edges": 521,
+    "crossChapterEdges": 234,
     "validatedCrossChapterEdges": 17,
-    "sharedNodes": 35,
+    "sharedNodes": 36,
     "validatedAnalogies": 3,
     "validatedPrerequisites": 14
   }

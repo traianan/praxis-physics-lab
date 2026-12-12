@@ -1274,5 +1274,28 @@ export const simulations = [
     ],
     "keywords": "interferența luminii coerență superpoziție dispozitiv Young franje interfranja lame subțiri inele Newton",
     "status": "available"
+  },
+  {
+    "id": "laborator-de-mecanica",
+    "addedOn": "2026-12-12",
+    "addedOrder": 1,
+    "chapter": "miscare",
+    "title": "Laboratorul de mecanică",
+    "titleEn": "Mechanics laboratory",
+    "subtitle": "Plan înclinat, frecare, scripeți, măsurători și energie",
+    "subtitleEn": "Inclined planes, friction, pulleys, measurements, and energy",
+    "description": "Construiește sisteme mecanice cu planuri, corpuri, scripeți și fire. Măsoară mișcarea și energia, explorează graficele, exersează și verifică-ți înțelegerea.",
+    "descriptionEn": "Build mechanical systems with planes, bodies, pulleys, and strings. Measure motion and energy, explore live graphs, practise, and check your understanding.",
+    "href": "./simulari/laborator-de-mecanica/index.html",
+    "image": "./assets/laborator-de-mecanica.svg",
+    "alt": "Corp pe plan înclinat conectat prin fir ideal peste un scripete la un corp suspendat",
+    "tags": [
+      "Mecanică",
+      "Simulare",
+      "Experimente",
+      "RO/EN"
+    ],
+    "keywords": "mecanică plan înclinat frecare corp scripete fir ideal forță tensiune energie lucru mecanic grafic",
+    "status": "available"
   }
 ];

@@ -1,3 +1,12 @@
+# Integrare „Laborator de mecanică” — 2026-12-12
+
+1. [x] Auditează sursa și modelul, apoi păstrează o copie reproductibilă în `sources/laborator-de-mecanica/`.
+2. [x] Integrează lecția în shell-ul Praxis: registru, navigare, antet comun, RO/EN, touch, mod tablă și distribuție offline.
+3. [x] Completează accesibilitatea traducerilor și corectează lucrul mecanic/frecarea la opritoarele de cursă.
+4. [x] Verifică desktop, tabletă, telefon emulat, tablă, interacțiunile principale și consola; consemnează limitele de verificare.
+
+Implementat local în worktree-ul `codex/mechanics-lesson-integration-20261212`. Nu s-au rulat suite de teste și nu s-a publicat.
+
 # Modernizare „Urechea umană” — 2026-12-02
 
 1. [x] Analizează integral PDF-ul și verifică anatomia, mecanismul auzului și ghidul de protecție cu surse NIDCD.

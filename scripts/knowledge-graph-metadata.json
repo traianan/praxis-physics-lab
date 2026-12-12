@@ -955,6 +955,26 @@
         "light-intensity"
       ],
       "laws": []
+    },
+    "laborator-de-mecanica": {
+      "concepts": [
+        "mechanics",
+        "dynamics",
+        "gravity",
+        "work-energy"
+      ],
+      "quantities": [
+        "displacement",
+        "velocity",
+        "acceleration",
+        "mass",
+        "force",
+        "work",
+        "energy"
+      ],
+      "laws": [
+        "newton-laws"
+      ]
     }
   }
 }

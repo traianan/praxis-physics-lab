@@ -405,5 +405,11 @@ export const labNamespaces = {
     "common",
     "chapters/lumina-si-radiatii",
     "courses/shared"
+  ],
+  "laborator-de-mecanica": [
+    "common",
+    "chapters/miscare",
+    "courses/shared",
+    "courses/laborator-de-mecanica/ui"
   ]
 };

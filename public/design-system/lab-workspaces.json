@@ -936,5 +936,16 @@
         "layout": "native"
       }
     ]
+  },
+  "laborator-de-mecanica": {
+    "workspaces": [
+      {
+        "selector": "#mecanica-root .workbench",
+        "scene": "#mecanica-root .scene-card",
+        "controls": "#mecanica-root .control-row",
+        "graphs": "#mecanica-root .mini-chart-card",
+        "layout": "native"
+      }
+    ]
   }
 }

@@ -1,0 +1,7 @@
+{
+  "locale": "ro",
+  "namespace": "courses/laborator-de-mecanica/ui",
+  "messages": {
+    "course.title": "Laboratorul de mecanică"
+  }
+}

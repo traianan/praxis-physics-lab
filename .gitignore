@@ -9,6 +9,8 @@ sources/*
 !sources/elemente-de-acustica/
 !sources/unde-electromagnetice/
 !sources/interferenta-luminii/
+!sources/laborator-de-mecanica/
+!sources/laborator-de-mecanica/**
 
 # Local tooling and private configuration
 .serena/

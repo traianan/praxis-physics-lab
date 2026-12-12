@@ -1,5 +1,13 @@
 # PROGRESS
 
+# Laborator de mecanică — 2026-12-12
+
+- Copiată sursa autonomă a lecției în `sources/laborator-de-mecanica/` și adăugat importator reproductibil în catalogul Praxis; lecția este în capitolul Mișcare, cu toate cele șase secțiuni și conținut RO/EN.
+- Integrată pagina în shell-ul Praxis (antet, selector de limbă și secțiuni, control tactil și mod tablă), cu CSS izolat. Arhiva offline bilingvă a fost regenerată; graful registrului s-a validat la 193 noduri și 521 muchii.
+- Corectat calculul lucrului mecanic/frecării când corpul ajunge la opritor: acumularea folosește deplasarea efectivă după limitarea poziției. Etichetele SVG accesibile, selectoarele de secțiune și viteza 0,5× urmează acum limba selectată.
+- Chrome DevTools local: 390×844 touch, 1024×768 touch, 3840×2160 și 1920×1080; fără overflow orizontal. Verificate RO/EN, meniul mobil către Teorie, adăugarea tactilă a planului/corpului pe tablă goală, Pas (0,02 s), modul tablă și consola fără erori. La 1920×1080, conținutul principal rămâne în viewport cu numai spațiul inferior al paginii necesitând scroll; mobilul folosește o coloană verticală cu scroll.
+- Nu s-au rulat suite automate. Emularea browserului verifică interacțiunea pointer tactil, nu hardware fizic; nu s-au verificat toate unghiurile/limitele modelului. Auditul independent a confirmat ipotezele modelului ideal și a semnalat că impactul la opritor necesită o verificare numerică dedicată. Nu s-au publicat modificările.
+
 # Interferența luminii — 2026-12-02
 
 - Integrată aplicația din arhivă: 12 teme în 5 secțiuni, diagrame, simulatoare, calculator, 5 scenarii și 12 întrebări de evaluare. Sursa React și materialele originale sunt păstrate local pentru regenerarea distribuției.
