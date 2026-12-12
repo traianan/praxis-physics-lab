@@ -83,6 +83,11 @@ html = html.replace(/[ \t]+$/gm, '');
 await writeFile(path.join(target, 'index.html'), html, 'utf8');
 await writeFile(path.join(target, 'integration.css'), `
 html,body{min-width:0;min-height:100%;margin:0}
+#praxis-original [role=region][aria-label^="Selectorul secțiunilor lecției"],#praxis-original [role=region][aria-label^="Lesson section selector"]{display:flex;flex-direction:column;align-items:flex-start}
+#praxis-original [role=region][aria-label^="Selectorul secțiunilor lecției"] [role=tablist],#praxis-original [role=region][aria-label^="Lesson section selector"] [role=tablist]{flex:1 1 900px}
+#praxis-original [role=region][aria-label^="Selectorul secțiunilor lecției"] [role=tablist]>[role=tab],#praxis-original [role=region][aria-label^="Lesson section selector"] [role=tablist]>[role=tab]{flex-basis:132px}
+#praxis-original [role=region][aria-label^="Selectorul secțiunilor lecției"]>button,#praxis-original [role=region][aria-label^="Lesson section selector"]>button{align-self:flex-start}
+@media (min-width:1024px){#praxis-original [role=region][aria-label^="Selectorul secțiunilor lecției"],#praxis-original [role=region][aria-label^="Lesson section selector"]{flex-direction:row;align-items:center;justify-content:space-between}#praxis-original [role=region][aria-label^="Selectorul secțiunilor lecției"]>button,#praxis-original [role=region][aria-label^="Lesson section selector"]>button{align-self:auto}}
 #praxis-original,#praxis-original #root{width:100%;max-width:none;min-width:0;margin:0 auto}
 #praxis-original{color:var(--praxis-color-ink);font-family:var(--praxis-font-ui,system-ui,sans-serif)}
 #praxis-original button,#praxis-original select,#praxis-original input{font-family:inherit;touch-action:manipulation}
