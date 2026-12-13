@@ -416,8 +416,8 @@
       var direction = projection >= 0 ? plane.dir : { x: -plane.dir.x, y: -plane.dir.y };
       towardPulley = direction;
       anchor = {
-        x: geometry.x + direction.x * geometry.w / 2,
-        y: geometry.y + direction.y * geometry.w / 2
+        x: geometry.surface.x + direction.x * geometry.w / 2,
+        y: geometry.surface.y + direction.y * geometry.w / 2
       };
     } else {
       towardPulley = { x: 0, y: -1 };
@@ -458,6 +458,7 @@
     var delta = a2 - a1;
     while (delta > Math.PI) delta -= Math.PI * 2;
     while (delta < -Math.PI) delta += Math.PI * 2;
+    if (Math.abs(delta + Math.PI) < 1e-9) delta = Math.PI;
 
     var selected = ui.selectedId === string.id;
     ctx.save();
@@ -785,9 +786,9 @@
 
     var i;
     for (i = 0; i < state.planes.length; i++) drawPlane(ctx, state, state.planes[i], ui);
-    for (i = 0; i < state.strings.length; i++) drawString(ctx, state, state.strings[i], ui);
     for (i = 0; i < state.bodies.length; i++) drawSpring(ctx, state, state.bodies[i]);
     for (i = 0; i < state.pulleys.length; i++) drawPulley(ctx, state, state.pulleys[i], ui);
+    for (i = 0; i < state.strings.length; i++) drawString(ctx, state, state.strings[i], ui);
     for (i = 0; i < state.bodies.length; i++) drawBody(ctx, state, state.bodies[i], i, ui);
     for (i = 0; i < state.bodies.length; i++) drawVectors(ctx, state, state.bodies[i], ui);
     drawSceneLabels(ctx, state, ui);

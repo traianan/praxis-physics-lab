@@ -9,6 +9,12 @@
 
 # PROGRESS
 
+## Antet și traseul firului — 2026-12-13
+
+- Fixat antetul laboratorului cu selectorul static `data-praxis-course`; centrarea nu mai depinde de `data-praxis-workspace`, atribut care poate apărea mai târziu.
+- Scripetele de la capătul planului este poziționat pe partea de ieșire; firul pleacă de la suprafața planului, este tangent la roată și este desenat deasupra discului. Cazul-limită de 180° alege arcul superior.
+- Chrome DevTools: la 2560×1280 antetul rămâne centrat și când lipsește `data-praxis-workspace`; la 500×844 nu apare overflow orizontal. Pentru unghiuri de 0°, 30° și 90°, distanța normală la ax este 17 px, egală cu raza firului, iar segmentul este paralel cu planul; arcul superior măsoară 90°, 120° și 180°. Presetul cu plan și scripete a avansat la t=0,337 s.
+- Importul lecției, legăturile offline și verificările `node --check`/`git diff --check` au reușit. Nu s-au rulat suite automate.
 ## Antet și grafice de energie — 2026-12-13
 
 - Antetul lecției, navigarea și suprafața laboratorului folosesc acum aceeași lățime și margini. Verificat în browser la 1920×1080: antetul, taburile și laboratorul încep la x=252, au lățimea 1400 px; la 500×844 toate încep la x=20, au 445 px, fără overflow orizontal.

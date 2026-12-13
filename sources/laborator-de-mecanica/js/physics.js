@@ -154,9 +154,10 @@
       var plane = findById(state.planes, pulley.planeId);
       if (plane) {
         var g = planeGeometry(plane);
+        var ropeRadius = Math.max(1, r - 1);
         return {
-          x: g.apex.x + g.normal.x * (r + 8),
-          y: g.apex.y + g.normal.y * (r + 8),
+          x: g.apex.x - g.normal.x * ropeRadius,
+          y: g.apex.y - g.normal.y * ropeRadius,
           r: r,
           plane: g,
           planeId: plane.id,

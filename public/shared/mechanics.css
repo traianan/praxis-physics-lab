@@ -3332,7 +3332,7 @@
 @keyframes toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 body[data-praxis-course="laborator-de-mecanica"]{--praxis-lesson-max-width:1400px}
-body[data-praxis-workspace="laborator-de-mecanica"] .praxis-lab-intro{box-sizing:border-box;width:min(calc(100% - 48px),1400px)!important;max-width:1400px!important;margin-inline:auto!important}
+body[data-praxis-course="laborator-de-mecanica"] .praxis-lab-intro{box-sizing:border-box;width:min(calc(100% - 48px),1400px)!important;max-width:1400px!important;margin-inline:auto!important}
 body[data-praxis-course="laborator-de-mecanica"] .praxis-lab-nav{box-sizing:border-box;width:min(calc(100% - 48px),1400px);max-width:1400px;margin-inline:auto}
 #praxis-original > .topbar:not(.praxis-lab-header),#praxis-original > .reveal-header{display:none!important}
 #praxis-original{width:100%;max-width:none!important;margin:0 auto}
@@ -3343,5 +3343,5 @@ body[data-praxis-course="laborator-de-mecanica"] .praxis-lab-nav{box-sizing:bord
 .praxis-lab-nav .tab span{display:inline;font-size:inherit}
 .praxis-lab-nav>details{display:none!important}
 .praxis-course-tools{display:none!important}
-@media(max-width:760px){body[data-praxis-workspace="laborator-de-mecanica"] .praxis-lab-intro{width:calc(100% - 24px)!important;margin-inline:auto!important}body[data-praxis-course="laborator-de-mecanica"] .praxis-lab-nav{width:calc(100% - 24px)}.praxis-lab-nav{min-height:50px;margin-block:4px}.praxis-lab-nav .tabs{gap:4px}.praxis-lab-nav .tab{min-height:48px;padding-inline:11px;font-size:.78rem}}
+@media(max-width:760px){body[data-praxis-course="laborator-de-mecanica"] .praxis-lab-intro{width:calc(100% - 24px)!important;margin-inline:auto!important}body[data-praxis-course="laborator-de-mecanica"] .praxis-lab-nav{width:calc(100% - 24px)}.praxis-lab-nav{min-height:50px;margin-block:4px}.praxis-lab-nav .tabs{gap:4px}.praxis-lab-nav .tab{min-height:48px;padding-inline:11px;font-size:.78rem}}
 body.board-mode .praxis-lab-nav{display:none!important}
