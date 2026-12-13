@@ -480,9 +480,10 @@
   box-shadow: var(--shadow-sm);
 }
 :where(#mecanica-root) .page {
-  max-width: 1400px;
+  width: min(calc(100% - 48px), 1500px);
+  max-width: 1500px;
   margin: 0 auto;
-  padding: 10px 20px 36px;
+  padding: 10px 0 36px;
 }
 :where(#mecanica-root) .breadcrumb {
   display: flex;
@@ -2347,6 +2348,80 @@
   height: auto;
   aspect-ratio: 720 / 300;
 }
+:where(#mecanica-root) .energy-chart-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 9px 10px 10px;
+  border-top: 1px solid var(--border);
+  background: #f7f9f5;
+}
+:where(#mecanica-root) .energy-chart-series {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 420px;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:where(#mecanica-root) .energy-chart-series li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 5px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: .78rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+:where(#mecanica-root) .energy-chart-swatch {
+  display: inline-block;
+  flex: none;
+  width: 18px;
+  height: 4px;
+  border-radius: 3px;
+}
+:where(#mecanica-root) .energy-chart-swatch.k {
+  background: #00a350;
+}
+:where(#mecanica-root) .energy-chart-swatch.u {
+  background: #0066ff;
+}
+:where(#mecanica-root) .energy-chart-swatch.wf {
+  background: #ff8a00;
+}
+:where(#mecanica-root) .energy-chart-swatch.wi {
+  background: #c04b22;
+}
+:where(#mecanica-root) .energy-chart-swatch.e {
+  height: 0;
+  border-top: 3px dashed #103f3b;
+  border-radius: 0;
+}
+:where(#mecanica-root) .energy-guide-button {
+  min-height: 38px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--petrol);
+  font-size: .78rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+:where(#mecanica-root) .energy-guide-button:hover {
+  border-color: var(--petrol-2);
+  background: #eff6ec;
+}
 :where(#mecanica-root) .data-card {
   padding-bottom: 12px;
 }
@@ -2425,6 +2500,62 @@
   padding: 13px 18px;
   max-height: min(66vh, 560px);
   overflow-y: auto;
+}
+:where(#mecanica-root) .energy-dialog {
+  width: min(820px, calc(100vw - 28px));
+}
+:where(#mecanica-root) .energy-dialog-body {
+  max-height: min(70vh, 620px);
+}
+:where(#mecanica-root) .energy-dialog-intro {
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: .95rem;
+  line-height: 1.55;
+}
+:where(#mecanica-root) .energy-explanations {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+:where(#mecanica-root) .energy-explanation {
+  display: grid;
+  grid-template-columns: minmax(170px, .7fr) minmax(0, 1.3fr);
+  gap: 12px;
+  align-items: start;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fbfcf8;
+}
+:where(#mecanica-root) .energy-explanation dt {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--ink);
+  font-size: .9rem;
+  font-weight: 750;
+  line-height: 1.4;
+}
+:where(#mecanica-root) .energy-explanation dt .energy-chart-swatch {
+  margin-top: .55em;
+}
+:where(#mecanica-root) .energy-explanation dd {
+  margin: 0;
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.5;
+}
+:where(#mecanica-root) .energy-dialog-note,
+:where(#mecanica-root) .energy-dialog-balance {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: .9rem;
+  line-height: 1.5;
 }
 :where(#mecanica-root) .guide-step {
   display: flex;
@@ -2756,6 +2887,7 @@
 }
 @media (max-width: 760px) {
   :where(#mecanica-root) .page {
+    width: 100%;
     padding-left: 12px;
     padding-right: 12px;
   }
@@ -2849,6 +2981,10 @@
   }
   :where(#mecanica-root) .charts-grid {
     grid-template-columns: 1fr;
+  }
+  :where(#mecanica-root) .energy-explanation {
+    grid-template-columns: 1fr;
+    gap: 4px;
   }
   :where(#mecanica-root) .summary-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2969,11 +3105,12 @@
   font-family: var(--praxis-font-sans,"Segoe UI",Arial,sans-serif);
 }
 :where(#mecanica-root) #main.page {
-  width: 100%;
-  max-width: var(--praxis-lesson-max-width,1400px);
+  box-sizing: border-box;
+  width: min(calc(100% - 48px), 1400px);
+  max-width: 1400px;
   min-width: 0;
   margin: 0 auto;
-  padding: 6px clamp(8px, 1.2vw, 20px) 12px;
+  padding: 6px 0 12px;
 }
 :where(#mecanica-root) .tabs-shell {
   display: none !important;
@@ -3103,7 +3240,7 @@
 }
 @media (max-width: 1100px) {
   :where(#mecanica-root) #main.page {
-    padding-inline: 10px;
+    padding-inline: 0;
   }
   :where(#mecanica-root) .workbench {
     grid-template-columns: minmax(168px, 188px) minmax(0, 1fr);
@@ -3176,7 +3313,8 @@
     display: block;
   }
   :where(#mecanica-root) #main.page {
-    padding-inline: 8px;
+    width: calc(100% - 24px);
+    padding-inline: 0;
   }
 }
 @media (max-width: 480px) {
@@ -3193,14 +3331,17 @@
 @keyframes live-pulse { 50% { box-shadow: 0 0 0 5px rgba(28, 122, 76, .05); } }
 @keyframes toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
+body[data-praxis-course="laborator-de-mecanica"]{--praxis-lesson-max-width:1400px}
+body[data-praxis-workspace="laborator-de-mecanica"] .praxis-lab-intro{box-sizing:border-box;width:min(calc(100% - 48px),1400px)!important;max-width:1400px!important;margin-inline:auto!important}
+body[data-praxis-course="laborator-de-mecanica"] .praxis-lab-nav{box-sizing:border-box;width:min(calc(100% - 48px),1400px);max-width:1400px;margin-inline:auto}
 #praxis-original > .topbar:not(.praxis-lab-header),#praxis-original > .reveal-header{display:none!important}
 #praxis-original{width:100%;max-width:none!important;margin:0 auto}
-.praxis-lab-nav{width:min(calc(100% - 48px),1500px);max-width:1500px;min-height:52px;margin:6px auto 4px;display:flex;align-items:center;gap:10px}
+.praxis-lab-nav{min-height:52px;margin-top:6px;margin-bottom:4px;display:flex;align-items:center;gap:10px}
 .praxis-lab-nav .tabs{display:flex;min-width:0;width:100%;height:auto;gap:4px;overflow-x:auto;align-items:center;padding:0;flex-wrap:nowrap}
 .praxis-lab-nav .tab{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:46px;padding:7px 12px;font-size:.84rem;white-space:nowrap}
 .praxis-lab-nav .tab svg{width:18px;height:18px;flex:none}
 .praxis-lab-nav .tab span{display:inline;font-size:inherit}
 .praxis-lab-nav>details{display:none!important}
 .praxis-course-tools{display:none!important}
-@media(max-width:760px){.praxis-lab-nav{width:100%;min-height:50px;margin:4px auto;padding-inline:8px}.praxis-lab-nav .tabs{gap:4px}.praxis-lab-nav .tab{min-height:48px;padding-inline:11px;font-size:.78rem}}
+@media(max-width:760px){body[data-praxis-workspace="laborator-de-mecanica"] .praxis-lab-intro{width:calc(100% - 24px)!important;margin-inline:auto!important}body[data-praxis-course="laborator-de-mecanica"] .praxis-lab-nav{width:calc(100% - 24px)}.praxis-lab-nav{min-height:50px;margin-block:4px}.praxis-lab-nav .tabs{gap:4px}.praxis-lab-nav .tab{min-height:48px;padding-inline:11px;font-size:.78rem}}
 body.board-mode .praxis-lab-nav{display:none!important}

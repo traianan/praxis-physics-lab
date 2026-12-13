@@ -253,6 +253,16 @@
           <div class="mini-canvas-wrap">
             <canvas id="mini-chart" width="900" height="190" role="img" aria-label="Grafic în timp real" data-i18n-aria-label="a11y.miniChart"></canvas>
           </div>
+          <div class="energy-chart-legend" id="mini-energy-legend" hidden>
+            <ul class="energy-chart-series" role="list" aria-label="Legenda energiilor" data-i18n-aria-label="charts.energyLegendLabel">
+              <li><i class="energy-chart-swatch k" aria-hidden="true"></i><span data-i18n="charts.energyK">K · Cinetică</span></li>
+              <li><i class="energy-chart-swatch u" aria-hidden="true"></i><span data-i18n="charts.energyU">U · Potențială</span></li>
+              <li><i class="energy-chart-swatch wf" aria-hidden="true"></i><span data-i18n="charts.energyWf">Wf · Frecare</span></li>
+              <li><i class="energy-chart-swatch wi" aria-hidden="true"></i><span data-i18n="charts.energyWi">Wi · Impact</span></li>
+              <li><i class="energy-chart-swatch e" aria-hidden="true"></i><span data-i18n="charts.energyE">E · Mecanică</span></li>
+            </ul>
+            <button type="button" class="text-btn energy-guide-button" data-open-energy-guide data-i18n="charts.energyExplain">Explică energiile</button>
+          </div>
         </section>
       </div>
 
@@ -335,6 +345,16 @@
         <article class="chart-card card">
           <header><h3 data-i18n="charts.energy">Energii E(t)</h3><span class="chart-value" id="chart-E-now">—</span></header>
           <div class="chart-wrap"><canvas id="chart-E" width="720" height="300" role="img" aria-label="Grafic energii-timp" data-i18n-aria-label="a11y.chartE"></canvas></div>
+          <div class="energy-chart-legend">
+            <ul class="energy-chart-series" role="list" aria-label="Legenda energiilor" data-i18n-aria-label="charts.energyLegendLabel">
+              <li><i class="energy-chart-swatch k" aria-hidden="true"></i><span data-i18n="charts.energyK">K · Cinetică</span></li>
+              <li><i class="energy-chart-swatch u" aria-hidden="true"></i><span data-i18n="charts.energyU">U · Potențială</span></li>
+              <li><i class="energy-chart-swatch wf" aria-hidden="true"></i><span data-i18n="charts.energyWf">Wf · Frecare</span></li>
+              <li><i class="energy-chart-swatch wi" aria-hidden="true"></i><span data-i18n="charts.energyWi">Wi · Impact</span></li>
+              <li><i class="energy-chart-swatch e" aria-hidden="true"></i><span data-i18n="charts.energyE">E · Mecanică</span></li>
+            </ul>
+            <button type="button" class="text-btn energy-guide-button" data-open-energy-guide data-i18n="charts.energyExplain">Explică energiile</button>
+          </div>
         </article>
       </div>
       <div class="card data-card">
@@ -392,6 +412,31 @@
     </button>
   </div>
   <div class="details-body" id="details-body"></div>
+</dialog>
+
+<dialog id="energy-dialog" class="dialog energy-dialog" aria-labelledby="energy-dialog-title">
+  <div class="dialog-head">
+    <div>
+      <span class="eyebrow" data-i18n="energyDialog.eyebrow">CUM SE CITEȘTE GRAFICUL</span>
+      <h2 id="energy-dialog-title" data-i18n="energyDialog.title">Ce reprezintă curbele energiilor?</h2>
+    </div>
+    <button type="button" class="icon-btn" data-close-dialog aria-label="Închide explicațiile" data-i18n-aria-label="a11y.close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="guide-body energy-dialog-body">
+    <p class="energy-dialog-intro" data-i18n="energyDialog.intro">Graficul arată energiile însumate pentru întregul sistem, în funcție de timp.</p>
+    <dl class="energy-explanations">
+      <div class="energy-explanation"><dt><i class="energy-chart-swatch k" aria-hidden="true"></i><span data-i18n="energyDialog.KTitle">K — Energie cinetică</span></dt><dd data-i18n="energyDialog.K">Energia mișcării: suma ½mv² pentru toate corpurile.</dd></div>
+      <div class="energy-explanation"><dt><i class="energy-chart-swatch u" aria-hidden="true"></i><span data-i18n="energyDialog.UTitle">U — Energie potențială</span></dt><dd data-i18n="energyDialog.U">Include energia gravitațională și, dacă este montat un resort, energia elastică.</dd></div>
+      <div class="energy-explanation"><dt><i class="energy-chart-swatch wf" aria-hidden="true"></i><span data-i18n="energyDialog.WfTitle">Wf — Pierdere prin frecare</span></dt><dd data-i18n="energyDialog.Wf">Este energia disipată cumulativ prin frecare, afișată ca valoare pozitivă. Lucrul forței de frecare asupra corpurilor are semn negativ.</dd></div>
+      <div class="energy-explanation"><dt><i class="energy-chart-swatch wi" aria-hidden="true"></i><span data-i18n="energyDialog.WiTitle">Wi — Pierdere la impact</span></dt><dd data-i18n="energyDialog.Wi">Este energia disipată cumulativ la impact sau când firul se întinde și oprește brusc mișcarea. Saltul curbei marchează evenimentul.</dd></div>
+      <div class="energy-explanation"><dt><i class="energy-chart-swatch e" aria-hidden="true"></i><span data-i18n="energyDialog.ETitle">E — Energie mecanică</span></dt><dd data-i18n="energyDialog.E">E = K + U. Linia întreruptă scade când frecarea sau impacturile transferă energie în forme disipative.</dd></div>
+    </dl>
+    <p class="energy-dialog-note"><strong data-i18n="energyDialog.axesTitle">Axe:</strong> <span data-i18n="energyDialog.axes">timpul t pe orizontală (s), energia pe verticală (J). Curbele sunt pentru sistemul întreg, nu separat pentru fiecare corp.</span></p>
+    <p class="energy-dialog-balance"><strong data-i18n="energyDialog.balanceTitle">Bilanț:</strong> <span data-i18n="energyDialog.balance">Fără lucru mecanic din exterior, E + Wf + Wi rămâne aproximativ constant. Dacă aplici o forță externă, trebuie luat în calcul și lucrul ei.</span></p>
+  </div>
+  <div class="dialog-foot"><button type="button" class="btn btn-primary" data-close-dialog data-i18n="guide.ok">Am înțeles</button></div>
 </dialog>
 
 <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>

@@ -245,6 +245,7 @@
       legend: $('#legend'),
       sceneGuide: $('#scene-guide'),
       miniChart: $('#mini-chart'),
+      miniEnergyLegend: $('#mini-energy-legend'),
       miniTabs: $('#mini-tabs'),
       miniReset: $('#mini-reset'),
       openCharts: $('#open-charts'),
@@ -283,6 +284,7 @@
       guideBody: $('#guide-body'),
       detailsDialog: $('#details-dialog'),
       detailsBody: $('#details-body'),
+      energyDialog: $('#energy-dialog'),
       toast: $('#toast-region'),
       hudTime: $('#hud-time'),
       hudG: $('#hud-g'),
@@ -2196,7 +2198,7 @@
   }
 
   function bindMeasurementDialogs() {
-    [els.guideDialog, els.detailsDialog].forEach(function (dlg) {
+    [els.guideDialog, els.detailsDialog, els.energyDialog].forEach(function (dlg) {
       if (!dlg) return;
       dlg.addEventListener('click', function (ev) {
         if (ev.target === dlg) dlg.close();
@@ -2205,6 +2207,13 @@
         btn.addEventListener('click', function () { dlg.close(); });
       });
     });
+    $$('[data-open-energy-guide]').forEach(function (button) {
+      button.addEventListener('click', openEnergyGuide);
+    });
+  }
+
+  function openEnergyGuide() {
+    if (els.energyDialog && !els.energyDialog.open) els.energyDialog.showModal();
   }
 
   function bindChartControls() {
@@ -2357,6 +2366,7 @@
   /* ---------- grafice ---------- */
   function drawMini() {
     if (!els.miniChart || !state) return;
+    if (els.miniEnergyLegend) els.miniEnergyLegend.hidden = ui.chartMetric !== 'E';
     CH.draw(els.miniChart, state, {
       metric: ui.chartMetric,
       window: 8,

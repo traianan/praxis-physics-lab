@@ -9,6 +9,13 @@
 
 # PROGRESS
 
+## Antet și grafice de energie — 2026-12-13
+
+- Antetul lecției, navigarea și suprafața laboratorului folosesc acum aceeași lățime și margini. Verificat în browser la 1920×1080: antetul, taburile și laboratorul încep la x=252, au lățimea 1400 px; la 500×844 toate încep la x=20, au 445 px, fără overflow orizontal.
+- Legenda energiilor este afișată ca etichete distincte, cu mostre de culoare și butonul „Explică energiile”. Dialogul RO/EN descrie K, U, Wf, Wi, E, axele și bilanțul energetic. Browserul a confirmat afișarea legendei și deschiderea/închiderea dialogului; captura la 1920×1080 arată explicațiile lizibile în modal.
+- Regenerate importul lecției, indexul de căutare și arhiva offline. `node --check` și `git diff --check` trec. Buildul complet nu a putut rula în worktree: lipsesc dependențele locale `konva`/restul `node_modules`; `esbuild` reutilizat din checkoutul existent a permis importul, fără instalări.
+- Consola browserului a raportat trei câmpuri de formular fără `id` sau `name`; nu am atribuit constatarea modificărilor curente. Nu s-au rulat suite automate.
+
 ## Controlul masei, traseul firului și viteza simulării — 2026-12-12
 
 - Inspectorul include acum slider pentru masă cu pași de 0,1 kg, valoare numerică și butoane ± sincronizate. Corectat și formatul numeric la generarea câmpurilor `type=number`, ca să nu fie goale în limba română.

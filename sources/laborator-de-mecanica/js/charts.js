@@ -280,22 +280,6 @@
       ctx.restore();
     }
 
-    if (metric === 'E') {
-      ctx.save();
-      ctx.font = '600 ' + Math.round(10 * p.textScale) + 'px "Segoe UI", Arial, sans-serif';
-      ctx.textBaseline = 'middle';
-      var lx = p.l + 8, ly = p.t + 8;
-      for (var q = 0; q < ENERGY_SERIES.length; q++) {
-        var item = ENERGY_SERIES[q];
-        ctx.fillStyle = item.color;
-        ctx.fillRect(lx, ly - 2, 8, 3);
-        ctx.fillStyle = '#586d63';
-        ctx.fillText(item.label, lx + 11, ly);
-        lx += ctx.measureText(item.label).width + 20;
-      }
-      ctx.restore();
-    }
-
     if (!isMini && opts && typeof opts.hoverX === 'number' && defs.length === 1) {
       var hpts = seriesPoints(samples, function (s) { return value(s, defs[0]); }, p, range.min, range.max, tMin, tMax);
       drawTooltip(ctx, p, hpts, opts.hoverX, defs[0].color, defs[0].unit || (metric === 'E' ? 'J' : 'N'));
