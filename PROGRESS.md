@@ -9,6 +9,14 @@
 
 # PROGRESS
 
+## Corecție antet și scripete la plan — 2026-12-13
+
+- Corectată geometria firului: punctul de prindere este pe fața corpului, la jumătatea înălțimii lui, iar centrul scripetelui se află deasupra planului la raza firului plus distanța până la acea față. Firul nu mai este desenat de-a lungul suprafeței planului.
+- Importatorul include acum și stil critic în documentul generat pentru centrarea antetului, pe lângă regulile din foaia CSS comună.
+- Chrome DevTools local, cu reîncărcare fără cache: la 2560×1280 antetul este centrat (x=572,5, lățime 1400 px); la 500×844 este centrat (x=20, lățime 460 px), fără overflow orizontal. Captura după reîncărcare arată scripetele deasupra planului și firul separat de muchia suprafeței.
+- Calcul geometric pentru unghiurile 0°, 30° și 90°: distanța perpendiculară între centrul scripetelui și fir este 17 px, egală cu raza firului; firul rămâne paralel cu planul. Sursa și copia publicată au trecut `node --check`; `git diff --check` a trecut. Nu s-au rulat suite automate.
+- Starea paginii Chrome a utilizatorului nu a putut fi inspectată prin UI; verificarea vizuală s-a făcut pe copia locală. Schimbările nu au fost comise sau publicate.
+
 ## Antet și traseul firului — 2026-12-13
 
 - Fixat antetul laboratorului cu selectorul static `data-praxis-course`; centrarea nu mai depinde de `data-praxis-workspace`, atribut care poate apărea mai târziu.

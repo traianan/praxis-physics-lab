@@ -155,9 +155,21 @@
       if (plane) {
         var g = planeGeometry(plane);
         var ropeRadius = Math.max(1, r - 1);
+        var attachedBodyHeight = 0;
+        for (var i = 0; i < state.strings.length; i++) {
+          var string = state.strings[i];
+          if (string.pulleyId !== pulley.id) continue;
+          var bodyA = findById(state.bodies, string.bodyA);
+          var bodyB = findById(state.bodies, string.bodyB);
+          var attachedBody = bodyA && bodyA.planeId === plane.id ? bodyA : bodyB && bodyB.planeId === plane.id ? bodyB : null;
+          if (attachedBody) {
+            attachedBodyHeight = (attachedBody.heightM || 0) * SCENE.pxPerM / 2;
+            break;
+          }
+        }
         return {
-          x: g.apex.x - g.normal.x * ropeRadius,
-          y: g.apex.y - g.normal.y * ropeRadius,
+          x: g.apex.x + g.normal.x * (ropeRadius + attachedBodyHeight),
+          y: g.apex.y + g.normal.y * (ropeRadius + attachedBodyHeight),
           r: r,
           plane: g,
           planeId: plane.id,

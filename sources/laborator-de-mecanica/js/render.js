@@ -416,8 +416,8 @@
       var direction = projection >= 0 ? plane.dir : { x: -plane.dir.x, y: -plane.dir.y };
       towardPulley = direction;
       anchor = {
-        x: geometry.surface.x + direction.x * geometry.w / 2,
-        y: geometry.surface.y + direction.y * geometry.w / 2
+        x: geometry.x + direction.x * geometry.w / 2,
+        y: geometry.y + direction.y * geometry.w / 2
       };
     } else {
       towardPulley = { x: 0, y: -1 };
