@@ -153,3 +153,12 @@ Finalizat: lecția a fost importată în aplicație și arhiva offline; vectorii
 7. [x] Generează și încarcă leneș un index compact al textului lecțiilor la căutare; extinde testele pentru cuvinte din conținut și filtrele pe capitole.
 8. [ ] Continuă incremental: cache-ul offline al bibliotecii este implementat; rămân starea partajabilă, KaTeX comun, PRAXIS_G, stilurile și consecvența pedagogică.
 9. [x] Rulează build și verificările disponibile; notează eșecurile preexistente și limitele de acces browser/loopback.
+
+# Audit și remediere integrală — Laboratorul de mecanică — 2026-12-13
+
+1. [x] Corectează opritorul de sol și constrângerile unilaterale contact/fir; aliniază vectorii la direcțiile reale și păstrează seriile semnate per corp. Contabilizează explicit pierderea la impact.
+2. [x] Aliniază exemplele cu presetările și remediază harness-ul de fizică pentru proiectul ES modules.
+3. [x] Adaugă unelte explicite pentru forțe vectoriale și resorturi, cu legea lui Hooke, energie elastică, controale mouse/touch și conținut RO/EN.
+4. Verifică UI în browser, buildul și pachetul integrat; publicarea cere o solicitare separată. Buildul importerului și inspectarea browserului sunt momentan blocate de limitele mediului, conform PROGRESS.
+
+Fazele 1–3 sunt implementate și verificate numeric/static. Faza 4 rămâne deschisă: browserul nu expune DOM/capturi în această sesiune, iar regenerarea importerului cere `esbuild`, absent local. Nu au fost instalate dependențe și nu au fost publicate schimbări.

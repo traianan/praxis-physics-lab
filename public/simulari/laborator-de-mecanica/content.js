@@ -572,18 +572,18 @@
       }
     },
     {
-      id: 'ex8', unit: 'ms', answer: 4.429, tolerance: 0.06, decimals: 2,
+      id: 'ex8', preset: 'ideal', unit: 'm/s', answer: 3.704, tolerance: 0.04, decimals: 2,
       ro: {
-        title: 'Viteza la baza planului',
-        statement: 'Un corp de 1,5 kg coboară 2 m pe un plan de 30°, fără frecare, pornind din repaus. Ce viteză are la capătul de jos? (g = 9,81 m/s²)',
+        title: 'Viteza pe un plan fără frecare',
+        statement: 'Un corp pornește din repaus și alunecă 1,4 m în jos pe un plan de 30°, fără frecare. Ce viteză are după această deplasare? (g = 9,81 m/s²)',
         hint: 'Înălțimea coborâtă este h = d sin θ; folosește conservarea energiei.',
-        solution: '<span class="formula"><em>h</em> = <em>d</em> sin <em>θ</em> = 2 · 0,5 = 1 m</span><br><span class="formula"><em>m g h</em> = <span class="frac"><span class="num">1</span><span class="den">2</span></span><em>m v</em><sup>2</sup> ⇒ <em>v</em> = √(2<em>g h</em>)</span><br><span class="formula"><em>v</em> = √(2 · 9,81 · 1) = 4,429 m/s ≈ 4,43 m/s</span><br>Masa nu apare în rezultat: viteza depinde doar de înălțimea coborâtă.'
+        solution: '<span class="formula"><em>h</em> = <em>d</em> sin <em>θ</em> = 1,4 · 0,5 = 0,70 m</span><br><span class="formula"><em>m g h</em> = <span class="frac"><span class="num">1</span><span class="den">2</span></span><em>m v</em><sup>2</sup> ⇒ <em>v</em> = √(2<em>g h</em>)</span><br><span class="formula"><em>v</em> = √(2 · 9,81 · 0,70) = 3,704 m/s ≈ 3,70 m/s</span><br>Masa nu apare în rezultat: viteza depinde doar de înălțimea coborâtă.'
       },
       en: {
-        title: 'Speed at the bottom of the plane',
-        statement: 'A 1.5 kg body slides 2 m down a 30° plane without friction, starting from rest. What is its speed at the bottom? (g = 9.81 m/s²)',
+        title: 'Speed on a frictionless plane',
+        statement: 'A body starts from rest and slides 1.4 m down a 30° plane without friction. What is its speed after this displacement? (g = 9.81 m/s²)',
         hint: 'The height descended is h = d sin θ; use energy conservation.',
-        solution: '<span class="formula"><em>h</em> = <em>d</em> sin <em>θ</em> = 2 · 0.5 = 1 m</span><br><span class="formula"><em>m g h</em> = <span class="frac"><span class="num">1</span><span class="den">2</span></span><em>m v</em><sup>2</sup> ⇒ <em>v</em> = √(2<em>g h</em>)</span><br><span class="formula"><em>v</em> = √(2 · 9.81 · 1) = 4.429 m/s ≈ 4.43 m/s</span><br>Mass does not appear in the result: the speed depends only on the height descended.'
+        solution: '<span class="formula"><em>h</em> = <em>d</em> sin <em>θ</em> = 1.4 · 0.5 = 0.70 m</span><br><span class="formula"><em>m g h</em> = <span class="frac"><span class="num">1</span><span class="den">2</span></span><em>m v</em><sup>2</sup> ⇒ <em>v</em> = √(2<em>g h</em>)</span><br><span class="formula"><em>v</em> = √(2 · 9.81 · 0.70) = 3.704 m/s ≈ 3.70 m/s</span><br>Mass does not appear in the result: the speed depends only on the height descended.'
       }
     },
     {
@@ -658,7 +658,7 @@
       }
     },
     {
-      id: 'pr2', preset: 'incline-pulley',
+      id: 'pr2', preset: 'incline-pulley-3kg',
       ro: {
         title: 'Plan înclinat cu scripete și frecare',
         summary: 'Două corpuri, un fir, frecare pe plan. Accelerția și tensiunea, pas cu pas.',
@@ -706,43 +706,43 @@
       id: 'pr3', preset: 'atwood',
       ro: {
         title: 'Mașina Atwood: cinematică și energie',
-        summary: '3 kg și 2 kg, după 2 s. Accelerație, tensiune, viteză, distanță și bilanț energetic.',
+        summary: '3 kg și 2 kg, după 0,5 s. Accelerație, tensiune, viteză, distanță și bilanț energetic.',
         blocks: [
-          { type: 'p', html: 'Două corpuri de 3 kg și 2 kg atârnă de un fir ideal peste un scripete ideal. Sistemul pornește din repaus. Se ia g = 9,81 m/s². Calculăm accelerația, tensiunea și starea după 2 s.' },
+          { type: 'p', html: 'Două corpuri de 3 kg și 2 kg atârnă de un fir ideal peste un scripete ideal. Sistemul pornește din repaus. Se ia g = 9,81 m/s². Calculăm accelerația, tensiunea și starea după 0,5 s.' },
           { type: 'h4', html: 'Accelerația și tensiunea' },
           { type: 'formula', html: '<em>a</em> = (<em>m</em><sub>1</sub> − <em>m</em><sub>2</sub>)<em>g</em> / (<em>m</em><sub>1</sub> + <em>m</em><sub>2</sub>) = (3 − 2) · 9,81 / 5 = 1,962 m/s²' },
           { type: 'formula', html: '<em>T</em> = 2<em>m</em><sub>1</sub><em>m</em><sub>2</sub><em>g</em> / (<em>m</em><sub>1</sub> + <em>m</em><sub>2</sub>) = 2 · 3 · 2 · 9,81 / 5 = 23,544 N' },
-          { type: 'h4', html: 'După 2 s' },
+          { type: 'h4', html: 'După 0,5 s' },
           { type: 'p', html: 'Mișcarea este uniform accelerată, cu viteză inițială nulă:' },
-          { type: 'formula', html: '<em>v</em> = <em>a t</em> = 1,962 · 2 = 3,924 m/s' },
-          { type: 'formula', html: '<em>s</em> = ½ <em>a t</em>² = ½ · 1,962 · 4 = 3,924 m' },
-          { type: 'p', html: 'Corpul de 3 kg a coborât 3,924 m, iar cel de 2 kg a urcat aceeași distanță, fiindcă firul este inextensibil.' },
+          { type: 'formula', html: '<em>v</em> = <em>a t</em> = 1,962 · 0,5 = 0,981 m/s' },
+          { type: 'formula', html: '<em>s</em> = ½ <em>a t</em>² = ½ · 1,962 · 0,25 = 0,245 m' },
+          { type: 'p', html: 'Corpul de 3 kg a coborât 0,245 m, iar cel de 2 kg a urcat aceeași distanță, fiindcă firul este inextensibil.' },
           { type: 'h4', html: 'Bilanț energetic' },
           { type: 'p', html: 'Variația energiei cinetice a sistemului este:' },
-          { type: 'formula', html: 'Δ<em>K</em> = ½(<em>m</em><sub>1</sub> + <em>m</em><sub>2</sub>)<em>v</em>² = ½ · 5 · 3,924² = 38,50 J' },
+          { type: 'formula', html: 'Δ<em>K</em> = ½(<em>m</em><sub>1</sub> + <em>m</em><sub>2</sub>)<em>v</em>² = ½ · 5 · 0,981² = 2,41 J' },
           { type: 'p', html: 'Variația energiei potențiale este:' },
-          { type: 'formula', html: 'Δ<em>U</em> = (<em>m</em><sub>2</sub> − <em>m</em><sub>1</sub>)<em>g s</em> = (2 − 3) · 9,81 · 3,924 = −38,50 J' },
+          { type: 'formula', html: 'Δ<em>U</em> = (<em>m</em><sub>2</sub> − <em>m</em><sub>1</sub>)<em>g s</em> = (2 − 3) · 9,81 · 0,245 = −2,41 J' },
           { type: 'result', html: 'ΔK + ΔU ≈ 0. Firul ideal și scripetele ideal nu disipă energie; energia potențială pierdută de corpul care coboară se transformă integral în energie cinetică.' }
         ]
       },
       en: {
         title: 'Atwood machine: kinematics and energy',
-        summary: '3 kg and 2 kg, after 2 s. Acceleration, tension, speed, distance and energy balance.',
+        summary: '3 kg and 2 kg, after 0.5 s. Acceleration, tension, speed, distance and energy balance.',
         blocks: [
-          { type: 'p', html: 'Two bodies of 3 kg and 2 kg hang from an ideal string over an ideal pulley. The system starts from rest. Take g = 9.81 m/s². Find the acceleration, tension and the state after 2 s.' },
+          { type: 'p', html: 'Two bodies of 3 kg and 2 kg hang from an ideal string over an ideal pulley. The system starts from rest. Take g = 9.81 m/s². Find the acceleration, tension and the state after 0.5 s.' },
           { type: 'h4', html: 'Acceleration and tension' },
           { type: 'formula', html: '<em>a</em> = (<em>m</em><sub>1</sub> − <em>m</em><sub>2</sub>)<em>g</em> / (<em>m</em><sub>1</sub> + <em>m</em><sub>2</sub>) = (3 − 2) · 9.81 / 5 = 1.962 m/s²' },
           { type: 'formula', html: '<em>T</em> = 2<em>m</em><sub>1</sub><em>m</em><sub>2</sub><em>g</em> / (<em>m</em><sub>1</sub> + <em>m</em><sub>2</sub>) = 2 · 3 · 2 · 9.81 / 5 = 23.544 N' },
-          { type: 'h4', html: 'After 2 s' },
+          { type: 'h4', html: 'After 0.5 s' },
           { type: 'p', html: 'The motion is uniformly accelerated from rest:' },
-          { type: 'formula', html: '<em>v</em> = <em>a t</em> = 1.962 · 2 = 3.924 m/s' },
-          { type: 'formula', html: '<em>s</em> = ½ <em>a t</em>² = ½ · 1.962 · 4 = 3.924 m' },
-          { type: 'p', html: 'The 3 kg body has descended 3.924 m and the 2 kg body has risen the same distance, because the string is inextensible.' },
+          { type: 'formula', html: '<em>v</em> = <em>a t</em> = 1.962 · 0.5 = 0.981 m/s' },
+          { type: 'formula', html: '<em>s</em> = ½ <em>a t</em>² = ½ · 1.962 · 0.25 = 0.245 m' },
+          { type: 'p', html: 'The 3 kg body has descended 0.245 m and the 2 kg body has risen the same distance, because the string is inextensible.' },
           { type: 'h4', html: 'Energy balance' },
           { type: 'p', html: 'The change in the system’s kinetic energy is:' },
-          { type: 'formula', html: 'Δ<em>K</em> = ½(<em>m</em><sub>1</sub> + <em>m</em><sub>2</sub>)<em>v</em>² = ½ · 5 · 3.924² = 38.50 J' },
+          { type: 'formula', html: 'Δ<em>K</em> = ½(<em>m</em><sub>1</sub> + <em>m</em><sub>2</sub>)<em>v</em>² = ½ · 5 · 0.981² = 2.41 J' },
           { type: 'p', html: 'The change in potential energy is:' },
-          { type: 'formula', html: 'Δ<em>U</em> = (<em>m</em><sub>2</sub> − <em>m</em><sub>1</sub>)<em>g s</em> = (2 − 3) · 9.81 · 3.924 = −38.50 J' },
+          { type: 'formula', html: 'Δ<em>U</em> = (<em>m</em><sub>2</sub> − <em>m</em><sub>1</sub>)<em>g s</em> = (2 − 3) · 9.81 · 0.245 = −2.41 J' },
           { type: 'result', html: 'ΔK + ΔU ≈ 0. The ideal string and pulley dissipate no energy; the potential energy lost by the descending body turns entirely into kinetic energy.' }
         ]
       }
@@ -787,10 +787,10 @@
       }
     },
     {
-      id: 'pr5', preset: 'table-pulley',
+      id: 'pr5', preset: 'table-pulley-friction-03',
       ro: {
         title: 'Masă orizontală cu scripete și frecare',
-        summary: '1,2 kg pe masă, 0,8 kg suspendat. Accelerație, tensiune, putere și energie după 1,5 s.',
+        summary: '1,2 kg pe masă, 0,8 kg suspendat. Accelerație, tensiune, putere și energie după 0,3 s.',
         blocks: [
           { type: 'p', html: 'Un corp de 1,2 kg stă pe o masă orizontală cu μk = 0,30 și este legat printr-un fir ideal, peste un scripete ideal aflat la marginea mesei, de un corp de 0,8 kg care atârnă. Sistemul pornește din repaus. Se ia g = 9,81 m/s².' },
           { type: 'h4', html: 'Accelerația' },
@@ -799,18 +799,18 @@
           { type: 'formula', html: '<em>m</em><sub>2</sub><em>g</em> − <em>T</em> = <em>m</em><sub>2</sub><em>a</em>' },
           { type: 'formula', html: '<em>a</em> = (<em>m</em><sub>2</sub> − <em>μ</em><sub>k</sub><em>m</em><sub>1</sub>)<em>g</em> / (<em>m</em><sub>1</sub> + <em>m</em><sub>2</sub>) = (0,8 − 0,30 · 1,2) · 9,81 / 2 = 2,158 m/s²' },
           { type: 'formula', html: '<em>T</em> = <em>m</em><sub>2</sub>(<em>g</em> − <em>a</em>) = 0,8 · (9,81 − 2,158) = 6,12 N' },
-          { type: 'h4', html: 'După 1,5 s' },
-          { type: 'formula', html: '<em>v</em> = <em>a t</em> = 2,158 · 1,5 = 3,237 m/s' },
-          { type: 'formula', html: '<em>s</em> = ½<em>a t</em>² = ½ · 2,158 · 2,25 = 2,428 m' },
-          { type: 'p', html: 'Puterea instantanee a tensiunii asupra corpului de pe masă este P = T v = 6,12 · 3,237 = 19,8 W. Energia disipată prin frecare în acest timp este:' },
-          { type: 'formula', html: '|<em>W</em><sub>f</sub>| = <em>μ</em><sub>k</sub><em>m</em><sub>1</sub><em>g s</em> = 0,30 · 1,2 · 9,81 · 2,428 = 8,58 J' },
-          { type: 'p', html: 'Verificare energetică: energia potențială pierdută de corpul suspendat este m₂g s = 0,8 · 9,81 · 2,428 = 19,05 J. Ea se împarte între energia cinetică a sistemului, ½ · 2 · 3,237² = 10,48 J, și căldura de frecare, 8,58 J. Suma este 19,06 J, în acord cu rotunjirile.' },
-          { type: 'result', html: 'a ≈ 2,16 m/s²; T ≈ 6,12 N; după 1,5 s viteza este 3,24 m/s, iar frecarea a disipat circa 8,6 J.' }
+          { type: 'h4', html: 'După 0,3 s' },
+          { type: 'formula', html: '<em>v</em> = <em>a t</em> = 2,1582 · 0,3 = 0,647 m/s' },
+          { type: 'formula', html: '<em>s</em> = ½<em>a t</em>² = ½ · 2,1582 · 0,09 = 0,0971 m' },
+          { type: 'p', html: 'Puterea instantanee a tensiunii asupra corpului de pe masă este P = T v = 6,121 · 0,647 = 3,96 W. Energia disipată prin frecare în acest timp este:' },
+          { type: 'formula', html: '|<em>W</em><sub>f</sub>| = <em>μ</em><sub>k</sub><em>m</em><sub>1</sub><em>g s</em> = 0,30 · 1,2 · 9,81 · 0,0971 = 0,343 J' },
+          { type: 'p', html: 'Verificare energetică: energia potențială pierdută este 0,762 J. Ea se împarte între energia cinetică a sistemului, 0,419 J, și căldura de frecare, 0,343 J.' },
+          { type: 'result', html: 'a ≈ 2,158 m/s²; T ≈ 6,121 N; după 0,3 s viteza este 0,647 m/s, iar frecarea a disipat 0,343 J.' }
         ]
       },
       en: {
         title: 'Horizontal table with a pulley and friction',
-        summary: '1.2 kg on the table, 0.8 kg hanging. Acceleration, tension, power and energy after 1.5 s.',
+        summary: '1.2 kg on the table, 0.8 kg hanging. Acceleration, tension, power and energy after 0.3 s.',
         blocks: [
           { type: 'p', html: 'A 1.2 kg body rests on a horizontal table with μk = 0.30 and is connected by an ideal string, over an ideal pulley at the table edge, to a hanging 0.8 kg body. The system starts from rest. Take g = 9.81 m/s².' },
           { type: 'h4', html: 'Acceleration' },
@@ -819,13 +819,13 @@
           { type: 'formula', html: '<em>m</em><sub>2</sub><em>g</em> − <em>T</em> = <em>m</em><sub>2</sub><em>a</em>' },
           { type: 'formula', html: '<em>a</em> = (<em>m</em><sub>2</sub> − <em>μ</em><sub>k</sub><em>m</em><sub>1</sub>)<em>g</em> / (<em>m</em><sub>1</sub> + <em>m</em><sub>2</sub>) = (0.8 − 0.30 · 1.2) · 9.81 / 2 = 2.158 m/s²' },
           { type: 'formula', html: '<em>T</em> = <em>m</em><sub>2</sub>(<em>g</em> − <em>a</em>) = 0.8 · (9.81 − 2.158) = 6.12 N' },
-          { type: 'h4', html: 'After 1.5 s' },
-          { type: 'formula', html: '<em>v</em> = <em>a t</em> = 2.158 · 1.5 = 3.237 m/s' },
-          { type: 'formula', html: '<em>s</em> = ½<em>a t</em>² = ½ · 2.158 · 2.25 = 2.428 m' },
-          { type: 'p', html: 'The instantaneous power of the tension on the body on the table is P = T v = 6.12 · 3.237 = 19.8 W. The energy dissipated by friction during this time is:' },
-          { type: 'formula', html: '|<em>W</em><sub>f</sub>| = <em>μ</em><sub>k</sub><em>m</em><sub>1</sub><em>g s</em> = 0.30 · 1.2 · 9.81 · 2.428 = 8.58 J' },
-          { type: 'p', html: 'Energy check: the potential energy lost by the hanging body is m₂g s = 0.8 · 9.81 · 2.428 = 19.05 J. It splits between the system’s kinetic energy, ½ · 2 · 3.237² = 10.48 J, and friction heat, 8.58 J. The sum is 19.06 J, consistent within rounding.' },
-          { type: 'result', html: 'a ≈ 2.16 m/s²; T ≈ 6.12 N; after 1.5 s the speed is 3.24 m/s, and friction has dissipated about 8.6 J.' }
+          { type: 'h4', html: 'After 0.3 s' },
+          { type: 'formula', html: '<em>v</em> = <em>a t</em> = 2.1582 · 0.3 = 0.647 m/s' },
+          { type: 'formula', html: '<em>s</em> = ½<em>a t</em>² = ½ · 2.1582 · 0.09 = 0.0971 m' },
+          { type: 'p', html: 'The instantaneous power of the tension on the body on the table is P = T v = 6.121 · 0.647 = 3.96 W. The energy dissipated by friction during this time is:' },
+          { type: 'formula', html: '|<em>W</em><sub>f</sub>| = <em>μ</em><sub>k</sub><em>m</em><sub>1</sub><em>g s</em> = 0.30 · 1.2 · 9.81 · 0.0971 = 0.343 J' },
+          { type: 'p', html: 'Energy check: the potential energy lost is 0.762 J. It splits between the system’s kinetic energy, 0.419 J, and friction heat, 0.343 J.' },
+          { type: 'result', html: 'a ≈ 2.158 m/s²; T ≈ 6.121 N; after 0.3 s the speed is 0.647 m/s, and friction has dissipated 0.343 J.' }
         ]
       }
     }

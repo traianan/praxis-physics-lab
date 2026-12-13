@@ -215,8 +215,16 @@
     }
     var pg = pulleyGeometry(state, findById(state.pulleys, body.pulleyId));
     var min = (pg.r + 8) / SCENE.pxPerM;
-    var max = Math.max(min + 0.001, (SCENE.h - 26 - pg.y) / SCENE.pxPerM - body.heightM - 0.01);
+    /* Corpul suspendat se oprește la suprafața solului desenat, nu la marginea canvasului. */
+    var max = Math.max(min + 0.001, (SCENE.baseY - pg.y) / SCENE.pxPerM - body.heightM);
     return { min: min, max: max };
+  }
+
+  function activeStop(state, body) {
+    var lim = coordinateLimits(state, body);
+    if (body.s <= lim.min + 1e-7 && body.v <= EPS_V) return -1;
+    if (body.s >= lim.max - 1e-7 && body.v >= -EPS_V) return 1;
+    return 0;
   }
 
   function contactFor(body, plane) {
@@ -255,9 +263,26 @@
     }
     var N = plane ? body.mass * g * Math.cos(th) : 0;
     var contact = plane ? contactFor(body, plane) : { mus: 0, muk: 0, pair: 'vertical', estimated: false };
-    var drive = body.mass * g * Math.sin(th) + (Number(body.appliedForce) || 0);
+    var axis = body.planeId && plane ? planeGeometry(plane).dir : { x: 0, y: 1 };
+    var forceAngle = body.forceAngleDeg == null
+      ? Math.atan2(axis.y, axis.x)
+      : Number(body.forceAngleDeg) * Math.PI / 180;
+    var forceMagnitude = Number(body.appliedForce) || 0;
+    var forceX = forceMagnitude * Math.cos(forceAngle);
+    var forceY = forceMagnitude * Math.sin(forceAngle);
+    var applied = forceX * axis.x + forceY * axis.y;
+    var normalApplied = plane
+      ? forceX * planeGeometry(plane).normal.x + forceY * planeGeometry(plane).normal.y
+      : 0;
+    /* Reacțiunea compensează componenta normală a greutății și a forței
+       aplicate. Contactul este unilateral; desprinderea de plan nu este modelată. */
+    if (plane) N = Math.max(0, N - normalApplied);
+    var spring = body.springK > 0 ? -body.springK * (body.s - (Number(body.springRestS) || 0)) : 0;
+    var drive = body.mass * g * Math.sin(th) + applied + spring;
     return {
       g: g, th: th, plane: plane, N: N, contact: contact, drive: drive,
+      appliedGeneralized: applied, springGeneralized: spring,
+      appliedNormal: normalApplied,
       pos: SCENE.pxPerM
     };
   }
@@ -304,8 +329,26 @@
 
     /* Un corp împins în opritorul de la capăt rămâne pe loc. */
     if ((body.s <= lim.min + 1e-6 && body.a < 0) || (body.s >= lim.max - 1e-6 && body.a > 0)) {
+      body.stopReaction = Math.abs(base.drive + body.friction);
       body.v = 0; body.a = 0; body.mode = 'blocked';
     }
+  }
+
+  function staticTensionRange(force, frictionMax, stop) {
+    if (stop < 0) return { min: Math.max(0, force - frictionMax), max: Infinity };
+    if (stop > 0) return { min: 0, max: force + frictionMax };
+    return { min: Math.max(0, force - frictionMax), max: force + frictionMax };
+  }
+
+  function staticPairBody(body, force, frictionMax, tension, stop) {
+    body.friction = clamp(tension - force, -frictionMax, frictionMax);
+    body.stopReaction = stop < 0
+      ? Math.max(0, tension - force - body.friction)
+      : stop > 0 ? Math.max(0, force + body.friction - tension) : 0;
+    body.v = 0;
+    body.a = 0;
+    body.tension = tension;
+    body.mode = stop ? 'blocked' : 'static';
   }
 
   /* Rezolvă două corpuri legate printr-un fir peste un scripete fix.
@@ -330,7 +373,7 @@
     }
 
     var L = bodyA.s + bodyB.s;
-    if (L < string.L0 - 1e-5) {
+    if (L < string.L0 - 1e-5 || (L <= string.L0 + 1e-7 && bodyA.v + bodyB.v < -EPS_V)) {
       string.taut = false;
       evalSingle(state, bodyA);
       evalSingle(state, bodyB);
@@ -349,18 +392,17 @@
     /* Regim static: tensiunea trebuie să fie nenegativă și frecarea statică
        în interiorul limitelor. Intersecția intervalelor de T. */
     if (Math.abs(bodyA.v) <= EPS_V && Math.abs(bodyB.v) <= EPS_V) {
-      var lo = Math.max(F1 - R1s, F2 - R2s, 0);
-      var hi = Math.min(F1 + R1s, F2 + R2s);
+      var stopA = activeStop(state, bodyA);
+      var stopB = activeStop(state, bodyB);
+      var rangeA = staticTensionRange(F1, R1s, stopA);
+      var rangeB = staticTensionRange(F2, R2s, stopB);
+      var lo = Math.max(rangeA.min, rangeB.min, 0);
+      var hi = Math.min(rangeA.max, rangeB.max);
       if (lo <= hi + 1e-8) {
-        var T = clamp((lo + hi) / 2, 0, hi);
-        var f1 = T - F1;
-        var f2 = T - F2;
-        bodyA.v = 0; bodyB.v = 0;
-        bodyA.a = 0; bodyB.a = 0;
-        bodyA.friction = f1; bodyB.friction = f2;
-        bodyA.tension = T; bodyB.tension = T;
+        var T = isFinite(hi) ? clamp((lo + hi) / 2, lo, hi) : lo;
+        staticPairBody(bodyA, F1, R1s, T, stopA);
+        staticPairBody(bodyB, F2, R2s, T, stopB);
         string.tension = T;
-        bodyA.mode = 'static'; bodyB.mode = 'static';
         return;
       }
     }
@@ -386,6 +428,21 @@
       return;
     }
 
+    /* Dacă accelerația taută împinge un corp într-un opritor, reacțiunea
+       poate ține corpul, iar celălalt se mișcă independent cu firul slăbit. */
+    var stopA = activeStop(state, bodyA);
+    var stopB = activeStop(state, bodyB);
+    var blockedA = (stopA < 0 && a < -EPS) || (stopA > 0 && a > EPS);
+    var accelB = -a;
+    var blockedB = (stopB < 0 && accelB < -EPS) || (stopB > 0 && accelB > EPS);
+    if (blockedA || blockedB) {
+      string.taut = false;
+      string.tension = 0;
+      evalSingle(state, bodyA);
+      evalSingle(state, bodyB);
+      return;
+    }
+
     tension = Math.max(0, tension);
     bodyA.a = a; bodyB.a = -a;
     bodyA.friction = fA; bodyB.friction = fB;
@@ -406,9 +463,12 @@
       var lim = coordinateLimits(state, body);
       U = body.mass * g * Math.max(0, lim.max - body.s);
     }
+    var Uspring = body.springK > 0 ? 0.5 * body.springK * Math.pow(body.s - (Number(body.springRestS) || 0), 2) : 0;
+    U += Uspring;
     var K = 0.5 * body.mass * body.v * body.v;
     body.K = K;
     body.U = U;
+    body.Uspring = Uspring;
     body.E = K + U;
     body.height = body.planeId
       ? Math.max(0, base.plane.lengthM - body.s) * Math.sin(base.th)
@@ -420,7 +480,7 @@
     var i;
     for (i = 0; i < state.bodies.length; i++) {
       var b = state.bodies[i];
-      b.a = 0; b.N = 0; b.friction = 0; b.tension = 0; b.mode = 'rest';
+      b.a = 0; b.N = 0; b.friction = 0; b.tension = 0; b.stopReaction = 0; b.mode = 'rest';
       b.muS = 0; b.muK = 0; b.frictionMax = 0;
     }
     for (i = 0; i < state.strings.length; i++) {
@@ -455,45 +515,65 @@
     var v0 = body.v;
     var s0 = body.s;
     var a = body.a || 0;
+    var lim = coordinateLimits(state, body);
+    var duration = h;
+    var stopsHere = false;
 
-    /* Oprire exactă în interiorul pasului, când accelerația se opune vitezei. */
+    /* Corpul se oprește exact la inversarea vitezei, dacă aceasta precede impactul. */
     if (v0 !== 0 && a * v0 < 0) {
       var tStop = -v0 / a;
       if (tStop <= h + 1e-12) {
-        var dsStop = v0 * tStop + 0.5 * a * tStop * tStop;
-        body.s = s0 + dsStop;
-        body.v = 0;
-        body.ds = dsStop;
-        var fr0 = body.friction || 0;
-        body.Wf = (body.Wf || 0) + fr0 * dsStop;
-        body.Wapplied = (body.Wapplied || 0) + (body.appliedForce || 0) * dsStop;
-        return;
+        duration = Math.max(0, tStop);
+        stopsHere = true;
       }
     }
 
-    var ds = v0 * h + 0.5 * a * h * h;
-    var v1 = v0 + a * h;
+    var sEnd = s0 + v0 * duration + 0.5 * a * duration * duration;
+    var vEnd = v0 + a * duration;
+    var bound = null;
+    if (sEnd < lim.min - 1e-10 || (sEnd <= lim.min + 1e-10 && vEnd < 0)) bound = lim.min;
+    else if (sEnd > lim.max + 1e-10 || (sEnd >= lim.max - 1e-10 && vEnd > 0)) bound = lim.max;
+
+    if (bound != null) {
+      var d = bound - s0;
+      var tHit;
+      if (Math.abs(a) < 1e-12) {
+        tHit = Math.abs(v0) > 1e-12 ? d / v0 : 0;
+      } else {
+        var disc = v0 * v0 + 2 * a * d;
+        var root = Math.sqrt(Math.max(0, disc));
+        var r1 = (-v0 + root) / a;
+        var r2 = (-v0 - root) / a;
+        tHit = [r1, r2].filter(function (time) { return time >= -1e-10 && time <= duration + 1e-10; })
+          .sort(function (x, y) { return x - y; })[0];
+        if (!isFinite(tHit)) tHit = duration;
+      }
+      tHit = clamp(tHit, 0, duration);
+      var vHit = v0 + a * tHit;
+      var dsHit = bound - s0;
+      body.s = bound;
+      body.v = 0;
+      body.a = 0;
+      body.ds = dsHit;
+      body.Wf = (body.Wf || 0) + (body.friction || 0) * dsHit;
+      body.Wapplied = (body.Wapplied || 0) + baseFor(state, body).appliedGeneralized * dsHit;
+      body.Wimpact = (body.Wimpact || 0) - 0.5 * body.mass * vHit * vHit;
+      if (Math.abs(vHit) > 0.18) {
+        pushEvent(state, { type: 'impact', bodyId: body.id, strength: Math.min(1, Math.abs(vHit) / 3) });
+      }
+      return { hit: true, time: tHit, side: bound === lim.min ? 'min' : 'max' };
+    }
+
+    var ds = v0 * duration + 0.5 * a * duration * duration;
     body.s = s0 + ds;
-    body.v = v1;
-
-    var lim = coordinateLimits(state, body);
-    var hit = 0;
-    if (body.s < lim.min) {
-      body.s = lim.min;
-      if (v1 < 0) { hit = Math.abs(v1); body.v = 0; body.a = 0; }
-    } else if (body.s > lim.max) {
-      body.s = lim.max;
-      if (v1 > 0) { hit = Math.abs(v1); body.v = 0; body.a = 0; }
-    }
-    if (hit > 0.18) {
-      pushEvent(state, { type: 'impact', bodyId: body.id, strength: Math.min(1, hit / 3) });
-    }
-
-    var travelled = body.s - s0;
+    body.v = stopsHere ? 0 : vEnd;
+    if (stopsHere) body.a = 0;
+    var travelled = ds;
     var fr = body.friction || 0;
     body.Wf = (body.Wf || 0) + fr * travelled;
-    body.Wapplied = (body.Wapplied || 0) + (body.appliedForce || 0) * travelled;
+    body.Wapplied = (body.Wapplied || 0) + baseFor(state, body).appliedGeneralized * travelled;
     body.ds = travelled;
+    return { hit: false, stopped: stopsHere, time: duration };
   }
 
   function enforceString(state, string) {
@@ -502,32 +582,196 @@
     if (!A || !B || A.held || B.held) return;
     var L = A.s + B.s;
     var diff = L - string.L0;
-    if (Math.abs(diff) < 1e-7) return;
+    if (diff < -1e-7) {
+      string.taut = false;
+      string.tension = 0;
+      return;
+    }
 
-    /* Corecție de poziție proporțională cu inversul masei. */
+    /* Firul poate trage, nu poate împinge: corectează numai extensia și
+       respectă opritoarele de coordonată în aceeași proiecție. */
     var wA = 1 / A.mass, wB = 1 / B.mass;
     var sum = wA + wB;
-    A.s -= diff * (wA / sum);
-    B.s -= diff * (wB / sum);
+    var limA = coordinateLimits(state, A);
+    var limB = coordinateLimits(state, B);
+    var moveA = Math.min(Math.max(0, A.s - limA.min), diff * wA / sum);
+    var moveB = Math.min(Math.max(0, B.s - limB.min), diff - moveA);
+    var left = diff - moveA - moveB;
+    if (left > 1e-7) {
+      moveA = Math.min(Math.max(0, A.s - limA.min), moveA + left);
+      left = diff - moveA - moveB;
+    }
+    if (left > 1e-7) {
+      string.taut = false;
+      string.tension = 0;
+      return;
+    }
+    if (diff > 0) {
+      A.s -= moveA;
+      B.s -= moveB;
+    }
     var rel = A.v + B.v;
-    if (Math.abs(rel) > 1e-7) {
-      var J = -rel / sum;
-      A.v += J * wA;
-      B.v += J * wB;
+    if (rel > 1e-7) {
+      var before = 0.5 * A.mass * A.v * A.v + 0.5 * B.mass * B.v * B.v;
+      var stopA = activeStop(state, A);
+      var stopB = activeStop(state, B);
+      if ((stopA < 0 && B.v > 0) || (stopB < 0 && A.v > 0)) {
+        /* La limita minimă, contactul poate echilibra impulsul firului și
+           acesta oprește corpul care mărește lungimea până la prindere. */
+        A.v = 0;
+        B.v = 0;
+      } else {
+        var J = -rel / sum;
+        A.v += J * wA;
+        B.v += J * wB;
+      }
+      var after = 0.5 * A.mass * A.v * A.v + 0.5 * B.mass * B.v * B.v;
+      var loss = Math.max(0, before - after);
+      A.Wimpact = (A.Wimpact || 0) - loss * (A.mass / (A.mass + B.mass));
+      B.Wimpact = (B.Wimpact || 0) - loss * (B.mass / (A.mass + B.mass));
       if (Math.abs(rel) > 0.25) {
         pushEvent(state, { type: 'taut', strength: Math.min(1, Math.abs(rel) / 3) });
       }
+    } else if (rel < -1e-7) {
+      string.taut = false;
+      string.tension = 0;
+      return;
     }
-    /* Limită după corecție. */
-    var limA = coordinateLimits(state, A);
-    var limB = coordinateLimits(state, B);
-    A.s = clamp(A.s, limA.min, limA.max);
-    B.s = clamp(B.s, limB.min, limB.max);
+    string.taut = true;
   }
 
-  function substep(state, h) {
+  function firstStopImpact(state, h) {
+    var first = null;
+    for (var i = 0; i < state.bodies.length; i++) {
+      var body = state.bodies[i];
+      var lim = coordinateLimits(state, body);
+      if ((body.s <= lim.min + 1e-9 && body.v < -1e-9) || (body.s >= lim.max - 1e-9 && body.v > 1e-9)) {
+        if (!first || first.time > 0) first = { body: body, time: 0 };
+        continue;
+      }
+      var a = body.a || 0, duration = h;
+      if (body.v !== 0 && a * body.v < 0) duration = Math.min(duration, -body.v / a);
+      var end = body.s + body.v * duration + 0.5 * a * duration * duration;
+      var endVelocity = body.v + a * duration;
+      var bound = end < lim.min - 1e-10 || (end <= lim.min + 1e-10 && endVelocity < 0)
+        ? lim.min
+        : end > lim.max + 1e-10 || (end >= lim.max - 1e-10 && endVelocity > 0) ? lim.max : null;
+      if (bound == null) continue;
+      var d = bound - body.s, time;
+      if (Math.abs(a) < 1e-12) time = Math.abs(body.v) > 1e-12 ? d / body.v : duration;
+      else {
+        var disc = body.v * body.v + 2 * a * d;
+        if (disc < 0) continue;
+        var root = Math.sqrt(disc);
+        var roots = [(-body.v + root) / a, (-body.v - root) / a].filter(function (x) { return x >= -1e-10 && x <= duration + 1e-10; });
+        if (!roots.length) continue;
+        time = Math.min.apply(Math, roots);
+      }
+      time = clamp(time, 0, duration);
+      if (!first || time < first.time) first = { body: body, time: time };
+    }
+    return first;
+  }
+
+  function firstVelocityTurn(state, h) {
+    var first = null;
+    for (var i = 0; i < state.bodies.length; i++) {
+      var body = state.bodies[i];
+      var a = body.a || 0;
+      if (body.v === 0 || body.v * a >= 0) continue;
+      var time = -body.v / a;
+      if (time > 1e-9 && time <= h + 1e-10 && (!first || time < first.time)) first = { time: clamp(time, 0, h), kind: 'turn' };
+    }
+    return first;
+  }
+
+  function firstStringCatch(state, h) {
+    var first = null;
+    for (var i = 0; i < state.strings.length; i++) {
+      var string = state.strings[i];
+      var A = findById(state.bodies, string.bodyA);
+      var B = findById(state.bodies, string.bodyB);
+      if (!A || !B || A.held || B.held || string.taut) continue;
+      var gap = string.L0 - A.s - B.s;
+      if (gap <= 1e-8) continue;
+      var v = A.v + B.v, a = (A.a || 0) + (B.a || 0);
+      if (v <= 1e-10 && a <= 1e-10) continue;
+      var roots = [];
+      if (Math.abs(a) < 1e-12) {
+        if (v > 1e-12) roots.push(gap / v);
+      } else {
+        var disc = v * v + 2 * a * gap;
+        if (disc >= 0) {
+          var root = Math.sqrt(disc);
+          roots.push((-v + root) / a, (-v - root) / a);
+        }
+      }
+      roots = roots.filter(function (time) {
+        return time >= -1e-10 && time <= h + 1e-10 && v + a * time > 1e-9;
+      });
+      if (!roots.length) continue;
+      var time = clamp(Math.min.apply(Math, roots), 0, h);
+      if (!first || time < first.time) first = { string: string, time: time };
+    }
+    return first;
+  }
+
+  function substep(state, h, depth) {
+    depth = depth || 0;
     evaluate(state);
+    var impact = depth < 32 ? firstStopImpact(state, h) : null;
+    var turn = depth < 32 ? firstVelocityTurn(state, h) : null;
+    if (turn && (!impact || turn.time < impact.time)) impact = turn;
+    var catchEvent = depth < 32 ? firstStringCatch(state, h) : null;
+    if (catchEvent && (!impact || catchEvent.time < impact.time)) {
+      var captureTime = catchEvent.time;
+      for (var ci = 0; ci < state.bodies.length; ci++) integrateBody(state, state.bodies[ci], captureTime);
+      state.t += captureTime;
+      catchEvent.string.taut = true;
+      enforceString(state, catchEvent.string);
+      var afterCatch = h - captureTime;
+      if (afterCatch > 1e-9) substep(state, afterCatch, depth + 1);
+      else evaluate(state);
+      return;
+    }
+    if (impact) {
+      var stepToImpact = impact.time;
+      var hitBodies = {};
+      for (var pre = 0; pre < state.bodies.length; pre++) {
+        var beforeBody = state.bodies[pre];
+        hitBodies[beforeBody.id] = integrateBody(state, beforeBody, stepToImpact);
+      }
+      for (var si = 0; si < state.strings.length; si++) {
+        var string = state.strings[si];
+        if (impact.kind === 'turn') break;
+        if (!string.taut) continue;
+        var A = findById(state.bodies, string.bodyA);
+        var B = findById(state.bodies, string.bodyB);
+        if (!A || !B) continue;
+        var hitA = hitBodies[A.id], hitB = hitBodies[B.id];
+        if (hitA.hit && hitA.side === 'min' && B.v > 0) {
+          B.Wimpact = (B.Wimpact || 0) - 0.5 * B.mass * B.v * B.v;
+          B.v = 0;
+          B.a = 0;
+        } else if (hitB.hit && hitB.side === 'min' && A.v > 0) {
+          A.Wimpact = (A.Wimpact || 0) - 0.5 * A.mass * A.v * A.v;
+          A.v = 0;
+          A.a = 0;
+        }
+      }
+      state.t += stepToImpact;
+      var remaining = h - stepToImpact;
+      if (remaining > 1e-9) substep(state, remaining, depth + 1);
+      else evaluate(state);
+      return;
+    }
     var i;
+    var oldAccelerations = [];
+    var hasSpring = false;
+    for (i = 0; i < state.bodies.length; i++) {
+      oldAccelerations[i] = state.bodies[i].a || 0;
+      hasSpring = hasSpring || state.bodies[i].springK > 0;
+    }
     for (i = 0; i < state.bodies.length; i++) integrateBody(state, state.bodies[i], h);
     for (i = 0; i < state.strings.length; i++) {
       var s = state.strings[i];
@@ -537,6 +781,14 @@
       if (s.taut || A.s + B.s >= s.L0 - 1e-7) enforceString(state, s);
     }
     state.t += h;
+    if (hasSpring) {
+      /* Velocity-Verlet correction for elastic motion reduces secular energy drift. */
+      evaluate(state);
+      for (i = 0; i < state.bodies.length; i++) {
+        if (!state.bodies[i].held) state.bodies[i].v += 0.5 * (state.bodies[i].a - oldAccelerations[i]) * h;
+      }
+      evaluate(state);
+    }
   }
 
   function advance(state, dt) {
@@ -557,7 +809,7 @@
       bodies: {},
       strings: {},
       system: {
-        K: 0, U: 0, E: 0, Wf: 0, Wapplied: 0, P: 0,
+        K: 0, U: 0, E: 0, Wf: 0, Wimpact: 0, Wapplied: 0, P: 0,
         a: 0, T: 0, moving: false, static: true, mode: 'static',
         bodyCount: state.bodies.length, stringCount: state.strings.length
       }
@@ -569,7 +821,7 @@
       var P = Math.max(0, -(b.friction || 0) * b.v);
       result.bodies[b.id] = {
         a: b.a, v: b.v, s: b.s, N: b.N, friction: b.friction,
-        frictionMax: b.frictionMax, tension: b.tension, mode: b.mode,
+        frictionMax: b.frictionMax, tension: b.tension, stopReaction: b.stopReaction || 0, mode: b.mode,
         K: en.K, U: en.U, E: en.E, Wf: b.Wf || 0, Wapplied: b.Wapplied || 0,
         P: P, held: !!b.held
       };
@@ -577,11 +829,12 @@
       result.system.U += en.U;
       result.system.E += en.E;
       result.system.Wf += b.Wf || 0;
+      result.system.Wimpact += b.Wimpact || 0;
       result.system.Wapplied += b.Wapplied || 0;
       result.system.P += P;
       if (Math.abs(b.a) > Math.abs(result.system.a)) result.system.a = b.a;
       if (Math.abs(b.v) > 0.004) result.system.moving = true;
-      if (b.mode !== 'static' && b.mode !== 'rest') result.system.static = false;
+      if (b.mode !== 'static' && b.mode !== 'rest' && b.mode !== 'blocked') result.system.static = false;
     }
     for (i = 0; i < state.strings.length; i++) {
       var s = state.strings[i];
@@ -600,6 +853,7 @@
       b.s0 = b.s;
       b.v0 = b.v;
       b.Wf = 0;
+      b.Wimpact = 0;
       b.Wapplied = 0;
     }
     for (i = 0; i < state.strings.length; i++) {
@@ -622,6 +876,7 @@
       b.s = typeof b.s0 === 'number' ? b.s0 : b.s;
       b.v = typeof b.v0 === 'number' ? b.v0 : 0;
       b.Wf = 0;
+      b.Wimpact = 0;
       b.Wapplied = 0;
       b.a = 0;
     }

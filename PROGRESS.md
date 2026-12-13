@@ -867,6 +867,13 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 - P0.3 a fost finalizat ulterior în secțiunea „Publicarea release-ului offline și migrarea linkurilor” de mai jos: release-ul public și hash-urile au fost verificate înaintea eliminării arhivelor din checkout.
 - Rămân de abordat schimbările mai ample din Valul 2/3: stare partajabilă, cache offline pentru catalog, KaTeX comun, proveniența surselor, constanta gravitațională, standardele de stil și pedagogie, precum și suprapunerile din harta de cunoștințe.
 
+## Audit complet și corectarea modelului mecanic — 2026-12-13
+
+- În curs, faza 1: opritorul corpului suspendat este legat de linia solului; firul nu mai aplică impuls de compresie când se scurtează; echilibrul static include reacțiunea opritorului. Tensiunea și forța scalară aplicată se desenează pe direcția lor fizică, inclusiv pentru corpuri suspendate.
+- Graficele înregistrează viteză și accelerație semnate pe fiecare corp; traseele folosesc segmente între eșantioane (fără netezire Bézier), iar eșantionarea este mai deasă. Pierderea la impact este măsurată separat, inclusă în bilanțul pierderilor, grafice și export CSV.
+- Verificare numerică de scenariu: 20 s pentru presetarea `incline-pulley`; corpul suspendat a rămas exact la sol (0 px penetrare), extensia maximă a firului a fost `8,9×10⁻¹⁶ m`, iar la oprire `v=0`, `T=9,81 N`, `K=0`; verificare Atwood `a=1,962 m/s²`, `T=23,544 N`. Sintaxa JS și `git diff --check` au trecut. Nu s-a rulat suita de teste.
+- Revizia independentă a patchului, testarea vizuală/browser, buildul și regenerarea distribuției sunt încă necesare. Apoi urmează fazele 2 (presetări/conținut/harness) și 3 (unelte de forță vectorială și resort).
+
 ## Pregătirea release-ului arhivelor offline — 2026-12-04
 
 - Adăugate `scripts/prepare-offline-archives-release.mjs` și workflow-ul manual `.github/workflows/release-offline-archives.yml`; acesta regenerează arhivele, pregătește hash-urile și creează ori actualizează release-ul.
@@ -905,3 +912,10 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 - Reparat drag-and-drop din trusă: piesa poate fi lăsată pe primul nod, apoi al doilea nod o conectează. Modul de selectare și plasarea prin două apăsări rămân disponibile pentru touch/keyboard.
 - Importerul lecției a regenerat bundle-ul și localele RO/EN. Chrome DevTools: verificat la lățimile efective 500, 768, 1920 și 2564 px (fereastra nu a permis 3840 px), navigarea Laborator/Teorie, limba EN, drag-and-drop real, fără erori/consolă.
 - Nu a fost rulată suita de teste; validarea de build a importerului și verificarea în browser au reușit.
+
+## 2026-12-13 — Audit și remediere Laboratorul de mecanică
+
+- Faza 1–3 implementate: opritoarele și prinderea firului sunt evenimente, inversarea vitezei împarte pasul, tensiunea și forța aplicată se desenează vectorial, graficele păstrează seriile semnate per corp, iar energia pierdută la impact este contabilizată separat. Trusa include forță cu direcție reglabilă și resort Hooke cu energie elastică; componenta normală a forței actualizează reacțiunea și frecarea. Exemplele și soluțiile au fost aliniate cu preseturi care încap în scenă.
+- Verificare numerică independentă: Atwood 3/2 kg (`a=1,962 m/s²`, `T=23,544 N`), plan 2 kg + suspendat 3 kg (`a=3,244 m/s²`, `T=19,697 N`), masă cu `μk=0,30` (`a=2,158 m/s²`, `T=6,121 N`). În toate, firul rămâne taut și accelerațiile respectă constrângerea. Deriva energetică a unui resort pe 10 s a fost sub `8×10⁻¹¹ J`; frecarea reduce energia cu lucrul calculat.
+- `node --check` pe modulele sursă/copie atinse și `git diff --check` trec. Bundle-ul manual din `public/simulari/laborator-de-mecanica/` este sincronizat cu sursa; excepția `app.js` aplică restricția de origine cerută de importer, iar hash-ul manifestului a fost recalculat.
+- Browser: Chrome a afișat titlul lecției, dar captura și accesul la DOM au eșuat prin CUA; serverul local nu este accesibil din browserul separat al sesiunii. Buildul importerului nu poate rula deoarece lipsește `esbuild` din `node_modules`; dependențele nu au fost instalate. Suita de teste nu a fost rulată (regula AGENTS.md).

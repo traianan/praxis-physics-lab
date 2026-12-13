@@ -23,6 +23,8 @@
     body: SVG('<rect x="5" y="10" width="14" height="9" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>'),
     pulley: SVG('<circle cx="12" cy="10" r="6"/><circle cx="12" cy="10" r="1.6"/><path d="M12 4V2M8 19h8M9 15l-1 4M15 15l1 4"/>'),
     string: SVG('<path d="M4 6c3 0 3 4 0 4s-3 4 0 4 3 4 0 4"/><circle cx="17" cy="8" r="3"/><path d="M17 11v7"/>'),
+    spring: SVG('<path d="M4 12h3l2-5 3 10 3-10 2 5h3"/><path d="M3 5v14M21 5v14"/>'),
+    force: SVG('<path d="M4 12h14M13 6l6 6-6 6"/><path d="M4 5v14"/>'),
     erase: SVG('<path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15M10 10v7M14 10v7"/>')
   };
 
@@ -33,6 +35,8 @@
     { id: 'body', key: 'body' },
     { id: 'pulley', key: 'pulley' },
     { id: 'string', key: 'string' },
+    { id: 'spring', key: 'spring' },
+    { id: 'force', key: 'force' },
     { id: 'erase', key: 'erase' }
   ];
 
@@ -506,11 +510,13 @@
   function pushSample() {
     var m = P.measure(state);
     var maxV = 0, maxA = 0, maxT = 0;
+    var bodies = {};
     for (var i = 0; i < state.bodies.length; i++) {
       var b = state.bodies[i];
       if (Math.abs(b.v) > maxV) maxV = Math.abs(b.v);
       if (Math.abs(b.a) > maxA) maxA = Math.abs(b.a);
       if (Math.abs(b.tension || 0) > maxT) maxT = Math.abs(b.tension || 0);
+      bodies[b.id] = { v: b.v || 0, a: b.a || 0, T: b.tension || 0 };
     }
     if (m.system.T > maxT) maxT = m.system.T;
     state.samples.push({
@@ -521,6 +527,8 @@
       K: m.system.K,
       U: m.system.U,
       Wf: Math.abs(m.system.Wf),
+      Wimpact: Math.abs(m.system.Wimpact || 0),
+      bodies: bodies,
       E: m.system.E
     });
     if (state.samples.length > 20000) state.samples.splice(0, state.samples.length - 20000);
@@ -551,7 +559,7 @@
       var sim = dt * ui.speed;
       P.advance(state, sim);
       sampleAcc += sim;
-      if (sampleAcc >= 0.05) {
+      if (sampleAcc >= 0.02) {
         sampleAcc = 0;
         pushSample();
       }
@@ -665,17 +673,19 @@
         '<span class="v">' + s.v + '<small>' + t('unit.' + s.u) + '</small></span></div>';
     }).join('');
 
-    var total = m.system.K + m.system.U + Math.abs(m.system.Wf);
+    var impactLoss = Math.abs(m.system.Wimpact || 0);
+    var frictionLoss = Math.abs(m.system.Wf);
+    var total = m.system.K + m.system.U + frictionLoss + impactLoss;
     var kPct = total > 1e-6 ? m.system.K / total * 100 : 0;
     var uPct = total > 1e-6 ? m.system.U / total * 100 : 0;
-    var wPct = total > 1e-6 ? Math.abs(m.system.Wf) / total * 100 : 0;
+    var wPct = total > 1e-6 ? (frictionLoss + impactLoss) / total * 100 : 0;
     els.barK.style.width = kPct + '%';
     els.barU.style.width = uPct + '%';
     els.barW.style.width = wPct + '%';
     els.energyTotal.textContent = 'E = ' + num(m.system.E, 2) + ' ' + t('unit.J');
     els.valK.textContent = num(m.system.K, 2) + ' J';
     els.valU.textContent = num(m.system.U, 2) + ' J';
-    els.valW.textContent = num(Math.abs(m.system.Wf), 2) + ' J';
+    els.valW.textContent = num(frictionLoss + impactLoss, 2) + ' J';
 
     els.measureRows.innerHTML = state.bodies.map(function (b, idx) {
       return '<div class="measure-body-row">' +
@@ -947,6 +957,10 @@
       }
       var lim = P.coordinateLimits(state, item);
       var touch = item.tension || 0;
+      var forcePlane = item.planeId ? P.findById(state.planes, item.planeId) : null;
+      var forceAxis = forcePlane ? P.planeGeometry(forcePlane).dir : { x: 0, y: 1 };
+      var axisAngle = Math.atan2(forceAxis.y, forceAxis.x) * 180 / Math.PI;
+      var forceAngle = item.forceAngleDeg == null ? axisAngle : item.forceAngleDeg;
       els.inspectorBody.innerHTML =
         '<div class="insp-section">' +
           '<label class="insp-label">' + esc(t('insp.body')) + ' ' + pairText + '</label>' +
@@ -971,6 +985,19 @@
         '<div class="insp-section">' +
           '<label class="insp-label">' + esc(t('insp.force')) + ' <span class="unit">N</span></label>' +
           rangeRow('body', item.id, 'appliedForce', item.appliedForce || 0, -30, 30, 0.5, 'N', t('insp.force')) +
+        '</div>' +
+        '<div class="insp-section">' +
+          '<label class="insp-label">' + esc(t('insp.forceDirection')) + ' <span class="unit">°</span></label>' +
+          rangeRow('body', item.id, 'forceAngleDeg', forceAngle, 0, 360, 5, '°', t('insp.forceDirection')) +
+        '</div>' +
+        '<div class="insp-section">' +
+          '<label class="insp-label">' + esc(t('insp.spring')) + ' <span class="unit">N/m</span></label>' +
+          rangeRow('body', item.id, 'springK', item.springK || 0, 0, 100, 1, 'N/m', t('insp.spring')) +
+          (item.springK > 0
+            ? '<div style="margin-top:7px"><label class="insp-label">' + esc(t('insp.springRest')) + ' <span class="unit">m</span></label>' +
+              rangeRow('body', item.id, 'springRestS', item.springRestS || 0, P.coordinateLimits(state, item).min, P.coordinateLimits(state, item).max, 0.01, 'm', t('insp.springRest')) + '</div>'
+            : '') +
+          (item.springK > 0 ? '<p class="insp-note">' + esc(t('insp.springNote')) + '</p>' : '') +
         '</div>' +
         '<div class="insp-section">' +
           '<label class="switch-row"><span>' + esc(t('insp.held')) + '</span>' +
@@ -1137,6 +1164,13 @@
       else if (field === 'material') item.material = value;
       else if (field === 'held') item.held = !!value;
       else if (field === 'appliedForce') item.appliedForce = clamp(Number(value), -60, 60);
+      else if (field === 'forceAngleDeg') item.forceAngleDeg = clamp(Number(value), 0, 360);
+      else if (field === 'springK') {
+        var oldSpringK = item.springK || 0;
+        item.springK = clamp(Number(value), 0, 100);
+        if (item.springK > 0 && oldSpringK === 0) item.springRestS = Math.max(P.coordinateLimits(state, item).min, item.s - 0.4);
+      }
+      else if (field === 'springRestS') item.springRestS = clamp(Number(value), P.coordinateLimits(state, item).min, P.coordinateLimits(state, item).max);
       else if (field === 's') {
         var limS = P.coordinateLimits(state, item);
         item.s = clamp(Number(value), limS.min, limS.max);
@@ -1288,8 +1322,12 @@
       v: 0,
       v0: 0,
       appliedForce: 0,
+      forceAngleDeg: 90,
+      springK: 0,
+      springRestS: 0,
       held: false,
       Wf: 0,
+      Wimpact: 0,
       Wapplied: 0
     };
     if (hitPlane) {
@@ -1305,6 +1343,7 @@
       toast(t('toast.needPlane'), 'warn');
       return;
     }
+    b.forceAngleDeg = b.planeId ? 180 - (P.findById(state.planes, b.planeId).angleDeg || 0) : 90;
     state.bodies.push(b);
     ui.selectedKind = 'body';
     ui.selectedId = id;
@@ -1450,7 +1489,7 @@
       copy.s = clamp(copy.s + 0.35, lim.min, lim.max);
       copy.s0 = copy.s;
       copy.v = 0; copy.v0 = 0;
-      copy.Wf = 0; copy.Wapplied = 0;
+      copy.Wf = 0; copy.Wimpact = 0; copy.Wapplied = 0;
       state.bodies.push(copy);
       ui.selectedKind = 'body';
       ui.selectedId = copy.id;
@@ -1487,6 +1526,8 @@
       body: t('scene.hint.place'),
       pulley: t('scene.hint.place'),
       string: t('toast.selectTwoBodies'),
+      spring: t('toast.selectBodyForSpring'),
+      force: t('toast.selectBodyForForce'),
       erase: t('scene.hint.place'),
       select: t('scene.hint.drag')
     };
@@ -1786,6 +1827,25 @@
     else if (tool === 'body') addBodyAt(x, y);
     else if (tool === 'pulley') addPulleyAt(x, y);
     else if (tool === 'string') connectTool();
+    else if (tool === 'spring') {
+      var springHit = R.hitTest(state, x, y, ui);
+      var springBody = springHit && springHit.kind === 'body' ? P.findById(state.bodies, springHit.id) : null;
+      if (!springBody) { toast(t('toast.selectBodyForSpring'), 'warn'); return; }
+      springBody.springK = springBody.springK > 0 ? 0 : 20;
+      if (springBody.springK > 0) springBody.springRestS = Math.max(P.coordinateLimits(state, springBody).min, springBody.s - 0.4);
+      selectElement('body', springBody.id);
+      ui.presetId = null;
+      configureChange(t(springBody.springK > 0 ? 'toast.springAdded' : 'toast.springRemoved'));
+    }
+    else if (tool === 'force') {
+      var forceHit = R.hitTest(state, x, y, ui);
+      var forceBody = forceHit && forceHit.kind === 'body' ? P.findById(state.bodies, forceHit.id) : null;
+      if (!forceBody) { toast(t('toast.selectBodyForForce'), 'warn'); return; }
+      forceBody.appliedForce = forceBody.appliedForce ? 0 : 10;
+      selectElement('body', forceBody.id);
+      ui.presetId = null;
+      configureChange(t(forceBody.appliedForce ? 'toast.forceAdded' : 'toast.forceRemoved'));
+    }
     else if (tool === 'erase') {
       var hit = R.hitTest(state, x, y, ui);
       if (hit) {
@@ -2232,9 +2292,9 @@
       [els.chartVnow, els.chartAnow, els.chartTnow, els.chartEnow].forEach(function (n) { if (n) n.textContent = '—'; });
       return;
     }
-    if (els.chartVnow) els.chartVnow.textContent = num(last.v, 2) + ' ' + t('unit.ms');
-    if (els.chartAnow) els.chartAnow.textContent = num(last.a, 2) + ' ' + t('unit.ms2');
-    if (els.chartTnow) els.chartTnow.textContent = num(last.T, 1) + ' ' + t('unit.N');
+    if (els.chartVnow) els.chartVnow.textContent = t('charts.currentMaxV', { value: num(last.v, 2), unit: t('unit.ms') });
+    if (els.chartAnow) els.chartAnow.textContent = t('charts.currentMaxA', { value: num(last.a, 2), unit: t('unit.ms2') });
+    if (els.chartTnow) els.chartTnow.textContent = t('charts.currentMaxT', { value: num(last.T, 1), unit: t('unit.N') });
     if (els.chartEnow) els.chartEnow.textContent = num(last.E, 2) + ' ' + t('unit.J');
   }
 
@@ -2818,6 +2878,7 @@
         U: m.system.U,
         E: m.system.E,
         Wf: m.system.Wf,
+        Wimpact: m.system.Wimpact,
         T: m.system.T,
         moving: m.system.moving
       }

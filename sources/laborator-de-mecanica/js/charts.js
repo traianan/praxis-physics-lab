@@ -14,8 +14,10 @@
     { key: 'K', color: '#00a350', label: 'K' },
     { key: 'U', color: '#0066ff', label: 'U' },
     { key: 'Wf', color: '#ff8a00', label: 'Wf' },
+    { key: 'Wimpact', color: '#c04b22', label: 'Wi' },
     { key: 'E', color: '#103f3b', label: 'E', dashed: true }
   ];
+  var BODY_COLORS = ['#007f83', '#9d4f18', '#5b59a6', '#b13b70', '#487b36', '#526eaa', '#88602a', '#385e58'];
 
   function t(key, vars) { return I ? I.t(key, vars) : key; }
   function nf(v, d) { return I ? I.nf(v, d) : Number(v).toFixed(d == null ? 2 : d); }
@@ -138,12 +140,7 @@
     }
     ctx.beginPath();
     ctx.moveTo(pts[0].x, pts[0].y);
-    for (var j = 1; j < pts.length; j++) {
-      var prev = pts[j - 1];
-      var cur = pts[j];
-      var mx = (prev.x + cur.x) / 2;
-      ctx.bezierCurveTo(mx, prev.y, mx, cur.y, cur.x, cur.y);
-    }
+    for (var j = 1; j < pts.length; j++) ctx.lineTo(pts[j].x, pts[j].y);
     ctx.strokeStyle = color;
     ctx.lineWidth = 2.1;
     ctx.lineJoin = 'round';
@@ -242,22 +239,47 @@
     var tMax = samples[samples.length - 1].t;
     if (tMax - tMin < 0.4) tMax = tMin + 0.4;
 
-    var defs = metric === 'E' ? ENERGY_SERIES : [SERIES[metric] || SERIES.v];
+    var defs = metric === 'E' ? ENERGY_SERIES : (state.bodies || []).map(function (body, index) {
+      return { key: metric, bodyId: body.id, label: body.label || body.id, color: BODY_COLORS[index % BODY_COLORS.length], unit: (SERIES[metric] || SERIES.v).unit };
+    });
+    if (!defs.length) defs = [SERIES[metric] || SERIES.v];
+    function value(sample, def) {
+      if (def.bodyId) {
+        var readings = sample.bodies && sample.bodies[def.bodyId];
+        return readings ? readings[def.key] : NaN;
+      }
+      return sample[def.key];
+    }
     var allValues = [];
     for (var d = 0; d < defs.length; d++) {
-      for (var i = 0; i < samples.length; i++) allValues.push(samples[i][defs[d].key]);
+      for (var i = 0; i < samples.length; i++) allValues.push(value(samples[i], defs[d]));
     }
-    var range = bounds(allValues, metric === 'E' || metric === 'v');
+    var range = bounds(allValues, metric === 'E' || metric === 'v' || metric === 'a');
 
     drawGrid(ctx, p, range.min, range.max, tMin, tMax);
 
     for (var k = 0; k < defs.length; k++) {
       var def = defs[k];
-      var pts = seriesPoints(samples, function (s) { return s[def.key]; }, p, range.min, range.max, tMin, tMax);
+      var pts = seriesPoints(samples, function (s) { return value(s, def); }, p, range.min, range.max, tMin, tMax);
       strokeSeries(ctx, pts, def.color, def.dashed, metric !== 'E' && k === 0);
     }
 
-    /* legenda doar pe graficul mare de energii */
+    /* Legenda identifică fiecare corp în graficele dinamice. */
+    if (metric !== 'E' && defs.length > 1) {
+      ctx.save();
+      ctx.font = '600 ' + Math.round(10 * p.textScale) + 'px "Segoe UI", Arial, sans-serif';
+      ctx.textBaseline = 'middle';
+      var bodyX = p.l + 8, bodyY = p.t + 8;
+      for (var bd = 0; bd < defs.length; bd++) {
+        ctx.fillStyle = defs[bd].color;
+        ctx.fillRect(bodyX, bodyY - 2, 8, 3);
+        ctx.fillStyle = '#586d63';
+        ctx.fillText(defs[bd].label, bodyX + 11, bodyY);
+        bodyX += ctx.measureText(defs[bd].label).width + 22;
+      }
+      ctx.restore();
+    }
+
     if (metric === 'E') {
       ctx.save();
       ctx.font = '600 ' + Math.round(10 * p.textScale) + 'px "Segoe UI", Arial, sans-serif';
@@ -269,13 +291,13 @@
         ctx.fillRect(lx, ly - 2, 8, 3);
         ctx.fillStyle = '#586d63';
         ctx.fillText(item.label, lx + 11, ly);
-        lx += 27;
+        lx += ctx.measureText(item.label).width + 20;
       }
       ctx.restore();
     }
 
     if (!isMini && opts && typeof opts.hoverX === 'number' && defs.length === 1) {
-      var hpts = seriesPoints(samples, function (s) { return s[defs[0].key]; }, p, range.min, range.max, tMin, tMax);
+      var hpts = seriesPoints(samples, function (s) { return value(s, defs[0]); }, p, range.min, range.max, tMin, tMax);
       drawTooltip(ctx, p, hpts, opts.hoverX, defs[0].color, defs[0].unit || (metric === 'E' ? 'J' : 'N'));
     }
 
@@ -334,7 +356,7 @@
       res.finalE = last.E;
       res.finalK = last.K;
       res.finalU = last.U;
-      res.loss = Math.abs(last.Wf);
+      res.loss = Math.abs(last.Wf) + Math.abs(last.Wimpact || 0);
     }
     var bodies = state && state.bodies ? state.bodies : [];
     var dist = 0;
@@ -350,10 +372,13 @@
     var samples = state && state.samples ? state.samples : [];
     var lang = I ? I.getLang() : 'ro';
     var sep = lang === 'ro' ? ';' : ',';
-    var rows = ['t_s' + sep + 'v_max_ms' + sep + 'a_max_ms2' + sep + 'T_max_N' + sep + 'K_J' + sep + 'U_J' + sep + 'Wf_J' + sep + 'E_J'];
+    var bodyIds = state && state.bodies ? state.bodies.map(function (body) { return String(body.id).replace(/[^a-zA-Z0-9_-]/g, '_'); }) : [];
+    var header = ['t_s', 'v_max_ms', 'a_max_ms2', 'T_max_N', 'K_J', 'U_J', 'Wf_J', 'Wimpact_J', 'E_J'];
+    bodyIds.forEach(function (id) { header.push('v_' + id + '_ms', 'a_' + id + '_ms2', 'T_' + id + '_N'); });
+    var rows = [header.join(sep)];
     for (var i = 0; i < samples.length; i++) {
       var s = samples[i];
-      rows.push([
+      var row = [
         s.t.toFixed(3),
         s.v.toFixed(4),
         s.a.toFixed(4),
@@ -361,8 +386,14 @@
         s.K.toFixed(4),
         s.U.toFixed(4),
         s.Wf.toFixed(4),
+        (s.Wimpact || 0).toFixed(4),
         s.E.toFixed(4)
-      ].join(sep));
+      ];
+      bodyIds.forEach(function (id) {
+        var readings = s.bodies && s.bodies[id] || {};
+        row.push((readings.v || 0).toFixed(4), (readings.a || 0).toFixed(4), (readings.T || 0).toFixed(4));
+      });
+      rows.push(row.join(sep));
     }
     return rows.join('\r\n');
   }

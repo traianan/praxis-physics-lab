@@ -478,6 +478,8 @@
     ctx.restore();
     string._anchorA = ra;
     string._anchorB = rb;
+    string._dirA = norm(ra.x - endA.anchor.x, ra.y - endA.anchor.y);
+    string._dirB = norm(rb.x - endB.anchor.x, rb.y - endB.anchor.y);
   }
 
   /* ---------- corpuri ---------- */
@@ -652,28 +654,42 @@
             COLORS.friction, 2.2);
           vecLabel(ctx, 'f', bg.x + gg2.dir.x * (10 + fLen * sgn), bg.y + gg2.dir.y * (10 + fLen * sgn) + 10, COLORS.friction);
         }
-        if ((body.appliedForce || 0) !== 0) {
-          var gg3 = P.planeGeometry(plane);
-          var aLen = len(body.appliedForce);
-          var aSgn = Math.sign(body.appliedForce) || 1;
-          arrow(ctx, bg.x, bg.y,
-            bg.x + gg3.dir.x * aLen * aSgn,
-            bg.y + gg3.dir.y * aLen * aSgn,
-            COLORS.applied, 2.2, true);
-          vecLabel(ctx, 'F', bg.x + gg3.dir.x * (aLen * aSgn + 8), bg.y + gg3.dir.y * (aLen * aSgn + 8), COLORS.applied);
-        }
       }
 
-      var T = body.tension || 0;
-      if (T > 0.05) {
-        var pulley = P.findById(state.pulleys, body.pulleyId);
-        if (pulley) {
-          var pg = P.pulleyGeometry(state, pulley);
-          var u = norm(pg.x - bg.x, pg.y - bg.y);
-          var tLen = len(T);
-          arrow(ctx, bg.x, bg.y, bg.x + u.x * tLen, bg.y + u.y * tLen, COLORS.tension, 2.4);
-          vecLabel(ctx, 'T', bg.x + u.x * tLen, bg.y + u.y * tLen - 9, COLORS.tension);
-        }
+      if ((body.appliedForce || 0) !== 0) {
+        var forceAngle = (Number(body.forceAngleDeg) || 90) * Math.PI / 180;
+        var forceDir = { x: Math.cos(forceAngle), y: Math.sin(forceAngle) };
+        var aLen = len(body.appliedForce);
+        var aSgn = Math.sign(body.appliedForce) || 1;
+        arrow(ctx, bg.x, bg.y,
+          bg.x + forceDir.x * aLen * aSgn,
+          bg.y + forceDir.y * aLen * aSgn,
+          COLORS.applied, 2.2, true);
+        vecLabel(ctx, 'F', bg.x + forceDir.x * (aLen * aSgn + 8), bg.y + forceDir.y * (aLen * aSgn + 8), COLORS.applied);
+      }
+
+      for (var si = 0; si < state.strings.length; si++) {
+        var string = state.strings[si];
+        if (string.bodyA !== body.id && string.bodyB !== body.id) continue;
+        var direction = string.bodyA === body.id ? string._dirA : string._dirB;
+        var T = string.tension || 0;
+        if (!direction || T <= 0.05) continue;
+        var tLen = len(T);
+        arrow(ctx, bg.x, bg.y, bg.x + direction.x * tLen, bg.y + direction.y * tLen, COLORS.tension, 2.4);
+        vecLabel(ctx, 'T', bg.x + direction.x * tLen, bg.y + direction.y * tLen - 9, COLORS.tension);
+      }
+
+      if ((body.stopReaction || 0) > 0.05) {
+        var limits = P.coordinateLimits(state, body);
+        var atMax = body.s >= limits.max - 1e-6;
+        var stopDir = plane ? P.planeGeometry(plane).dir : { x: 0, y: 1 };
+        var normalSign = atMax ? -1 : 1;
+        var rLen = len(body.stopReaction);
+        arrow(ctx, bg.x, bg.y,
+          bg.x + stopDir.x * rLen * normalSign,
+          bg.y + stopDir.y * rLen * normalSign,
+          COLORS.normal, 2.4);
+        vecLabel(ctx, 'N', bg.x + stopDir.x * rLen * normalSign, bg.y + stopDir.y * rLen * normalSign - 9, COLORS.normal);
       }
     }
 
@@ -687,6 +703,43 @@
       arrow(ctx, vx, vy, vx + ux * vLen, vy + uy * vLen, COLORS.velocity, 2.6);
       vecLabel(ctx, 'v', vx + ux * vLen, vy + uy * vLen - 10, COLORS.velocity);
     }
+  }
+
+  function drawSpring(ctx, state, body) {
+    if (!(body.springK > 0)) return;
+    var bg = P.bodyGeometry(state, body);
+    var anchor;
+    if (body.planeId) {
+      var plane = P.findById(state.planes, body.planeId);
+      if (!plane) return;
+      var pg = P.planeGeometry(plane);
+      anchor = { x: pg.apex.x + pg.normal.x * (bg.h / 2), y: pg.apex.y + pg.normal.y * (bg.h / 2) };
+    } else {
+      var pulley = P.findById(state.pulleys, body.pulleyId);
+      var pulleyGeo = P.pulleyGeometry(state, pulley);
+      anchor = { x: pulleyGeo.x, y: pulleyGeo.y };
+    }
+    var dx = bg.x - anchor.x, dy = bg.y - anchor.y;
+    var distance = Math.hypot(dx, dy);
+    if (distance < 18) return;
+    var ux = dx / distance, uy = dy / distance;
+    var nx = -uy, ny = ux;
+    var pad = 12, length = Math.max(12, distance - pad * 2), coils = 8, amp = Math.min(7, length / 18);
+    ctx.save();
+    ctx.strokeStyle = '#9b5b32';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.moveTo(anchor.x, anchor.y);
+    ctx.lineTo(anchor.x + ux * pad, anchor.y + uy * pad);
+    for (var i = 1; i <= coils * 2; i++) {
+      var along = pad + length * i / (coils * 2 + 1);
+      var side = i % 2 ? amp : -amp;
+      ctx.lineTo(anchor.x + ux * along + nx * side, anchor.y + uy * along + ny * side);
+    }
+    ctx.lineTo(bg.x - ux * pad, bg.y - uy * pad);
+    ctx.lineTo(bg.x, bg.y);
+    ctx.stroke();
+    ctx.restore();
   }
 
   /* ---------- etichete ---------- */
@@ -728,6 +781,7 @@
     var i;
     for (i = 0; i < state.planes.length; i++) drawPlane(ctx, state, state.planes[i], ui);
     for (i = 0; i < state.strings.length; i++) drawString(ctx, state, state.strings[i], ui);
+    for (i = 0; i < state.bodies.length; i++) drawSpring(ctx, state, state.bodies[i]);
     for (i = 0; i < state.pulleys.length; i++) drawPulley(ctx, state, state.pulleys[i], ui);
     for (i = 0; i < state.bodies.length; i++) drawBody(ctx, state, state.bodies[i], i, ui);
     for (i = 0; i < state.bodies.length; i++) drawVectors(ctx, state, state.bodies[i], ui);

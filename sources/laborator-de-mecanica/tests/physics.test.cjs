@@ -1,5 +1,5 @@
 /* Verificări analitice pentru motorul fizic și preseturi.
-   Rulează cu: node --test tests/physics.test.js
+   Rulează cu: node --test tests/physics.test.cjs
    Fișierele din js/ sunt scripturi clasice care se atașează pe globalThis. */
 'use strict';
 
