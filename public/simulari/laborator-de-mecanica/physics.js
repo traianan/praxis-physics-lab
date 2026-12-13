@@ -156,20 +156,42 @@
         var g = planeGeometry(plane);
         var ropeRadius = Math.max(1, r - 1);
         var attachedBodyHeight = 0;
+        var hangingBody = null;
         for (var i = 0; i < state.strings.length; i++) {
           var string = state.strings[i];
           if (string.pulleyId !== pulley.id) continue;
           var bodyA = findById(state.bodies, string.bodyA);
           var bodyB = findById(state.bodies, string.bodyB);
           var attachedBody = bodyA && bodyA.planeId === plane.id ? bodyA : bodyB && bodyB.planeId === plane.id ? bodyB : null;
+          hangingBody = attachedBody === bodyA ? bodyB : bodyA;
           if (attachedBody) {
             attachedBodyHeight = (attachedBody.heightM || 0) * SCENE.pxPerM / 2;
             break;
           }
         }
+        var offset = attachedBodyHeight - ropeRadius;
+        var x = g.apex.x + g.normal.x * offset;
+        var y = g.apex.y + g.normal.y * offset;
+        if (hangingBody && !hangingBody.planeId) {
+          var side = hangingBody.side === 'left' ? -1 : 1;
+          var halfWidth = (hangingBody.widthM || 0) * SCENE.pxPerM / 2;
+          var uphill = { x: -g.dir.x, y: -g.dir.y };
+          var clearance = 3;
+          var bodyCenterX = x + side * r;
+          var desiredX = side > 0
+            ? g.apex.x + halfWidth + clearance
+            : g.end.x - halfWidth - clearance;
+          var distanceX = side > 0 ? Math.max(0, desiredX - bodyCenterX) : Math.max(0, bodyCenterX - desiredX);
+          if (distanceX > 0.01 && uphill.x > 0.1) {
+            var alongPlane = distanceX / uphill.x;
+            var directionSign = side > 0 ? 1 : -1;
+            x += uphill.x * alongPlane * directionSign;
+            y += uphill.y * alongPlane * directionSign;
+          }
+        }
         return {
-          x: g.apex.x + g.normal.x * (ropeRadius + attachedBodyHeight),
-          y: g.apex.y + g.normal.y * (ropeRadius + attachedBodyHeight),
+          x: x,
+          y: y,
           r: r,
           plane: g,
           planeId: plane.id,

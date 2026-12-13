@@ -9,6 +9,13 @@
 
 # PROGRESS
 
+## Reparație tangentă scripete și degajare corp suspendat — 2026-12-13
+
+- Înlocuită poziționarea anterioară greșită a scripetelui (care punea centrul la suma razei și înălțimii corpului) cu geometria tangentă la fața corpului de pe plan. Scripetele alunecă de-a lungul extensiei planului cât este necesar ca masa suspendată să nu intre în pană.
+- Direcția arcului firului este aleasă după tangenta ramurii de intrare și verificată la ieșire; arcul urmărește acum continuitatea firului, nu doar cea mai scurtă distanță unghiulară.
+- Chrome DevTools, copia locală: presetul Plan + scripete capturat la 30° arată corpul suspendat în afara penei. Rularea locală a avansat la t=0,677 s și a fost pusă pe pauză. Calcule geometrice pentru 0°, 30° și 60°: eroarea de tangență 0 px, ambele sensuri tangente coerente, degajare 3 px față de capătul planului.
+- Sursa și copia integrată au fost regenerate și verificate ca identice. `node --check` pentru sursă/copie și `git diff --check` au trecut. Consola nu a arătat erori noi; a rămas doar avertismentul preexistent despre trei câmpuri de formular fără `id` sau `name`. Schimbările sunt necomise; nu au fost publicate.
+
 ## Corecție antet și scripete la plan — 2026-12-13
 
 - Corectată geometria firului: punctul de prindere este pe fața corpului, la jumătatea înălțimii lui, iar centrul scripetelui se află deasupra planului la raza firului plus distanța până la acea față. Firul nu mai este desenat de-a lungul suprafeței planului.

@@ -455,10 +455,15 @@
     var rb = endB.tangent;
     var a1 = Math.atan2(ra.y - pg.y, ra.x - pg.x);
     var a2 = Math.atan2(rb.y - pg.y, rb.x - pg.x);
+    var incoming = { x: ra.x - endA.anchor.x, y: ra.y - endA.anchor.y };
+    var positiveTangent = { x: -Math.sin(a1), y: Math.cos(a1) };
+    var direction = incoming.x * positiveTangent.x + incoming.y * positiveTangent.y >= 0 ? 1 : -1;
     var delta = a2 - a1;
-    while (delta > Math.PI) delta -= Math.PI * 2;
-    while (delta < -Math.PI) delta += Math.PI * 2;
-    if (Math.abs(delta + Math.PI) < 1e-9) delta = Math.PI;
+    if (direction > 0) {
+      while (delta <= 0) delta += Math.PI * 2;
+    } else {
+      while (delta >= 0) delta -= Math.PI * 2;
+    }
 
     var selected = ui.selectedId === string.id;
     ctx.save();
