@@ -2,7 +2,7 @@
   "id": "laborator-de-mecanica",
   "source": "sources/laborator-de-mecanica/",
   "sourceFiles": 12,
-  "sha256": "d1aa2ad97cd3903ffd4d74154b6fe7b2e0ecd31da37d61c1d0e0ce4c6fac7789",
+  "sha256": "b9e6931628a2546ccc17475b836d2d213cc0f8e39068ccec7bcecd62023a1890",
   "adaptations": [
     "Integrated under the shared Praxis header, language selector, course navigation, touch interaction and whiteboard mode",
     "Original six lessons tabs, Newtonian model, local preferences and RO/EN lesson content retained",

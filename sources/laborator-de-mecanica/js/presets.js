@@ -61,6 +61,7 @@
       forceAngleDeg: opts.forceAngleDeg == null ? (opts.planeId ? 150 : 90) : opts.forceAngleDeg,
       springK: opts.springK || 0,
       springRestS: opts.springRestS == null ? opts.s : opts.springRestS,
+      forceThroughSpring: !!opts.forceThroughSpring,
       held: !!opts.held,
       Wf: 0,
       Wapplied: 0

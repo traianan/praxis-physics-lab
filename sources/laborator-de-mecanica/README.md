@@ -40,10 +40,10 @@ Nu există pas de compilare. Fișierele JavaScript sunt scripturi clasice încă
 
 - **Selectează** — inspectează și editează elementele.
 - **Plan înclinat / Plan orizontal** — plasare pe tablă, unghi și lungime reglabile.
-- **Corp** — masă, material, poziție, viteză inițială, forță aplicată cu direcție reglabilă și resort ideal cu `F = −k(s − s₀)`.
+- **Corp** — masă, material, poziție, viteză inițială, forță aplicată cu direcție reglabilă și resort ideal cu `F = −k(s − s₀)`. Forța poate fi aplicată prin resort, de-a lungul axei sale.
 - **Scripete ideal** — fără masă și frecare.
 - **Fir ideal** — inextensibil și fără masă; apasă pe două corpuri pentru a le lega (sau folosește butonul, care alege automat perechea potrivită peste un scripete existent).
-- **Forță / Resort** — atașează elementul unui corp. Forța are modul și direcție configurabile; resortul are `k` și coordonată fără deformare `s₀`, iar energia sa elastică este inclusă în energia potențială.
+- **Forță / Resort** — atașează elementul unui corp. Când corpul are resort, forța poate fi transmisă prin resort și acționează de-a lungul axei lui; altfel are direcție vectorială configurabilă. Resortul are `k` și coordonată fără deformare `s₀`, iar energia sa elastică este inclusă în energia potențială.
 - **Șterge** — elimină un element.
 
 Trage de corpuri pentru poziția inițială și de mânerul rotund al planului pentru unghi. Inspectorul permite și editarea numerică exactă, inclusiv perechi de frecare personalizate.
@@ -55,6 +55,7 @@ Convenții de coordonate:
 - Pe un plan, `s` crește de la vârf spre baza planului.
 - Pentru un corp suspendat, `s` crește în jos, de la scripete.
 - Un fir peste un scripete fix impune `a₁ + a₂ = 0` și aceeași tensiune pe ambele ramuri.
+- Lungimea inițială `L₀ = s₁ + s₂` rămâne fixă când repoziționezi un corp: dacă firul este întins, corpul legat se mută în sens opus. Lungimea firului se poate modifica separat din inspectorul firului; scurtarea repoziționează ambele corpuri spre scripete, iar alungirea creează joc.
 
 Ecuații de bază:
 

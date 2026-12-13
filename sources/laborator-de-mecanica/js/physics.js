@@ -270,8 +270,9 @@
     var forceMagnitude = Number(body.appliedForce) || 0;
     var forceX = forceMagnitude * Math.cos(forceAngle);
     var forceY = forceMagnitude * Math.sin(forceAngle);
-    var applied = forceX * axis.x + forceY * axis.y;
-    var normalApplied = plane
+    var forceThroughSpring = !!body.forceThroughSpring && body.springK > 0;
+    var applied = forceThroughSpring ? forceMagnitude : forceX * axis.x + forceY * axis.y;
+    var normalApplied = plane && !forceThroughSpring
       ? forceX * planeGeometry(plane).normal.x + forceY * planeGeometry(plane).normal.y
       : 0;
     /* Reacțiunea compensează componenta normală a greutății și a forței
@@ -860,7 +861,7 @@
       var s = state.strings[i];
       var A = findById(state.bodies, s.bodyA);
       var B = findById(state.bodies, s.bodyB);
-      if (A && B) s.L0 = A.s + B.s;
+      if (A && B && (typeof s.L0 !== 'number' || !isFinite(s.L0))) s.L0 = A.s + B.s;
     }
     state.t = 0;
     state.samples = [];
@@ -884,7 +885,9 @@
       var s = state.strings[i];
       var A = findById(state.bodies, s.bodyA);
       var B = findById(state.bodies, s.bodyB);
-      if (A && B) s.L0 = (typeof A.s0 === 'number' ? A.s0 : A.s) + (typeof B.s0 === 'number' ? B.s0 : B.s);
+      if (A && B && (typeof s.L0 !== 'number' || !isFinite(s.L0))) {
+        s.L0 = (typeof A.s0 === 'number' ? A.s0 : A.s) + (typeof B.s0 === 'number' ? B.s0 : B.s);
+      }
     }
     state.t = 0;
     state.samples = [];

@@ -919,3 +919,10 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 - Verificare numerică independentă: Atwood 3/2 kg (`a=1,962 m/s²`, `T=23,544 N`), plan 2 kg + suspendat 3 kg (`a=3,244 m/s²`, `T=19,697 N`), masă cu `μk=0,30` (`a=2,158 m/s²`, `T=6,121 N`). În toate, firul rămâne taut și accelerațiile respectă constrângerea. Deriva energetică a unui resort pe 10 s a fost sub `8×10⁻¹¹ J`; frecarea reduce energia cu lucrul calculat.
 - `node --check` pe modulele sursă/copie atinse și `git diff --check` trec. Bundle-ul manual din `public/simulari/laborator-de-mecanica/` este sincronizat cu sursa; excepția `app.js` aplică restricția de origine cerută de importer, iar hash-ul manifestului a fost recalculat.
 - Browser: Chrome a afișat titlul lecției, dar captura și accesul la DOM au eșuat prin CUA; serverul local nu este accesibil din browserul separat al sesiunii. Buildul importerului nu poate rula deoarece lipsește `esbuild` din `node_modules`; dependențele nu au fost instalate. Suita de teste nu a fost rulată (regula AGENTS.md).
+
+## 2026-12-13 — Follow-up poziție, fir și forță prin resort
+
+- Poziția inițială a corpului nu mai rescrie lungimea naturală `L0`; repoziționarea unui corp cu fir întins deplasează partenerul pentru a păstra constrângerea. Inspectorul permite reglarea independentă a lui `L0`.
+- Adăugată asocierea forței externe cu resortul: forța acționează de-a lungul axei resortului, iar componenta normală nu este modificată.
+- Verificare numerică: pozițiile însumează `L0=1,90 m` înainte și după sincronizare și după pasul de simulare; accelerația izolată pe plan (`9,905 m/s²`) și reacțiunea (`16,991 N`) coincid cu rezultatele analitice.
+- Modulele JS și bundle-ul public trec `node --check`; copiile și hash-ul manifestului corespund. Importatorul complet nu rulează deoarece lipsește `esbuild`; nu au fost instalate dependențe și nu s-a putut face verificare vizuală în browser.

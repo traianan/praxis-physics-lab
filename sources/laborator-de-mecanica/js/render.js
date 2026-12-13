@@ -657,15 +657,20 @@
       }
 
       if ((body.appliedForce || 0) !== 0) {
+        var throughSpring = body.forceThroughSpring && body.springK > 0;
+        var springAxis = plane ? P.planeGeometry(plane).dir : { x: 0, y: 1 };
         var forceAngle = (Number(body.forceAngleDeg) || 90) * Math.PI / 180;
-        var forceDir = { x: Math.cos(forceAngle), y: Math.sin(forceAngle) };
+        var forceDir = throughSpring ? springAxis : { x: Math.cos(forceAngle), y: Math.sin(forceAngle) };
         var aLen = len(body.appliedForce);
         var aSgn = Math.sign(body.appliedForce) || 1;
-        arrow(ctx, bg.x, bg.y,
-          bg.x + forceDir.x * aLen * aSgn,
-          bg.y + forceDir.y * aLen * aSgn,
+        var forceOrigin = throughSpring
+          ? { x: bg.x - springAxis.x * (plane ? bg.w / 2 : bg.h / 2), y: bg.y - springAxis.y * (plane ? bg.w / 2 : bg.h / 2) }
+          : bg;
+        arrow(ctx, forceOrigin.x, forceOrigin.y,
+          forceOrigin.x + forceDir.x * aLen * aSgn,
+          forceOrigin.y + forceDir.y * aLen * aSgn,
           COLORS.applied, 2.2, true);
-        vecLabel(ctx, 'F', bg.x + forceDir.x * (aLen * aSgn + 8), bg.y + forceDir.y * (aLen * aSgn + 8), COLORS.applied);
+        vecLabel(ctx, 'F', forceOrigin.x + forceDir.x * (aLen * aSgn + 8), forceOrigin.y + forceDir.y * (aLen * aSgn + 8), COLORS.applied);
       }
 
       for (var si = 0; si < state.strings.length; si++) {
