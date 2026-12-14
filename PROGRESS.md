@@ -960,3 +960,5 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 - Extins laboratorul „Fețele numărului π” cu o scenă care compară limitele poligoanelor lui Arhimede. Folosește Pts.js, Anime.js și primitive SVG copiate din toolkit în sursa lecției, astfel încât importerul GitHub să fie autonom.
 - Importerul generează bundle-ul și licențele, păstrând faviconul și linkul arhivei offline. Pachetele sunt fixate la `pts@1.0.3` și `animejs@5.0.1`; arhiva offline a fost reconstruită.
 - Verificate sintaxa surselor/bundle-ului și încadrarea numerică la n=3, 6, 12, 120. Inspecția vizuală/browser nu a fost posibilă din cauza restricției loopback a mediului.
+
+- Remediat ecranul Toolkit: regula `display:block` păstra canvasul Buffon vizibil în ciuda atributului `hidden`; pagina generată îl ascunde, iar scena afișează poligoanele, graficul și legenda corectă pentru metoda lui Arhimede. Verificat în Chrome: selectare scenă, valori la n=120 (3,141234 < π < 3,142311), animație 6→13 laturi, pauză/resetare și consolă fără erori.

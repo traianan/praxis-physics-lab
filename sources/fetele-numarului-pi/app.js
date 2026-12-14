@@ -165,6 +165,7 @@
     });
     window.dispatchEvent(new CustomEvent("praxis:pi-scene", { detail: { scene: name } }));
     drawCurrentScene();
+    if (name === "toolkit") captionEl.textContent = "Metoda lui Arhimede: perimetrul poligonului înscris < π < perimetrul poligonului circumscris.";
   }
 
   sceneBtns.forEach(function (b) {

@@ -507,6 +507,8 @@ body.board .banner {
 .toolkit-graph svg { width:100%; height:auto; overflow:visible; font:12px system-ui,sans-serif; }
 @media(max-width:760px){.toolkit-visual{grid-template-columns:minmax(0,1fr);min-height:0}.toolkit-geometry{min-height:300px}.toolkit-graph{max-width:520px;margin-inline:auto}}
 
+#lab-canvas[hidden] { display: none; }
+
 .canvas-wrap canvas {
   display: block;
   width: 100%;

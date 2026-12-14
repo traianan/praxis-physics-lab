@@ -492,6 +492,9 @@ select {
     margin-inline: auto;
   }
 }
+#lab-canvas[hidden] {
+  display: none;
+}
 .canvas-wrap canvas {
   display: block;
   width: 100%;
