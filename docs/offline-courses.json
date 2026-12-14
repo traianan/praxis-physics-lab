@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-13T06:45:04.832Z",
+  "builtAt": "2026-12-14T18:29:36.790Z",
   "courses": [
     {
       "id": "unde-electromagnetice",
@@ -563,17 +563,6 @@
       "localResources": true
     },
     {
-      "id": "fetele-numarului-pi",
-      "file": "public/simulari/fetele-numarului-pi/fetele-numarului-pi.zip",
-      "sha256": "29ee63c011cd497941e0c11d449a714d81cae318617baf3aa2b8cf082e1409ba",
-      "languages": [
-        "ro",
-        "en"
-      ],
-      "sharedDependencies": "inlined",
-      "localResources": true
-    },
-    {
       "id": "chitara-acustica-virtuala",
       "file": "public/simulari/chitara-acustica-virtuala/chitara-acustica-virtuala.zip",
       "sha256": "660944bd6aedcc616040daadedbdb9ad79755b0b38586996e322f261cb72b96d",
@@ -632,6 +621,17 @@
       "id": "laborator-de-mecanica",
       "file": "public/simulari/laborator-de-mecanica/laborator-de-mecanica.zip",
       "sha256": "31a7aacc4bf795d88f048113a1a1f415d91a2fc8d4ac860cb540023e6b1cd243",
+      "languages": [
+        "ro",
+        "en"
+      ],
+      "sharedDependencies": "inlined",
+      "localResources": true
+    },
+    {
+      "id": "fetele-numarului-pi",
+      "file": "public/simulari/fetele-numarului-pi/fetele-numarului-pi.zip",
+      "sha256": "1592ef74df3279112bdf2f38cc2addceb757a433f2a40ba16195f7dd103deaa5",
       "languages": [
         "ro",
         "en"

@@ -954,3 +954,9 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 - Adăugată asocierea forței externe cu resortul: forța acționează de-a lungul axei resortului, iar componenta normală nu este modificată.
 - Verificare numerică: pozițiile însumează `L0=1,90 m` înainte și după sincronizare și după pasul de simulare; accelerația izolată pe plan (`9,905 m/s²`) și reacțiunea (`16,991 N`) coincid cu rezultatele analitice.
 - Modulele JS și bundle-ul public trec `node --check`; copiile și hash-ul manifestului corespund. Importatorul complet nu rulează deoarece lipsește `esbuild`; nu au fost instalate dependențe și nu s-a putut face verificare vizuală în browser.
+
+## 2026-12-14 — Demonstrație Praxis Animation Toolkit
+
+- Extins laboratorul „Fețele numărului π” cu o scenă care compară limitele poligoanelor lui Arhimede. Folosește Pts.js, Anime.js și primitive SVG copiate din toolkit în sursa lecției, astfel încât importerul GitHub să fie autonom.
+- Importerul generează bundle-ul și licențele, păstrând faviconul și linkul arhivei offline. Pachetele sunt fixate la `pts@1.0.3` și `animejs@5.0.1`; arhiva offline a fost reconstruită.
+- Verificate sintaxa surselor/bundle-ului și încadrarea numerică la n=3, 6, 12, 120. Inspecția vizuală/browser nu a fost posibilă din cauza restricției loopback a mediului.

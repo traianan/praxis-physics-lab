@@ -1,6 +1,7 @@
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {flattenScopedCSS} from './scoped-lesson-css.mjs';
+import {build} from 'esbuild';
 
 const root=new URL('../',import.meta.url),id='fetele-numarului-pi',base='sources/'+id+'/';
 const read=path=>readFile(new URL(path,root),'utf8');
@@ -21,9 +22,10 @@ html=html.replace(/<section class="panel( active)?" id="panel-([^"]+)" role="tab
 html=html.replace('</head>',[
  'design-system/tokens.css','design-system/components.css','design-system/lab-layout.css','design-system/laboratory.css','design-system/compact.css','design-system/whiteboard.css','shared/course.css'
 ].map(path=>'<link rel="stylesheet" href="../../'+path+'">').join('')+
+ '<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">'+
  '<script src="../../shared/i18n.js"></script>'+['sound.js','lab-header.js','canvas-resolution.js','canvas-typography.js','scientific-colors.js','course-localization.js','whiteboard.js'].map(path=>'<script src="../../shared/'+path+'"></script>').join('')+'</head>');
 html=html.replace('<script src="./app.js"></script>','<script src="./lesson.js"></script>');
-html=html.replace('</body>','<script src="../../shared/course.js" data-course="'+id+'" data-title="Fețele numărului π" data-subtitle="Geometria cercului, mișcare periodică, câmpuri sferice și probabilitate"></script></body>');
+html=html.replace('</body>','<script src="../../shared/course.js" data-course="'+id+'" data-title="Fețele numărului π" data-subtitle="Geometria cercului, mișcare periodică, câmpuri sferice și probabilitate"></script><script defer src="../../shared/offline-links.js" data-praxis-offline-links data-asset="fetele-numarului-pi.zip" data-repository="traianan/praxis-physics-lab" data-release="offline-archives-v1"></script></body>');
 html=html.replace(/<title>[\s\S]*?<\/title>/,'<title>Fețele numărului π · Praxis Science Lab</title>');
 const conceptLabels={pi:'Numărul π',geometrie:'Geometrie și Arhimede',cinematica:'Cinematica Rotației',oscilatii:'Oscilații și Unde',campuri:'Câmpuri Sferice 3D',probabilitati:'Probabilități (Buffon)',astronomie:'Astronomie (Kepler)'};
 html=html.replace(/<g class="concept-node" data-node="([^"]+)"/g,(all,key)=>all+' aria-label="'+conceptLabels[key]+'"');
@@ -54,6 +56,8 @@ for(const lang of ['ro','en'])for(const ns of ['common','chapters/elemente-de-ma
 html=html.replace('</head>','<script>PraxisI18n.initEmbedded('+JSON.stringify({namespaceList:['common','chapters/elemente-de-matematica','courses/shared',namespace],embedded}).replaceAll('</script','<\\/script')+');</script></head>');
 
 const target='public/simulari/'+id+'/';
+await build({entryPoints:['sources/'+id+'/toolkit-demo.js'],bundle:true,format:'esm',target:'es2020',outfile:'public/simulari/'+id+'/toolkit-demo.js',legalComments:'inline'});
+await write(target+'THIRD-PARTY-LICENSES.txt','Pts.js 1.0.3 — Apache License 2.0\n'+await read('node_modules/pts/LICENSE')+'\n\nAnime.js 5.0.1 — MIT License\n'+await read('node_modules/animejs/LICENSE.md'));
 await write(target+'index.html',html);
 await write(target+'style.css',await flattenScopedCSS(css));
 await write(target+'lesson.js',js);

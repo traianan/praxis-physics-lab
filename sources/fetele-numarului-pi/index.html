@@ -155,6 +155,10 @@
         <div class="card canvas-card">
           <div class="canvas-wrap">
             <canvas id="lab-canvas" width="760" height="500" aria-label="Scenă interactivă de simulare pentru numărul pi"></canvas>
+            <section id="toolkit-visual" class="toolkit-visual" hidden aria-label="Animația convergenței poligoanelor">
+              <div id="toolkit-geometry" class="toolkit-geometry"></div>
+              <div id="toolkit-graph" class="toolkit-graph"></div>
+            </section>
           </div>
           <div class="canvas-caption" id="canvas-caption">
             <span>Selectează o scenă și ajustează parametrii din panoul alăturat.</span>
@@ -180,6 +184,10 @@
             <button type="button" class="scene-btn" data-scene="buffon">
               <strong>4. Acul lui Buffon (Monte Carlo)</strong>
               <span>Estimare probabilistică și grafic de convergență</span>
+            </button>
+            <button type="button" class="scene-btn" data-scene="toolkit">
+              <strong>5. Convergența lui π · Animation Toolkit</strong>
+              <span>Pts.js, Anime.js și primitivele Praxis</span>
             </button>
           </div>
 
@@ -320,6 +328,22 @@
                 <span>Eroare absolută |π<sub>estimat</sub> − π<sub>real</sub>|</span>
                 <b id="buf-err">—</b>
               </div>
+            </div>
+          </div>
+
+          <div class="scene-controls" id="ctrl-toolkit" style="display:none">
+            <p class="muted">Pentru n laturi: n·sin(π/n) &lt; π &lt; n·tan(π/n).</p>
+            <label for="toolkit-n">Număr de laturi: <b id="toolkit-n-value">6</b></label>
+            <input id="toolkit-n" type="range" min="3" max="120" value="6" step="1">
+            <div class="btn-row">
+              <button type="button" class="btn primary" id="toolkit-play">Rulează convergența</button>
+              <button type="button" class="btn" id="toolkit-pause">Pauză</button>
+              <button type="button" class="btn" id="toolkit-reset">Resetează</button>
+            </div>
+            <div class="tiles">
+              <div class="tile"><span>Limită inferioară</span><b id="toolkit-lower">—</b></div>
+              <div class="tile"><span>π</span><b>3,14159</b></div>
+              <div class="tile"><span>Limită superioară</span><b id="toolkit-upper">—</b></div>
             </div>
           </div>
         </aside>
@@ -515,5 +539,6 @@
   </main>
 
   <script src="./app.js"></script>
+  <script type="module" src="./toolkit-demo.js"></script>
 </body>
 </html>

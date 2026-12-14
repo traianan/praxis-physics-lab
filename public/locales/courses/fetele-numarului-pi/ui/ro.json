@@ -274,6 +274,13 @@
     " când dublăm distanța!).": " când dublăm distanța!).",
     "Praxis Science Lab": "Praxis Science Lab",
     "Scor: {score} / {total}": "Scor: {score} / {total}",
+    "5. Convergența lui π · Animation Toolkit": "5. Convergența lui π · Animation Toolkit",
+    "Pts.js, Anime.js și primitivele Praxis": "Pts.js, Anime.js și primitivele Praxis",
+    "Pentru n laturi: n·sin(π/n) < π < n·tan(π/n).": "Pentru n laturi: n·sin(π/n) < π < n·tan(π/n).",
+    "Număr de laturi: ": "Număr de laturi: ",
+    "Rulează convergența": "Rulează convergența",
+    "Limită inferioară": "Limită inferioară",
+    "Limită superioară": "Limită superioară",
     "Lecție interactivă pentru liceu (fără calcul diferențial și integral): Fețele numărului π — de la geometria cercului la oscilații, câmpuri și probabilități.": "Lecție interactivă pentru liceu (fără calcul diferențial și integral): Fețele numărului π — de la geometria cercului la oscilații, câmpuri și probabilități."
   }
 }

@@ -151,7 +151,8 @@
     archimedes: $("#ctrl-archimedes"),
     radian: $("#ctrl-radian"),
     pendulum: $("#ctrl-pendulum"),
-    buffon: $("#ctrl-buffon")
+    buffon: $("#ctrl-buffon"),
+    toolkit: $("#ctrl-toolkit")
   };
 
   function selectScene(name) {
@@ -162,6 +163,7 @@
     Object.keys(sceneCtrls).forEach(function (k) {
       sceneCtrls[k].style.display = k === name ? "block" : "none";
     });
+    window.dispatchEvent(new CustomEvent("praxis:pi-scene", { detail: { scene: name } }));
     drawCurrentScene();
   }
 

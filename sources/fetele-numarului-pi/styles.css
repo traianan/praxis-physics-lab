@@ -378,11 +378,11 @@ body.board .banner {
 
 .frac > span:first-child {
   border-bottom: 1.5px solid currentColor;
-  padding: 0 8px 2px;
+  padding: 0 8px 4px;
 }
 
 .frac > span:last-child {
-  padding: 2px 8px 0;
+  padding: 4px 8px 0;
 }
 
 .sqrt {
@@ -497,6 +497,15 @@ body.board .banner {
   border-radius: 10px;
   overflow: hidden;
 }
+
+.toolkit-visual { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr); gap:12px; width:100%; min-height:440px; padding:12px; color:var(--ink); }
+.toolkit-visual[hidden] { display:none; }
+.toolkit-geometry { min-height:400px; position:relative; }
+#toolkit-geometry canvas { width:100%; height:100%; }
+.toolkit-vector { position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; }
+.toolkit-graph { align-self:center; width:100%; }
+.toolkit-graph svg { width:100%; height:auto; overflow:visible; font:12px system-ui,sans-serif; }
+@media(max-width:760px){.toolkit-visual{grid-template-columns:minmax(0,1fr);min-height:0}.toolkit-geometry{min-height:300px}.toolkit-graph{max-width:520px;margin-inline:auto}}
 
 .canvas-wrap canvas {
   display: block;
