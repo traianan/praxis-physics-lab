@@ -1,3 +1,11 @@
+## Laborator de mecanică — corecții figuri teoretice — 2026-12-15
+
+- Firul din schema plan–scripete este prins la mijlocul laturii corpului și trasează o tangentă deasupra planului. Scripetele a fost ridicat, iar corpul și corpul suspendat au fost micșorate.
+- Descompunerea greutății folosește un albastru cu contrast mai bun pentru componenta tangențială și linii întrerupte pentru paralelogramul componentelor. Diagrama frecării nu mai are punctul negru peste simbolul masei, iar săgeata frecării este coborâtă.
+- În schema Atwood, masele sunt mai mici, ramurile firului mai lungi, iar formulele au spațiu dedesubt.
+- Verificare numerică: vectorii componentelor însumează greutatea; cordonul este tangent la scripete și păstrează o degajare de aproximativ 16 unități față de plan; ramura Atwood are 85 unități.
+- `npm run import:mechanics`, `node --check` și `git diff --check` au reușit. Arhiva offline nu a fost republicată.
+
 ## Laborator de mecanică — montaj și scenariu experimental — 2026-12-12
 
 - Scripetele liber folosește acum un suport rigid compact pe cadrul fix; nu mai apare grinda pe toată scena sau tija lungă care părea fir de suspendare. Inspectorul numește suportul clar în română și engleză.
