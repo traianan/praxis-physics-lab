@@ -32,3 +32,8 @@ export function renderReadouts(root,s,energy){
  const extra=[['Tensiune la borne u',s.voltage,'V'],['Frecvență',s.frequency,'Hz'],['Perioadă',s.period,'s'],['Efectivă E',s.emfRms,'V'],['Efectivă U',s.voltageRms,'V'],['Efectiv I',s.currentRms,'A'],['Putere mecanică',s.pMechanical,'W'],['Putere utilă',s.pLoad,'W'],['Pierderi Joule',s.pCopper,'W'],['Moment electromagnetic',s.torque,'N·m'],['Energie mecanică',energy.mechanical,'J'],['Energie utilă',energy.load,'J'],['Energie internă disipată',energy.copper,'J']];
  document.querySelector('#energy-readouts').innerHTML=extra.map(([label,value,unit])=>`<div>${tr(label)}: <strong>${value===null?tr('fără oscilație'):number(value)+' '+unit}</strong></div>`).join('');
 }
+export function renderEffectiveReadouts(root,s,p){
+ if(!root)return;
+ const values=[['Tensiunea efectivă U',s.voltageRms,'V'],['Intensitatea efectivă I',s.currentRms,'A'],['Puterea medie în sarcină',s.currentRms**2*p.R,'W']];
+ root.innerHTML=values.map(([label,value,unit])=>`<div><span>${tr(label)}</span><strong>${number(value)} <small>${unit}</small></strong></div>`).join('');
+}

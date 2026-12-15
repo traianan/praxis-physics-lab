@@ -14,6 +14,7 @@ html body a[href]:is(.button.primary,.btn.primary,.tab.active,.tab[aria-selected
 <div class="tabs" role="tablist" aria-label="Secțiunea lecției">
 <button class="tab" role="tab" id="tab-experiment" data-tab="experiment" aria-controls="experiment" aria-selected="true">Experiment</button>
 <button class="tab" role="tab" id="tab-theory" data-tab="theory" aria-controls="theory" aria-selected="false">Explicații și formule</button>
+<button class="tab" role="tab" id="tab-effective" data-tab="effective" aria-controls="effective" aria-selected="false">Valori efective</button>
 <button class="tab" role="tab" id="tab-problems" data-tab="problems" aria-controls="problems" aria-selected="false">Activități și probleme</button>
 <button class="tab" role="tab" id="tab-quiz" data-tab="quiz" aria-controls="quiz" aria-selected="false">Verificare și surse</button>
 </div>
@@ -35,9 +36,10 @@ html body a[href]:is(.button.primary,.btn.primary,.tab.active,.tab[aria-selected
 
 <p id="alias-note" class="generator-note" hidden>La frecvențe mari, rotația poate părea inversată sau lentă din cauza eșantionării ecranului. Urmărește graficele și valorile.</p>
 </aside></div>
-<p class="generator-note">Pas = 0,005 s simulate. Schimbarea parametrilor în pauză începe o măsurare nouă. Schimbarea ritmului nu modifică fizica.</p><details class="generator-energy"><summary>Bilanț energetic și valori efective</summary><div id="energy-readouts" data-no-i18n></div><p>Puterea mecanică furnizată de antrenor se transformă în putere utilă și încălzirea bobinei. Câmpul magnetic nu este o sursă de energie gratuită.</p></details>
+<p class="generator-note">Pas = 0,005 s simulate. Schimbarea parametrilor în pauză începe o măsurare nouă. Schimbarea ritmului nu modifică fizica.</p><details class="generator-energy"><summary>Bilanț energetic</summary><div id="energy-readouts" data-no-i18n></div><p>Puterea mecanică furnizată de antrenor se transformă în putere utilă și încălzirea bobinei. Câmpul magnetic nu este o sursă de energie gratuită.</p></details>
 </section>
 <section id="theory" class="generator-reading" role="tabpanel" aria-labelledby="tab-theory" hidden></section>
+<section id="effective" class="generator-reading" role="tabpanel" aria-labelledby="tab-effective" hidden></section>
 <section id="problems" class="generator-reading" role="tabpanel" aria-labelledby="tab-problems" hidden></section>
 <section id="quiz" class="generator-reading" role="tabpanel" aria-labelledby="tab-quiz" hidden></section>
 <p class="lesson-download"><a href="generator-electric.zip" download>Descarcă lecția offline</a></p>

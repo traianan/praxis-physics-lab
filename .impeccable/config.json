@@ -361,6 +361,21 @@
         ],
         "createdAt": "2026-12-15T10:47:28.621Z",
         "reason": "Codex: line 502 is the .theory-card p typography rule and the targeted detector scan found no side-tab border in this CSS file."
+      },
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "createdAt": "2026-12-15T15:50:17.013Z",
+        "reason": "Praxis-Fizica DESIGN_SYSTEM.md documents Segoe UI/Arial as the approved local interface stack; Arial is intentional for the generator’s technical scene labels."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "public/simulari/generator-electric/index.html"
+        ],
+        "createdAt": "2026-12-15T15:50:17.664Z",
+        "reason": "Praxis-Fizica DESIGN_SYSTEM.md records the project-authorized ivory #F7F5EE and canvas #F7F5EE token; this lesson inherits that deliberate shared palette."
       }
     ]
   }

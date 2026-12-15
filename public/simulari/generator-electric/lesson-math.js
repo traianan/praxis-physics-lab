@@ -10,6 +10,10 @@ const theory={
  'τ_em = -NBAi sin θ':tex`\tau_{\mathrm{em}}=-NBAi\sin\theta`,
  'E_max = NBA|ω|':tex`E_{\max}=NBA\lvert\omega\rvert`,
  'E_ef = E_max/√2':tex`E_{\mathrm{ef}}=\frac{E_{\max}}{\sqrt{2}}`,
+ 'x_ef = sqrt(mean(x^2))':tex`x_{\mathrm{ef}}=\sqrt{\frac{1}{T}\int_0^T x^2(t)\,\mathrm{d}t}`,
+ 'U_ef = U_max/√2, I_ef = I_max/√2':tex`U_{\mathrm{ef}}=\frac{U_{\max}}{\sqrt{2}},\qquad I_{\mathrm{ef}}=\frac{I_{\max}}{\sqrt{2}}`,
+ 'p = ui = U_max I_max sin^2(ωt)':tex`p(t)=u(t)i(t)=U_{\max}I_{\max}\sin^2(\omega t)`,
+ 'P_med = U_ef I_ef = I_ef^2 R = U_ef^2/R':tex`P_{\mathrm{med}}=\frac{1}{T}\int_0^T p(t)\,\mathrm{d}t=U_{\mathrm{ef}}I_{\mathrm{ef}}=I_{\mathrm{ef}}^2R=\frac{U_{\mathrm{ef}}^2}{R}`,
  'f = |ω|/(2π)':tex`f=\frac{\lvert\omega\rvert}{2\pi}`
 };
 export const workedEquations=[

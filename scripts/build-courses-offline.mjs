@@ -36,6 +36,7 @@ for(const {metadata:{id},offline:{file:zipName},locales,inlineLocales}of selecte
  if(id==='chitara-acustica-virtuala'||astronomy)await cp(source,target,{recursive:true,filter:file=>courseFilter(file)&&!/[/\\]assets[/\\]index-[^/\\]+\.js$/i.test(file)});
  else if(moduleStyle){
   await cp(path.join(source,moduleStyle),path.join(target,moduleStyle));
+   if(id==='generator-electric')await cp(path.join(source,'effective-values.svg'),path.join(target,'effective-values.svg'));
   if(id==='fourier-instrumente')await cp(path.join(source,'audio'),path.join(target,'audio'),{recursive:true});
  }else await cp(source,target,{recursive:true,filter:courseFilter});
  let html=withLinkPresentation(withFavicon(await readFile(path.join(source,'index.html'),'utf8')));
