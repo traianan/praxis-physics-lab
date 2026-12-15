@@ -525,7 +525,8 @@ input:focus-visible + .switch { outline: 3px solid var(--focus); outline-offset:
   margin: 13px 0; border: 1px solid #e3ebe2; border-radius: 10px; background: #fbfcf8;
   padding: 8px; overflow: hidden;
 }
-.theory-figure svg { width: 100%; height: auto; max-height: 240px; }
+.theory-figure svg { width: 100%; height: auto; max-height: 300px; }
+.theory-figure svg text { stroke: none; font-family: var(--font-ui); font-weight: 400; }
 .theory-figure figcaption { margin-top: 4px; font-size: .7rem; color: var(--muted); text-align: center; }
 .theory-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .formula-table { width: 100%; border-collapse: collapse; font-size: .78rem; margin: 8px 0; }
