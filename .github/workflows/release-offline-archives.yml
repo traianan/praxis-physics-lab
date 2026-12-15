@@ -1,6 +1,11 @@
 name: Publish offline archives
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - offline-archives.release.json
 permissions:
   contents: write
 jobs:

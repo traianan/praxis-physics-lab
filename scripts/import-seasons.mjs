@@ -52,7 +52,7 @@ ${Object.entries({'#050B18':['bg-[#050B18]','#050b18'],'#060E1F':['bg-[#060E1F]'
 @media(min-width:1024px){:scope .lg\\:col-span-4{grid-column:span 4/span 4}:scope .lg\\:col-span-6{grid-column:span 6/span 6}:scope .lg\\:col-span-8{grid-column:span 8/span 8}:scope .lg\\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}:scope .lg\\:grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(min-width:1280px){:scope .xl\\:col-span-3{grid-column:span 3/span 3}:scope .xl\\:col-span-9{grid-column:span 9/span 9}}
 `;
-const scoped=await flattenScopedCSS(`@scope (#root){${baseCSS}\n${appCSS}\n${localUtilities}}`);
+const scoped=(await flattenScopedCSS(`@scope (#root){${baseCSS}\n${appCSS}\n${localUtilities}}`)).replace(/&\s+\.([^\s,{]+)/g,(_,token)=>`:where(#root) [class~="${token.replaceAll('\\','')}"]`);
 const courseTabs=`body[data-praxis-course="${id}"] .praxis-lab-nav .tabs{display:flex;align-items:center;gap:4px;min-width:0;max-width:100%;overflow-x:auto;flex-wrap:nowrap;padding:0;scrollbar-width:thin}body[data-praxis-course="${id}"] .praxis-lab-nav .tabs button[data-tab]{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 12px;border:1px solid #dce1da;border-radius:9px;background:#fff;color:#2a3f36;font:500 13px/1.2 system-ui,sans-serif;white-space:nowrap;cursor:pointer}body[data-praxis-course="${id}"] .praxis-lab-nav .tabs button[data-tab][aria-selected="true"]{border-color:#0f4c3a;background:#0f4c3a;color:#fff}body[data-praxis-course="${id}"] .praxis-lab-nav .tabs button[data-tab]:focus-visible{outline:3px solid #297f75;outline-offset:2px}@media(max-width:760px){body[data-praxis-course="${id}"] .praxis-lab-nav .tabs button[data-tab]{min-height:46px;padding-inline:11px;font-size:12px}}`;
 await write('public/simulari/'+id+'/style.css',scoped+'\n'+courseTabs+'\n');
 const namespaces=['common','chapters/miscare','courses/shared','courses/'+id+'/ui'];
@@ -95,6 +95,7 @@ const originalMount='}else mountCourse();';
 if(!courseIntegration.includes(originalMount))throw Error('Course integration mount point changed.');
 courseIntegration=courseIntegration.replace(originalMount,"}else if(script.dataset.waitForTabs==='true'){const rootElement=document.getElementById('root'),mountWhenReady=()=>{if(document.getElementById('praxis-original').querySelector('.tabs [data-tab]')){mountCourse();return true;}return false;};if(!mountWhenReady()){const observer=new MutationObserver(()=>{if(mountWhenReady())observer.disconnect();});observer.observe(rootElement,{childList:true,subtree:true});}}else mountCourse();");
 courseIntegration=courseIntegration.replace("if(tabs){nav.append(tabs);sections.classList.add('praxis-course-nav-select');}","if(tabs&&script.dataset.preserveReactTabs!=='true'){nav.append(tabs);sections.classList.add('praxis-course-nav-select');}");
+courseIntegration=courseIntegration.replace("if(id!=='unde-mecanice'&&entries.length)nav.append(sections);","if(id!=='unde-mecanice'&&entries.length&&script.dataset.preserveReactTabs!=='true')nav.append(sections);");
 await write('public/simulari/'+id+'/integration.js',courseIntegration);
 
 const archive=await readFile(path.join(source,'package.json'));

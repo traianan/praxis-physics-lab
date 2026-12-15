@@ -1276,6 +1276,8 @@ export const OrbitCanvas: React.FC<OrbitCanvasProps> = ({
               <button
                 type="button"
                 onClick={() => setShowGhostSolstices((v) => !v)}
+                aria-pressed={showGhostSolstices}
+                title="Arată sau ascunde pozițiile Pământului la echinocții și solstiții"
                 className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   showGhostSolstices
                     ? 'bg-[#0F4C3A]/60 border-emerald-500/40 text-emerald-200'
@@ -1283,7 +1285,7 @@ export const OrbitCanvas: React.FC<OrbitCanvasProps> = ({
                 }`}
               >
                 <Eye className="w-3.5 h-3.5" />
-                Fantomă 4 anotimpuri
+                Repere pentru cele 4 anotimpuri
               </button>
               <button
                 type="button"
