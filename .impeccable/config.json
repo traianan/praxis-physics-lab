@@ -352,6 +352,15 @@
         ],
         "createdAt": "2026-12-12T19:52:39.318Z",
         "reason": "Agent: existing Praxis palette names #F7F5EE as ivory in the source stylesheet; preserve the established lesson identity."
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "sources/laborator-de-mecanica/css/styles.css"
+        ],
+        "createdAt": "2026-12-15T10:47:28.621Z",
+        "reason": "Codex: line 502 is the .theory-card p typography rule and the targeted detector scan found no side-tab border in this CSS file."
       }
     ]
   }
