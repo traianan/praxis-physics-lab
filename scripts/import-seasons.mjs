@@ -96,6 +96,7 @@ if(!courseIntegration.includes(originalMount))throw Error('Course integration mo
 courseIntegration=courseIntegration.replace(originalMount,"}else if(script.dataset.waitForTabs==='true'){const rootElement=document.getElementById('root'),mountWhenReady=()=>{if(document.getElementById('praxis-original').querySelector('.tabs [data-tab]')){mountCourse();return true;}return false;};if(!mountWhenReady()){const observer=new MutationObserver(()=>{if(mountWhenReady())observer.disconnect();});observer.observe(rootElement,{childList:true,subtree:true});}}else mountCourse();");
 courseIntegration=courseIntegration.replace("if(tabs){nav.append(tabs);sections.classList.add('praxis-course-nav-select');}","if(tabs&&script.dataset.preserveReactTabs!=='true'){nav.append(tabs);sections.classList.add('praxis-course-nav-select');}");
 courseIntegration=courseIntegration.replace("if(id!=='unde-mecanice'&&entries.length)nav.append(sections);","if(id!=='unde-mecanice'&&entries.length&&script.dataset.preserveReactTabs!=='true')nav.append(sections);");
+courseIntegration=courseIntegration.replace('original.before(intro,nav,tools);',"original.before(intro,...(script.dataset.preserveReactTabs==='true'?[]:[nav]),tools);");
 await write('public/simulari/'+id+'/integration.js',courseIntegration);
 
 const archive=await readFile(path.join(source,'package.json'));

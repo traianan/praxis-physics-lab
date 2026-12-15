@@ -30,7 +30,7 @@
  colorSelect.addEventListener('change',()=>presentation.setColors(colorSelect.value));touchButton.addEventListener('click',()=>{presentation.setTouch(!presentation.touch);touchButton.setAttribute('aria-pressed',String(presentation.touch));});tools.append(colorLabel,touchButton);
  window.addEventListener('praxis-course-presentation-change',()=>{colorSelect.value=presentation.colors;});
  if(id==='calcul-vectorial'){for(const h2 of original.querySelectorAll('.sec-head h2'))h2.textContent=h2.textContent.replace(/\s+/g,' ').trim();const h1=original.querySelector('.hero h1');if(h1)h1.textContent=title;}
- original.before(intro,nav,tools);
+ original.before(intro,...(script.dataset.preserveReactTabs==='true'?[]:[nav]),tools);
  const hasNativePreferences=()=>[...original.querySelectorAll('button,[role="button"]')].some(button=>{const label=(button.getAttribute('aria-label')||button.innerText||button.textContent||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase().replace(/\s+/g,' ').trim();return label.includes('preferinte laborator')||label.includes('laboratory preferences');});
  if(script.dataset.hideCourseTools==='true'||hasNativePreferences())tools.remove();else{const preferenceObserver=new MutationObserver(()=>{if(hasNativePreferences()){tools.remove();preferenceObserver.disconnect();}});preferenceObserver.observe(original,{childList:true,subtree:true});}
  presentation.start(original);
