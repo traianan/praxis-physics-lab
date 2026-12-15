@@ -947,5 +947,15 @@
         "layout": "native"
       }
     ]
+  },
+  "formarea-anotimpurilor": {
+    "workspaces": [
+      {
+        "selector": "#root",
+        "scene": ".grid",
+        "controls": "input[type=range]",
+        "layout": "native"
+      }
+    ]
   }
 }

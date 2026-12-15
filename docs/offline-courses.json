@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-14T18:29:36.790Z",
+  "builtAt": "2026-12-15T19:49:51.523Z",
   "courses": [
     {
       "id": "unde-electromagnetice",
@@ -632,6 +632,17 @@
       "id": "fetele-numarului-pi",
       "file": "public/simulari/fetele-numarului-pi/fetele-numarului-pi.zip",
       "sha256": "1592ef74df3279112bdf2f38cc2addceb757a433f2a40ba16195f7dd103deaa5",
+      "languages": [
+        "ro",
+        "en"
+      ],
+      "sharedDependencies": "inlined",
+      "localResources": true
+    },
+    {
+      "id": "formarea-anotimpurilor",
+      "file": "public/simulari/formarea-anotimpurilor/formarea-anotimpurilor.zip",
+      "sha256": "842fe6d93f56b99056323b49748a289d6d836c47fc50d60df9c38ed021a5cd03",
       "languages": [
         "ro",
         "en"

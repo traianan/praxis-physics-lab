@@ -38,7 +38,16 @@
     "Luna: faze și maree": "The Moon: phases and tides",
     "Fazele Lunii, mareele și sistemul Pământ–Lună": "Lunar phases, tides and the Earth–Moon system",
     "Fazele Lunii, mareele și sistemul Pământ–Lună. Simulări interactive, probleme rezolvate, test și fișă PDF.": "Lunar phases, tides and the Earth–Moon system. Interactive simulations, worked problems, quiz and PDF worksheet.",
-    "Luna plină": "Full Moon"
+    "Luna plină": "Full Moon",
+    "Formarea anotimpurilor": "The formation of the seasons",
+    "Înclinarea axei terestre, revoluția și distribuția luminii solare": "Earth’s axial tilt, revolution, and the distribution of sunlight",
+    "Explorează de ce anotimpurile sunt opuse în cele două emisfere, cum se schimbă declinația și insolația solară și de ce distanța față de Soare nu este cauza principală. Include simulări interactive, durata zilei, probleme rezolvate și evaluare.": "Explore why seasons are opposite in the two hemispheres, how solar declination and insolation change, and why Earth–Sun distance is not the main cause. Includes interactive models, daylight, worked problems, and an assessment.",
+    "Pământul în orbită în jurul Soarelui, cu axa de rotație înclinată și păstrând orientarea": "Earth orbiting the Sun with a tilted rotational axis that maintains its orientation",
+    "Astronomie": "Astronomy",
+    "Mișcare orbitală": "Orbital motion",
+    "Anotimpuri": "Seasons",
+    "Simulare": "Simulation",
+    "anotimpuri inclinarea axei oblicitate revolutie solstitiu echinoctiu declinatie solara insolatie durata zilei emisfere": "seasons axial tilt obliquity revolution solstice equinox solar declination insolation daylight hemispheres"
   },
   "simulations": {
     "miscarea-rectilinie": {

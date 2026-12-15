@@ -1,0 +1,10 @@
+{
+  "locale": "en",
+  "namespace": "courses/formarea-anotimpurilor/ui",
+  "messages": {
+    "title": "The formation of the seasons",
+    "subtitle": "Earth’s axial tilt, revolution, and the distribution of sunlight",
+    "approximation": "The astronomical model is approximate. Equinox and solstice dates vary slightly from year to year.",
+    "insolation": "Displayed insolation is geometric flux at the top of the atmosphere; atmospheric transmission and clouds are not modeled."
+  }
+}

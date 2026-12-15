@@ -553,6 +553,30 @@
       ]
     },
     {
+      "id": "concept:earth-seasons",
+      "type": "concept",
+      "label": "Formarea anotimpurilor",
+      "chapters": [
+        "miscare"
+      ]
+    },
+    {
+      "id": "concept:axial-tilt",
+      "type": "concept",
+      "label": "Înclinarea axei terestre",
+      "chapters": [
+        "miscare"
+      ]
+    },
+    {
+      "id": "concept:solar-insolation",
+      "type": "concept",
+      "label": "Insolație solară",
+      "chapters": [
+        "miscare"
+      ]
+    },
+    {
       "id": "quantity:position",
       "type": "quantity",
       "label": "Poziție",
@@ -1012,7 +1036,8 @@
       "type": "quantity",
       "label": "Intensitate luminoasă",
       "chapters": [
-        "lumina-si-radiatii"
+        "lumina-si-radiatii",
+        "miscare"
       ]
     },
     {
@@ -1040,6 +1065,7 @@
       "chapters": [
         "elemente-de-matematica",
         "lumina-si-radiatii",
+        "miscare",
         "sunete-si-unde"
       ]
     },
@@ -3364,6 +3390,38 @@
         "laws": [
           "newton-laws"
         ]
+      },
+      "chapters": [
+        "miscare"
+      ]
+    },
+    {
+      "id": "lesson:formarea-anotimpurilor",
+      "type": "lesson",
+      "label": "Formarea anotimpurilor",
+      "href": "./simulari/formarea-anotimpurilor/index.html",
+      "chapter": "miscare",
+      "description": "Înclinarea axei terestre, revoluția și distribuția luminii solare",
+      "tags": [
+        "Astronomie",
+        "Mișcare orbitală",
+        "Anotimpuri",
+        "Simulare"
+      ],
+      "semantics": {
+        "concepts": [
+          "orbital-motion",
+          "earth-seasons",
+          "axial-tilt",
+          "solar-insolation"
+        ],
+        "quantities": [
+          "orbital-period",
+          "angle",
+          "light-intensity",
+          "time"
+        ],
+        "laws": []
       },
       "chapters": [
         "miscare"
@@ -9115,7 +9173,7 @@
       "references": [
         "lesson:polarizarea-luminii"
       ],
-      "crossChapter": false
+      "crossChapter": true
     },
     {
       "id": "associated_with|lesson:polarizarea-luminii|quantity:angle",
@@ -11529,7 +11587,7 @@
       "references": [
         "lesson:interferenta-luminii"
       ],
-      "crossChapter": false
+      "crossChapter": true
     },
     {
       "id": "belongs_to|lesson:laborator-de-mecanica|chapter:miscare",
@@ -11751,6 +11809,159 @@
         "lesson:laborator-de-mecanica"
       ],
       "crossChapter": false
+    },
+    {
+      "id": "belongs_to|lesson:formarea-anotimpurilor|chapter:miscare",
+      "source": "lesson:formarea-anotimpurilor",
+      "target": "chapter:miscare",
+      "type": "chapter",
+      "relation": "belongs_to",
+      "label": "Aparține capitolului",
+      "labelEn": "Belongs to chapter",
+      "explanation": "Lecția este inclusă în acest capitol al catalogului.",
+      "explanationEn": "The lesson is listed in this catalog chapter.",
+      "directed": true,
+      "validation": "catalog",
+      "references": [
+        "lesson:formarea-anotimpurilor"
+      ],
+      "crossChapter": false
+    },
+    {
+      "id": "associated_with|concept:orbital-motion|lesson:formarea-anotimpurilor",
+      "source": "lesson:formarea-anotimpurilor",
+      "target": "concept:orbital-motion",
+      "type": "concept",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:formarea-anotimpurilor"
+      ],
+      "crossChapter": true
+    },
+    {
+      "id": "associated_with|concept:earth-seasons|lesson:formarea-anotimpurilor",
+      "source": "lesson:formarea-anotimpurilor",
+      "target": "concept:earth-seasons",
+      "type": "concept",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:formarea-anotimpurilor"
+      ],
+      "crossChapter": false
+    },
+    {
+      "id": "associated_with|concept:axial-tilt|lesson:formarea-anotimpurilor",
+      "source": "lesson:formarea-anotimpurilor",
+      "target": "concept:axial-tilt",
+      "type": "concept",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:formarea-anotimpurilor"
+      ],
+      "crossChapter": false
+    },
+    {
+      "id": "associated_with|concept:solar-insolation|lesson:formarea-anotimpurilor",
+      "source": "lesson:formarea-anotimpurilor",
+      "target": "concept:solar-insolation",
+      "type": "concept",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:formarea-anotimpurilor"
+      ],
+      "crossChapter": false
+    },
+    {
+      "id": "associated_with|lesson:formarea-anotimpurilor|quantity:orbital-period",
+      "source": "lesson:formarea-anotimpurilor",
+      "target": "quantity:orbital-period",
+      "type": "quantity",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:formarea-anotimpurilor"
+      ],
+      "crossChapter": false
+    },
+    {
+      "id": "associated_with|lesson:formarea-anotimpurilor|quantity:angle",
+      "source": "lesson:formarea-anotimpurilor",
+      "target": "quantity:angle",
+      "type": "quantity",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:formarea-anotimpurilor"
+      ],
+      "crossChapter": true
+    },
+    {
+      "id": "associated_with|lesson:formarea-anotimpurilor|quantity:light-intensity",
+      "source": "lesson:formarea-anotimpurilor",
+      "target": "quantity:light-intensity",
+      "type": "quantity",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:formarea-anotimpurilor"
+      ],
+      "crossChapter": true
+    },
+    {
+      "id": "associated_with|lesson:formarea-anotimpurilor|quantity:time",
+      "source": "lesson:formarea-anotimpurilor",
+      "target": "quantity:time",
+      "type": "quantity",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:formarea-anotimpurilor"
+      ],
+      "crossChapter": true
     },
     {
       "id": "requires|lesson:oscilator-mecanic|lesson:legea-lui-hooke",
@@ -12672,6 +12883,12 @@
           "title": "Laboratorul de mecanică",
           "href": "./simulari/laborator-de-mecanica/index.html",
           "subtitle": "Plan înclinat, frecare, scripeți, măsurători și energie"
+        },
+        {
+          "id": "formarea-anotimpurilor",
+          "title": "Formarea anotimpurilor",
+          "href": "./simulari/formarea-anotimpurilor/index.html",
+          "subtitle": "Înclinarea axei terestre, revoluția și distribuția luminii solare"
         }
       ]
     },
@@ -12809,11 +13026,11 @@
     }
   ],
   "statistics": {
-    "nodes": 193,
-    "edges": 521,
-    "crossChapterEdges": 234,
+    "nodes": 197,
+    "edges": 530,
+    "crossChapterEdges": 240,
     "validatedCrossChapterEdges": 17,
-    "sharedNodes": 36,
+    "sharedNodes": 37,
     "validatedAnalogies": 3,
     "validatedPrerequisites": 14
   }

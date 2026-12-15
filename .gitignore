@@ -75,3 +75,7 @@ sources/gruparea-generatoarelor-electrice/dist/
 !sources/ac-circuit-designer-kit/**
 sources/ac-circuit-designer-kit/node_modules/
 sources/ac-circuit-designer-kit/dist/
+
+# Versioned source for the seasons lesson integrated in Praxis
+!sources/formarea-anotimpurilor/
+!sources/formarea-anotimpurilor/**

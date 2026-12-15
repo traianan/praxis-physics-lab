@@ -73,7 +73,8 @@
     "import:ac-circuits": "npm run registry:generate && node scripts/import-ac-circuits.mjs && node scripts/build-courses-offline.mjs --course=circuite-de-curent-alternativ",
     "import:dc-circuits": "node scripts/import-dc-circuits.mjs && npm run registry:generate && npm run build",
     "import:oscillating-circuit": "node scripts/import-circuitul-oscilant.mjs --locales-only && npm run registry:generate && node scripts/import-circuitul-oscilant.mjs && node scripts/build-courses-offline.mjs --course=circuitul-oscilant",
-    "import:mechanics": "node scripts/import-laborator-de-mecanica.mjs && npm run registry:generate && node scripts/build-courses-offline.mjs --course=laborator-de-mecanica"
+    "import:mechanics": "node scripts/import-laborator-de-mecanica.mjs && npm run registry:generate && node scripts/build-courses-offline.mjs --course=laborator-de-mecanica",
+    "import:seasons": "node scripts/import-seasons.mjs && npm run registry:generate && node scripts/build-courses-offline.mjs --skip-presentation --course=formarea-anotimpurilor"
   },
   "devDependencies": {
     "@xyflow/react": "^12.12.1",

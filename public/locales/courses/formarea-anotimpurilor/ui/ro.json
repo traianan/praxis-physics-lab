@@ -1,0 +1,10 @@
+{
+  "locale": "ro",
+  "namespace": "courses/formarea-anotimpurilor/ui",
+  "messages": {
+    "title": "Formarea anotimpurilor",
+    "subtitle": "Înclinarea axei terestre, revoluția și distribuția luminii solare",
+    "approximation": "Modelul astronomic este aproximativ. Datele echinocțiilor și solstițiilor pot varia ușor de la an la an.",
+    "insolation": "Insolația afișată este fluxul geometric la limita superioară a atmosferei; atmosfera și norii nu sunt modelate."
+  }
+}

@@ -411,5 +411,11 @@ export const labNamespaces = {
     "chapters/miscare",
     "courses/shared",
     "courses/laborator-de-mecanica/ui"
+  ],
+  "formarea-anotimpurilor": [
+    "common",
+    "chapters/miscare",
+    "courses/shared",
+    "courses/formarea-anotimpurilor/ui"
   ]
 };

@@ -57,7 +57,10 @@
       "eclipses": "Eclipse",
       "lunar-phases": "Fazele Lunii",
       "tides": "Maree",
-      "synchronous-rotation": "Rotație sincronă"
+      "synchronous-rotation": "Rotație sincronă",
+      "earth-seasons": "Formarea anotimpurilor",
+      "axial-tilt": "Înclinarea axei terestre",
+      "solar-insolation": "Insolație solară"
     },
     "quantities": {
       "position": "Poziție",
@@ -975,6 +978,21 @@
       "laws": [
         "newton-laws"
       ]
+    },
+    "formarea-anotimpurilor": {
+      "concepts": [
+        "orbital-motion",
+        "earth-seasons",
+        "axial-tilt",
+        "solar-insolation"
+      ],
+      "quantities": [
+        "orbital-period",
+        "angle",
+        "light-intensity",
+        "time"
+      ],
+      "laws": []
     }
   }
 }

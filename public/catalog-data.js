@@ -1297,5 +1297,25 @@ export const simulations = [
     ],
     "keywords": "mecanică plan înclinat frecare corp scripete fir ideal forță tensiune energie lucru mecanic grafic",
     "status": "available"
+  },
+  {
+    "id": "formarea-anotimpurilor",
+    "addedOn": "2026-12-15",
+    "addedOrder": 1,
+    "chapter": "miscare",
+    "title": "Formarea anotimpurilor",
+    "subtitle": "Înclinarea axei terestre, revoluția și distribuția luminii solare",
+    "description": "Explorează de ce anotimpurile sunt opuse în cele două emisfere, cum se schimbă declinația și insolația solară și de ce distanța față de Soare nu este cauza principală. Include simulări interactive, durata zilei, probleme rezolvate și evaluare.",
+    "alt": "Pământul în orbită în jurul Soarelui, cu axa de rotație înclinată și păstrând orientarea",
+    "tags": [
+      "Astronomie",
+      "Mișcare orbitală",
+      "Anotimpuri",
+      "Simulare"
+    ],
+    "href": "./simulari/formarea-anotimpurilor/index.html",
+    "image": "./assets/formarea-anotimpurilor.svg",
+    "keywords": "anotimpuri inclinarea axei oblicitate revolutie solstitiu echinoctiu declinatie solara insolatie durata zilei emisfere",
+    "status": "available"
   }
 ];
