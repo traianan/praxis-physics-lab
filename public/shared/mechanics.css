@@ -1810,7 +1810,12 @@
 :where(#mecanica-root) .theory-figure svg {
   width: 100%;
   height: auto;
-  max-height: 240px;
+  max-height: 300px;
+}
+:where(#mecanica-root) .theory-figure svg text {
+  stroke: none;
+  font-family: var(--font-ui);
+  font-weight: 400;
 }
 :where(#mecanica-root) .theory-figure figcaption {
   margin-top: 4px;
