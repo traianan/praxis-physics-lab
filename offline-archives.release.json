@@ -473,6 +473,14 @@
       "asset": "laborator-de-mecanica.zip",
       "bytes": 521166,
       "sha256": "2bb3bf47041505ff13f35166ddf14a3574b5a49c98d316cea2be9388d8219c5d"
+    },
+    {
+      "id": "formarea-anotimpurilor",
+      "title": "Formarea anotimpurilor",
+      "sourceFile": "formarea-anotimpurilor.zip",
+      "asset": "formarea-anotimpurilor.zip",
+      "bytes": 542136,
+      "sha256": "842fe6d93f56b99056323b49748a289d6d836c47fc50d60df9c38ed021a5cd03"
     }
   ]
 }
