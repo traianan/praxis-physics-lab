@@ -1,3 +1,8 @@
+## Corectarea forțelor din teoria mecanicii — 2026-12-15
+
+- Actualizate diagramele pentru planul înclinat, frecare, mașina Atwood și sistemul cu scripete. Eticheta „plan înclinat” și muchia oblică sunt explicite; vectorii G pornesc din centrele de masă; sunt afișate tensiunile, reacțiunea normală și frecarea cu direcții coerente.
+- Importul a sincronizat sursa și copia web. Verificate vizual în Chrome DevTools pe pagina locală. `node --check` pentru ambele fișiere și `git diff --check` au trecut.
+- Arhiva offline și manifestul ei nu au fost republicate, fiind în afara publicării cerute pe `main`.
 ## Laborator de mecanică — corecții figuri teoretice — 2026-12-15
 
 - Firul din schema plan–scripete este prins la mijlocul laturii corpului și trasează o tangentă deasupra planului. Scripetele a fost ridicat, iar corpul și corpul suspendat au fost micșorate.
