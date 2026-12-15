@@ -21,7 +21,7 @@ html body a[href]:is(.button.primary,.btn.primary,.tab.active,.tab[aria-selected
 <section id="experiment" role="tabpanel" aria-labelledby="tab-experiment">
 <div class="generator-workspace" data-instrument-layout>
 <div class="generator-visual" data-instrument-role="visual">
-<div class="generator-scene-toolbar"><span>Ansamblu tehnic 3D</span><label>Vedere<select id="scene-view"><option value="perspective">Perspectivă</option><option value="front">Frontală</option></select></label></div><div class="generator-stage" id="generator-scene" role="img" aria-label="Alternator 3D cu înfășurare, două inele colectoare, perii fixe și circuit complet" data-composition-id="generator-assembly" data-start="0" data-duration="1" data-width="1280" data-height="720"></div>
+<div class="generator-scene-toolbar"><span>Ansamblu tehnic 3D</span><button id="enlarge-generator-scene" class="button secondary" type="button" aria-haspopup="dialog" aria-controls="generator-scene-dialog">Mărește alternatorul</button><label>Vedere<select id="scene-view"><option value="perspective">Perspectivă</option><option value="front">Frontală</option></select></label></div><div class="generator-stage" id="generator-scene" role="img" aria-label="Alternator 3D cu înfășurare, două inele colectoare, perii fixe și circuit complet" data-composition-id="generator-assembly" data-start="0" data-duration="1" data-width="1280" data-height="720"></div>
 <div id="generator-readouts" class="generator-readouts" data-no-i18n></div>
 <div class="generator-graphs" data-instrument-role="graphs"><canvas id="flux-graph" role="img" aria-label="Fluxul magnetic în timp"></canvas><canvas id="voltage-graph" role="img" aria-label="Tensiunea indusă și tensiunea la borne în timp"></canvas><canvas id="current-graph" role="img" aria-label="Intensitatea curentului în timp"></canvas></div>
 <p class="generator-note">Curbele sunt predicții ale modelului. Linia verticală marchează timpul curent.</p>
@@ -38,7 +38,7 @@ html body a[href]:is(.button.primary,.btn.primary,.tab.active,.tab[aria-selected
 </aside></div>
 <p class="generator-note">Pas = 0,005 s simulate. Schimbarea parametrilor în pauză începe o măsurare nouă. Schimbarea ritmului nu modifică fizica.</p><details class="generator-energy"><summary>Bilanț energetic</summary><div id="energy-readouts" data-no-i18n></div><p>Puterea mecanică furnizată de antrenor se transformă în putere utilă și încălzirea bobinei. Câmpul magnetic nu este o sursă de energie gratuită.</p></details>
 </section>
-<section id="theory" class="generator-reading" role="tabpanel" aria-labelledby="tab-theory" hidden></section>
+<dialog id="generator-scene-dialog" class="generator-scene-dialog" aria-labelledby="generator-scene-dialog-title"><div class="generator-scene-dialog-header"><h2 id="generator-scene-dialog-title">Alternatorul la scară mărită</h2><button id="close-generator-scene" class="button secondary" type="button">Închide</button></div><div id="generator-scene-expanded-content" class="generator-scene-expanded-content"></div></dialog><section id="theory" class="generator-reading" role="tabpanel" aria-labelledby="tab-theory" hidden></section>
 <section id="effective" class="generator-reading" role="tabpanel" aria-labelledby="tab-effective" hidden></section>
 <section id="problems" class="generator-reading" role="tabpanel" aria-labelledby="tab-problems" hidden></section>
 <section id="quiz" class="generator-reading" role="tabpanel" aria-labelledby="tab-quiz" hidden></section>
