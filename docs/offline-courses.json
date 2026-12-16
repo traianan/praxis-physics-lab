@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-16T16:19:52.930Z",
+  "builtAt": "2026-12-16T16:57:07.740Z",
   "courses": [
     {
       "id": "unde-electromagnetice",
@@ -642,7 +642,7 @@
     {
       "id": "formarea-anotimpurilor",
       "file": "public/simulari/formarea-anotimpurilor/formarea-anotimpurilor.zip",
-      "sha256": "5053aebda828b2a2bd8378b8302137503516fab213709766e410be374ad59a8b",
+      "sha256": "769f75af167d5f0b11869108930251e493f8b1039aecaab28eec4fb2dfdc033a",
       "languages": [
         "ro",
         "en"
