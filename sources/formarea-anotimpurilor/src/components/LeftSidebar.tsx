@@ -31,11 +31,12 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
   return (
     <aside className="space-y-4">
       {/* 3 Sub-tabs: Teorie | Consecinte | Dovezi */}
-      <div className="grid grid-cols-3 gap-1.5 bg-white border border-[#E2E6E0] rounded-xl p-1.5">
+      <div className="praxis-season-subtabs grid grid-cols-3 gap-1.5 bg-white border border-[#E2E6E0] rounded-xl p-1.5" role="group" aria-label="Subsecțiunile teoriei">
         <button
           type="button"
+          aria-pressed={activeSubTab === 'teorie'}
           onClick={() => onChangeSubTab('teorie')}
-          className={`flex flex-col items-center justify-center gap-1 py-2 px-2 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+          className={`praxis-season-subtab flex flex-col items-center justify-center gap-1 py-2 px-2 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
             activeSubTab === 'teorie'
               ? 'bg-[#EAF3EE] text-[#0F4C3A] font-semibold'
               : 'text-[#4D6159] hover:bg-[#F5F7F4]'
@@ -47,8 +48,9 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
 
         <button
           type="button"
+          aria-pressed={activeSubTab === 'consecinte'}
           onClick={() => onChangeSubTab('consecinte')}
-          className={`flex flex-col items-center justify-center gap-1 py-2 px-2 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+          className={`praxis-season-subtab flex flex-col items-center justify-center gap-1 py-2 px-2 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
             activeSubTab === 'consecinte'
               ? 'bg-[#EAF3EE] text-[#0F4C3A] font-semibold'
               : 'text-[#4D6159] hover:bg-[#F5F7F4]'
@@ -60,8 +62,9 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
 
         <button
           type="button"
+          aria-pressed={activeSubTab === 'dovezi'}
           onClick={() => onChangeSubTab('dovezi')}
-          className={`flex flex-col items-center justify-center gap-1 py-2 px-2 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+          className={`praxis-season-subtab flex flex-col items-center justify-center gap-1 py-2 px-2 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
             activeSubTab === 'dovezi'
               ? 'bg-[#EAF3EE] text-[#0F4C3A] font-semibold'
               : 'text-[#4D6159] hover:bg-[#F5F7F4]'

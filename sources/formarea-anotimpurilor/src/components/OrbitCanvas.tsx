@@ -1264,7 +1264,7 @@ export const OrbitCanvas: React.FC<OrbitCanvasProps> = ({
       {/* Top Overlay Header inside dark simulation container */}
       <div className="flex flex-wrap items-start justify-between gap-3 px-5 pt-4 pb-2 border-b border-white/10 bg-[#071022]/80">
         <div>
-          <h3 className="text-sm md:text-[15px] font-semibold text-white tracking-tight" style={{ color: '#fff' }}>
+          <h3 className="praxis-season-canvas-title text-sm md:text-[15px] font-semibold text-white tracking-tight" style={{ color: '#fff' }}>
             {meta.title}
           </h3>
           <p className="text-xs text-slate-300 mt-0.5">{meta.subtitle}</p>

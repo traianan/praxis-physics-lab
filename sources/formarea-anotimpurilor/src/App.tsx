@@ -465,18 +465,19 @@ export function App() {
                   </div>
 
                   {/* Multi-Plane Switcher Tabs (4 viewing planes!) */}
-                  <div className="flex flex-wrap items-center gap-1.5">
+                  <div className="praxis-season-view-tabs flex flex-wrap items-center gap-1.5" role="group" aria-label="Planuri de vizualizare">
                     {planeTabs.map((pt) => {
                       const active = viewPlane === pt.id;
                       return (
                         <button
                           key={pt.id}
                           type="button"
+                          aria-pressed={active}
                           onClick={() => {
                             playUiClick();
                             setViewPlane(pt.id);
                           }}
-                          className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                          className={`praxis-season-view-tab inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                             active
                               ? 'bg-[#0F4C3A] text-white'
                               : 'bg-white border border-[#DCE1DA] text-[#2A3F36] hover:bg-[#F1F4F0]'

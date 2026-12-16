@@ -1,10 +1,10 @@
 {
-  "builtAt": "2026-12-16T11:18:34.815Z",
+  "builtAt": "2026-12-16T14:50:10.619Z",
   "courses": [
     {
       "id": "unde-electromagnetice",
       "file": "public/simulari/unde-electromagnetice/unde-electromagnetice.zip",
-      "sha256": "3ebf7c37c2f85ad6b7b1e4602f13466a1a11215907611c4d0a44be589a2e7895",
+      "sha256": "296dd4c9a8b2c44ac7d268041e2a375ec994d4ca57e1f43204b5f96355ce7d59",
       "languages": [
         "ro",
         "en"
@@ -15,7 +15,7 @@
     {
       "id": "elemente-de-acustica",
       "file": "public/simulari/elemente-de-acustica/elemente-de-acustica.zip",
-      "sha256": "36d131c528ce1ab9357efc3775932e32aca2ef07795a9884f85153164fbda07c",
+      "sha256": "0f8d56f46ed1082fe4a48ff85bb7109fb02c1a8b82ce3a61e6ccb8d23a58af03",
       "languages": [
         "ro",
         "en"
@@ -26,7 +26,7 @@
     {
       "id": "coarde-tuburi-sonore",
       "file": "public/simulari/coarde-tuburi-sonore/coarde-tuburi-sonore.zip",
-      "sha256": "ef90cab909ff290c1cf2f2e93688c3f0565edc87ebbd407b60b932af314e287a",
+      "sha256": "3510a0588c804697856541bb005b872ad5ab99db4006814dfcb5b0c11f9d6ad8",
       "languages": [
         "ro",
         "en"
@@ -37,7 +37,7 @@
     {
       "id": "fourier-instrumente",
       "file": "public/simulari/fourier-instrumente/fourier-instrumente.zip",
-      "sha256": "51d6208163841b1a7dccae7b84201922ba5df55be38a82233ed3981dfdf578d5",
+      "sha256": "f9cebaeae23c79433802662db79f0bea3315d575853781e2ef879ccca4010154",
       "languages": [
         "ro",
         "en"
@@ -48,7 +48,7 @@
     {
       "id": "legea-lui-ohm",
       "file": "public/simulari/legea-lui-ohm/legea-lui-ohm.zip",
-      "sha256": "2d78ca954b72a5bcca2e338b7b2b72114c1e4199b8b17930c43063e941fe02f5",
+      "sha256": "ac508bff80ab7e2353bd1423bf27accd9e0dfbdf864fe148aca424e33073e570",
       "languages": [
         "ro",
         "en"
@@ -59,7 +59,7 @@
     {
       "id": "rezistenta-unui-fir",
       "file": "public/simulari/rezistenta-unui-fir/rezistenta-unui-fir.zip",
-      "sha256": "560309cae9aec5fa807588521c7a422a11ae923ed3d8eae228e56899de244aaf",
+      "sha256": "be2b3eb7045f75a925fc361d8fc297b79c00f23546574e98270fef3a99f28b0f",
       "languages": [
         "ro",
         "en"
@@ -70,7 +70,7 @@
     {
       "id": "condensatorul",
       "file": "public/simulari/condensatorul/condensatorul.zip",
-      "sha256": "b9eee3d072b4c828f392660881bb733a51310e8da930ababd1ef50f3e453c332",
+      "sha256": "81ba5048a8a704f724237b07a53aef4f74ba7f001dad1d4e994b3dd6fea32ffb",
       "languages": [
         "ro",
         "en"
@@ -81,7 +81,7 @@
     {
       "id": "legea-lui-coulomb",
       "file": "public/simulari/legea-lui-coulomb/legea-lui-coulomb.zip",
-      "sha256": "9f99835bc5d289f48d748181ba397dd06eb5ef609c085e7c5258f34d94aad83c",
+      "sha256": "319cbc38ee88da1090e2a0648439fe24cd8730df15521ad8c0aa8bcc210bc20a",
       "languages": [
         "ro",
         "en"
@@ -92,7 +92,7 @@
     {
       "id": "lucru-mecanic-putere",
       "file": "public/simulari/lucru-mecanic-putere/lucru-mecanic-putere.zip",
-      "sha256": "0feeb4c33487e49c51dbd47925a95c322707458892f642f4c8dcb147b9055588",
+      "sha256": "73e4395fc3a5b84dd7f08577f46b2d767b5e506e2cf7084086cd113c5bd8cb02",
       "languages": [
         "ro",
         "en"
@@ -103,7 +103,7 @@
     {
       "id": "legea-lui-hooke",
       "file": "public/simulari/legea-lui-hooke/legea-lui-hooke.zip",
-      "sha256": "b4d48c375d52b5663d9b8ab31ba5f6436a37f5eb0aca9904c68b2729eb6882c4",
+      "sha256": "ba44d966116663b255bcc9a731b3dcdf97c279585d2644401c9e064c2031b37b",
       "languages": [
         "ro",
         "en"
@@ -114,7 +114,7 @@
     {
       "id": "pila-daniell",
       "file": "public/simulari/pila-daniell/pila-daniell.zip",
-      "sha256": "acdecbfdff19970ac6c9ad211419b08862a2284a7adc3572cde477f463ae1380",
+      "sha256": "6758f7c454c672155733dab40c20223ec2a7ca8dd2230a2a638617d515a7bf52",
       "languages": [
         "ro",
         "en"
@@ -136,7 +136,7 @@
     {
       "id": "miscarea-rectilinie",
       "file": "public/simulari/miscarea-rectilinie/miscarea-rectilinie-offline.zip",
-      "sha256": "ec4a5117536c354b2f47f8719dabb26615ed3e28cc89fd33dc1fa35a431416d4",
+      "sha256": "d746aa053d14a14df154cce9f39d0daeae86af16039cec5f07ad298e43a8bfc3",
       "languages": [
         "ro",
         "en"
@@ -147,7 +147,7 @@
     {
       "id": "unde-mecanice",
       "file": "public/simulari/unde-mecanice/unde-mecanice-offline.zip",
-      "sha256": "c1de806cb4e31dc782bdcff78640aeae78fcf0c7c0bdbdf193066ab73476e5c1",
+      "sha256": "2ee066edfefa069eb78d6e5cbc096435c7d32acd10ee739361a1ae122f26f9eb",
       "languages": [
         "ro",
         "en"
@@ -158,7 +158,7 @@
     {
       "id": "calcul-vectorial",
       "file": "public/simulari/calcul-vectorial/calcul-vectorial.zip",
-      "sha256": "1df9712e104a18d6f76226948587b83b0b1bfb2ba8f977d60c8fe025204d22e1",
+      "sha256": "e9fabff7feeff0f391b1c42e7bb7e7f83463b55877873ca37fc97501258cc1fd",
       "languages": [
         "ro",
         "en"
@@ -169,7 +169,7 @@
     {
       "id": "viteza-si-acceleratia",
       "file": "public/simulari/viteza-si-acceleratia/viteza-si-acceleratia-offline.zip",
-      "sha256": "4bab08b5914583b488c553a1848a41c3108781b196c7a53e43ed36082570e887",
+      "sha256": "3ae9a7613b7a0887f527c93e3e7034ace950426302305fc59f908f3304187df8",
       "languages": [
         "ro",
         "en"
@@ -180,7 +180,7 @@
     {
       "id": "miscarea-curbilinie-plana",
       "file": "public/simulari/miscarea-curbilinie-plana/miscarea-curbilinie-plana-offline.zip",
-      "sha256": "c85d8c0745f79c8953a684afc8293e2950e40e120ec24adc52726f86968c1c6e",
+      "sha256": "d7045cbecc779baf20c3673deecb811a6230cba6754128b613cd1ab50a2a1152",
       "languages": [
         "ro",
         "en"
@@ -191,7 +191,7 @@
     {
       "id": "notiuni-termodinamice",
       "file": "public/simulari/notiuni-termodinamice/notiuni-termodinamice.zip",
-      "sha256": "290d802487da4e5ab97840e0c1a95cfbb8d403c44fbd222484148470923a1e25",
+      "sha256": "3af7772e3deb6a36d969d42104f596cf6cc0c9480ea8f27b59c489448dbd1add",
       "languages": [
         "ro",
         "en"
@@ -202,7 +202,7 @@
     {
       "id": "calorimetrie",
       "file": "public/simulari/calorimetrie/calorimetrie.zip",
-      "sha256": "42aecdc9fb5e7bafa1a974321374796c79b48cc9be40715f51c129d9948091d0",
+      "sha256": "9718700358a6173c56ddfbacac6fa1200eefccf49b5de506e8e6d636948d253d",
       "languages": [
         "ro",
         "en"
@@ -213,7 +213,7 @@
     {
       "id": "principiul-i-al-termodinamicii",
       "file": "public/simulari/principiul-i-al-termodinamicii/principiul-i-al-termodinamicii.zip",
-      "sha256": "56a102331ea4b423363eb9fe289b9566188dd765a8ddbc23f2d72bcdfa592446",
+      "sha256": "0143bc5f5b52e513a44a945de2e36b0beda3b425b83cd18f1fe08401892c73b4",
       "languages": [
         "ro",
         "en"
@@ -224,7 +224,7 @@
     {
       "id": "interactii-atomice",
       "file": "public/simulari/interactii-atomice/interactii-atomice.zip",
-      "sha256": "bb56ee139365cb091e64fec61fd18bd40abb68af92e16fcbfaf607e4281626be",
+      "sha256": "3ff3b86bddd7cf702fed1c1740b8793edbb870ebefa2598ac2e2f94e68f5868d",
       "languages": [
         "ro",
         "en"
@@ -235,7 +235,7 @@
     {
       "id": "principiul-i-aplicatii",
       "file": "public/simulari/principiul-i-aplicatii/principiul-i-aplicatii.zip",
-      "sha256": "dbe5fde03586d98d2282207109b10e4bc9e085f505f0e083696223f8aa846996",
+      "sha256": "becde12e4c5209771db298248e96b24339f729bd62d66fd2fb176fb0f1bb1dcd",
       "languages": [
         "ro",
         "en"
@@ -246,7 +246,7 @@
     {
       "id": "transformari-stare-agregare",
       "file": "public/simulari/transformari-stare-agregare/transformari-stare-agregare.zip",
-      "sha256": "7784f9a8f8349f96b789d7aaca348b43d4abbb22c201321ff3f507e199e88c75",
+      "sha256": "ba9dff390d9c39c04c83c0d5111ab1417d547e08dfb34a4951252a07c5fc21d3",
       "languages": [
         "ro",
         "en"
@@ -257,7 +257,7 @@
     {
       "id": "oscilator-mecanic",
       "file": "public/simulari/oscilator-mecanic/oscilator-mecanic.zip",
-      "sha256": "3df21840cc5fc72b7750747c052c03e93ebff531962d25d113a786eb875c5798",
+      "sha256": "00fcc37893a5015c29a3383305a31c21b5ad612bf42199df9447cb1d41d32252",
       "languages": [
         "ro",
         "en"
@@ -268,7 +268,7 @@
     {
       "id": "oscilatori-mecanici-cuplati",
       "file": "public/simulari/oscilatori-mecanici-cuplati/oscilatori-mecanici-cuplati.zip",
-      "sha256": "9ba13f4c4eb64111ae484728cd51c377f341232bd3f1552d957b735d2646d5a0",
+      "sha256": "f0123b216f534a524aa6c8a60f498ac401251a868dc478b26d882f7372accf27",
       "languages": [
         "ro",
         "en"
@@ -279,7 +279,7 @@
     {
       "id": "compunerea-oscilatiilor",
       "file": "public/simulari/compunerea-oscilatiilor/compunerea-oscilatiilor.zip",
-      "sha256": "e2e6bdf3778119397df31732e891561d6f984ed9795a10aaa11b20c556f836c2",
+      "sha256": "1f3c81a0fbc827364109842dcfa43e09b8e993e9e9c76c67bd4720921ab145c2",
       "languages": [
         "ro",
         "en"
@@ -290,7 +290,7 @@
     {
       "id": "unde-seismice",
       "file": "public/simulari/unde-seismice/unde-seismice.zip",
-      "sha256": "348bdaa193035e55f2e6eb3e5a15cd5de636d421cb0c3c40e8dffcc4f14420a3",
+      "sha256": "65b1b6c9bd5f67ba74bcaa33cb2d51ffafc7c283d7d1170d536d7fea50a0786f",
       "languages": [
         "ro",
         "en"
@@ -301,7 +301,7 @@
     {
       "id": "reflexia-refractia",
       "file": "public/simulari/reflexia-refractia/reflexia-refractia.zip",
-      "sha256": "140fdcd0bc230f11e2e326faaae137fc0e7c856cb535b464736ba97c2fe044dc",
+      "sha256": "32f608ed3c52c0ced5397b3f338630ada164d08b93ba0b27615d78dbd2b9ead6",
       "languages": [
         "ro",
         "en"
@@ -312,7 +312,7 @@
     {
       "id": "figuri-chladni",
       "file": "public/simulari/figuri-chladni/figuri-chladni.zip",
-      "sha256": "dfbc93774f2e38dd493a0328de39e4f405aeb9b86e617b248c8013f7e21111ad",
+      "sha256": "1b07659a8bb0a712bc801486fcd112070a7b0dc910e2e1c5950baf9752ecb5fc",
       "languages": [
         "ro",
         "en"
@@ -323,7 +323,7 @@
     {
       "id": "miscarea-circulara-uniforma",
       "file": "public/simulari/miscarea-circulara-uniforma/miscarea-circulara-uniforma.zip",
-      "sha256": "a885223a8055ecab31270158aea3adf2c4e74b1ebeefe47b044ba69fddff2a40",
+      "sha256": "b44156f9339324f8248bcd1621298f1c9def07f85f6cfd02149d876cfff04a13",
       "languages": [
         "ro",
         "en"
@@ -334,7 +334,7 @@
     {
       "id": "principiile-mecanicii-newtoniene",
       "file": "public/simulari/principiile-mecanicii-newtoniene/principiile-mecanicii-newtoniene.zip",
-      "sha256": "56d285843ae24907d2c31158541a470083a8ecfc107efa0a5737f477bb3c551f",
+      "sha256": "bcf28e935e03da6249201a7d0dc6f154975d19ce09e5ba234a29d4ea27fe4ded",
       "languages": [
         "ro",
         "en"
@@ -345,7 +345,7 @@
     {
       "id": "motoare-termice",
       "file": "public/simulari/motoare-termice/motoare-termice.zip",
-      "sha256": "f1818bf93e84c4810db06a148690fb0b2fb6aa5a6dfc55357f6fecc26c12ea21",
+      "sha256": "0e35a5c68b71424dfe7b5bbb12885abc62f5fa923d1e98e44051fa5f90417d0b",
       "languages": [
         "ro",
         "en"
@@ -356,7 +356,7 @@
     {
       "id": "generator-electric",
       "file": "public/simulari/generator-electric/generator-electric.zip",
-      "sha256": "dea48d13b1f66c2f8c1c13ccdf163cd28d023ea2e15dd8d07384dfb0936e8144",
+      "sha256": "115fa50e35c8466851950daedeed05bff36a00e0a333aca61a8cff69ccf5989b",
       "languages": [
         "ro",
         "en"
@@ -367,7 +367,7 @@
     {
       "id": "pendulul-gravitational",
       "file": "public/simulari/pendulul-gravitational/pendulul-gravitational.zip",
-      "sha256": "0d69e3e7df7b778b12571ad6d33ad93fccb752f24d2da483eef33d506f0d962b",
+      "sha256": "d3f5a4f7862b0900aeb17a9c674db779e10b8ca6b4ef8ddee7d165c35f991361",
       "languages": [
         "ro",
         "en"
@@ -378,7 +378,7 @@
     {
       "id": "transformarea-politropa",
       "file": "public/simulari/transformarea-politropa/transformarea-politropa.zip",
-      "sha256": "e2a291ea51f7f250992e12cd069e92247d7ccdfeb38e35d178db5f87f05f2226",
+      "sha256": "8a954307a1024e67d0a8d893667310af237fe2c37abec6a7c4edb62ca07a3ecf",
       "languages": [
         "ro",
         "en"
@@ -389,7 +389,7 @@
     {
       "id": "interactiunea-gravitationala",
       "file": "public/simulari/interactiunea-gravitationala/interactiunea-gravitationala.zip",
-      "sha256": "c6da43e7d35c5391d55991838906c4fafe2534055d82496dd6fecc508e225862",
+      "sha256": "1eb29ab082d83bf167d724adfc37d694d93455a09616b37a01dc7bfb1ff106b7",
       "languages": [
         "ro",
         "en"
@@ -400,7 +400,7 @@
     {
       "id": "mecanica-cereasca",
       "file": "public/simulari/mecanica-cereasca/mecanica-cereasca.zip",
-      "sha256": "4f6a030c3bd5cb23ad7cbdb252442006c11f5aee66114fcf5b9043a6172db405",
+      "sha256": "446fa7e1d7f33ef0dad31514829c3eae565060ddc997716a9906361064f01bb9",
       "languages": [
         "ro",
         "en"
@@ -411,7 +411,7 @@
     {
       "id": "retele-electrice",
       "file": "public/simulari/retele-electrice/retele-electrice.zip",
-      "sha256": "47763826c2be491a9f925133848c6798b061d6432ca5aab00c6be8b31e0f064f",
+      "sha256": "8693b35ce5c82bc02c941da60faede07a5d567020d9d19a589a2531a8e91368f",
       "languages": [
         "ro",
         "en"
@@ -422,7 +422,7 @@
     {
       "id": "gruparea-generatoarelor-electrice",
       "file": "public/simulari/gruparea-generatoarelor-electrice/gruparea-generatoarelor-electrice.zip",
-      "sha256": "af98905e4bdf8d835bc61c587d5dfa7cff3c3eb971865c2a18cb53a93a05e227",
+      "sha256": "2216164421e9e05949d64ab22c3ccbdae4fe509369327e3f821edf613b8ae0b3",
       "languages": [
         "ro",
         "en"
@@ -433,7 +433,7 @@
     {
       "id": "gruparea-rezistoarelor",
       "file": "public/simulari/gruparea-rezistoarelor/gruparea-rezistoarelor.zip",
-      "sha256": "bbfa1ce2d4cbb14952d6d2789ceab541a0067f1d61eef706de2e5b8d19365918",
+      "sha256": "da1248b6b9e40bcdff7c3e5816fae1fa416bb5672ac75301fdacbc2f96d719c8",
       "languages": [
         "ro",
         "en"
@@ -444,7 +444,7 @@
     {
       "id": "polarizarea-luminii",
       "file": "public/simulari/polarizarea-luminii/polarizarea-luminii.zip",
-      "sha256": "efa2ae2da872b2131b3a97cc7f2c7bde2131f975038f03e417352aa5f2efcab8",
+      "sha256": "acc367a7dc1de8596756b3a826e44e9b23376f2f634e48001dc8dc77e115029b",
       "languages": [
         "ro",
         "en"
@@ -455,7 +455,7 @@
     {
       "id": "miscarea-in-camp-gravitational",
       "file": "public/simulari/miscarea-in-camp-gravitational/miscarea-in-camp-gravitational.zip",
-      "sha256": "49288cb43019d77687f3355e1216eee451d0063b285271c8f2ed03945a25d780",
+      "sha256": "2c0a830be9ae26e1fe1d183fb31525966c7cfed0226b0d4fd35191220f347c5b",
       "languages": [
         "ro",
         "en"
@@ -466,7 +466,7 @@
     {
       "id": "efectul-fotoelectric-extern",
       "file": "public/simulari/efectul-fotoelectric-extern/efectul-fotoelectric-extern.zip",
-      "sha256": "ba6dcf6c7f3ec21e09f1a3decfddc788de7cecf53f011d158e0ebb0ff1c32f19",
+      "sha256": "edbf1d39e0bf6f2dcd6bac5699f358b8c2996833c2db462260229d4c37d69570",
       "languages": [
         "ro",
         "en"
@@ -477,7 +477,7 @@
     {
       "id": "efectul-compton",
       "file": "public/simulari/efectul-compton/efectul-compton.zip",
-      "sha256": "9e8fd50aa45adde69f66ea3e1e92de07bfc039cd4a451fb2ad99d713fc6de7c6",
+      "sha256": "4c9e24c5f5cd64c8825e1474c5aed2015c979f216f1a9b90199f03a86a3ddc2c",
       "languages": [
         "ro",
         "en"
@@ -488,7 +488,7 @@
     {
       "id": "dualismul-unda-corpuscul",
       "file": "public/simulari/dualismul-unda-corpuscul/dualismul-unda-corpuscul.zip",
-      "sha256": "c949a228c074e618d3b0071828120a2940bb417d942d6ee770ea2d64b4882393",
+      "sha256": "f792d77ea1671c9dfc456f7f732d1a4a3c28161c8d3c274edc07ab7b828b976a",
       "languages": [
         "ro",
         "en"
@@ -499,7 +499,7 @@
     {
       "id": "masurarea-unghiurilor",
       "file": "public/simulari/masurarea-unghiurilor/masurarea-unghiurilor.zip",
-      "sha256": "5ebe349ea494baca34246e9356c8dca136119eb40221d2b94c76fd325985f88b",
+      "sha256": "dc53a0fb8ecd1c09c7548ab35256533d0570e64421a97c28cafaf54ba62acf78",
       "languages": [
         "ro",
         "en"
@@ -510,7 +510,7 @@
     {
       "id": "functia-gradul-intai",
       "file": "public/simulari/functia-gradul-intai/functia-gradul-intai.zip",
-      "sha256": "6fcc3c73a05970b1a56a5800cf7f1f533e76aaf2ddfdcc03e11416dbe5c935ba",
+      "sha256": "2de8f19fbde1b61aa230dec79269bb559a7bd2e2769bc24f343efeb5320c67ff",
       "languages": [
         "ro",
         "en"
@@ -521,7 +521,7 @@
     {
       "id": "functia-gradul-al-doilea",
       "file": "public/simulari/functia-gradul-al-doilea/functia-gradul-al-doilea.zip",
-      "sha256": "1ecc679860661ad98d3562ce8c6962ea572bf2d6f44b304433065bccc573cf4c",
+      "sha256": "24ac5e0b5d58c0a7dd71b6b1e2eb206e5e479bc41dd566d3ed76ab4ddd87e80f",
       "languages": [
         "ro",
         "en"
@@ -532,7 +532,7 @@
     {
       "id": "marimi-fizice-unitati",
       "file": "public/simulari/marimi-fizice-unitati/marimi-fizice-unitati.zip",
-      "sha256": "08e105ef03f2b11ef2f40f041d6eb8540bfb6e8918f8bb313969d9374b1577f8",
+      "sha256": "0d4319ca9973110ee5b3bc5662e1da61d83fe5bb0053f1b80aea3478042e5f1c",
       "languages": [
         "ro",
         "en"
@@ -543,7 +543,7 @@
     {
       "id": "conice",
       "file": "public/simulari/conice/conice.zip",
-      "sha256": "c64311a28043e4900b7c8cf18ad5c9f98fe6cf513dad6ca6099fc60c4b211797",
+      "sha256": "68bac9d03ef23546594893adeb51907b2082851d1b0639fe880a4251c8b628a0",
       "languages": [
         "ro",
         "en"
@@ -554,73 +554,7 @@
     {
       "id": "functii-trigonometrice",
       "file": "public/simulari/functii-trigonometrice/functii-trigonometrice.zip",
-      "sha256": "d2022ab52b63e8f0371e4a02b8916c4069b3355f56151886026a964161c206a8",
-      "languages": [
-        "ro",
-        "en"
-      ],
-      "sharedDependencies": "inlined",
-      "localResources": true
-    },
-    {
-      "id": "chitara-acustica-virtuala",
-      "file": "public/simulari/chitara-acustica-virtuala/chitara-acustica-virtuala.zip",
-      "sha256": "660944bd6aedcc616040daadedbdb9ad79755b0b38586996e322f261cb72b96d",
-      "languages": [
-        "ro",
-        "en"
-      ],
-      "sharedDependencies": "inlined",
-      "localResources": true
-    },
-    {
-      "id": "circuite-de-curent-alternativ",
-      "file": "public/simulari/circuite-de-curent-alternativ/circuite-de-curent-alternativ.zip",
-      "sha256": "660c19e75edf5507f1d85448efcb679328ef205525a525a2f44bfeecd283d2a6",
-      "languages": [
-        "ro",
-        "en"
-      ],
-      "sharedDependencies": "inlined",
-      "localResources": true
-    },
-    {
-      "id": "circuitul-oscilant",
-      "file": "public/simulari/circuitul-oscilant/circuitul-oscilant.zip",
-      "sha256": "c48da47d181fe8b1814aa52dc566d9e43b11bd26defb763bb22b7d3ce1cf260c",
-      "languages": [
-        "ro",
-        "en"
-      ],
-      "sharedDependencies": "inlined",
-      "localResources": true
-    },
-    {
-      "id": "miscarile-pamantului",
-      "file": "public/simulari/miscarile-pamantului/miscarile-pamantului.zip",
-      "sha256": "f509824903ed85addee3077c096164647b6cc605b74f8890bbdee0ea90f8b745",
-      "languages": [
-        "ro",
-        "en"
-      ],
-      "sharedDependencies": "inlined",
-      "localResources": true
-    },
-    {
-      "id": "luna-faze-maree",
-      "file": "public/simulari/luna-faze-maree/luna-faze-maree.zip",
-      "sha256": "c47774b1b5f8a68fd4d7c83352fd606b5bfb5aa41d7a4ee2cc83bc548fba8544",
-      "languages": [
-        "ro",
-        "en"
-      ],
-      "sharedDependencies": "inlined",
-      "localResources": true
-    },
-    {
-      "id": "laborator-de-mecanica",
-      "file": "public/simulari/laborator-de-mecanica/laborator-de-mecanica.zip",
-      "sha256": "31a7aacc4bf795d88f048113a1a1f415d91a2fc8d4ac860cb540023e6b1cd243",
+      "sha256": "6aeae473477f9f8820f663255e7fc2c5b856b89c9601f6666698eb1bc63cafa2",
       "languages": [
         "ro",
         "en"
@@ -631,7 +565,73 @@
     {
       "id": "fetele-numarului-pi",
       "file": "public/simulari/fetele-numarului-pi/fetele-numarului-pi.zip",
-      "sha256": "1592ef74df3279112bdf2f38cc2addceb757a433f2a40ba16195f7dd103deaa5",
+      "sha256": "a9acdf6b03e641c62364306b8e3fc7db2e9d120c8d35c3490c218fc637a6a35c",
+      "languages": [
+        "ro",
+        "en"
+      ],
+      "sharedDependencies": "inlined",
+      "localResources": true
+    },
+    {
+      "id": "chitara-acustica-virtuala",
+      "file": "public/simulari/chitara-acustica-virtuala/chitara-acustica-virtuala.zip",
+      "sha256": "5ad720a6df098a9f114338b37e293a7a74dcac85b448b6a2ff0effd12386abba",
+      "languages": [
+        "ro",
+        "en"
+      ],
+      "sharedDependencies": "inlined",
+      "localResources": true
+    },
+    {
+      "id": "circuite-de-curent-alternativ",
+      "file": "public/simulari/circuite-de-curent-alternativ/circuite-de-curent-alternativ.zip",
+      "sha256": "687b70f34ebedd241d67e34d3c074ff4f7e6d67780d77241fed7b8dee2ee50ed",
+      "languages": [
+        "ro",
+        "en"
+      ],
+      "sharedDependencies": "inlined",
+      "localResources": true
+    },
+    {
+      "id": "circuitul-oscilant",
+      "file": "public/simulari/circuitul-oscilant/circuitul-oscilant.zip",
+      "sha256": "4bc0b1767ab1cfe40d64a442dc74eafec34f0fbf989f01ab8a4a468ff9feaeb3",
+      "languages": [
+        "ro",
+        "en"
+      ],
+      "sharedDependencies": "inlined",
+      "localResources": true
+    },
+    {
+      "id": "miscarile-pamantului",
+      "file": "public/simulari/miscarile-pamantului/miscarile-pamantului.zip",
+      "sha256": "90a5153191a35b80393500bddff69039ef5d229360bda11ed5397274067545c5",
+      "languages": [
+        "ro",
+        "en"
+      ],
+      "sharedDependencies": "inlined",
+      "localResources": true
+    },
+    {
+      "id": "luna-faze-maree",
+      "file": "public/simulari/luna-faze-maree/luna-faze-maree.zip",
+      "sha256": "2c7bb5be58955a272853e768becb401cc331b7587726d07458768a1b3e62a7f7",
+      "languages": [
+        "ro",
+        "en"
+      ],
+      "sharedDependencies": "inlined",
+      "localResources": true
+    },
+    {
+      "id": "laborator-de-mecanica",
+      "file": "public/simulari/laborator-de-mecanica/laborator-de-mecanica.zip",
+      "sha256": "9ecbf4dd7508cf2d13b259b48dc632280923fdd465deabafb44ed22dfb14e35e",
       "languages": [
         "ro",
         "en"
@@ -642,7 +642,7 @@
     {
       "id": "formarea-anotimpurilor",
       "file": "public/simulari/formarea-anotimpurilor/formarea-anotimpurilor.zip",
-      "sha256": "21807e788aff4cfa2e2988da25b2709c2cde33e463bbd159424f54b971c45f26",
+      "sha256": "f3bd85c886992bd0c0a2496755eb0d2b29a2d4ee181d9ea37a72d29598595888",
       "languages": [
         "ro",
         "en"
