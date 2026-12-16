@@ -97,7 +97,7 @@ courseIntegration=courseIntegration.replace(originalMount,"}else if(script.datas
 courseIntegration=courseIntegration.replace("if(tabs){nav.append(tabs);sections.classList.add('praxis-course-nav-select');}","if(tabs&&script.dataset.preserveReactTabs!=='true'){nav.append(tabs);sections.classList.add('praxis-course-nav-select');}");
 courseIntegration=courseIntegration.replace("if(id!=='unde-mecanice'&&entries.length)nav.append(sections);","if(id!=='unde-mecanice'&&entries.length&&script.dataset.preserveReactTabs!=='true')nav.append(sections);");
 courseIntegration=courseIntegration.replace('original.before(intro,nav,tools);',"original.before(intro,...(script.dataset.preserveReactTabs==='true'?[]:[nav]),tools);");
-courseIntegration=courseIntegration.replace('presentation.start(original);',"const offlineLink=original.querySelector('.praxis-offline-link'),contentMain=original.querySelector('main,[role=main]');if(offlineLink&&contentMain)contentMain.append(offlineLink);presentation.start(original);");
+courseIntegration=courseIntegration.replace('presentation.start(original);',"const moveOfflineLink=()=>{const offlineLink=original.querySelector('.praxis-offline-link'),contentMain=original.querySelector('main,[role=main]');if(!offlineLink||!contentMain)return false;contentMain.append(offlineLink);return true;};if(!moveOfflineLink()){const offlineLinkObserver=new MutationObserver(()=>{if(moveOfflineLink())offlineLinkObserver.disconnect();});offlineLinkObserver.observe(original,{childList:true,subtree:true});}presentation.start(original);");
 await write('public/simulari/'+id+'/integration.js',courseIntegration);
 
 const archive=await readFile(path.join(source,'package.json'));

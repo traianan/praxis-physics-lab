@@ -33,7 +33,7 @@
  original.before(intro,...(script.dataset.preserveReactTabs==='true'?[]:[nav]),tools);
  const hasNativePreferences=()=>[...original.querySelectorAll('button,[role="button"]')].some(button=>{const label=(button.getAttribute('aria-label')||button.innerText||button.textContent||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase().replace(/\s+/g,' ').trim();return label.includes('preferinte laborator')||label.includes('laboratory preferences');});
  if(script.dataset.hideCourseTools==='true'||hasNativePreferences())tools.remove();else{const preferenceObserver=new MutationObserver(()=>{if(hasNativePreferences()){tools.remove();preferenceObserver.disconnect();}});preferenceObserver.observe(original,{childList:true,subtree:true});}
- const offlineLink=original.querySelector('.praxis-offline-link'),contentMain=original.querySelector('main,[role=main]');if(offlineLink&&contentMain)contentMain.append(offlineLink);presentation.start(original);
+ const moveOfflineLink=()=>{const offlineLink=original.querySelector('.praxis-offline-link'),contentMain=original.querySelector('main,[role=main]');if(!offlineLink||!contentMain)return false;contentMain.append(offlineLink);return true;};if(!moveOfflineLink()){const offlineLinkObserver=new MutationObserver(()=>{if(moveOfflineLink())offlineLinkObserver.disconnect();});offlineLinkObserver.observe(original,{childList:true,subtree:true});}presentation.start(original);
  if(id==='miscarea-rectilinie'){
   const info=original.querySelector('#traj-info');let frame=null,lastWidth=0;
   function fitMotionExplanations(){
