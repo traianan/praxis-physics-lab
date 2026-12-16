@@ -83,6 +83,22 @@
  window.addEventListener('praxis-language-change',renderChrome);renderChrome();
  function syncRoute(){const value=location.hash.replace(/^#\/?/,'');if(entries.some(e=>e.id===value))sections.value=value;}
  window.addEventListener('hashchange',syncRoute);syncRoute();
+ if(id==='formarea-anotimpurilor'){
+  const aside=original.querySelector('aside');
+  if(aside&&!aside.querySelector('details')){
+   const labels={explanation:{ro:'Citește explicația completă',en:'Read the full explanation'},data:{ro:'Afișează toate datele',en:'Show all data'},formulas:{ro:'Vezi formulele',en:'View the formulas'},resources:{ro:'Deschide resursele',en:'Open the resources'}};
+   const addDisclosure=(card,content,key)=>{
+    const parts=Array.isArray(content)?content:[content];if(!card||parts.some(part=>!part)||card.querySelector(`[data-sidebar-disclosure="${key}"]`))return;
+    const button=document.createElement('button');button.type='button';button.className='button secondary praxis-sidebar-disclosure';button.dataset.sidebarDisclosure=key;button.setAttribute('aria-expanded','false');
+    button.style.cssText='display:flex;justify-content:flex-start;width:100%;margin-top:8px;padding:8px 10px;font-size:12px;min-height:36px;';parts.forEach(part=>part.hidden=true);
+    const updateLabel=()=>{const language=i18n?.language==='en'?'en':'ro';button.textContent=button.getAttribute('aria-expanded')==='true'?(key==='explanation'?(language==='en'?'Hide explanation':'Restrânge explicația'):(language==='en'?'Hide section':'Restrânge secțiunea')):labels[key][language];};
+    button.addEventListener('click',()=>{const expanded=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(expanded));parts.forEach(part=>part.hidden=!expanded);updateLabel();});
+    parts[0].before(button);updateLabel();window.addEventListener('praxis-language-change',updateLabel);
+   };
+   const enhance=()=>{const cards=[...aside.children];addDisclosure(cards[1],[cards[1]?.children[2],cards[1]?.children[3]],'explanation');addDisclosure(cards[2],cards[2]?.children[1],'data');addDisclosure(cards[3],cards[3]?.children[1],'formulas');addDisclosure(cards[4],cards[4]?.children[1],'resources');};
+   enhance();new MutationObserver(enhance).observe(aside,{childList:true,subtree:true});
+  }
+ }
  // Preserve the original event sounds, but make the library mute authoritative.
  if(window.MR){
   const sound=window.MR.sound,button=document.getElementById('btn-sound');

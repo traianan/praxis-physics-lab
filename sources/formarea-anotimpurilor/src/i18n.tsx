@@ -83,6 +83,7 @@ const EN: Record<string, string> = Object.fromEntries([
   ["Formule cheie", "Key formulas"],
   ["Date numerice esențiale", "Key numerical data"],
   ["Resurse & linkuri externe", "Resources & external links"],
+  ["Dezvoltă explicația", "Expand explanation"],
   ["Teorie", "Theory"],
   ["Consecințe", "Effects"],
   ["Dovezi", "Evidence"],
