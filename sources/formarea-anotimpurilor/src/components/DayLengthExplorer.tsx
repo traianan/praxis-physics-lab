@@ -92,7 +92,7 @@ export const DayLengthExplorer: React.FC<DayLengthExplorerProps> = ({
           <div className="text-xl font-bold text-[#10241D] mt-1">
             {snapshot.seasonNorth}
           </div>
-          <div className="text-[11px] text-[#C05621] mt-0.5">
+          <div className="text-[11px] text-[#A6451A] mt-0.5">
             Sudică: {snapshot.seasonSouth}
           </div>
         </div>

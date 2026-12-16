@@ -2,8 +2,8 @@
 
 Generat din labs.manifest.json de comanda status:generate.
 
-- Catalog: 64 laboratoare în 8 capitole.
-- Distribuție offline: 59 arhive (58 obișnuite, 1 Faraday) și 5 web-only.
+- Catalog: 65 laboratoare în 8 capitole.
+- Distribuție offline: 60 arhive (59 obișnuite, 1 Faraday) și 5 web-only.
 - Arhive offline: GitHub Release offline-archives-v1; ZIP-urile sunt excluse din Git și din dist/.
 - Sursa site-ului: public/; preview direct: npm start.
 - Build complet: npm run build (generare intenționată în sursă, apoi distribuție).

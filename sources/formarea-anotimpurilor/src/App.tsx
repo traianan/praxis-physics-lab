@@ -272,7 +272,7 @@ export function App() {
               </p>
             </div>
 
-            <div className="flex items-center gap-2 text-xs font-mono bg-white/10 border border-white/15 rounded-lg px-3 py-1.5">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0 max-w-full text-xs font-mono bg-white/10 border border-white/15 rounded-lg px-3 py-1.5">
               <span className="text-emerald-200">Data simulată:</span>
               <span className="font-bold text-amber-300">{snapshot.dateLabel}</span>
               <span className="text-white/40">|</span>
@@ -345,7 +345,7 @@ export function App() {
                     playUiClick();
                     setActiveTab(tab.id);
                   }}
-                  className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs md:text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs md:text-[13px] font-medium transition-colors whitespace-normal min-w-0 cursor-pointer ${
                     isActive
                       ? 'bg-[#0F4C3A] text-white shadow-xs'
                       : 'bg-white border border-[#DCE1DA] text-[#2A3F36] hover:bg-[#F1F4F0]'
@@ -358,14 +358,14 @@ export function App() {
             })}
           </div>
 
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex flex-wrap items-center gap-1.5 min-w-0 max-w-full">
             <button
               type="button"
               onClick={() => {
                 playUiClick();
                 setShowPrintModal(true);
               }}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white border border-[#DCE1DA] text-xs font-medium text-[#2A3F36] hover:bg-[#F1F4F0] whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white border border-[#DCE1DA] text-xs font-medium text-[#2A3F36] hover:bg-[#F1F4F0] whitespace-normal min-w-0 cursor-pointer"
             >
               <FileText className="w-3.5 h-3.5" />
               Fișă PDF
@@ -376,7 +376,7 @@ export function App() {
                 playUiClick();
                 setShowPrefsBar((v) => !v);
               }}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white border border-[#DCE1DA] text-xs font-medium text-[#2A3F36] hover:bg-[#F1F4F0] whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white border border-[#DCE1DA] text-xs font-medium text-[#2A3F36] hover:bg-[#F1F4F0] whitespace-normal min-w-0 cursor-pointer"
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
               Preferințe
@@ -425,7 +425,7 @@ export function App() {
                       <div className="text-xl font-bold text-[#10241D] mt-1">
                         {snapshot.dateLabel}
                       </div>
-                      <div className="text-[11px] text-[#C05621] mt-0.5 truncate">
+                      <div className="text-[11px] text-[#A6451A] mt-0.5 truncate">
                         {snapshot.astronomicalEvent ??
                           `${snapshot.seasonNorth} (N) · ${snapshot.seasonSouth} (S)`}
                       </div>
@@ -458,7 +458,7 @@ export function App() {
                       <div className="text-xl font-bold text-[#10241D] font-mono tabular-nums mt-1">
                         {formatDegMin(snapshot.solarAltitudeDeg)}
                       </div>
-                      <div className="text-[11px] text-[#C05621] font-mono mt-0.5">
+                      <div className="text-[11px] text-[#A6451A] font-mono mt-0.5">
                         Ziua: {formatHoursToHM(snapshot.dayLengthHours)}
                       </div>
                     </div>

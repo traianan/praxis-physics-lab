@@ -99,7 +99,7 @@ export const InsolationSimulator: React.FC<InsolationSimulatorProps> = ({
               ? `${snapshot.beamFootprintRatio.toFixed(2)} m²`
               : 'Razant / 0'}
           </div>
-          <div className="text-[11px] text-[#C05621] mt-0.5">
+          <div className="text-[11px] text-[#A6451A] mt-0.5">
             A = 1 / sin(h)
           </div>
         </div>

@@ -78,7 +78,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
           <h3 className="text-base font-bold text-[#10241D] leading-snug">
             {block.title}
           </h3>
-          <span className="text-[11px] font-medium text-[#C05621] whitespace-nowrap shrink-0 mt-0.5">
+          <span className="text-[11px] font-medium text-[#A6451A] whitespace-nowrap shrink-0 mt-0.5">
             {block.badge}
           </span>
         </div>
@@ -95,7 +95,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
 
         {block.highlightBox && (
           <div className="rounded-lg bg-[#FDF6EE] border border-[#F0D9BE] p-3 text-xs text-[#6B3B12] leading-relaxed flex gap-2">
-            <AlertCircle className="w-4 h-4 text-[#C05621] shrink-0 mt-0.5" />
+            <AlertCircle className="w-4 h-4 text-[#A6451A] shrink-0 mt-0.5" />
             <div>
               <div className="font-bold mb-0.5">{block.highlightBox.title}</div>
               <div>{block.highlightBox.body}</div>

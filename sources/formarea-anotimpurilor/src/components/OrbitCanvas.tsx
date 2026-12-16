@@ -1264,13 +1264,13 @@ export const OrbitCanvas: React.FC<OrbitCanvasProps> = ({
       {/* Top Overlay Header inside dark simulation container */}
       <div className="flex flex-wrap items-start justify-between gap-3 px-5 pt-4 pb-2 border-b border-white/10 bg-[#071022]/80">
         <div>
-          <h3 className="text-sm md:text-[15px] font-semibold text-white tracking-tight">
+          <h3 className="text-sm md:text-[15px] font-semibold text-white tracking-tight" style={{ color: '#fff' }}>
             {meta.title}
           </h3>
           <p className="text-xs text-slate-300 mt-0.5">{meta.subtitle}</p>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex w-full flex-wrap items-center gap-2 min-w-0">
           {viewPlane === 'oblique3d' && (
             <>
               <button
@@ -1278,7 +1278,7 @@ export const OrbitCanvas: React.FC<OrbitCanvasProps> = ({
                 onClick={() => setShowGhostSolstices((v) => !v)}
                 aria-pressed={showGhostSolstices}
                 title="Arată sau ascunde pozițiile Pământului la echinocții și solstiții"
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium border transition-colors whitespace-normal min-w-0 cursor-pointer ${
                   showGhostSolstices
                     ? 'bg-[#0F4C3A]/60 border-emerald-500/40 text-emerald-200'
                     : 'bg-white/5 border-white/15 text-slate-300 hover:bg-white/10'
@@ -1293,14 +1293,14 @@ export const OrbitCanvas: React.FC<OrbitCanvasProps> = ({
                   setCamYaw(-0.35);
                   setCamPitch(0.48);
                 }}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-white/5 border border-white/15 text-slate-200 hover:bg-white/10 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-white/5 border border-white/15 text-slate-200 hover:bg-white/10 transition-colors whitespace-normal min-w-0 cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 Reset cameră
               </button>
             </>
           )}
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-mono bg-[#0B2D48]/80 border border-sky-400/30 text-sky-200 whitespace-nowrap shrink-0">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-mono bg-[#0B2D48]/80 border border-sky-400/30 text-sky-200 whitespace-normal min-w-0">
             <Sparkles className="w-3 h-3 text-sky-300" />
             {meta.badge}
           </span>
