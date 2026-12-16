@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import { Sun, Maximize2, Layers, ArrowDownRight } from 'lucide-react';
 import { AstronomicalSnapshot } from '../types/lesson';
 import { computeAstronomy, formatDegMin } from '../utils/astronomy';
+import { lessonDate, t, useLessonLanguage } from '../i18n';
 
 interface InsolationSimulatorProps {
   snapshot: AstronomicalSnapshot;
@@ -16,6 +17,7 @@ export const InsolationSimulator: React.FC<InsolationSimulatorProps> = ({
   onLatitudeChange,
   onSelectDay,
 }) => {
+  const language = useLessonLanguage();
   // Annual curve data (sampled every 5 days for crisp SVG polyline)
   const annualCurve = useMemo(() => {
     const pts: Array<{ day: number; flux: number; alt: number }> = [];
@@ -68,36 +70,36 @@ export const InsolationSimulator: React.FC<InsolationSimulatorProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 className="text-xl font-bold text-[#10241D]">
-            Unghiul de incidență și concentrația energiei solare
+            {t('Unghiul de incidență și concentrația energiei solare', language)}
           </h2>
           <p className="text-sm text-[#4D6159]">
-            De ce încălzește mai puternic Soarele atunci când urcă sus pe cer
+            {t('De ce încălzește mai puternic Soarele atunci când urcă sus pe cer', language)}
           </p>
         </div>
         <span className="text-xs font-medium text-[#0F4C3A] bg-[#EAF3EE] px-3 py-1 rounded-full">
-          Modul 2 din 3
+          {t('Modul 2 din 3', language)}
         </span>
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <div className="bg-[#F6F7F4] border border-[#E2E6E0] rounded-xl p-3.5">
-          <div className="text-xs text-[#556961]">Înălțimea Soarelui (h)</div>
+          <div className="text-xs text-[#556961]">{t('Înălțimea Soarelui (h)', language)}</div>
           <div className="text-xl font-bold text-[#10241D] font-mono tabular-nums mt-1">
             {snapshot.solarAltitudeDeg > 0
               ? formatDegMin(snapshot.solarAltitudeDeg)
-              : 'Sub orizont (0°)'}
+              : t('Sub orizont (0°)', language)}
           </div>
           <div className="text-[11px] text-[#0F4C3A] mt-0.5">
-            La amiaza solară ({latitudeDeg >= 0 ? `${latitudeDeg.toFixed(0)}°N` : `${Math.abs(latitudeDeg).toFixed(0)}°S`})
+            {t('La amiaza solară', language)} ({latitudeDeg >= 0 ? `${latitudeDeg.toFixed(0)}°N` : `${Math.abs(latitudeDeg).toFixed(0)}°S`})
           </div>
         </div>
 
         <div className="bg-[#F6F7F4] border border-[#E2E6E0] rounded-xl p-3.5">
-          <div className="text-xs text-[#556961]">Suprafață iluminată (1 m² fascicul)</div>
+          <div className="text-xs text-[#556961]">{t('Suprafață iluminată (1 m² fascicul)', language)}</div>
           <div className="text-xl font-bold text-[#10241D] font-mono tabular-nums mt-1">
             {snapshot.solarAltitudeDeg > 2
               ? `${snapshot.beamFootprintRatio.toFixed(2)} m²`
-              : 'Razant / 0'}
+              : t('Razant / 0', language)}
           </div>
           <div className="text-[11px] text-[#A6451A] mt-0.5">
             A = 1 / sin(h)
@@ -105,35 +107,35 @@ export const InsolationSimulator: React.FC<InsolationSimulatorProps> = ({
         </div>
 
         <div className="bg-[#F6F7F4] border border-[#E2E6E0] rounded-xl p-3.5">
-          <div className="text-xs text-[#556961]">Iradiație geometrică la limita atmosferei</div>
+          <div className="text-xs text-[#556961]">{t('Iradiație geometrică la limita atmosferei', language)}</div>
           <div className="text-xl font-bold text-[#10241D] font-mono tabular-nums mt-1">
             {snapshot.topOfAtmosphereIrradianceWm2.toFixed(0)} W/m²
           </div>
           <div className="text-[11px] text-[#556961] mt-0.5">
-            Plan orizontal; fără atmosferă și nori
+            {t('Plan orizontal; fără atmosferă și nori', language)}
           </div>
         </div>
 
         <div className="bg-[#F6F7F4] border border-[#E2E6E0] rounded-xl p-3.5">
-          <div className="text-xs text-[#556961]">Drum prin atmosferă</div>
+          <div className="text-xs text-[#556961]">{t('Drum prin atmosferă', language)}</div>
           <div className="text-xl font-bold text-[#10241D] font-mono tabular-nums mt-1">
             {airMass}×
           </div>
           <div className="text-[11px] text-[#556961] mt-0.5">
-            Față de incidența verticală (1×)
+            {t('Față de incidența verticală (1×)', language)}
           </div>
         </div>
       </div>
 
       {/* Interactive Dark Beam Visualizer + Controls */}
-      <div className="rounded-xl overflow-hidden bg-[#050B18] border border-[#17253F] text-white">
+      <div className="season-dark-panel rounded-xl overflow-hidden bg-[#050B18] border border-[#17253F] text-white">
         <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-white/10 bg-[#071022]">
           <div>
-            <h3 className="text-sm font-semibold text-white">
-              Laborator optic: Împrăștierea unui fascicul solar de secțiune constantă
+            <h3 className="season-dark-heading text-sm font-semibold text-white">
+              {t('Laborator optic: Împrăștierea unui fascicul solar de secțiune constantă', language)}
             </h3>
             <p className="text-xs text-slate-300">
-              Același fascicul luminos de 1 m² încălzește o zonă mică (concentrat) la unghi mare și se diluează pe o suprafață întinsă la unghi mic.
+              {t('Același fascicul luminos de 1 m² încălzește o zonă mică (concentrat) la unghi mare și se diluează pe o suprafață întinsă la unghi mic.', language)}
             </p>
           </div>
           <div className="flex items-center gap-1.5">
@@ -146,7 +148,7 @@ export const InsolationSimulator: React.FC<InsolationSimulatorProps> = ({
                   : 'bg-white/10 text-slate-200 hover:bg-white/20'
               }`}
             >
-              21 iunie
+              {language === 'en' ? 'Jun 21' : '21 iunie'}
             </button>
             <button
               type="button"
@@ -157,7 +159,7 @@ export const InsolationSimulator: React.FC<InsolationSimulatorProps> = ({
                   : 'bg-white/10 text-slate-200 hover:bg-white/20'
               }`}
             >
-              20 martie
+              {language === 'en' ? 'Mar 20' : '20 martie'}
             </button>
             <button
               type="button"
@@ -168,7 +170,7 @@ export const InsolationSimulator: React.FC<InsolationSimulatorProps> = ({
                   : 'bg-white/10 text-slate-200 hover:bg-white/20'
               }`}
             >
-              21 decembrie
+              {language === 'en' ? 'Dec 21' : '21 decembrie'}
             </button>
           </div>
         </div>
@@ -200,7 +202,7 @@ export const InsolationSimulator: React.FC<InsolationSimulatorProps> = ({
                 strokeDasharray="4 4"
               />
               <text x="18" y="143" fill="#7DD3FC" fontSize="10" fontFamily="JetBrains Mono">
-                Stratul atmosferic (absorbție / reflexie)
+                {t('Stratul atmosferic (absorbție / reflexie)', language)}
               </text>
 
               {/* Ground surface */}
@@ -285,7 +287,7 @@ export const InsolationSimulator: React.FC<InsolationSimulatorProps> = ({
                         fontSize="11"
                         fontFamily="JetBrains Mono"
                       >
-                        Aria fasciculului: {snapshot.beamFootprintRatio.toFixed(2)} m² · iradiere TOA: {snapshot.topOfAtmosphereIrradianceWm2.toFixed(0)} W/m²
+                        {t('Aria fasciculului:', language)} {snapshot.beamFootprintRatio.toFixed(2)} m² · {t('iradiere TOA:', language)} {snapshot.topOfAtmosphereIrradianceWm2.toFixed(0)} W/m²
                       </text>
                     </g>
                   );
@@ -299,7 +301,7 @@ export const InsolationSimulator: React.FC<InsolationSimulatorProps> = ({
                   fontSize="13"
                   fontWeight="600"
                 >
-                  Noapte polară — Soarele nu urcă deasupra orizontului
+                  {t('Noapte polară — Soarele nu urcă deasupra orizontului', language)}
                 </text>
               )}
             </svg>
@@ -311,7 +313,7 @@ export const InsolationSimulator: React.FC<InsolationSimulatorProps> = ({
               <div className="flex items-center justify-between text-xs text-slate-300 mb-2">
                 <span className="inline-flex items-center gap-1.5 font-semibold text-amber-300">
                   <Sun className="w-4 h-4" />
-                  Comparație Solstițiu Vară vs. Iarnă
+                  {t('Comparație Solstițiu Vară vs. Iarnă', language)}
                 </span>
                 <span className="font-mono">
                   φ = {latitudeDeg >= 0 ? `${latitudeDeg.toFixed(0)}°N` : `${Math.abs(latitudeDeg).toFixed(0)}°S`}
@@ -321,7 +323,7 @@ export const InsolationSimulator: React.FC<InsolationSimulatorProps> = ({
               <div className="space-y-2.5 text-xs">
                 <div>
                   <div className="flex justify-between text-slate-200 mb-1">
-                    <span>21 iunie ({formatDegMin(juneSnap.solarAltitudeDeg)})</span>
+                    <span>{language === 'en' ? 'June 21' : '21 iunie'} ({formatDegMin(juneSnap.solarAltitudeDeg)})</span>
                     <span className="font-mono font-semibold text-amber-300">
                       {juneSnap.topOfAtmosphereIrradianceWm2.toFixed(0)} W/m²
                     </span>
@@ -336,7 +338,7 @@ export const InsolationSimulator: React.FC<InsolationSimulatorProps> = ({
 
                 <div>
                   <div className="flex justify-between text-slate-200 mb-1">
-                    <span>21 decembrie ({formatDegMin(decSnap.solarAltitudeDeg)})</span>
+                    <span>{language === 'en' ? 'December 21' : '21 decembrie'} ({formatDegMin(decSnap.solarAltitudeDeg)})</span>
                     <span className="font-mono font-semibold text-sky-300">
                       {decSnap.topOfAtmosphereIrradianceWm2.toFixed(0)} W/m²
                     </span>
@@ -356,7 +358,7 @@ export const InsolationSimulator: React.FC<InsolationSimulatorProps> = ({
               <div className="flex items-center justify-between text-xs">
                 <span className="font-medium text-slate-200 flex items-center gap-1.5">
                   <Maximize2 className="w-3.5 h-3.5 text-emerald-400" />
-                  Latitudinea observatorului (φ)
+                  {t('Latitudinea observatorului (φ)', language)}
                 </span>
                 <span className="font-mono font-semibold text-emerald-300 tabular-nums">
                   {latitudeDeg > 0
@@ -370,7 +372,7 @@ export const InsolationSimulator: React.FC<InsolationSimulatorProps> = ({
                 id="insolation-latitude"
                 name="insolation-latitude"
                 type="range"
-                aria-label="Latitudine pentru insolație"
+                aria-label={t('Latitudine pentru insolație', language)}
                 min={-90}
                 max={90}
                 step={0.5}
@@ -380,8 +382,8 @@ export const InsolationSimulator: React.FC<InsolationSimulatorProps> = ({
               />
               <div className="flex justify-between text-[10px] text-slate-400 font-mono">
                 <span>90° S</span>
-                <span>0° Ecuator</span>
-                <span>45° N (RO)</span>
+                <span>{language === 'en' ? '0° Equator' : '0° Ecuator'}</span>
+                <span>{language === 'en' ? '45° N (Romania)' : '45° N (RO)'}</span>
                 <span>90° N</span>
               </div>
             </div>
@@ -389,7 +391,7 @@ export const InsolationSimulator: React.FC<InsolationSimulatorProps> = ({
             <div className="rounded-lg bg-emerald-950/50 border border-emerald-500/25 p-3 text-xs text-emerald-100 leading-relaxed flex gap-2">
               <Layers className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
               <span>
-                <strong>Legea lui Lambert:</strong> Energie pe m² = I · sin(h). La 90° (zenit), 100% din energia fasciculului cade pe 1 m²; la 30°, sin(30°) = 0,5, deci energia se înjumătățește pe aceeași suprafață!
+                <strong>{t('Legea lui Lambert:', language)}</strong> {language === 'en' ? 'Energy per m² = I · sin(h). At 90° (zenith), all of the beam’s energy falls on 1 m²; at 30°, sin(30°) = 0.5, so the energy per unit area is halved.' : 'Energie pe m² = I · sin(h). La 90° (zenit), 100% din energia fasciculului cade pe 1 m²; la 30°, sin(30°) = 0,5, deci energia se înjumătățește pe aceeași suprafață!'}
               </span>
             </div>
           </div>
@@ -402,14 +404,14 @@ export const InsolationSimulator: React.FC<InsolationSimulatorProps> = ({
           <div>
             <h4 className="text-sm font-bold text-[#10241D] flex items-center gap-1.5">
               <ArrowDownRight className="w-4 h-4 text-[#0F4C3A]" />
-              Curba anuală a insolației la amiază ({latitudeDeg >= 0 ? `${latitudeDeg.toFixed(0)}° N` : `${Math.abs(latitudeDeg).toFixed(0)}° S`})
+              {t('Curba anuală a insolației la amiază (45° N)', language).replace('(45° N)', `(${Math.abs(latitudeDeg).toFixed(0)}° ${latitudeDeg >= 0 ? 'N' : 'S'})`)}
             </h4>
             <p className="text-xs text-[#556961]">
-              Click pe oricare lună sau folosește cursorul de jos pentru a vedea evoluția energiei solare pe 365 de zile.
+              {t('Click pe oricare lună sau folosește cursorul de jos pentru a vedea evoluția energiei solare pe 365 de zile.', language)}
             </p>
           </div>
           <span className="font-mono text-xs text-[#0F4C3A] bg-[#EAF3EE] px-2.5 py-1 rounded">
-            Data curentă: {snapshot.dateLabel} · {snapshot.topOfAtmosphereIrradianceWm2.toFixed(0)} W/m²
+            {t('Data curentă:', language)} {lessonDate(snapshot.dateLabel, language)} · {snapshot.topOfAtmosphereIrradianceWm2.toFixed(0)} W/m²
           </span>
         </div>
 
@@ -443,9 +445,9 @@ export const InsolationSimulator: React.FC<InsolationSimulatorProps> = ({
 
           {/* Month markers */}
           {[
-            { day: 1, lbl: 'Ian' },
+            { day: 1, lbl: language === 'en' ? 'Jan' : 'Ian' },
             { day: 79, lbl: '20 Mar' },
-            { day: 172, lbl: '21 Iun' },
+            { day: 172, lbl: language === 'en' ? 'Jun 21' : '21 Iun' },
             { day: 265, lbl: '22 Sep' },
             { day: 355, lbl: '21 Dec' },
           ].map((m) => {

@@ -8,6 +8,7 @@ import {
   formatDegMin,
   formatHoursToHM,
 } from '../utils/astronomy';
+import { lessonDate, t as translate, translateTree, useLessonLanguage } from '../i18n';
 
 interface OrbitCanvasProps {
   snapshot: AstronomicalSnapshot;
@@ -95,6 +96,7 @@ export const OrbitCanvas: React.FC<OrbitCanvasProps> = ({
   onSelectDay,
   onLatitudeChange,
 }) => {
+  const language = useLessonLanguage();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
 
@@ -532,7 +534,7 @@ export const OrbitCanvas: React.FC<OrbitCanvasProps> = ({
             ctx.font = '600 11px "Plus Jakarta Sans", sans-serif';
             ctx.fillStyle = '#FDE68A';
             ctx.textAlign = 'center';
-            ctx.fillText('SOARE', sunProj.sx, sunProj.sy + 42 * sunProj.scale);
+          ctx.fillText(translate('SOARE', language), sunProj.sx, sunProj.sy + 42 * sunProj.scale);
             ctx.textAlign = 'left';
           }
         },
@@ -587,11 +589,11 @@ export const OrbitCanvas: React.FC<OrbitCanvasProps> = ({
               ctx.fillStyle = isCardinal ? '#F8FAFC' : '#7DD3FC';
               ctx.textAlign = 'center';
               const yOff = isCardinal ? 24 : -12;
-              ctx.fillText(kd.short, p.sx, p.sy + yOff);
+              ctx.fillText(lessonDate(kd.short, language), p.sx, p.sy + yOff);
               if (isCardinal) {
                 ctx.font = '400 10px "DM Sans", sans-serif';
                 ctx.fillStyle = '#94A3B8';
-                ctx.fillText(kd.title, p.sx, p.sy + 37);
+                ctx.fillText(translate(kd.title, language), p.sx, p.sy + 37);
               }
               ctx.textAlign = 'left';
             }
@@ -677,7 +679,7 @@ export const OrbitCanvas: React.FC<OrbitCanvasProps> = ({
             ctx.fillStyle = '#FFFFFF';
             ctx.textAlign = 'center';
             ctx.fillText(
-              `Pământ · ${snapshot.shortDate}`,
+            `${translate('Pământ', language)} · ${lessonDate(snapshot.shortDate, language)}`,
               earthProj.sx,
               earthProj.sy - 36 * earthProj.scale
             );
@@ -717,7 +719,7 @@ export const OrbitCanvas: React.FC<OrbitCanvasProps> = ({
         ctx.fillText('★ Polaris', bx - 2, by - 4);
         ctx.fillStyle = '#CBD5E1';
         ctx.font = '400 10px "DM Sans", sans-serif';
-        ctx.fillText('Axă paralelă 23°26′', bx - 2, by + 12);
+        ctx.fillText(translate('Axă paralelă 23°26′', language), bx - 2, by + 12);
         ctx.restore();
       }
     };
@@ -815,15 +817,15 @@ export const OrbitCanvas: React.FC<OrbitCanvasProps> = ({
             ? '600 10px "JetBrains Mono", monospace'
             : '600 11px "Plus Jakarta Sans", sans-serif';
           ctx.fillStyle = isApsis ? '#7DD3FC' : '#FDE68A';
-          ctx.fillText(kd.title, lx, ly);
+          ctx.fillText(translate(kd.title, language), lx, ly);
           ctx.font = '400 10px "DM Sans", sans-serif';
           ctx.fillStyle = '#94A3B8';
           ctx.fillText(
             isApsis
-              ? kd.id === 'perihelion'
-                ? '147,1 mil. km · 30,3 km/s'
-                : '152,1 mil. km · 29,3 km/s'
-              : kd.label,
+                ? kd.id === 'perihelion'
+                  ? language === 'en' ? '147.1 million km · 30.3 km/s' : '147,1 mil. km · 30,3 km/s'
+                  : language === 'en' ? '152.1 million km · 29.3 km/s' : '152,1 mil. km · 29,3 km/s'
+              : lessonDate(kd.label, language),
             lx,
             ly + 13
           );
@@ -859,11 +861,11 @@ export const OrbitCanvas: React.FC<OrbitCanvasProps> = ({
 
       ctx.fillStyle = '#7DD3FC';
       ctx.font = '600 11px "JetBrains Mono", monospace';
-      ctx.fillText(`λ ecliptică: ${snapshot.eclipticLongitudeDeg.toFixed(1)}°`, 28, 88);
+      ctx.fillText(`${translate('λ ecliptică:', language)} ${snapshot.eclipticLongitudeDeg.toFixed(1)}°`, 28, 88);
       ctx.fillStyle = '#E2E8F0';
       ctx.font = '500 11px "JetBrains Mono", monospace';
       ctx.fillText(
-        `r = ${snapshot.distanceMillionKm.toFixed(1)} mil. km · v = ${snapshot.orbitalSpeedKmS.toFixed(2)} km/s`,
+        `r = ${snapshot.distanceMillionKm.toFixed(1)} ${language === 'en' ? 'million km' : 'mil. km'} · v = ${snapshot.orbitalSpeedKmS.toFixed(2)} km/s`,
         28,
         108
       );
@@ -894,7 +896,7 @@ export const OrbitCanvas: React.FC<OrbitCanvasProps> = ({
 
       ctx.font = '500 11px "JetBrains Mono", monospace';
       ctx.fillStyle = 'rgba(125, 211, 252, 0.75)';
-      ctx.fillText('Planul eclipticii (0°)', cx - halfSpan - 44, cy - 10);
+      ctx.fillText(translate('Planul eclipticii (0°)', language), cx - halfSpan - 44, cy - 10);
 
       // Draw Sun at center
       drawSun(ctx, cx, cy, 28, t);
@@ -984,17 +986,17 @@ export const OrbitCanvas: React.FC<OrbitCanvasProps> = ({
         ctx.textAlign = 'center';
         ctx.font = '700 12px "Plus Jakarta Sans", sans-serif';
         ctx.fillStyle = '#FDE68A';
-        ctx.fillText('21 iunie · Solstițiul de vară (N)', juneX, cy + 72);
+        ctx.fillText(translate('21 iunie · Solstițiul de vară (N)', language), juneX, cy + 72);
         ctx.font = '400 11px "DM Sans", sans-serif';
         ctx.fillStyle = '#CBD5E1';
-        ctx.fillText('Polul Nord înclinat SPRE Soare', juneX, cy + 88);
+        ctx.fillText(translate('Polul Nord înclinat SPRE Soare', language), juneX, cy + 88);
 
         ctx.font = '700 12px "Plus Jakarta Sans", sans-serif';
         ctx.fillStyle = '#93C5FD';
-        ctx.fillText('21 decembrie · Solstițiul de iarnă (N)', decX, cy + 72);
+        ctx.fillText(translate('21 decembrie · Solstițiul de iarnă (N)', language), decX, cy + 72);
         ctx.font = '400 11px "DM Sans", sans-serif';
         ctx.fillStyle = '#CBD5E1';
-        ctx.fillText('Polul Nord înclinat OPUS Soarelui', decX, cy + 88);
+        ctx.fillText(translate('Polul Nord înclinat OPUS Soarelui', language), decX, cy + 88);
         ctx.textAlign = 'left';
       }
     };
@@ -1052,7 +1054,7 @@ export const OrbitCanvas: React.FC<OrbitCanvasProps> = ({
         ctx.save();
         ctx.fillStyle = '#FDE047';
         ctx.font = '600 11px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText('☀ Raze solare paralele', 26, gy - R - 18);
+        ctx.fillText(`☀ ${translate('Raze solare paralele', language)}`, 26, gy - R - 18);
         ctx.font = '400 10px "JetBrains Mono", monospace';
         ctx.fillStyle = '#CBD5E1';
         ctx.fillText(`I = ${snapshot.solarConstantWm2.toFixed(0)} W/m²`, 26, gy - R - 3);
@@ -1094,7 +1096,7 @@ export const OrbitCanvas: React.FC<OrbitCanvasProps> = ({
         ctx.fillStyle = '#FB923C';
         ctx.font = '600 10px "JetBrains Mono", monospace';
         ctx.textAlign = 'center';
-        ctx.fillText('Terminator (zi / noapte)', gx, gy + R + 24);
+      ctx.fillText(translate('Terminator (zi / noapte)', language), gx, gy + R + 24);
         ctx.textAlign = 'left';
       }
       ctx.restore();
@@ -1213,14 +1215,14 @@ export const OrbitCanvas: React.FC<OrbitCanvasProps> = ({
         ctx.font = '600 10px "JetBrains Mono", monospace';
         ctx.fillStyle = '#FEF08A';
         ctx.textAlign = 'right';
-        ctx.fillText('Zenit 90°', subX - 10, subY - 8);
+        ctx.fillText(translate('Zenit 90°', language), subX - 10, subY - 8);
         ctx.textAlign = 'left';
       }
     };
 
     rafId = requestAnimationFrame(renderFrame);
     return () => cancelAnimationFrame(rafId);
-  }, [snapshot, viewPlane, latitudeDeg, isPlaying, camYaw, camPitch, showGhostSolstices, preferences]);
+  }, [snapshot, viewPlane, latitudeDeg, isPlaying, camYaw, camPitch, showGhostSolstices, preferences, language]);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current;
@@ -1257,7 +1259,7 @@ export const OrbitCanvas: React.FC<OrbitCanvasProps> = ({
     dragRef.current.active = false;
   };
 
-  const meta = PLANE_META[viewPlane];
+  const meta = translateTree(PLANE_META[viewPlane], language);
 
   return (
     <div className="rounded-xl overflow-hidden bg-[#050B18] border border-[#17253F] text-white shadow-sm">
@@ -1277,7 +1279,7 @@ export const OrbitCanvas: React.FC<OrbitCanvasProps> = ({
                 type="button"
                 onClick={() => setShowGhostSolstices((v) => !v)}
                 aria-pressed={showGhostSolstices}
-                title="Arată sau ascunde pozițiile Pământului la echinocții și solstiții"
+                title={translate('Arată sau ascunde pozițiile Pământului la echinocții și solstiții', language)}
                 className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium border transition-colors whitespace-normal min-w-0 cursor-pointer ${
                   showGhostSolstices
                     ? 'bg-[#0F4C3A]/60 border-emerald-500/40 text-emerald-200'
@@ -1285,7 +1287,7 @@ export const OrbitCanvas: React.FC<OrbitCanvasProps> = ({
                 }`}
               >
                 <Eye className="w-3.5 h-3.5" />
-                Repere pentru cele 4 anotimpuri
+                {translate('Repere pentru cele 4 anotimpuri', language)}
               </button>
               <button
                 type="button"
@@ -1296,7 +1298,7 @@ export const OrbitCanvas: React.FC<OrbitCanvasProps> = ({
                 className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-white/5 border border-white/15 text-slate-200 hover:bg-white/10 transition-colors whitespace-normal min-w-0 cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
-                Reset cameră
+                {translate('Reset cameră', language)}
               </button>
             </>
           )}
@@ -1311,7 +1313,7 @@ export const OrbitCanvas: React.FC<OrbitCanvasProps> = ({
       {viewPlane === 'earthrays' && (
         <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-2 bg-[#081226] border-b border-white/10 text-xs">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-slate-300 font-medium mr-1">Latitudine observator:</span>
+            <span className="text-slate-300 font-medium mr-1">{translate('Latitudine observator:', language)}</span>
             {LAT_PRESETS.map((p) => (
               <button
                 key={p.label}
@@ -1323,14 +1325,14 @@ export const OrbitCanvas: React.FC<OrbitCanvasProps> = ({
                     : 'bg-white/5 text-slate-300 hover:bg-white/15'
                 }`}
               >
-                {p.label}
+                {translate(p.label, language)}
               </button>
             ))}
           </div>
           <div className="flex items-center gap-2 font-mono text-[11px] text-emerald-300 tabular-nums">
             <span>φ = {latitudeDeg.toFixed(1)}°</span>
             <span>·</span>
-            <span>Iradiație TOA: {snapshot.topOfAtmosphereIrradianceWm2.toFixed(0)} W/m²</span>
+            <span>{translate('Iradiație TOA:', language)} {snapshot.topOfAtmosphereIrradianceWm2.toFixed(0)} W/m²</span>
           </div>
         </div>
       )}
@@ -1356,19 +1358,19 @@ export const OrbitCanvas: React.FC<OrbitCanvasProps> = ({
       <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1.5 px-4 py-2.5 bg-[#060E1F] border-t border-white/10 text-[11px] text-slate-300">
         <span className="inline-flex items-center gap-1.5">
           <span className="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block" />
-          Axa N–S (23°26′) / Raze solare
+          {translate('Axa N–S (23°26′) / Raze solare', language)}
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block" />
-          Sens revoluție (antiorar) / Orizont
+          {translate('Sens revoluție (antiorar) / Orizont', language)}
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span className="w-2.5 h-2.5 rounded-full bg-orange-400 inline-block" />
-          Terminator (zi / noapte)
+          {translate('Terminator (zi / noapte)', language)}
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span className="w-2.5 h-2.5 rounded-full bg-sky-400 inline-block" />
-          Click pe reperele orbitale pentru salt rapid
+          {translate('Click pe reperele orbitale pentru salt rapid', language)}
         </span>
       </div>
     </div>

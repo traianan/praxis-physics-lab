@@ -43,6 +43,7 @@ import { SolvedProblemsTab } from './components/SolvedProblemsTab';
 import { QuizTab } from './components/QuizTab';
 import { GuideFormulasTab } from './components/GuideFormulasTab';
 import { PrintableSheetModal } from './components/PrintableSheetModal';
+import { lessonDate, t, translateTree, useLessonLanguage } from './i18n';
 
 const DEFAULT_PREFERENCES: LabPreferences = {
   soundEnabled: false,
@@ -58,6 +59,8 @@ const DEFAULT_PREFERENCES: LabPreferences = {
 };
 
 export function App() {
+  const language = useLessonLanguage();
+  const relatedLessons = translateTree(RELATED_LESSONS, language);
   const [activeTab, setActiveTab] = useState<MainTabId>('revolutia');
   const [sidebarSubTab, setSidebarSubTab] = useState<SidebarSubTabId>('teorie');
   const [viewPlane, setViewPlane] = useState<ViewPlaneId>('oblique3d');
@@ -173,12 +176,12 @@ export function App() {
     label: string;
     icon: React.ReactNode;
   }> = [
-    { id: 'revolutia', label: 'Revoluția și anotimpurile', icon: <RotateCw className="w-4 h-4" /> },
-    { id: 'insolatia', label: 'Unghiul de incidență', icon: <SunMedium className="w-4 h-4" /> },
-    { id: 'durata-zilei', label: 'Solstiții și durata zilei', icon: <Clock className="w-4 h-4" /> },
-    { id: 'probleme', label: 'Probleme rezolvate', icon: <FileCheck2 className="w-4 h-4" /> },
-    { id: 'test', label: 'Test final', icon: <Award className="w-4 h-4" /> },
-    { id: 'ghid', label: 'Ghid și formule', icon: <Sigma className="w-4 h-4" /> },
+    { id: 'revolutia', label: t('Revoluția și anotimpurile', language), icon: <RotateCw className="w-4 h-4" /> },
+    { id: 'insolatia', label: t('Unghiul de incidență', language), icon: <SunMedium className="w-4 h-4" /> },
+    { id: 'durata-zilei', label: t('Solstiții și durata zilei', language), icon: <Clock className="w-4 h-4" /> },
+    { id: 'probleme', label: t('Probleme rezolvate', language), icon: <FileCheck2 className="w-4 h-4" /> },
+    { id: 'test', label: t('Test final', language), icon: <Award className="w-4 h-4" /> },
+    { id: 'ghid', label: t('Ghid și formule', language), icon: <Sigma className="w-4 h-4" /> },
   ];
 
   const planeTabs: Array<{
@@ -186,10 +189,10 @@ export function App() {
     label: string;
     icon: React.ReactNode;
   }> = [
-    { id: 'oblique3d', label: 'Vedere oblică 3D', icon: <Orbit className="w-3.5 h-3.5" /> },
-    { id: 'topdown', label: 'Plan ecliptic (de sus)', icon: <Compass className="w-3.5 h-3.5" /> },
-    { id: 'sideview', label: 'Plan lateral (axă 23°26′)', icon: <MoveHorizontal className="w-3.5 h-3.5" /> },
-    { id: 'earthrays', label: 'Plan terestru (raze solare)', icon: <Globe className="w-3.5 h-3.5" /> },
+    { id: 'oblique3d', label: t('Vedere oblică 3D', language), icon: <Orbit className="w-3.5 h-3.5" /> },
+    { id: 'topdown', label: t('Plan ecliptic (de sus)', language), icon: <Compass className="w-3.5 h-3.5" /> },
+    { id: 'sideview', label: t('Plan lateral (axă 23°26′)', language), icon: <MoveHorizontal className="w-3.5 h-3.5" /> },
+    { id: 'earthrays', label: t('Plan terestru (raze solare)', language), icon: <Globe className="w-3.5 h-3.5" /> },
   ];
 
   const isSidebarTab =
@@ -200,6 +203,7 @@ export function App() {
   return (
     <div
       id="top"
+      data-no-i18n
       className={`min-h-screen bg-[#F8F7F2] text-[#172621] ${
         preferences.whiteboardMode ? 'text-[106%]' : ''
       }`}
@@ -257,7 +261,7 @@ export function App() {
             Mișcare și Astronomie
           </button>
           <span>/</span>
-          <span className="font-semibold text-[#10241D]">Formarea anotimpurilor</span>
+          <span className="font-semibold text-[#10241D]">{t('Formarea anotimpurilor', language)}</span>
         </nav>
 
         {/* Dark Forest-Teal Hero Banner (collapsible via Ascunde antetul) */}
@@ -268,15 +272,15 @@ export function App() {
                 Formarea anotimpurilor
               </h1>
               <p className="text-xs md:text-sm text-emerald-100/90 mt-1">
-                Mișcarea de revoluție, înclinarea axei N–S (23°26′), solstiții, echinocții și variația insolației
+                {t('Mișcarea de revoluție, înclinarea axei N–S (23°26′), solstiții, echinocții și variația insolației', language)}
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0 max-w-full text-xs font-mono bg-white/10 border border-white/15 rounded-lg px-3 py-1.5">
-              <span className="text-emerald-200">Data simulată:</span>
-              <span className="font-bold text-amber-300">{snapshot.dateLabel}</span>
+              <span className="text-emerald-200">{t('Data simulată:', language)}</span>
+              <span className="font-bold text-amber-300">{lessonDate(snapshot.dateLabel, language)}</span>
               <span className="text-white/40">|</span>
-              <span>{snapshot.seasonNorth} (N)</span>
+              <span>{t(snapshot.seasonNorth, language)} (N)</span>
             </div>
           </section>
         )}
@@ -294,7 +298,7 @@ export function App() {
             <ChevronRight
               className={`w-3.5 h-3.5 transition-transform ${showPrefsBar ? 'rotate-90' : ''}`}
             />
-            Preferințe laborator
+              {t('Preferințe laborator', language)}
           </button>
         </div>
 
@@ -304,10 +308,10 @@ export function App() {
             {[
               { key: 'showLabels', label: 'Etichete pe simulare' },
               { key: 'showSolarRays', label: 'Raze solare animate' },
-              { key: 'showEquatorAndTropics', label: 'Ecuator și Tropice' },
-              { key: 'showAxialTiltGuide', label: 'Ghid axă 23°26′' },
-              { key: 'exaggerateOrbitEccentricity', label: 'Excentricitate accentuată' },
-              { key: 'ambientSound', label: 'Ambient spațial la redare' },
+              { key: 'showEquatorAndTropics', label: t('Ecuator și Tropice', language) },
+              { key: 'showAxialTiltGuide', label: t('Ghid axă 23°26′', language) },
+              { key: 'exaggerateOrbitEccentricity', label: t('Excentricitate accentuată', language) },
+              { key: 'ambientSound', label: t('Ambient spațial la redare', language) },
             ].map((item) => {
               const k = item.key as keyof LabPreferences;
               const checked = Boolean(preferences[k]);
@@ -368,7 +372,7 @@ export function App() {
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white border border-[#DCE1DA] text-xs font-medium text-[#2A3F36] hover:bg-[#F1F4F0] whitespace-normal min-w-0 cursor-pointer"
             >
               <FileText className="w-3.5 h-3.5" />
-              Fișă PDF
+              {t('Fișă PDF', language)}
             </button>
             <button
               type="button"
@@ -379,7 +383,7 @@ export function App() {
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white border border-[#DCE1DA] text-xs font-medium text-[#2A3F36] hover:bg-[#F1F4F0] whitespace-normal min-w-0 cursor-pointer"
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
-              Preferințe
+              {t('Preferințe', language)}
             </button>
           </div>
         </div>
@@ -407,44 +411,45 @@ export function App() {
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <h2 className="text-xl font-bold text-[#10241D]">
-                        Mișcarea de revoluție și înclinarea axei
+                        {t('Mișcarea de revoluție și înclinarea axei', language)}
                       </h2>
                       <p className="text-sm text-[#4D6159]">
-                        Pământul orbitează Soarele în sens antiorar, păstrând axa polilor înclinată la 23°26′
+                        {t('Pământul orbitează Soarele în sens antiorar, păstrând axa polilor înclinată la 23°26′', language)}
                       </p>
                     </div>
                     <span className="text-xs font-medium text-[#0F4C3A] bg-[#EAF3EE] px-3 py-1 rounded-full">
-                      Modul 1 din 3
+                      {t('Modul 1 din 3', language)}
                     </span>
                   </div>
 
                   {/* 4 Live KPI Summary Cards (matching reference layout) */}
                   <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
                     <div className="bg-[#F6F7F4] border border-[#E2E6E0] rounded-xl p-3.5">
-                      <div className="text-xs text-[#556961]">Data și poziția orbitală</div>
+                      <div className="text-xs text-[#556961]">{t('Data și poziția orbitală', language)}</div>
                       <div className="text-xl font-bold text-[#10241D] mt-1">
-                        {snapshot.dateLabel}
+                        {lessonDate(snapshot.dateLabel, language)}
                       </div>
                       <div className="text-[11px] text-[#A6451A] mt-0.5 truncate">
-                        {snapshot.astronomicalEvent ??
-                          `${snapshot.seasonNorth} (N) · ${snapshot.seasonSouth} (S)`}
+                        {snapshot.astronomicalEvent
+                          ? t(snapshot.astronomicalEvent, language)
+                          : `${t(snapshot.seasonNorth, language)} (N) · ${t(snapshot.seasonSouth, language)} (S)`}
                       </div>
                     </div>
 
                     <div className="bg-[#F6F7F4] border border-[#E2E6E0] rounded-xl p-3.5">
-                      <div className="text-xs text-[#556961]">Declinația solară (δ)</div>
+                      <div className="text-xs text-[#556961]">{t('Declinația solară (δ)', language)}</div>
                       <div className="text-xl font-bold text-[#10241D] font-mono tabular-nums mt-1">
                         {formatDegMin(snapshot.solarDeclinationDeg, true)}
                       </div>
                       <div className="text-[11px] text-[#0F4C3A] mt-0.5 truncate">
-                        Zenit: {snapshot.subsolarLabel}
+                        {language === 'en' ? 'Zenith:' : 'Zenit:'} {snapshot.subsolarLabel}
                       </div>
                     </div>
 
                     <div className="bg-[#F6F7F4] border border-[#E2E6E0] rounded-xl p-3.5">
-                      <div className="text-xs text-[#556961]">Distanța și viteza orbitală</div>
+                      <div className="text-xs text-[#556961]">{t('Distanța și viteza orbitală', language)}</div>
                       <div className="text-xl font-bold text-[#10241D] font-mono tabular-nums mt-1">
-                        {snapshot.distanceMillionKm.toFixed(1)} mil. km
+                        {snapshot.distanceMillionKm.toFixed(1)} {language === 'en' ? 'million km' : 'mil. km'}
                       </div>
                       <div className="text-[11px] text-[#556961] font-mono mt-0.5">
                         v = {snapshot.orbitalSpeedKmS.toFixed(2)} km/s
@@ -453,19 +458,19 @@ export function App() {
 
                     <div className="bg-[#F6F7F4] border border-[#E2E6E0] rounded-xl p-3.5">
                       <div className="text-xs text-[#556961]">
-                        La {latitudeDeg >= 0 ? `${latitudeDeg.toFixed(0)}° N` : `${Math.abs(latitudeDeg).toFixed(0)}° S`} (România)
+                        {t('La 45° N (România)', language).replace('45° N', `${Math.abs(latitudeDeg).toFixed(0)}° ${latitudeDeg >= 0 ? 'N' : 'S'}`)}
                       </div>
                       <div className="text-xl font-bold text-[#10241D] font-mono tabular-nums mt-1">
                         {formatDegMin(snapshot.solarAltitudeDeg)}
                       </div>
                       <div className="text-[11px] text-[#A6451A] font-mono mt-0.5">
-                        Ziua: {formatHoursToHM(snapshot.dayLengthHours)}
+                        {t('Ziua:', language)} {formatHoursToHM(snapshot.dayLengthHours)}
                       </div>
                     </div>
                   </div>
 
                   {/* Multi-Plane Switcher Tabs (4 viewing planes!) */}
-                  <div className="praxis-season-view-tabs flex flex-wrap items-center gap-1.5" role="group" aria-label="Planuri de vizualizare">
+                  <div className="praxis-season-view-tabs flex flex-wrap items-center gap-1.5" role="group" aria-label={t('Planuri de vizualizare', language)}>
                     {planeTabs.map((pt) => {
                       const active = viewPlane === pt.id;
                       return (
@@ -537,12 +542,12 @@ export function App() {
                       {isPlaying ? (
                         <>
                           <Pause className="w-3.5 h-3.5" />
-                          Pauză
+                          {t('Pauză', language)}
                         </>
                       ) : (
                         <>
                           <Play className="w-3.5 h-3.5" />
-                          Pornește
+                          {t('Pornește', language)}
                         </>
                       )}
                     </button>
@@ -555,7 +560,7 @@ export function App() {
                         setDayOfYear(172);
                         setLatitudeDeg(45);
                       }}
-                      title="Resetează la Solstițiul de vară (21 iunie)"
+                      title={t('Resetează la Solstițiul de vară (21 iunie)', language)}
                       className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/15 cursor-pointer"
                     >
                       <RotateCcw className="w-4 h-4" />
@@ -565,9 +570,9 @@ export function App() {
                   {/* Speed slider */}
                   <div className="md:col-span-4 space-y-1">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="text-slate-300">Viteza simulării</span>
+                      <span className="text-slate-300">{t('Viteza simulării', language)}</span>
                       <span className="font-mono font-semibold text-white tabular-nums">
-                        {simSpeedDaysPerSec} zile / s
+                        {simSpeedDaysPerSec} {language === 'en' ? 'days / s' : 'zile / s'}
                       </span>
                     </div>
                     <div className="flex items-center gap-2">
@@ -578,7 +583,7 @@ export function App() {
                           setSimSpeedDaysPerSec((s) => Math.max(2, s - 4));
                         }}
                         className="w-7 h-7 rounded-md bg-white text-[#10241D] flex items-center justify-center font-bold hover:bg-slate-100 cursor-pointer shrink-0"
-                        aria-label="Scade viteza"
+                        aria-label={t('Scade viteza', language)}
                       >
                         <Minus className="w-3.5 h-3.5" />
                       </button>
@@ -586,7 +591,7 @@ export function App() {
                         id="simulation-speed"
                         name="simulation-speed"
                         type="range"
-                        aria-label="Viteza simulării, zile pe secundă"
+                        aria-label={t('Viteza simulării, zile pe secundă', language)}
                         min={2}
                         max={60}
                         step={2}
@@ -601,7 +606,7 @@ export function App() {
                           setSimSpeedDaysPerSec((s) => Math.min(60, s + 4));
                         }}
                         className="w-7 h-7 rounded-md bg-white text-[#10241D] flex items-center justify-center font-bold hover:bg-slate-100 cursor-pointer shrink-0"
-                        aria-label="Crește viteza"
+                        aria-label={t('Crește viteza', language)}
                       >
                         <Plus className="w-3.5 h-3.5" />
                       </button>
@@ -611,9 +616,9 @@ export function App() {
                   {/* Day of year slider */}
                   <div className="md:col-span-5 space-y-1">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="text-slate-300">Data în an (Ziua {Math.round(dayOfYear)} / 365)</span>
+                      <span className="text-slate-300">{t('Data în an (Ziua {n} / 365)', language).replace('{n}', String(Math.round(dayOfYear)))}</span>
                       <span className="font-mono font-semibold text-amber-300 tabular-nums">
-                        {snapshot.dateLabel}
+                        {lessonDate(snapshot.dateLabel, language)}
                       </span>
                     </div>
                     <div className="flex items-center gap-2">
@@ -624,7 +629,7 @@ export function App() {
                           setDayOfYear((d) => (d <= 1 ? 365 : d - 1));
                         }}
                         className="w-7 h-7 rounded-md bg-white text-[#10241D] flex items-center justify-center font-bold hover:bg-slate-100 cursor-pointer shrink-0"
-                        aria-label="Ziua anterioară"
+                        aria-label={t('Ziua anterioară', language)}
                       >
                         <Minus className="w-3.5 h-3.5" />
                       </button>
@@ -632,7 +637,7 @@ export function App() {
                         id="day-of-year"
                         name="day-of-year"
                         type="range"
-                        aria-label="Data simulată, ziua anului"
+                        aria-label={t('Data simulată, ziua anului', language)}
                         min={1}
                         max={365}
                         step={1}
@@ -647,7 +652,7 @@ export function App() {
                           setDayOfYear((d) => (d >= 365 ? 1 : d + 1));
                         }}
                         className="w-7 h-7 rounded-md bg-white text-[#10241D] flex items-center justify-center font-bold hover:bg-slate-100 cursor-pointer shrink-0"
-                        aria-label="Ziua următoare"
+                        aria-label={t('Ziua următoare', language)}
                       >
                         <Plus className="w-3.5 h-3.5" />
                       </button>
@@ -673,7 +678,7 @@ export function App() {
                             : 'bg-white text-[#10241D] hover:bg-emerald-50'
                         }`}
                       >
-                        {kd.label} · {kd.title}
+                        {lessonDate(kd.label, language)} · {t(kd.title, language)}
                       </button>
                     );
                   })}
@@ -714,10 +719,10 @@ export function App() {
           <div className="bg-white border border-[#DCE1DA] rounded-2xl max-w-lg w-full p-6 shadow-xl space-y-4">
             <div className="flex items-start justify-between gap-3">
               <h3 className="text-lg font-bold text-[#10241D]">
-                {activeModal === 'display' && 'Setări text și afișare'}
-                {activeModal === 'library' && 'Bibliotecă · Mișcare și Astronomie'}
-                {activeModal === 'lessons' && 'Toate lecțiile modulului'}
-                {activeModal === 'guide' && 'Cum folosești laboratorul'}
+                {activeModal === 'display' && t('Setări text și afișare', language)}
+                {activeModal === 'library' && t('Bibliotecă · Mișcare și Astronomie', language)}
+                {activeModal === 'lessons' && t('Toate lecțiile modulului', language)}
+                {activeModal === 'guide' && t('Cum folosești laboratorul', language)}
               </h3>
               <button
                 type="button"
@@ -731,7 +736,7 @@ export function App() {
             {activeModal === 'display' && (
               <div className="space-y-3 text-sm">
                 <label className="flex items-center justify-between p-3 rounded-lg border border-[#E2E6E0] bg-[#FAF9F5] cursor-pointer">
-                  <span>Text mărit în secțiunile de teorie</span>
+                  <span>{t('Text mărit în secțiunile de teorie', language)}</span>
                   <input
                     type="checkbox"
                     checked={preferences.largeText}
@@ -742,7 +747,7 @@ export function App() {
                   />
                 </label>
                 <label className="flex items-center justify-between p-3 rounded-lg border border-[#E2E6E0] bg-[#FAF9F5] cursor-pointer">
-                  <span>Mod tablă interactivă (ecran lărgit)</span>
+                  <span>{t('Mod tablă interactivă (ecran lărgit)', language)}</span>
                   <input
                     type="checkbox"
                     checked={preferences.whiteboardMode}
@@ -756,7 +761,7 @@ export function App() {
                   />
                 </label>
                 <label className="flex items-center justify-between p-3 rounded-lg border border-[#E2E6E0] bg-[#FAF9F5] cursor-pointer">
-                  <span>Exagerează excentricitatea orbitei (didactic)</span>
+                  <span>{t('Exagerează excentricitatea orbitei (didactic)', language)}</span>
                   <input
                     type="checkbox"
                     checked={preferences.exaggerateOrbitEccentricity}
@@ -774,8 +779,8 @@ export function App() {
 
             {(activeModal === 'library' || activeModal === 'lessons') && (
               <div className="space-y-2.5">
-                {RELATED_LESSONS.map((l) => {
-                  const isCurrent = l.title.includes('Formarea anotimpurilor');
+                {relatedLessons.map((l) => {
+                  const isCurrent = l.title.includes(language === 'en' ? 'How seasons form' : 'Formarea anotimpurilor');
                   return (
                     <div
                       key={l.title}
@@ -801,19 +806,19 @@ export function App() {
             {activeModal === 'guide' && (
               <ol className="space-y-2.5 text-sm text-[#1F352D] list-decimal pl-5">
                 <li>
-                  Explorează cele <strong>4 planuri de vizualizare</strong> din tabul principal: Vedere oblică 3D (rotește cu mouse-ul), Plan ecliptic de sus, Plan lateral (axă 23°26′) și Plan terestru.
+                  {language === 'en' ? 'Explore the four visualization views in the main tab: Oblique 3D (drag to rotate), Ecliptic top view, Side view (23°26′ axis), and Earth view.' : <>Explorează cele <strong>4 planuri de vizualizare</strong> din tabul principal: Vedere oblică 3D (rotește cu mouse-ul), Plan ecliptic de sus, Plan lateral (axă 23°26′) și Plan terestru.</>}
                 </li>
                 <li>
-                  Apasă pe <strong>butoanele cu date astronomice</strong> (20 martie, 21 iunie, 22 septembrie, 21 decembrie, Periheliu, Afeliu) sau direct pe reperele din animație.
+                  {language === 'en' ? 'Select an astronomical date (March 20, June 21, September 22, December 21, perihelion, or aphelion), or click a marker in the animation.' : <>Apasă pe <strong>butoanele cu date astronomice</strong> (20 martie, 21 iunie, 22 septembrie, 21 decembrie, Periheliu, Afeliu) sau direct pe reperele din animație.</>}
                 </li>
                 <li>
-                  Activează butonul <strong>Sunet activ</strong> din bara de sus pentru acorduri armonice la echinocții/solstiții și sunet ambiental spațial.
+                  {language === 'en' ? <>Turn on <strong>Sound on</strong> in the top bar to hear harmonies at equinoxes and solstices, plus ambient space audio.</> : <>Activează butonul <strong>Sunet activ</strong> din bara de sus pentru acorduri armonice la echinocții/solstiții și sunet ambiental spațial.</>}
                 </li>
                 <li>
-                  Treci la taburile <strong>Unghiul de incidență</strong> și <strong>Solstiții și durata zilei</strong> pentru a analiza cantitativ energia primită și curba anuală la orice latitudine.
+                  {language === 'en' ? <>Use <strong>Angle of incidence</strong> and <strong>Solstices and day length</strong> to compare received energy and the annual curve at any latitude.</> : <>Treci la taburile <strong>Unghiul de incidență</strong> și <strong>Solstiții și durata zilei</strong> pentru a analiza cantitativ energia primită și curba anuală la orice latitudine.</>}
                 </li>
                 <li>
-                  Verifică-ți cunoștințele în <strong>Probleme rezolvate</strong> și <strong>Test final</strong>, apoi descarcă sinteza cu <strong>Fișă PDF</strong>.
+                  {language === 'en' ? <>Check your understanding with <strong>Solved problems</strong> and the <strong>Final quiz</strong>, then download the <strong>PDF summary</strong>.</> : <>Verifică-ți cunoștințele în <strong>Probleme rezolvate</strong> și <strong>Test final</strong>, apoi descarcă sinteza cu <strong>Fișă PDF</strong>.</>}
                 </li>
               </ol>
             )}

@@ -4,10 +4,10 @@
   "sourceProject": "Google AI Studio React/TypeScript archive supplied in the workspace",
   "sourceArchiveSha256": "1dde28eccd794865b44b8aa7918594f5eff1371e33238c9a3f94c713a1e4fe6e",
   "sourceFiles": {
-    "src/App.tsx": "9336808d77fdc2a8b3199b923c303728feb2447599963ca9edbdeea8b67b3274",
+    "src/App.tsx": "9280b7b713ccd7329cabafb25bf3067a147a93d1726641a1d683d40875882e46",
     "src/utils/astronomy.ts": "0c12cfc5593ef3d7c47a593efe3e1e28ce8921d1afca61cf8e32c1a1960fd39a",
     "src/data/lessonContent.ts": "b014164b465cd9d15b0a8208efab01c038f3f5a6d802252787357cfa4d077cd1",
-    "src/index.css": "2fcae05715688b16a8965a2f4303a1dcca0e5f6750a433a33d26f4139abd0ff6"
+    "src/index.css": "5200e054dadf68ab5959a0174b71d053e21bbd760da32be0125c022288762b6a"
   },
   "adaptations": [
     "bundled as an offline Praxis page with React and local icons",

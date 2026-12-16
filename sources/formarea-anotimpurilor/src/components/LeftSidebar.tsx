@@ -14,6 +14,7 @@ import {
   SIDEBAR_CONTENT,
 } from '../data/lessonContent';
 import { SidebarSubTabId } from '../types/lesson';
+import { MathText, t, translateTree, useLessonLanguage } from '../i18n';
 
 interface LeftSidebarProps {
   activeSubTab: SidebarSubTabId;
@@ -26,12 +27,13 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
   onChangeSubTab,
   largeText,
 }) => {
-  const block = SIDEBAR_CONTENT[activeSubTab];
+  const language = useLessonLanguage();
+  const block = translateTree(SIDEBAR_CONTENT[activeSubTab], language);
 
   return (
     <aside className="space-y-4">
       {/* 3 Sub-tabs: Teorie | Consecinte | Dovezi */}
-      <div className="praxis-season-subtabs grid grid-cols-3 gap-1.5 bg-white border border-[#E2E6E0] rounded-xl p-1.5" role="group" aria-label="Subsecțiunile teoriei">
+      <div className="praxis-season-subtabs grid grid-cols-3 gap-1.5 bg-white border border-[#E2E6E0] rounded-xl p-1.5" role="group" aria-label={t('Subsecțiunile teoriei', language)}>
         <button
           type="button"
           aria-pressed={activeSubTab === 'teorie'}
@@ -43,7 +45,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
           }`}
         >
           <BookOpen className="w-4 h-4" />
-          <span>Teorie</span>
+          <span>{t('Teorie', language)}</span>
         </button>
 
         <button
@@ -57,7 +59,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
           }`}
         >
           <Compass className="w-4 h-4" />
-          <span>Consecințe</span>
+          <span>{t('Consecințe', language)}</span>
         </button>
 
         <button
@@ -71,7 +73,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
           }`}
         >
           <ShieldCheck className="w-4 h-4" />
-          <span>Dovezi</span>
+          <span>{t('Dovezi', language)}</span>
         </button>
       </div>
 
@@ -110,12 +112,12 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
       {/* Essential Numerical Data Card */}
       <div className="bg-white border border-[#E2E6E0] rounded-xl p-5 space-y-3">
         <div className="text-[11px] font-bold tracking-wider uppercase text-[#4D6159]">
-          Date numerice esențiale
+          {t('Date numerice esențiale', language)}
         </div>
         <div className="divide-y divide-[#EEF1EC] text-xs">
           {ESSENTIAL_DATA_ROWS.map((row) => (
             <div key={row.label} className="py-2 flex items-center justify-between gap-2">
-              <span className="text-[#4D6159]">{row.label}</span>
+              <span className="text-[#4D6159]">{t(row.label, language)}</span>
               <span className="font-mono font-semibold text-[#10241D] tabular-nums text-right">
                 {row.value}
               </span>
@@ -128,14 +130,14 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
       <div className="bg-white border border-[#E2E6E0] rounded-xl p-5 space-y-3">
         <div className="text-[11px] font-bold tracking-wider uppercase text-[#4D6159] flex items-center gap-1.5">
           <Sigma className="w-3.5 h-3.5 text-[#0F4C3A]" />
-          Formule cheie
+          {t('Formule cheie', language)}
         </div>
         <div className="space-y-2.5">
           {FORMULAS_LIST.map((f) => (
             <div key={f.name} className="bg-[#FAF9F5] border border-[#E6EAE3] rounded-lg p-2.5">
-              <div className="text-[11px] font-medium text-[#556961]">{f.name}</div>
+              <div className="text-[11px] font-medium text-[#556961]">{t(f.name, language)}</div>
               <div className="font-mono text-xs font-bold text-[#0F4C3A] mt-0.5">
-                {f.formula}
+                <MathText text={f.formula} language={language} />
               </div>
             </div>
           ))}
@@ -145,7 +147,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
       {/* Useful External Links */}
       <div className="bg-white border border-[#E2E6E0] rounded-xl p-5 space-y-2.5">
         <div className="text-[11px] font-bold tracking-wider uppercase text-[#4D6159]">
-          Resurse & linkuri externe
+          {t('Resurse & linkuri externe', language)}
         </div>
         <div className="space-y-2">
           {EXTERNAL_LINKS.map((link) => (
@@ -158,9 +160,9 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
             >
               <div>
                 <div className="text-xs font-semibold text-[#0F4C3A] group-hover:underline">
-                  {link.title}
+                  {t(link.title, language)}
                 </div>
-                <div className="text-[11px] text-[#556961] mt-0.5">{link.source}</div>
+                <div className="text-[11px] text-[#556961] mt-0.5">{t(link.source, language)}</div>
               </div>
               <ExternalLink className="w-3.5 h-3.5 text-[#0F4C3A] shrink-0 mt-0.5" />
             </a>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Award, CheckCircle2, XCircle, RotateCcw, HelpCircle } from 'lucide-react';
 import { QUIZ_QUESTIONS } from '../data/lessonContent';
+import { t, translateTree, useLessonLanguage } from '../i18n';
 
 interface QuizTabProps {
   onQuizAnswerSound: (isCorrect: boolean) => void;
@@ -11,11 +12,13 @@ export const QuizTab: React.FC<QuizTabProps> = ({
   onQuizAnswerSound,
   onInteractSound,
 }) => {
+  const language = useLessonLanguage();
+  const questions = translateTree(QUIZ_QUESTIONS, language);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [submitted, setSubmitted] = useState(false);
 
   const answeredCount = Object.keys(answers).length;
-  const score = QUIZ_QUESTIONS.reduce((acc, q) => {
+  const score = questions.reduce((acc, q) => {
     return acc + (answers[q.id] === q.correctIndex ? 1 : 0);
   }, 0);
 
@@ -38,18 +41,18 @@ export const QuizTab: React.FC<QuizTabProps> = ({
         <div>
           <h2 className="text-xl font-bold text-[#10241D] flex items-center gap-2">
             <Award className="w-5 h-5 text-[#0F4C3A]" />
-            Test final de verificare a cunoștințelor
+            {t('Test final de verificare a cunoștințelor', language)}
           </h2>
           <p className="text-sm text-[#4D6159] mt-1">
-            10 întrebări cu feedback științific imediat despre mișcarea de revoluție, înclinarea axei și anotimpuri.
+            {t('10 întrebări cu feedback științific imediat despre mișcarea de revoluție, înclinarea axei și anotimpuri.', language)}
           </p>
         </div>
 
         <div className="flex items-center gap-3">
           <div className="bg-[#F6F7F4] border border-[#E2E6E0] rounded-lg px-4 py-2 text-right">
-            <div className="text-[11px] text-[#556961]">Progres / Scor</div>
+            <div className="text-[11px] text-[#556961]">{t('Progres / Scor', language)}</div>
             <div className="text-base font-bold font-mono tabular-nums text-[#0F4C3A]">
-              {score} / {QUIZ_QUESTIONS.length} ({answeredCount} răspunse)
+              {score} / {questions.length} ({answeredCount} {t('răspunse', language)})
             </div>
           </div>
           <button
@@ -58,7 +61,7 @@ export const QuizTab: React.FC<QuizTabProps> = ({
             className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg border border-[#D4DBD5] text-xs font-semibold text-[#10241D] hover:bg-[#F3F5F2] cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            Reia testul
+            {t('Reia testul', language)}
           </button>
         </div>
       </div>
@@ -73,7 +76,7 @@ export const QuizTab: React.FC<QuizTabProps> = ({
 
       {/* Questions List */}
       <div className="space-y-4">
-        {QUIZ_QUESTIONS.map((q, qIndex) => {
+        {questions.map((q, qIndex) => {
           const selected = answers[q.id];
           const isAnswered = selected !== undefined;
           const isCorrect = selected === q.correctIndex;
@@ -85,7 +88,7 @@ export const QuizTab: React.FC<QuizTabProps> = ({
             >
               <div className="flex items-center justify-between text-xs text-[#556961]">
                 <span className="font-semibold text-[#0F4C3A]">
-                  Întrebarea {qIndex + 1} din {QUIZ_QUESTIONS.length} · {q.topic}
+                  {t('Întrebarea', language)} {qIndex + 1} {t('din', language)} {questions.length} · {q.topic}
                 </span>
                 {isAnswered && (
                   <span
@@ -95,11 +98,11 @@ export const QuizTab: React.FC<QuizTabProps> = ({
                   >
                     {isCorrect ? (
                       <>
-                        <CheckCircle2 className="w-3.5 h-3.5" /> Corect
+                        <CheckCircle2 className="w-3.5 h-3.5" /> {t('Corect', language)}
                       </>
                     ) : (
                       <>
-                        <XCircle className="w-3.5 h-3.5" /> Incorect
+                        <XCircle className="w-3.5 h-3.5" /> {t('Incorect', language)}
                       </>
                     )}
                   </span>
@@ -157,7 +160,7 @@ export const QuizTab: React.FC<QuizTabProps> = ({
                 >
                   <HelpCircle className="w-4 h-4 shrink-0 mt-0.5" />
                   <div>
-                    <strong>Explicație științifică:</strong> {q.explanation}
+                    <strong>{t('Explicație științifică:', language)}</strong> {q.explanation}
                   </div>
                 </div>
               )}
@@ -167,21 +170,21 @@ export const QuizTab: React.FC<QuizTabProps> = ({
       </div>
 
       {/* Final Evaluation Summary */}
-      {answeredCount === QUIZ_QUESTIONS.length && (
+      {answeredCount === questions.length && (
         <div className="bg-[#0F4C3A] text-white rounded-xl p-6 flex flex-wrap items-center justify-between gap-4">
           <div>
             <div className="text-xs uppercase tracking-wider text-emerald-200 font-semibold">
-              Rezultat final
+              {t('Rezultat final', language)}
             </div>
             <h3 className="text-2xl font-bold mt-1">
-              Ai obținut {score} din {QUIZ_QUESTIONS.length} puncte ({Math.round((score / QUIZ_QUESTIONS.length) * 100)}%)
+              {t('Ai obținut', language)} {score} {t('din', language)} {questions.length} {t('puncte', language)} ({Math.round((score / questions.length) * 100)}%)
             </h3>
             <p className="text-sm text-emerald-100 mt-1">
               {score >= 9
-                ? 'Excelent! Stăpânești impecabil mecanismul astronomic al formării anotimpurilor.'
+                ? t('Excelent! Stăpânești impecabil mecanismul astronomic al formării anotimpurilor.', language)
                 : score >= 7
-                ? 'Foarte bine! Mai poți verifica micile detalii despre legile lui Kepler și unghiurile solare.'
-                : 'Îți recomandăm să revezi simulările din cele 4 planuri și tabul de Teorie, apoi să reiei testul.'}
+                ? t('Foarte bine! Mai poți verifica micile detalii despre legile lui Kepler și unghiurile solare.', language)
+                : t('Îți recomandăm să revezi simulările din cele 4 planuri și tabul de Teorie, apoi să reiei testul.', language)}
             </p>
           </div>
           <button
@@ -192,7 +195,7 @@ export const QuizTab: React.FC<QuizTabProps> = ({
             }}
             className="px-4 py-2.5 rounded-lg bg-white text-[#0F4C3A] font-semibold text-sm hover:bg-emerald-50 cursor-pointer"
           >
-            {submitted ? 'Reîncepe' : 'Resetează și încearcă din nou'}
+            {submitted ? t('Reîncepe', language) : t('Resetează și încearcă din nou', language)}
           </button>
         </div>
       )}

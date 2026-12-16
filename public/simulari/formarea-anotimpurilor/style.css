@@ -1612,6 +1612,16 @@
     color: #000000 !important;
   }
 }
+:where(#root) .season-dark-panel h3.season-dark-heading,
+:where(#root) .season-dark-panel h3,
+:where(#root) .season-dark-heading {
+  color: #f8fafc !important;
+}
+:where(#root) .font-mono sub {
+  font-size: 0.72em;
+  line-height: 0;
+  vertical-align: sub;
+}
 :where(#root) {
   --font-sans:system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-display:system-ui,-apple-system,"Segoe UI",sans-serif;

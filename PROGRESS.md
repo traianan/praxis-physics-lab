@@ -975,3 +975,10 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 - Verificate sintaxa surselor/bundle-ului și încadrarea numerică la n=3, 6, 12, 120. Inspecția vizuală/browser nu a fost posibilă din cauza restricției loopback a mediului.
 
 - Remediat ecranul Toolkit: regula `display:block` păstra canvasul Buffon vizibil în ciuda atributului `hidden`; pagina generată îl ascunde, iar scena afișează poligoanele, graficul și legenda corectă pentru metoda lui Arhimede. Verificat în Chrome: selectare scenă, valori la n=120 (3,141234 < π < 3,142311), animație 6→13 laturi, pauză/resetare și consolă fără erori.
+
+## 2026-12-16 — Revizie completă Formarea anotimpurilor și versiunea EN
+
+- Revizuite și localizate toate cele cinci secțiuni principale, subsecțiunile, ghidul cu formule și surse, problemele, testul și fișa PDF. Indicii sunt randate ca elemente `<sub>` sau caractere Unicode, nu cu `_`; titlurile panourilor întunecate au contrast lizibil.
+- Izolată localizarea React de traducerea automată fragmentară a paginii, care altera un titlu de grafic. Corectată umbrirea funcției de traducere în animația canvas; consola nu mai raportează erori JavaScript la redarea globului.
+- Regenerat bundle-ul și arhiva offline bilingvă; manifestele și hash-urile arhivei au fost sincronizate. `npm run build`, verificarea esbuild, `node --check` și `git diff --check` au reușit. Chrome: verificate toate taburile în EN, subtaburile, titlul Earth view, selectorii de latitudine și fișa PDF; fără text românesc rezidual în conținut (numele proprii păstrate).
+- Urmează commit și push pe `main`, apoi verificarea workflow-urilor GitHub și a publicării arhivei offline.

@@ -11,6 +11,7 @@ import {
   HelpCircle,
 } from 'lucide-react';
 import { LabPreferences } from '../types/lesson';
+import { t, useLessonLanguage } from '../i18n';
 
 export type ActiveModalType =
   | null
@@ -38,6 +39,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   onToggleWhiteboard,
   onOpenModal,
 }) => {
+  const language = useLessonLanguage();
   return (
     <header className="no-print bg-white border-b border-[#E3E7E1] sticky top-0 z-30">
       <div className="max-w-[1440px] mx-auto px-4 md:px-6 h-14 flex items-center justify-between gap-4">
@@ -68,12 +70,12 @@ export const TopBar: React.FC<TopBarProps> = ({
             {headerHidden ? (
               <>
                 <ChevronDown className="w-3.5 h-3.5" />
-                Arată antetul
+                {t('Arată antetul', language)}
               </>
             ) : (
               <>
                 <ChevronUp className="w-3.5 h-3.5" />
-                Ascunde antetul
+                {t('Ascunde antetul', language)}
               </>
             )}
           </button>
@@ -91,7 +93,7 @@ export const TopBar: React.FC<TopBarProps> = ({
             }`}
           >
             <Type className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Text / afișare</span>
+            <span className="hidden sm:inline">{t('Text / afișare', language)}</span>
           </button>
 
           <button
@@ -100,7 +102,7 @@ export const TopBar: React.FC<TopBarProps> = ({
             className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#31473E] hover:bg-[#F3F5F2] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <BookMarked className="w-3.5 h-3.5" />
-            <span className="hidden md:inline">Bibliotecă</span>
+            <span className="hidden md:inline">{t('Bibliotecă', language)}</span>
           </button>
 
           <button
@@ -109,7 +111,7 @@ export const TopBar: React.FC<TopBarProps> = ({
             className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#31473E] hover:bg-[#F3F5F2] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <LayoutGrid className="w-3.5 h-3.5" />
-            <span className="hidden md:inline">Toate lecțiile</span>
+            <span className="hidden md:inline">{t('Toate lecțiile', language)}</span>
           </button>
 
           <button
@@ -118,7 +120,7 @@ export const TopBar: React.FC<TopBarProps> = ({
             className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#31473E] hover:bg-[#F3F5F2] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <HelpCircle className="w-3.5 h-3.5" />
-            <span className="hidden lg:inline">Cum folosești laboratorul</span>
+            <span className="hidden lg:inline">{t('Cum folosești laboratorul', language)}</span>
           </button>
 
           <button
@@ -131,7 +133,7 @@ export const TopBar: React.FC<TopBarProps> = ({
             }`}
           >
             <Presentation className="w-3.5 h-3.5" />
-            <span>Mod tablă</span>
+            <span>{t('Mod tablă', language)}</span>
           </button>
 
           <button
@@ -146,18 +148,18 @@ export const TopBar: React.FC<TopBarProps> = ({
             {preferences.soundEnabled ? (
               <>
                 <Volume2 className="w-3.5 h-3.5 text-[#0F4C3A]" />
-                <span>Sunet activ</span>
+                <span>{t('Sunet activ', language)}</span>
               </>
             ) : (
               <>
                 <VolumeX className="w-3.5 h-3.5" />
-                <span>Sunet inactiv</span>
+                <span>{t('Sunet inactiv', language)}</span>
               </>
             )}
           </button>
 
           <span className="px-2 py-1.5 rounded-lg border border-[#DCE1DA] bg-[#FAF9F5] text-[11px] font-mono font-semibold text-[#172621] whitespace-nowrap shrink-0">
-            RO
+            {language.toUpperCase()}
           </span>
         </div>
       </div>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Calculator, ChevronDown, ChevronUp, CheckCircle2 } from 'lucide-react';
 import { SOLVED_PROBLEMS } from '../data/lessonContent';
+import { MathText, t, translateTree, useLessonLanguage } from '../i18n';
 
 interface SolvedProblemsTabProps {
   onInteractSound: () => void;
@@ -9,6 +10,8 @@ interface SolvedProblemsTabProps {
 export const SolvedProblemsTab: React.FC<SolvedProblemsTabProps> = ({
   onInteractSound,
 }) => {
+  const language = useLessonLanguage();
+  const problems = translateTree(SOLVED_PROBLEMS, language);
   const [openIds, setOpenIds] = useState<Record<string, boolean>>({
     'prob-1': true,
     'prob-2': false,
@@ -28,10 +31,10 @@ export const SolvedProblemsTab: React.FC<SolvedProblemsTabProps> = ({
         <div>
           <h2 className="text-xl font-bold text-[#10241D] flex items-center gap-2">
             <Calculator className="w-5 h-5 text-[#0F4C3A]" />
-            Probleme rezolvate pas cu pas
+            {t('Probleme rezolvate pas cu pas', language)}
           </h2>
           <p className="text-sm text-[#4D6159] mt-1">
-            Aplicații cantitative privind unghiul razelor solare, lungimea umbrelor, fluxul energetic și latitudinile caracteristice.
+            {t('Aplicații cantitative privind unghiul razelor solare, lungimea umbrelor, fluxul energetic și latitudinile caracteristice.', language)}
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -40,14 +43,14 @@ export const SolvedProblemsTab: React.FC<SolvedProblemsTabProps> = ({
             onClick={() => {
               onInteractSound();
               const allOpen: Record<string, boolean> = {};
-              SOLVED_PROBLEMS.forEach((p) => {
+                problems.forEach((p) => {
                 allOpen[p.id] = true;
               });
               setOpenIds(allOpen);
             }}
             className="px-3 py-1.5 rounded-lg border border-[#D4DBD5] text-xs font-medium text-[#10241D] hover:bg-[#F3F5F2] cursor-pointer"
           >
-            Deschide toate rezolvările
+            {t('Deschide toate rezolvările', language)}
           </button>
           <button
             type="button"
@@ -57,13 +60,13 @@ export const SolvedProblemsTab: React.FC<SolvedProblemsTabProps> = ({
             }}
             className="px-3 py-1.5 rounded-lg border border-[#D4DBD5] text-xs font-medium text-[#4D6159] hover:bg-[#F3F5F2] cursor-pointer"
           >
-            Restrânge
+            {t('Restrânge', language)}
           </button>
         </div>
       </div>
 
       <div className="space-y-3">
-        {SOLVED_PROBLEMS.map((prob) => {
+        {problems.map((prob) => {
           const isOpen = !!openIds[prob.id];
           return (
             <div
@@ -79,7 +82,7 @@ export const SolvedProblemsTab: React.FC<SolvedProblemsTabProps> = ({
                   <div className="flex items-center gap-2 text-xs text-[#556961] mb-1">
                     <span className="font-semibold text-[#0F4C3A]">{prob.difficulty}</span>
                     <span>·</span>
-                    <span className="font-mono">{prob.formula}</span>
+                  <span className="font-mono"><MathText text={prob.formula} language={language} /></span>
                   </div>
                   <h3 className="text-[15px] font-bold text-[#10241D]">{prob.title}</h3>
                 </div>
@@ -95,33 +98,33 @@ export const SolvedProblemsTab: React.FC<SolvedProblemsTabProps> = ({
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div className="bg-[#F6F7F4] border border-[#E2E6E0] rounded-lg p-3.5">
                       <div className="text-xs font-bold text-[#4D6159] uppercase tracking-wider mb-1.5">
-                        Date cunoscute
+                        {t('Date cunoscute', language)}
                       </div>
                       <ul className="space-y-1 text-xs font-mono text-[#10241D]">
                         {prob.given.map((g) => (
-                          <li key={g}>• {g}</li>
+                          <li key={g}>• <MathText text={g} language={language} /></li>
                         ))}
                       </ul>
                     </div>
 
                     <div className="bg-[#EAF3EE] border border-[#CBE0D5] rounded-lg p-3.5">
                       <div className="text-xs font-bold text-[#0F4C3A] uppercase tracking-wider mb-1.5">
-                        Formula utilizată
+                        {t('Formula utilizată', language)}
                       </div>
                       <div className="font-mono text-sm font-semibold text-[#0F4C3A]">
-                        {prob.formula}
+                        <MathText text={prob.formula} language={language} />
                       </div>
                     </div>
                   </div>
 
                   <div className="space-y-1.5">
                     <div className="text-xs font-bold text-[#4D6159] uppercase tracking-wider">
-                      Etapele rezolvării
+                      {t('Etapele rezolvării', language)}
                     </div>
                     <div className="bg-[#FAF9F5] border border-[#E6EAE3] rounded-lg p-3.5 space-y-1.5">
                       {prob.steps.map((s) => (
                         <div key={s} className="text-sm text-[#172621] font-mono leading-relaxed">
-                          {s}
+                          <MathText text={s} language={language} />
                         </div>
                       ))}
                     </div>
@@ -130,13 +133,13 @@ export const SolvedProblemsTab: React.FC<SolvedProblemsTabProps> = ({
                   <div className="flex flex-wrap items-center justify-between gap-3 bg-[#10241D] text-white rounded-lg px-4 py-3">
                     <div className="flex items-center gap-2 text-sm font-semibold">
                       <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                      <span>Rezultat:</span>
-                      <span className="font-mono text-amber-300">{prob.result}</span>
+                      <span>{t('Rezultatul', language)}:</span>
+                      <span className="font-mono text-amber-300"><MathText text={prob.result} language={language} /></span>
                     </div>
                   </div>
 
                   <p className="text-xs text-[#4D6159] leading-relaxed">
-                    <strong>Semnificație fizică:</strong> {prob.physicalMeaning}
+                    <strong>{t('Semnificație fizică', language)}:</strong> {prob.physicalMeaning}
                   </p>
                 </div>
               )}

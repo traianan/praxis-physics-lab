@@ -67,3 +67,16 @@ input[type="range"].lab-slider::-moz-range-thumb {
     color: #000000 !important;
   }
 }
+/* Keep lesson titles legible on the midnight-blue simulation panels. */
+.season-dark-panel h3.season-dark-heading,
+.season-dark-panel h3,
+.season-dark-heading {
+  color: #f8fafc !important;
+}
+
+/* Underscore notation in formulas denotes a true mathematical subscript. */
+.font-mono sub {
+  font-size: 0.72em;
+  line-height: 0;
+  vertical-align: sub;
+}

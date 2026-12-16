@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import { Sunrise, Sunset, Clock, Globe2 } from 'lucide-react';
 import { AstronomicalSnapshot } from '../types/lesson';
 import { computeAstronomy, formatDegMin, formatHoursToHM } from '../utils/astronomy';
+import { lessonDate, MathText, t, useLessonLanguage } from '../i18n';
 
 interface DayLengthExplorerProps {
   snapshot: AstronomicalSnapshot;
@@ -26,6 +27,7 @@ export const DayLengthExplorer: React.FC<DayLengthExplorerProps> = ({
   onLatitudeChange,
   onSelectDay,
 }) => {
+  const language = useLessonLanguage();
   const sunriseHour = 12 - snapshot.dayLengthHours / 2;
   const sunsetHour = 12 + snapshot.dayLengthHours / 2;
 
@@ -48,57 +50,57 @@ export const DayLengthExplorer: React.FC<DayLengthExplorerProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 className="text-xl font-bold text-[#10241D]">
-            Solstiții, echinocții și durata zilei pe Glob
+            {t('Solstiții, echinocții și durata zilei pe Glob', language)}
           </h2>
           <p className="text-sm text-[#4D6159]">
-            Cum variază durata zilei-lumină, arcul aparent al Soarelui și zonele polare în timpul revoluției
+            {t('Cum variază durata zilei-lumină, arcul aparent al Soarelui și zonele polare în timpul revoluției', language)}
           </p>
         </div>
         <span className="text-xs font-medium text-[#0F4C3A] bg-[#EAF3EE] px-3 py-1 rounded-full">
-          Modul 3 din 3
+          {t('Modul 3 din 3', language)}
         </span>
       </div>
 
       {/* 4 KPI Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <div className="bg-[#F6F7F4] border border-[#E2E6E0] rounded-xl p-3.5">
-          <div className="text-xs text-[#556961]">Durata zilei-lumină</div>
+          <div className="text-xs text-[#556961]">{t('Durata zilei-lumină', language)}</div>
           <div className="text-xl font-bold text-[#10241D] font-mono tabular-nums mt-1">
             {formatHoursToHM(snapshot.dayLengthHours)}
           </div>
           <div className="text-[11px] text-[#0F4C3A] mt-0.5">
             {snapshot.polarState === 'polar_day'
-              ? 'Zi polară continuă'
+              ? t('Zi polară continuă', language)
               : snapshot.polarState === 'polar_night'
-              ? 'Noapte polară continuă'
-              : `Noapte: ${formatHoursToHM(snapshot.nightLengthHours)}`}
+              ? t('Noapte polară continuă', language)
+              : `${t('Noapte', language)}: ${formatHoursToHM(snapshot.nightLengthHours)}`}
           </div>
         </div>
 
         <div className="bg-[#F6F7F4] border border-[#E2E6E0] rounded-xl p-3.5">
-          <div className="text-xs text-[#556961]">Răsărit / Apus solar local</div>
+          <div className="text-xs text-[#556961]">{t('Răsărit / Apus solar local', language)}</div>
           <div className="text-xl font-bold text-[#10241D] font-mono tabular-nums mt-1">
             {snapshot.polarState === 'normal'
               ? `${formatHoursToHM(sunriseHour).replace(' h ', ':').replace(' min', '')} / ${formatHoursToHM(sunsetHour).replace(' h ', ':').replace(' min', '')}`
               : snapshot.polarState === 'polar_day'
-              ? 'Fără apus'
-              : 'Fără răsărit'}
+              ? t('Fără apus', language)
+              : t('Fără răsărit', language)}
           </div>
-          <div className="text-[11px] text-[#556961] mt-0.5">Ora solară adevărată</div>
+          <div className="text-[11px] text-[#556961] mt-0.5">{t('Ora solară adevărată', language)}</div>
         </div>
 
         <div className="bg-[#F6F7F4] border border-[#E2E6E0] rounded-xl p-3.5">
-          <div className="text-xs text-[#556961]">Anotimp Emisfera Nordică</div>
+          <div className="text-xs text-[#556961]">{t('Anotimp Emisfera Nordică', language)}</div>
           <div className="text-xl font-bold text-[#10241D] mt-1">
-            {snapshot.seasonNorth}
+            {t(snapshot.seasonNorth, language)}
           </div>
           <div className="text-[11px] text-[#A6451A] mt-0.5">
-            Sudică: {snapshot.seasonSouth}
+            {t('Sudică', language)}: {t(snapshot.seasonSouth, language)}
           </div>
         </div>
 
         <div className="bg-[#F6F7F4] border border-[#E2E6E0] rounded-xl p-3.5">
-          <div className="text-xs text-[#556961]">Punct subsolar (Zenit 90°)</div>
+          <div className="text-xs text-[#556961]">{t('Punct subsolar (Zenit 90°)', language)}</div>
           <div className="text-lg font-bold text-[#10241D] mt-1 leading-tight">
             {snapshot.subsolarLabel}
           </div>
@@ -109,14 +111,14 @@ export const DayLengthExplorer: React.FC<DayLengthExplorerProps> = ({
       </div>
 
       {/* Sky Arc & 24h Day/Night Bar */}
-      <div className="rounded-xl overflow-hidden bg-[#050B18] border border-[#17253F] text-white p-5">
+      <div className="season-dark-panel rounded-xl overflow-hidden bg-[#050B18] border border-[#17253F] text-white p-5">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
-            <h3 className="text-sm font-semibold text-white">
-              Traiectoria aparentă a Soarelui deasupra orizontului ({latitudeDeg >= 0 ? `${latitudeDeg.toFixed(0)}° N` : `${Math.abs(latitudeDeg).toFixed(0)}° S`})
+            <h3 className="season-dark-heading text-sm font-semibold text-white">
+              {t('Traiectoria aparentă a Soarelui deasupra orizontului (45° N)', language).replace('(45° N)', `(${latitudeDeg >= 0 ? `${latitudeDeg.toFixed(0)}° N` : `${Math.abs(latitudeDeg).toFixed(0)}° S`})`)}
             </h3>
             <p className="text-xs text-slate-300">
-              {snapshot.dateLabel} — {snapshot.astronomicalEvent ?? `Sezon: ${snapshot.seasonNorth} (N) / ${snapshot.seasonSouth} (S)`}
+              {lessonDate(snapshot.dateLabel, language)} — {snapshot.astronomicalEvent ? t(snapshot.astronomicalEvent, language) : `${t('Sezon', language)}: ${t(snapshot.seasonNorth, language)} (N) / ${t(snapshot.seasonSouth, language)} (S)`}
             </p>
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -136,7 +138,7 @@ export const DayLengthExplorer: React.FC<DayLengthExplorerProps> = ({
                     : 'bg-white/10 text-slate-200 hover:bg-white/20'
                 }`}
               >
-                {b.lbl}
+                {language === 'en' ? ({79:'Mar 20',172:'Jun 21',265:'Sep 22',355:'Dec 21'} as Record<number,string>)[b.d] : b.lbl}
               </button>
             ))}
           </div>
@@ -164,7 +166,7 @@ export const DayLengthExplorer: React.FC<DayLengthExplorerProps> = ({
                 VEST
               </text>
               <text x={arcCx} y={arcCy + 20} textAnchor="middle" fill="#94A3B8" fontSize="10">
-                SUD (meridianul amiezii)
+                {language === 'en' ? 'SOUTH (noon meridian)' : 'SUD (meridianul amiezii)'}
               </text>
 
               {/* Dashed Sky Meridian */}
@@ -208,7 +210,7 @@ export const DayLengthExplorer: React.FC<DayLengthExplorerProps> = ({
                     fontFamily="JetBrains Mono"
                     fontWeight="700"
                   >
-                    h_max = {formatDegMin(snapshot.solarAltitudeDeg)}
+                    <MathText text={`h_max = ${formatDegMin(snapshot.solarAltitudeDeg)}`} language={language} />
                   </text>
                 </>
               ) : (
@@ -220,7 +222,7 @@ export const DayLengthExplorer: React.FC<DayLengthExplorerProps> = ({
                   fontSize="12"
                   fontWeight="600"
                 >
-                  Soarele rămâne sub orizont (Noapte polară)
+                  {t('Soarele rămâne sub orizont (Noapte polară)', language)}
                 </text>
               )}
             </svg>
@@ -232,11 +234,11 @@ export const DayLengthExplorer: React.FC<DayLengthExplorerProps> = ({
               <div className="flex items-center justify-between text-xs font-medium">
                 <span className="inline-flex items-center gap-1.5 text-amber-300">
                   <Sunrise className="w-4 h-4" />
-                  Zi-lumină: {formatHoursToHM(snapshot.dayLengthHours)}
+                  {t('Zi-lumină', language)}: {formatHoursToHM(snapshot.dayLengthHours)}
                 </span>
                 <span className="inline-flex items-center gap-1.5 text-sky-300">
                   <Sunset className="w-4 h-4" />
-                  Noapte: {formatHoursToHM(snapshot.nightLengthHours)}
+                  {t('Noapte', language)}: {formatHoursToHM(snapshot.nightLengthHours)}
                 </span>
               </div>
 
@@ -262,12 +264,12 @@ export const DayLengthExplorer: React.FC<DayLengthExplorerProps> = ({
                 )}
                 {snapshot.dayLengthHours >= 24 && (
                   <div className="w-full bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 flex items-center justify-center text-xs font-bold text-slate-950 font-mono">
-                    24 h 00 min — Zi polară (Soare de la miezul nopții)
+                    24 h 00 min — {language === 'en' ? 'Polar day (midnight sun)' : 'Zi polară (Soare de la miezul nopții)'}
                   </div>
                 )}
                 {snapshot.dayLengthHours <= 0 && (
                   <div className="w-full bg-[#091224] flex items-center justify-center text-xs font-semibold text-sky-300 font-mono">
-                    0 h 00 min — Noapte polară
+                    0 h 00 min — {t('Noapte polară', language)}
                   </div>
                 )}
               </div>
@@ -275,7 +277,7 @@ export const DayLengthExplorer: React.FC<DayLengthExplorerProps> = ({
               <div className="flex justify-between text-[10px] font-mono text-slate-400">
                 <span>00:00</span>
                 <span>06:00</span>
-                <span>12:00 (Amiază)</span>
+                <span>{t('12:00 (Amiază)', language)}</span>
                 <span>18:00</span>
                 <span>24:00</span>
               </div>
@@ -285,7 +287,7 @@ export const DayLengthExplorer: React.FC<DayLengthExplorerProps> = ({
               <div className="flex justify-between text-xs">
                 <span className="text-slate-200 font-medium flex items-center gap-1.5">
                   <Clock className="w-3.5 h-3.5 text-emerald-400" />
-                  Testează latitudinea pe Glob
+                  {t('Testează latitudinea pe Glob', language)}
                 </span>
                 <span className="font-mono text-emerald-300">
                   {latitudeDeg >= 0 ? `${latitudeDeg.toFixed(1)}° N` : `${Math.abs(latitudeDeg).toFixed(1)}° S`}
@@ -313,19 +315,19 @@ export const DayLengthExplorer: React.FC<DayLengthExplorerProps> = ({
         <div className="px-4 py-3 border-b border-[#E2E6E0] bg-[#F6F7F4] flex items-center justify-between">
           <h4 className="text-sm font-bold text-[#10241D] flex items-center gap-1.5">
             <Globe2 className="w-4 h-4 text-[#0F4C3A]" />
-            Compararea simultană a latitudinilor la data de {snapshot.dateLabel}
+            {t('Compararea simultană a latitudinilor la data de', language)} {lessonDate(snapshot.dateLabel, language)}
           </h4>
-          <span className="text-xs text-[#556961]">Click pe un rând pentru a selecta latitudinea</span>
+          <span className="text-xs text-[#556961]">{t('Click pe un rând pentru a selecta latitudinea', language)}</span>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
               <tr className="border-b border-[#E2E6E0] text-[#556961] bg-[#FAF9F5]">
-                <th className="py-2.5 px-4 font-semibold">Regiune / Paralelă</th>
-                <th className="py-2.5 px-3 font-semibold">Latitudine</th>
-                <th className="py-2.5 px-3 font-semibold">Anotimp</th>
-                <th className="py-2.5 px-3 font-semibold">h_max (amiază)</th>
-                <th className="py-2.5 px-3 font-semibold">Durata zilei</th>
+                <th className="py-2.5 px-4 font-semibold">{t('Regiune / Paralelă', language)}</th>
+                <th className="py-2.5 px-3 font-semibold">{t('Latitudine', language)}</th>
+                <th className="py-2.5 px-3 font-semibold">{t('Anotimp', language)}</th>
+                <th className="py-2.5 px-3 font-semibold"><MathText text="h_max (amiază)" language={language} /></th>
+                <th className="py-2.5 px-3 font-semibold">{t('Durata zilei', language)}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#EEF1EC]">
@@ -339,17 +341,17 @@ export const DayLengthExplorer: React.FC<DayLengthExplorerProps> = ({
                       isSelected ? 'bg-[#EAF3EE]' : 'hover:bg-[#F8F7F2]'
                     }`}
                   >
-                    <td className="py-2.5 px-4 font-medium text-[#10241D]">{row.name}</td>
+                    <td className="py-2.5 px-4 font-medium text-[#10241D]">{t(row.name, language)}</td>
                     <td className="py-2.5 px-3 font-mono tabular-nums text-[#4D6159]">
                       {row.lat >= 0 ? `${row.lat}° N` : `${Math.abs(row.lat)}° S`}
                     </td>
                     <td className="py-2.5 px-3 text-[#10241D]">
-                      {row.lat >= 0 ? row.snap.seasonNorth : row.snap.seasonSouth}
+                      {t(row.lat >= 0 ? row.snap.seasonNorth : row.snap.seasonSouth, language)}
                     </td>
                     <td className="py-2.5 px-3 font-mono tabular-nums text-[#10241D]">
                       {row.snap.solarAltitudeDeg > 0
                         ? formatDegMin(row.snap.solarAltitudeDeg)
-                        : '0° (sub orizont)'}
+                        : t('0° (sub orizont)', language)}
                     </td>
                     <td className="py-2.5 px-3 font-mono tabular-nums font-semibold text-[#0F4C3A]">
                       {formatHoursToHM(row.snap.dayLengthHours)}
