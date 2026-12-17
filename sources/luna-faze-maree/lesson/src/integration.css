@@ -64,7 +64,7 @@ body[data-praxis-course] nav:has(> .praxis-course-sections:empty) { display: non
 .mp-root .mp-toolbar .mp-lesson-tools { padding: 0; }
 .mp-root .mp-lesson-about { margin-block: 1rem; }
 .mp-root .mp-lesson-about summary { cursor: pointer; min-height: 44px; align-content: center; }
-.mp-root .mp-section.is-dark .mp-section-head h3 { color: #eef6ff; }
+#praxis-original .mp-section.is-dark .mp-section-head h3 { color: #eef6ff; }
 .mp-root .mp-hero .mp-eyebrow { color: #9af4dd; }
 /* The shared whiteboard moves the active module outside the React root. */
 .praxis-whiteboard-dialog .mp-section.is-dark .mp-section-head h3 { color: #eef6ff; }

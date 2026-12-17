@@ -1,8 +1,25 @@
 import { useMemo } from 'react';
-import { DEG, MOON, fmtHM, nf, norm360 } from '../astro.js';
-import { K_TIDE, P2, cosZenith, LUNAR_DAY_H, SUN_MOON_RATIO, springNeap, illum } from '../lunar.js';
+import { DEG, MOON, fmtHM, nf, norm360, clamp } from '../astro.js';
+import { K_TIDE, P2, cosZenith, LUNAR_DAY_H, SUN_MOON_RATIO, springNeap, illum, phaseName } from '../lunar.js';
 import { Stars, Arrow } from '../ui.jsx';
 import { HalfLit } from './Phases.jsx';
+
+function seekChartWithKeyboard(event, value, max, step, onPick) {
+  let next;
+  switch (event.key) {
+    case 'ArrowLeft':
+    case 'ArrowDown': next = value - step; break;
+    case 'ArrowRight':
+    case 'ArrowUp': next = value + step; break;
+    case 'PageDown': next = value - step * 10; break;
+    case 'PageUp': next = value + step * 10; break;
+    case 'Home': next = 0; break;
+    case 'End': next = max; break;
+    default: return;
+  }
+  event.preventDefault();
+  onPick?.(clamp(next, 0, max));
+}
 
 // Contur deformat (maree de echilibru, exagerat): r(θ) = R(1 + Σ εᵢ·P2(cos(θ − θᵢ)))
 const bulgePath = (cx, cy, R, terms) =>
@@ -146,7 +163,7 @@ export function TideChart({ lat, dec, t, onPick }) {
     if (v[0] >= v[1]) hi.unshift({ t: 0, h: v[0] });
     return { path: v.map((h, i) => `${i ? 'L' : 'M'}${X((i / n) * T)},${Y(h)}`).join(' '), highs: hi };
   }, [lat, dec]); // eslint-disable-line react-hooks/exhaustive-deps
-  const tt = t % T;
+  const tt = clamp(t, 0, T);
   const pick = (e) => {
     const r = e.currentTarget.getBoundingClientRect();
     const x = ((e.clientX - r.left) / r.width) * W;
@@ -154,7 +171,20 @@ export function TideChart({ lat, dec, t, onPick }) {
     if (v >= 0 && v <= T) onPick?.(v);
   };
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="mp-svg mp-chart" onClick={pick}>
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      className="mp-svg mp-chart"
+      role="slider"
+      tabIndex={0}
+      aria-label="Timpul în graficul nivelului mareei"
+      aria-orientation="horizontal"
+      aria-valuemin={0}
+      aria-valuemax={T}
+      aria-valuenow={+tt.toFixed(2)}
+      aria-valuetext={`${fmtHM(tt)}; nivelul apei ${nf(tideHeight(lat, dec, tt) * 100, 0)} cm`}
+      onClick={pick}
+      onKeyDown={(event) => seekChartWithKeyboard(event, tt, T, 0.25, onPick)}
+    >
       {[-0.4, -0.2, 0, 0.2, 0.4].map((h) => (
         <g key={h}>
           <line x1={pad.l} x2={W - pad.r} y1={Y(h)} y2={Y(h)} stroke={h === 0 ? '#c9cec8' : '#eceee9'} />
@@ -243,7 +273,7 @@ export function SpringNeapChart({ E, onPick }) {
   const X = (e) => pad.l + (e / 360) * gw;
   const Y = (a) => pad.t + gh - (a / 1.6) * gh;
   const path = Array.from({ length: 181 }, (_, i) => `${i ? 'L' : 'M'}${X(i * 2)},${Y(springNeap(i * 2))}`).join(' ');
-  const e = norm360(E);
+  const e = clamp(E, 0, 360);
   const pick = (ev) => {
     const r = ev.currentTarget.getBoundingClientRect();
     const x = ((ev.clientX - r.left) / r.width) * W;
@@ -252,7 +282,20 @@ export function SpringNeapChart({ E, onPick }) {
   };
   const marks = [[0, 'Lună nouă'], [90, 'Primul pătrar'], [180, 'Lună plină'], [270, 'Ultimul pătrar'], [360, 'Lună nouă']];
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="mp-svg mp-chart" onClick={pick}>
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      className="mp-svg mp-chart"
+      role="slider"
+      tabIndex={0}
+      aria-label="Elongația Lunii în graficul mareelor vii și moarte"
+      aria-orientation="horizontal"
+      aria-valuemin={0}
+      aria-valuemax={360}
+      aria-valuenow={+e.toFixed(1)}
+      aria-valuetext={`${phaseName(e)}; ${nf(e, 1)}°; amplitudine relativă ${nf(springNeap(e), 2)}`}
+      onClick={pick}
+      onKeyDown={(event) => seekChartWithKeyboard(event, e, 360, 2, onPick)}
+    >
       {[0.5, 1, 1.5].map((a) => (
         <g key={a}>
           <line x1={pad.l} x2={W - pad.r} y1={Y(a)} y2={Y(a)} stroke="#eceee9" />
