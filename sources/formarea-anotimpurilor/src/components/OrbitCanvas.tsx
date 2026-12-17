@@ -454,7 +454,9 @@ export const OrbitCanvas: React.FC<OrbitCanvasProps> = ({
         const perspective = 900 / (900 - z2);
         return {
           sx: cx + x1 * perspective,
-          sy: cy + y2 * perspective,
+          // Camera Y is upward; Canvas Y is downward. Flip it so increasing
+          // orbital longitude remains counterclockwise when viewed from +Z.
+          sy: cy - y2 * perspective,
           depth: z2,
           scale: perspective,
         };
