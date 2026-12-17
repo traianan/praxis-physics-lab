@@ -282,7 +282,7 @@ function BrakeTab() {
   const dist = (MOON.mean * 1000 - 0.038 * years * 1e6) / 1000;
   return (
     <Section title="Frânarea mareică: ziua se lungește, Luna se îndepărtează" subtitle="Rotația Pământului duce umflătura mareică înaintea Lunii, iar atracția dintre ele schimbă energie de rotație." tag="Model" dark>
-      <TidalBraking lag={lag} />
+      <TidalBraking lag={lag} years={years} dayHours={dayThen} />
       <div className="mp-controls">
         <Slider label="Unghiul de defazaj (exagerat; real ≈ 3°)" value={lag} min={0} max={30} step={1} onChange={setLag} format={(v) => `${v}°`} />
         <Slider label="Acum câți milioane de ani" value={years} min={0} max={600} step={10} onChange={setYears} format={(v) => `${v} mil. ani`} accent="#ffd166" />

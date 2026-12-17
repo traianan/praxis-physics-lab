@@ -135,7 +135,7 @@ export function Barycenter({ ratio, th, d = MOON.mean, R = R_EARTH }) {
  * Frânarea mareică: umflătura e dusă înaintea Lunii de rotația Pământului (unghiul lag, exagerat).
  * Luna trage umflătura înapoi (Pământul încetinește), umflătura trage Luna înainte (Luna se îndepărtează).
  */
-export function TidalBraking({ lag }) {
+export function TidalBraking({ lag, years, dayHours }) {
   const W = 760;
   const H = 380;
   const cx = 200;
@@ -191,6 +191,12 @@ export function TidalBraking({ lag }) {
           </g>
         ))}
         <line x1={X(0)} y1={Y(24)} x2={X(600)} y2={Y(24 - (2.3e-5 * 600e6) / 3600)} stroke="rgba(255,209,102,0.6)" strokeDasharray="4 4" />
+        <g className="mp-current-age-marker">
+          <line x1={X(years)} y1={gy} x2={X(years)} y2={Y(dayHours)} stroke="#ff8a5c" strokeWidth="1.5" strokeDasharray="3 3" />
+          <circle cx={X(years)} cy={Y(dayHours)} r="6" fill="#ff8a5c" stroke="#fff" strokeWidth="1.5">
+            <title>{nf(years, 0)} milioane de ani în urmă · {nf(dayHours, 1)} h</title>
+          </circle>
+        </g>
         {DATA.map(([ma, h, l]) => (
           <g key={l}>
             <circle cx={X(ma)} cy={Y(h)} r="4.5" fill="#ffd166" />
