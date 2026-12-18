@@ -86,6 +86,8 @@ for(const file of ['math','i18n','audio','sims','quiz','app']){
   js=patch(js,'if (master) master.gain.setTargetAtTime(enabled ? 0.5 : 0.0001, ctx.currentTime, 0.05);','if(master){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setValueAtTime(enabled?0.5:0,ctx.currentTime);}');
  }
  if(file==='sims'){
+  js=patch(js,'/* lichid eter în exces, la partea închisă */','/* lichid eter în exces, imediat deasupra mercurului */');
+  js=patch(js,'g.fillRect(x - 6, topY + 4, 12, th);\n          txt(g, \'eter\', x + 10, topY + 4 + th / 2 + 3, { size: 8, color: COL.cyan });','var liquidTop = Math.max(topY + 8, hy - th);\n          g.fillRect(x - 6, liquidTop, 12, hy - liquidTop);\n          txt(g, \'eter\', x + 10, liquidTop + (hy - liquidTop) / 2 + 3, { size: 8, color: COL.cyan });');
   js=patch(js,'psat: Psat, faze: Faze','psat: Psat, faze: Faze, andrews: global.PraxisAndrews.create({fit:fit,txt:txt,colors:COL})');
   js=js.replace(/function fit\(cv\) \{[\s\S]*?return \{ g: g, w: w, h: h \};\s*\}/,'function fit(cv){return global.PraxisApplicationsCanvas.prepare(cv);}');
   js=patch(js,'g.fillStyle = opt.color || COL.text;','g.fillStyle = COL.text;');

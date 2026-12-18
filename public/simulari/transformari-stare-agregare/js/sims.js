@@ -425,12 +425,13 @@
           var yy = topY + 8 + ((k * 37 + i * 13) % Math.max(4, (hy - topY - 10)));
           g.fillRect(x - 4 + (k % 4) * 2.4, yy, 1.6, 1.6);
         }
-        /* lichid eter în exces, la partea închisă */
+        /* lichid eter în exces, imediat deasupra mercurului */
         if (p >= pm * 0.995 && d > D_SAT) {
           var th = Math.min(16, (d - D_SAT) * 0.28);
           g.fillStyle = 'rgba(34,211,238,.75)';
-          g.fillRect(x - 6, topY + 4, 12, th);
-          txt(g, 'eter', x + 10, topY + 4 + th / 2 + 3, { size: 8, color: COL.cyan });
+          var liquidTop = Math.max(topY + 8, hy - th);
+          g.fillRect(x - 6, liquidTop, 12, hy - liquidTop);
+          txt(g, 'eter', x + 10, liquidTop + (hy - liquidTop) / 2 + 3, { size: 8, color: COL.cyan });
         }
         /* linia nivelului pentru tubul activ */
         if (active) {
