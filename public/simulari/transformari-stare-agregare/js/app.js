@@ -191,7 +191,7 @@
     });
 
     /* --- fierberea --- */
-    bind('fieP', function (v) { fierb.setPressure(v); redraw('fierb'); out('fiePOut', v + ' tori'); });
+    bind('fieP', function (v) { fierb.setPressure(v); redraw('fierb'); redraw('psat'); out('fiePOut', v + ' tori'); });
     bind('fieQ', function (v) { fierb.q = v; out('fieQOut', v + ' % (' + v*8 + ' W)'); });
     on('fieSyringe', function () {
       fierb.pull();

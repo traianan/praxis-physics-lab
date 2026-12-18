@@ -30,10 +30,11 @@ body=body.replace(/<header class="site-header">[\s\S]*?<\/header>/,'').replace(/
  .replace(/<div class="prose">\s*<h3 data-i18n="res\.src\.title">[\s\S]*?<\/div>/,'')
  .replace(/<!--[\s\S]*?-->/g,'');
 body=body.replace(/(<([a-z][a-z0-9]*)\b[^>]*data-i18n="([^"]+)"[^>]*>)[\s\S]*?<\/\2>/gi,(all,open,tag,key)=>open+(locales.ro.strings[key]??'')+'</'+tag+'>');
-body=body.replace('<section class="view" id="view-faze">',liquefactionSection(locales.ro.strings)+'<section class="view" id="view-faze">');
-body=body.replace('<li><a href="#topire" data-nav="topire">','<li><a href="#lichefiere" data-nav="lichefiere"><b>8</b><span data-i18n="home.map.9">'+locales.ro.strings['home.map.9']+'</span></a></li><li><a href="#topire" data-nav="topire">');
+body=body.replace('<section class="view" id="view-quiz">',liquefactionSection(locales.ro.strings)+'<section class="view" id="view-quiz">');
 body=body.replace('<b>13</b>','<b>15</b>');
-let card=0;body=body.replace('<ol class="toc">','<ol class="lesson-map">').replace(/(<a href="#[^"]+" data-nav="[^"]+">)<b>[^<]*<\/b>(<span data-i18n="home\.map\.\d+">)/g,(_,open,caption)=>open+'<b class="lesson-map-number">'+(++card)+'</b>'+caption);
+const learningPaths=[['phase.path.core',[['topire','home.map.1'],['anomalie','home.map.2'],['tabele','home.map.3']]],['phase.path.vapour',[['vaporizare','home.map.4'],['vid','home.map.5'],['evap','home.map.6'],['fierbere','home.map.7']]],['phase.path.diagram',[['faze','home.map.8']]],['phase.path.advanced',[['lichefiere','home.map.9']]]];
+const learningMap='<div class="learning-paths"><p class="learning-path-prompt" data-i18n="phase.path.prompt">'+locales.ro.strings['phase.path.prompt']+'</p>'+learningPaths.map(([titleKey,items])=>'<section class="learning-path"><h3 data-i18n="'+titleKey+'">'+locales.ro.strings[titleKey]+'</h3><ol>'+items.map(([topic,key],i)=>'<li><a href="#'+topic+'" data-nav="'+topic+'"><b class="lesson-map-number">'+(i+1)+'</b><span data-i18n="'+key+'">'+locales.ro.strings[key]+'</span></a></li>').join('')+'</ol></section>').join('')+'</div>';
+body=body.replace(/<ol class="toc">[\s\S]*?<\/ol>/,learningMap);
 let problem=0;body=body.replace(/<span class="ex-badge">[\s\S]*?<\/span>/g,()=>'<span class="ex-badge" data-i18n="problem.'+(++problem)+'">Problema '+problem+'</span>');
 const evaporationRate='<section class="evaporation-rate"><h3 data-content-type="formula" data-i18n="eva.rate.title">'+locales.ro.strings['eva.rate.title']+'</h3><p data-i18n="eva.rate.definition">'+locales.ro.strings['eva.rate.definition']+'</p><div class="fx" data-fx="\\overline{v}_{\\mathrm{ev}}=\\frac{\\Delta m_{\\mathrm{ev}}}{\\Delta t},\\qquad v_{\\mathrm{ev}}=-\\frac{d m_l}{d t}"></div><p data-i18n="eva.rate.units">'+locales.ro.strings['eva.rate.units']+'</p><p data-i18n="eva.rate.dalton">'+locales.ro.strings['eva.rate.dalton']+'</p><div class="fx" data-fx="v_{\\mathrm{ev}}\\simeq k\\,S\\,[p_{\\mathrm{sat}}(T)-p_v]"></div><p data-i18n="eva.rate.symbols">'+locales.ro.strings['eva.rate.symbols']+'</p><p class="model-note" data-i18n="eva.rate.interpretation">'+locales.ro.strings['eva.rate.interpretation']+'</p></section>';
 body=body.replace('<p data-i18n="eva.p2">',evaporationRate+'<p data-i18n="eva.p2">');
@@ -54,10 +55,12 @@ body=body.replace('id="evapT" min="270" max="380"','id="evapT" min="280" max="36
 body=body.replace('id="tubT" min="270" max="330"','id="tubT" min="270" max="305"');
 body=body.replace('id="fazeT" min="180" max="400" step="1"','id="fazeT" min="180" max="400" step="0.01"').replace('id="fazeP" min="0" max="100" step="1"','id="fazeP" min="0" max="100" step="0.001"');
 body=body.replace('id="fazeT" min="180" max="400" step="0.01" value="290"','id="fazeT" min="180" max="400" step="0.01" value="273.16"').replace('id="fazeP" min="0" max="100" step="0.001" value="50"','id="fazeP" min="0" max="100" step="0.001" value="39.8"');
+body=body.replace('id="fazeState">','id="fazeState" aria-live="polite">').replace('id="fazeProc">','id="fazeProc" aria-live="polite">');
 body=body.replace(/<canvas\b[^>]*>/g,tag=>tag.includes('style=')?tag:tag.replace('<canvas','<canvas style="min-width:'+tag.match(/width="(\d+)"/)[1]+'px"'));
 for(const [before,key]of [['gheață: 334 kJ/kg','home.iceValue'],['apă: 2,26·10⁶ J/kg','home.waterValue'],['echilibru dinamic','home.dynamicValue']])body=body.replace('<small>'+before+'</small>','<small data-i18n="'+key+'">'+locales.ro.strings[key]+'</small>');
 body=body.replace(/(<canvas\b[^>]*id="fazeCanvas"[^>]*><\/canvas><\/div>)/,'$1<ul class="phase-legend"><li><i class="melting"></i><span data-i18n="faze.pr.top">'+locales.ro.strings['faze.pr.top']+'</span></li><li><i class="vaporisation"></i><span data-i18n="faze.pr.vap">'+locales.ro.strings['faze.pr.vap']+'</span></li><li><i class="sublimation"></i><span data-i18n="faze.pr.subl">'+locales.ro.strings['faze.pr.subl']+'</span></li></ul>');
-const topics=['home','lichefiere','topire','anomalie','tabele','vaporizare','vid','evap','fierbere','faze','quiz','resurse'];
+body=body.replace(/(<canvas\b[^>]*id="psatCanvas"[^>]*><\/canvas><\/div>)/,'$1<ul class="phase-legend"><li><i class="boiling-pressure"></i><span data-i18n="boil.pressure.legend">'+locales.ro.strings['boil.pressure.legend']+'</span></li></ul><p class="demo-hint" data-i18n="boil.pressure.link">'+locales.ro.strings['boil.pressure.link']+'</p>');
+const topics=['home','topire','anomalie','tabele','vaporizare','vid','evap','fierbere','faze','lichefiere','quiz','resurse'];
 const kinds={home:'introduction',topire:'theory',anomalie:'diagram',tabele:'diagram',vaporizare:'theory',vid:'experiment',evap:'experiment',fierbere:'experiment',lichefiere:'experiment',faze:'diagram',quiz:'assessment',resurse:'resources'};
 for(const key of topics)body=body.replace('<h2 data-i18n="sec.'+key+'.title"','<h2 data-content-type="'+kinds[key]+'" data-i18n="sec.'+key+'.title"');
 body='<nav id="mainNav" class="tabs" aria-label="Secțiunea lecției">'+topics.map(key=>'<a class="tab" href="#'+key+'" data-nav="'+key+'" data-tab="'+key+'" data-content-type="'+kinds[key]+'" data-i18n="'+(key==='home'?'nav.home':'sec.'+key+'.short')+'">'+(locales.ro.strings[key==='home'?'nav.home':'sec.'+key+'.short']||key)+'</a>').join('')+'</nav>'+body;
@@ -145,6 +148,7 @@ for(const file of ['math','i18n','audio','sims','quiz','app']){
   js=patch(js,'home: [],','home: [], lichefiere: [\'andrews\'],');
   js=patch(js,"'psat', 'faze'];","'psat', 'faze', 'andrews'];");
   js=patch(js,'fierb.pSet = v;','fierb.setPressure(v);');
+   js=patch(js,"bind('fieP', function (v) { fierb.setPressure(v); redraw('fierb'); out('fiePOut', v + ' tori'); });","bind('fieP', function (v) { fierb.setPressure(v); redraw('fierb'); redraw('psat'); out('fiePOut', v + ' tori'); });");
   js=patch(js,"out('fieQOut', v + ' %');","out('fieQOut', v + ' % (' + v*8 + ' W)');");
   js=patch(js,'fierb.pulse = 3.2;','fierb.pull();');
   js=patch(js,"num(fi.T, 1) + ' °C'","num(fi.T, fi.mode==='syringe'?3:1) + ' °C'");
@@ -167,7 +171,20 @@ for(const file of ['math','i18n','audio','sims','quiz','app']){
   js=patch(js,"var id = ol.getAttribute('data-steps');","var id = ol.getAttribute('data-steps');var expanded=[].slice.call(ol.querySelectorAll('li[data-i].open')).map(function(row){return row.dataset.i;});");
   js=patch(js,'global.MathJ.typeset(ol);',`global.MathJ.typeset(ol);expanded.forEach(function(index){var row=ol.querySelector('li[data-i="'+index+'"]');if(row){row.classList.add('open');row.querySelector('.step-head').setAttribute('aria-expanded','true');}});`);
  }
- if(file==='sims')js=phaseLayout(js);
+  if(file==='sims'){
+   js=phaseLayout(js);
+   js=patch(js,"var p = psatW(this.t);\n      dash(g, X(this.t), y0, X(this.t), Y(p), 'rgba(244,63,94,.5)');",`var p = psatW(this.t);
+      var selectedPressure = global.Sims.get('fierb').pSet, low = 0, high = 200;
+      for (var n = 0; n < 28; n++) { var mid = (low + high) / 2; if (psatW(mid) < selectedPressure) low = mid; else high = mid; }
+      var boilT = (low + high) / 2, boilX = X(boilT), boilY = Y(selectedPressure);
+      dash(g, x0, boilY, boilX, boilY, 'rgba(217,119,6,.86)');
+      dash(g, boilX, y0, boilX, boilY, 'rgba(217,119,6,.86)');
+      g.fillStyle = COL.gold; g.beginPath(); g.arc(boilX, boilY, 5.2, 0, 7); g.fill();
+      g.strokeStyle = '#fff'; g.lineWidth = 1.3; g.stroke();
+      txt(g, 'T_f = ' + fmt(boilT, 1) + ' °C', Math.min(boilX + 7, W - 67), boilY - 7, { size: 9.5, bold: true, color: COL.bright });
+      dash(g, X(this.t), y0, X(this.t), Y(p), 'rgba(244,63,94,.5)');`);
+   js=patch(js,'g.fillStyle = COL.red; g.beginPath(); g.arc(cx, cy, 5.6, 0, 7);',"dash(g, x0, cy, cx, cy, 'rgba(107,114,128,.48)');\n      dash(g, cx, y0, cx, cy, 'rgba(107,114,128,.48)');\n      g.fillStyle = COL.red; g.beginPath(); g.arc(cx, cy, 5.6, 0, 7);");
+  }
  await write('public/simulari/'+id+'/js/'+file+'.js',js);
 }
 const files=['index.html','css/styles.css',...['math','i18n','audio','sims','quiz','app'].map(x=>'js/'+x+'.js')];

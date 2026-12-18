@@ -660,6 +660,14 @@
       });
       /* punctul curent */
       var p = psatW(this.t);
+      var selectedPressure = global.Sims.get('fierb').pSet, low = 0, high = 200;
+      for (var n = 0; n < 28; n++) { var mid = (low + high) / 2; if (psatW(mid) < selectedPressure) low = mid; else high = mid; }
+      var boilT = (low + high) / 2, boilX = X(boilT), boilY = Y(selectedPressure);
+      dash(g, x0, boilY, boilX, boilY, 'rgba(217,119,6,.86)');
+      dash(g, boilX, y0, boilX, boilY, 'rgba(217,119,6,.86)');
+      g.fillStyle = COL.gold; g.beginPath(); g.arc(boilX, boilY, 5.2, 0, 7); g.fill();
+      g.strokeStyle = '#fff'; g.lineWidth = 1.3; g.stroke();
+      txt(g, 'T_f = ' + fmt(boilT, 1) + ' °C', Math.min(boilX + 7, W - 67), boilY - 7, { size: 9.5, bold: true, color: COL.bright });
       dash(g, X(this.t), y0, X(this.t), Y(p), 'rgba(244,63,94,.5)');
       dash(g, x0, Y(p), X(this.t), Y(p), 'rgba(244,63,94,.5)');
       g.fillStyle = COL.red; g.beginPath(); g.arc(X(this.t), Y(p), 5.2, 0, 7); g.fill();
@@ -738,6 +746,8 @@
       var p = this.pPa();
       var cx = Math.max(x0 + 2, Math.min(x0 + aw - 2, X(this.TK)));
       var cy = Math.max(y0 - ah + 2, Math.min(y0 - 2, Y(p)));
+      dash(g, x0, cy, cx, cy, 'rgba(107,114,128,.48)');
+      dash(g, cx, y0, cx, cy, 'rgba(107,114,128,.48)');
       g.fillStyle = COL.red; g.beginPath(); g.arc(cx, cy, 5.6, 0, 7); g.fill();
       g.strokeStyle = '#fff'; g.lineWidth = 1.3; g.stroke();
       var k = this.classify();

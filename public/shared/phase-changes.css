@@ -19,6 +19,17 @@ body[data-praxis-course="transformari-stare-agregare"]::before{display:none}
 #praxis-original .phase-legend i{width:1.5rem;height:3px;background:var(--cyan)}
 #praxis-original .phase-legend .vaporisation{background:var(--gold)}
 #praxis-original .phase-legend .sublimation{background:var(--violet)}
+#praxis-original .phase-legend .boiling-pressure{background:var(--gold);height:3px;border-radius:0}
+#praxis-original .learning-paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 2rem;margin:1.2rem 0}
+#praxis-original .learning-path-prompt{grid-column:1/-1;margin:0;color:var(--praxis-color-muted)}
+#praxis-original .learning-path{min-width:0;border-top:1px solid var(--praxis-color-border);padding-top:.7rem}
+#praxis-original .learning-path h3{margin:0 0 .45rem;font-size:1rem;color:var(--praxis-color-primary)}
+#praxis-original .learning-path ol{list-style:none;padding:0;margin:0;display:grid;gap:.3rem}
+#praxis-original .learning-path li{margin:0}
+#praxis-original .learning-path a{display:grid;grid-template-columns:2ch minmax(0,1fr);align-items:start;gap:.55rem;padding:.45rem .25rem;border-bottom:1px solid var(--praxis-color-border);color:var(--praxis-color-ink);line-height:1.4}
+#praxis-original .learning-path a:hover{background:var(--praxis-color-canvas);text-decoration:none}
+#praxis-original .learning-path .lesson-map-number{font-variant-numeric:tabular-nums;color:var(--praxis-color-muted);font-weight:600}
+@media(max-width:700px){#praxis-original .learning-paths{grid-template-columns:minmax(0,1fr);gap:.8rem}#praxis-original .learning-path-prompt{grid-column:auto}}
 #praxis-original #view-fierbere [hidden]{display:none!important}
 #praxis-original #view-fierbere .phase-legend .melting{background:var(--accent)}
 #praxis-original .boil-events{font-size:.875rem;margin:.5rem 0;color:var(--praxis-color-muted)}
