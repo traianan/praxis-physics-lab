@@ -381,7 +381,7 @@
   var D_SAT = 40;          /* doza care saturează spațiul din tub, % */
   var TUBE_L = 90;         /* lungimea tubului deasupra cuvetii, cm */
   var Tub = {
-    d: 18, TK: 293, doses: [0, 15, 30, 52], wasSat: false, out: null,
+    d: 18, TK: 293, doses: [0, 15, 30, 40], wasSat: false, out: null,
     pOf: function (d) {
       var pm = psatEther(this.TK);
       return pm * Math.min(1, d / D_SAT);
@@ -421,7 +421,8 @@
         g.fillRect(x - 6, hy, 12, bathY - hy + 10);
         /* vapori (puncte) */
         g.fillStyle = active ? 'rgba(34,211,238,.5)' : 'rgba(148,163,184,.35)';
-        for (var k = 0; k < 16; k++) {
+        var vaporDots = Math.ceil(16 * Math.max(0, Math.min(1, d / D_SAT)));
+        for (var k = 0; k < vaporDots; k++) {
           var yy = topY + 8 + ((k * 37 + i * 13) % Math.max(4, (hy - topY - 10)));
           g.fillRect(x - 4 + (k % 4) * 2.4, yy, 1.6, 1.6);
         }

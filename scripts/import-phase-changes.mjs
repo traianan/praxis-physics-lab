@@ -86,6 +86,8 @@ for(const file of ['math','i18n','audio','sims','quiz','app']){
   js=patch(js,'if (master) master.gain.setTargetAtTime(enabled ? 0.5 : 0.0001, ctx.currentTime, 0.05);','if(master){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setValueAtTime(enabled?0.5:0,ctx.currentTime);}');
  }
  if(file==='sims'){
+  js=patch(js,'doses: [0, 15, 30, 52]','doses: [0, 15, 30, 40]');
+  js=patch(js,'for (var k = 0; k < 16; k++) {\n          var yy = topY + 8 + ((k * 37 + i * 13) % Math.max(4, (hy - topY - 10)));','var vaporDots = Math.ceil(16 * Math.max(0, Math.min(1, d / D_SAT)));\n        for (var k = 0; k < vaporDots; k++) {\n          var yy = topY + 8 + ((k * 37 + i * 13) % Math.max(4, (hy - topY - 10)));');
   js=patch(js,'/* lichid eter în exces, la partea închisă */','/* lichid eter în exces, imediat deasupra mercurului */');
   js=patch(js,'g.fillRect(x - 6, topY + 4, 12, th);\n          txt(g, \'eter\', x + 10, topY + 4 + th / 2 + 3, { size: 8, color: COL.cyan });','var liquidTop = Math.max(topY + 8, hy - th);\n          g.fillRect(x - 6, liquidTop, 12, hy - liquidTop);\n          txt(g, \'eter\', x + 10, liquidTop + (hy - liquidTop) / 2 + 3, { size: 8, color: COL.cyan });');
   js=patch(js,'psat: Psat, faze: Faze','psat: Psat, faze: Faze, andrews: global.PraxisAndrews.create({fit:fit,txt:txt,colors:COL})');
