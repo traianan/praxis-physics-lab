@@ -669,7 +669,7 @@
       dash(g, boilX, y0, boilX, boilY, 'rgba(217,119,6,.86)');
       g.fillStyle = COL.gold; g.beginPath(); g.arc(boilX, boilY, 5.2, 0, 7); g.fill();
       g.strokeStyle = '#fff'; g.lineWidth = 1.3; g.stroke();
-      txt(g, 'T_f = ' + fmt(boilT, 1) + ' °C', Math.min(boilX + 7, W - 67), boilY - 7, { size: 9.5, bold: true, color: COL.bright });
+      txt(g, 'T_f = ' + fmt(boilT, 1) + ' °C', Math.min(boilX + 7, W - 67), boilY + 18, { size: 9.5, bold: true, color: COL.bright });
       dash(g, X(this.t), y0, X(this.t), Y(p), 'rgba(244,63,94,.5)');
       dash(g, x0, Y(p), X(this.t), Y(p), 'rgba(244,63,94,.5)');
       g.fillStyle = COL.red; g.beginPath(); g.arc(X(this.t), Y(p), 5.2, 0, 7); g.fill();

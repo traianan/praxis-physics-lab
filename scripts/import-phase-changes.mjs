@@ -192,7 +192,7 @@ for(const file of ['math','i18n','audio','sims','quiz','app']){
       dash(g, boilX, y0, boilX, boilY, 'rgba(217,119,6,.86)');
       g.fillStyle = COL.gold; g.beginPath(); g.arc(boilX, boilY, 5.2, 0, 7); g.fill();
       g.strokeStyle = '#fff'; g.lineWidth = 1.3; g.stroke();
-      txt(g, 'T_f = ' + fmt(boilT, 1) + ' °C', Math.min(boilX + 7, W - 67), boilY - 7, { size: 9.5, bold: true, color: COL.bright });
+      txt(g, 'T_f = ' + fmt(boilT, 1) + ' °C', Math.min(boilX + 7, W - 67), boilY + 18, { size: 9.5, bold: true, color: COL.bright });
       dash(g, X(this.t), y0, X(this.t), Y(p), 'rgba(244,63,94,.5)');`);
    js=patch(js,'g.fillStyle = COL.red; g.beginPath(); g.arc(cx, cy, 5.6, 0, 7);',"dash(g, x0, cy, cx, cy, 'rgba(107,114,128,.48)');\n      dash(g, cx, y0, cx, cy, 'rgba(107,114,128,.48)');\n      g.fillStyle = COL.red; g.beginPath(); g.arc(cx, cy, 5.6, 0, 7);");
   }

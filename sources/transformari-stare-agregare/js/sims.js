@@ -800,7 +800,6 @@
       dash(g, x0, Y(p), X(this.t), Y(p), 'rgba(244,63,94,.5)');
       g.fillStyle = COL.red; g.beginPath(); g.arc(X(this.t), Y(p), 5.2, 0, 7); g.fill();
       g.strokeStyle = '#fff'; g.lineWidth = 1.3; g.stroke();
-      txt(g, fmt(p, p < 100 ? 1 : 0) + ' tori', Math.min(X(this.t) + 9, W - 60), Y(p) + 14, { size: 10, bold: true, color: COL.bright });
       return this.report();
     },
     init: function () { this.report(); }

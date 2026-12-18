@@ -116,7 +116,19 @@ body[data-praxis-workspace=transformari-stare-agregare] #praxis-original [data-w
  body[data-praxis-workspace=transformari-stare-agregare] #view-fierbere .boiling-controls{grid-column:1;grid-row:2;min-width:0}
  body[data-praxis-workspace=transformari-stare-agregare] #view-fierbere .boiling-workspace>.sim-frame{grid-column:2;grid-row:2;align-self:start;min-width:0;width:100%;max-width:none}
  body[data-praxis-workspace=transformari-stare-agregare] #praxis-original #fierbCanvas{max-width:none;margin:0}
- body[data-praxis-workspace=transformari-stare-agregare] #view-fierbere .boiling-workspace>.phase-legend,body[data-praxis-workspace=transformari-stare-agregare] #view-fierbere .boiling-workspace>.boil-events{grid-column:2;grid-row:3}
+ body[data-praxis-workspace=transformari-stare-agregare] #view-fierbere .boiling-workspace>.phase-legend{grid-column:2;grid-row:3}
+ body[data-praxis-workspace=transformari-stare-agregare] #view-fierbere .boiling-workspace>.boil-events{grid-column:2;grid-row:4}
  body[data-praxis-workspace=transformari-stare-agregare] #view-fierbere .boiling-workspace .readout{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  body[data-praxis-workspace=transformari-stare-agregare] #view-fierbere .boiling-workspace>:is(.demo-hint,.model-note,.boil-model-details){grid-column:1/-1}
+ body[data-praxis-workspace=transformari-stare-agregare] #view-fierbere .boiling-workspace>:is(.demo-hint,.model-note,.boil-model-details){grid-row:5}
+ body[data-praxis-workspace=transformari-stare-agregare] #view-fierbere .boiling-workspace>.model-note{grid-row:6}
+ body[data-praxis-workspace=transformari-stare-agregare] #view-fierbere .boiling-workspace>.boil-model-details{grid-row:7}
+ body[data-praxis-workspace=transformari-stare-agregare] #view-fierbere .boiling-saturation{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(340px,.9fr);gap:.5rem 1rem;align-items:start}
+ body[data-praxis-workspace=transformari-stare-agregare] #view-fierbere .boiling-saturation>h3,body[data-praxis-workspace=transformari-stare-agregare] #view-fierbere .boiling-saturation>.slider-row{grid-column:1/-1}
+ body[data-praxis-workspace=transformari-stare-agregare] #view-fierbere .boiling-saturation>.sim-frame{grid-column:1;grid-row:3;align-self:start;min-width:0;width:100%;max-width:none}
+ body[data-praxis-workspace=transformari-stare-agregare] #view-fierbere .boiling-saturation>.boiling-saturation-info{grid-column:2;grid-row:3;display:flex;flex-direction:column;gap:.75rem;align-self:start;min-width:0}
+ body[data-praxis-workspace=transformari-stare-agregare] #view-fierbere .boiling-saturation-info>.phase-legend{margin:0}
+ body[data-praxis-workspace=transformari-stare-agregare] #view-fierbere .boiling-saturation-info>.readout{grid-template-columns:repeat(2,minmax(0,1fr))!important;align-self:start;width:100%;margin:0}
+ body[data-praxis-workspace=transformari-stare-agregare] #view-fierbere .boiling-saturation-info>.demo-hint{margin:0}
 }
+#praxis-original #view-fierbere #psatCanvas{width:100%;min-width:0!important;max-width:100%;height:auto!important;aspect-ratio:22/13}
