@@ -30,6 +30,11 @@ body=body.replace(/<header class="site-header">[\s\S]*?<\/header>/,'').replace(/
  .replace(/<div class="prose">\s*<h3 data-i18n="res\.src\.title">[\s\S]*?<\/div>/,'')
  .replace(/<!--[\s\S]*?-->/g,'');
 body=body.replace(/(<([a-z][a-z0-9]*)\b[^>]*data-i18n="([^"]+)"[^>]*>)[\s\S]*?<\/\2>/gi,(all,open,tag,key)=>open+(locales.ro.strings[key]??'')+'</'+tag+'>');
+body=body.replace('<h3 data-i18n="vid.demo.title">','<div class="phase-demo-pair"><section class="phase-demo-card"><h3 data-i18n="vid.demo.title">');
+body=body.replace('<h3 data-i18n="vid.echi.title" style="margin-top:1rem">','</section><section class="phase-demo-card"><h3 data-i18n="vid.echi.title">');
+const dynamicDemoEnd=/(<dd id="echiRatio">[\s\S]*?<\/dd><\/div>\s*<\/dl>)/;
+if(!dynamicDemoEnd.test(body))throw new Error('Missing dynamic-equilibrium demo boundary');
+body=body.replace(dynamicDemoEnd,'$1</section></div>');
 body=body.replace('<section class="view" id="view-quiz">',liquefactionSection(locales.ro.strings)+'<section class="view" id="view-quiz">');
 body=body.replace('<b>13</b>','<b>15</b>');
 const learningPaths=[['phase.path.core',[['topire','home.map.1'],['anomalie','home.map.2'],['tabele','home.map.3']]],['phase.path.vapour',[['vaporizare','home.map.4'],['vid','home.map.5'],['evap','home.map.6'],['fierbere','home.map.7']]],['phase.path.diagram',[['faze','home.map.8']]],['phase.path.advanced',[['lichefiere','home.map.9']]]];

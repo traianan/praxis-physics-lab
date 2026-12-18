@@ -80,6 +80,11 @@ body[data-praxis-course="transformari-stare-agregare"]::before{display:none}
 #praxis-original .liquefaction-history :is(.table-wrap,tbody tr>th){background:transparent}
 #praxis-original .liquefaction-history thead th,#praxis-original .liquefaction-history .critical-value{background:#fff0d8;background:color-mix(in srgb,var(--gold) 18%,var(--praxis-color-surface))}
 #praxis-original .liquefaction-history table.data tbody tr:hover{background:color-mix(in srgb,var(--gold) 6%,var(--praxis-color-surface))}
+#praxis-original .demo:has(>.phase-demo-pair){container-type:inline-size}
+#praxis-original .phase-demo-pair{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
+#praxis-original .phase-demo-card{min-width:0;padding:.75rem;border:1px solid var(--praxis-color-border);border-radius:var(--praxis-radius-card);background:var(--praxis-color-canvas)}
+#praxis-original .phase-demo-card>h3{margin:.1rem 0 .75rem}
+@container (min-width:70rem){#praxis-original .phase-demo-pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Keep the shortcut in the sticky header, clear of simulation controls. */
 .praxis-site-extra #toTop{position:static;opacity:1;pointer-events:auto;transform:none;flex:none}

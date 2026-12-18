@@ -336,7 +336,7 @@
     </div>
 
     <aside class="demo">
-      <h3 data-i18n="vid.demo.title">Demo · tuburile Torricelli cu eter</h3>
+      <div class="phase-demo-pair"><section class="phase-demo-card"><h3 data-i18n="vid.demo.title">Demo · tuburile Torricelli cu eter</h3>
       <label class="slider-row"><span data-i18n="vid.demo.d">Cantitatea de eter injectată</span><input type="range" id="tubD" min="0" max="100" step="1" value="18" /><output id="tubDOut">18 %</output></label>
       <label class="slider-row"><span data-i18n="vid.demo.t">Temperatura</span><input type="range" id="tubT" min="260" max="320" step="1" value="293" /><output id="tubTOut">20 °C</output></label>
       <div class="sim-frame"><canvas style="min-width:440px" id="tubCanvas" width="440" height="300" role="img" aria-label="Cinci tuburi barometrice cu mercur și eter, cu niveluri diferite în funcție de cantitatea injectată"></canvas></div>
@@ -347,7 +347,7 @@
       </dl>
       <p class="demo-hint" data-i18n="vid.demo.hint">Treci de doza care umple tubul: presiunea se blochează la p_m și lichidul rămâne neevaporizat.</p>
 
-      <h3 data-i18n="vid.echi.title" style="margin-top:1rem">Demo · echilibrul dinamic</h3>
+      </section><section class="phase-demo-card"><h3 data-i18n="vid.echi.title">Demo · echilibrul dinamic</h3>
       <label class="slider-row"><span data-i18n="vid.echi.t">Temperatura</span><input type="range" id="echiT" min="260" max="380" step="1" value="300" /><output id="echiTOut">300 K</output></label>
       <label class="slider-row"><span data-i18n="vid.echi.v">Volumul de deasupra</span><input type="range" id="echiV" min="30" max="100" step="1" value="70" /><output id="echiVOut">70 %</output></label>
       <div class="sim-frame"><canvas style="min-width:440px" id="echiCanvas" width="440" height="260" role="img" aria-label="Lichid cu molecule care evaporizează și vapori care condensează, arătând echilibrul dinamic"></canvas></div>
@@ -355,7 +355,7 @@
         <div><dt data-i18n="vid.echi.escape">Plecări/s</dt><dd id="echiOut">0</dd></div>
         <div><dt data-i18n="vid.echi.back">Sosiri/s</dt><dd id="echiBack">0</dd></div>
         <div class="accent"><dt>p / p_m</dt><dd id="echiRatio">0,00</dd></div>
-      </dl>
+      </dl></section></div>
     </aside>
   </div>
 </section>
