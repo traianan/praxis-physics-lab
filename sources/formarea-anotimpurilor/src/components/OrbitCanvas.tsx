@@ -48,6 +48,12 @@ function generateStars(count: number): Star[] {
 
 const STARS = generateStars(150);
 
+// Keep the projected north pole above the south pole throughout camera drags.
+const CAMERA_DEFAULT_YAW = Math.PI / 2;
+const CAMERA_DEFAULT_PITCH = -0.35;
+const CAMERA_YAW_LIMITS: readonly [number, number] = [0.9, Math.PI - 0.9];
+const CAMERA_PITCH_LIMITS: readonly [number, number] = [-0.7, -0.12];
+
 const PLANE_META: Record<
   ViewPlaneId,
   { title: string; subtitle: string; badge: string }
@@ -55,7 +61,7 @@ const PLANE_META: Record<
   oblique3d: {
     title: 'Vedere oblică 3D — Mișcarea de revoluție și paralelismul axei',
     subtitle:
-      'Trage cu mouse-ul pentru a roti camera. Observă cum axa N–S rămâne paralelă (spre Polaris) pe toată orbita.',
+      'Trage cu mouse-ul sau cu degetul pentru a roti camera; mișcarea este limitată astfel încât Polul Nord să rămână deasupra Polului Sud.',
     badge: 'Proiecție 3D interactivă',
   },
   topdown: {
@@ -101,8 +107,8 @@ export const OrbitCanvas: React.FC<OrbitCanvasProps> = ({
   const containerRef = useRef<HTMLDivElement | null>(null);
 
   // Camera state for oblique3d drag rotation
-  const [camYaw, setCamYaw] = useState<number>(-0.35);
-  const [camPitch, setCamPitch] = useState<number>(0.48);
+  const [camYaw, setCamYaw] = useState<number>(CAMERA_DEFAULT_YAW);
+  const [camPitch, setCamPitch] = useState<number>(CAMERA_DEFAULT_PITCH);
   const [showGhostSolstices, setShowGhostSolstices] = useState<boolean>(true);
   const dragRef = useRef<{
     active: boolean;
@@ -1253,8 +1259,14 @@ export const OrbitCanvas: React.FC<OrbitCanvasProps> = ({
     const dy = e.clientY - dragRef.current.lastY;
     dragRef.current.lastX = e.clientX;
     dragRef.current.lastY = e.clientY;
-    setCamYaw((prev) => prev + dx * 0.0075);
-    setCamPitch((prev) => Math.max(0.08, Math.min(1.45, prev + dy * 0.0075)));
+    setCamYaw((prev) => Math.max(
+      CAMERA_YAW_LIMITS[0],
+      Math.min(CAMERA_YAW_LIMITS[1], prev + dx * 0.0075)
+    ));
+    setCamPitch((prev) => Math.max(
+      CAMERA_PITCH_LIMITS[0],
+      Math.min(CAMERA_PITCH_LIMITS[1], prev + dy * 0.0075)
+    ));
   };
 
   const handlePointerUp = () => {
@@ -1294,8 +1306,8 @@ export const OrbitCanvas: React.FC<OrbitCanvasProps> = ({
               <button
                 type="button"
                 onClick={() => {
-                  setCamYaw(-0.35);
-                  setCamPitch(0.48);
+                  setCamYaw(CAMERA_DEFAULT_YAW);
+                  setCamPitch(CAMERA_DEFAULT_PITCH);
                 }}
                 className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-white/5 border border-white/15 text-slate-200 hover:bg-white/10 transition-colors whitespace-normal min-w-0 cursor-pointer"
               >
@@ -1352,6 +1364,7 @@ export const OrbitCanvas: React.FC<OrbitCanvasProps> = ({
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
+          style={viewPlane === 'oblique3d' ? { touchAction: 'none' } : undefined}
           className="w-full h-full block"
         />
       </div>
