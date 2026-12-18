@@ -4,6 +4,8 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {labMetadata} from './lab-registry.mjs';
 import {flattenScopedCSS} from './scoped-lesson-css.mjs';
+import {withFavicon} from './favicon.mjs';
+import {withLinkPresentation} from './link-presentation.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const id='formarea-anotimpurilor';
@@ -90,6 +92,8 @@ const headLinks=sharedStyles.map(file=>'<link rel="stylesheet" href="../../'+fil
 let html='<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Lecție interactivă despre formarea anotimpurilor, înclinarea axei terestre și insolație."><title>'+title+' — Praxis</title>'+headLinks+'<script>PraxisI18n.initEmbedded('+JSON.stringify({namespaceList:namespaces,embedded}).replaceAll('</script','<\\/script')+');</script></head><body data-praxis-course="'+id+'" data-praxis-laboratory="true"><div id="praxis-original"><div id="root"></div><p class="praxis-offline-link"><a href="'+id+'.zip">Descarcă lecția offline</a></p></div><script src="app.js" defer></script><script src="../../shared/course.js" data-course="'+id+'" data-title="'+title+'" data-subtitle="'+metadata.subtitle+'" data-subtitle-en="Earth’s axial tilt, revolution, and the distribution of sunlight" data-chapter="miscare" data-chapter-title="Mișcare" data-chapter-title-en="Motion" defer></script></body></html>';
 html=html.replace('src="../../shared/course.js"','src="./integration.js"').replace('data-chapter-title-en="Motion" defer','data-chapter-title-en="Motion" data-wait-for-tabs="true" data-preserve-react-tabs="true" defer');
 html=html.replace(/\s+integrity="[^"]*"/g,'').replace(/ crossorigin(?=[ >])/g,'');
+html=withFavicon(html);
+html=withLinkPresentation(html);
 await write('public/simulari/'+id+'/index.html',html);
 let courseIntegration=await readFile(path.join(root,'public/shared/course.js'),'utf8');
 const originalMount='}else mountCourse();';

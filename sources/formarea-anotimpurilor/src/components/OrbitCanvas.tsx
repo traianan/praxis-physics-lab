@@ -50,9 +50,9 @@ const STARS = generateStars(150);
 
 // Keep the projected north pole above the south pole throughout camera drags.
 const CAMERA_DEFAULT_YAW = Math.PI / 2;
-const CAMERA_DEFAULT_PITCH = -0.35;
+const CAMERA_DEFAULT_PITCH = -0.75;
 const CAMERA_YAW_LIMITS: readonly [number, number] = [0.9, Math.PI - 0.9];
-const CAMERA_PITCH_LIMITS: readonly [number, number] = [-0.7, -0.12];
+const CAMERA_PITCH_LIMITS: readonly [number, number] = [-1.52, -0.65];
 
 const PLANE_META: Record<
   ViewPlaneId,
