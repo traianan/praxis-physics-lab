@@ -94,6 +94,13 @@ html=html.replace('src="../../shared/course.js"','src="./integration.js"').repla
 html=html.replace(/\s+integrity="[^"]*"/g,'').replace(/ crossorigin(?=[ >])/g,'');
 html=withFavicon(html);
 html=withLinkPresentation(html);
+const release=JSON.parse(await readFile(path.join(root,'offline-archives.release.json'),'utf8'));
+const offlineArchive=release.archives.find(entry=>entry.id===id);
+if(!offlineArchive||offlineArchive.sourceFile!==id+'.zip')throw Error('Offline release manifest mismatch for '+id);
+const offlineTag=`<script defer src="../../shared/offline-links.js" data-praxis-offline-links data-asset="${offlineArchive.asset}" data-repository="${release.repository}" data-release="${release.tag}"></script>`;
+const existingOfflineTag=/<script\b[^>]*data-praxis-offline-links[^>]*><\/script>/i;
+if(existingOfflineTag.test(html))html=html.replace(existingOfflineTag,offlineTag);
+else html=html.replace(/<\/body>/i,offlineTag+'</body>');
 await write('public/simulari/'+id+'/index.html',html);
 let courseIntegration=await readFile(path.join(root,'public/shared/course.js'),'utf8');
 const originalMount='}else mountCourse();';
