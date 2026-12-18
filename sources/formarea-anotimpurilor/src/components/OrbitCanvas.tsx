@@ -51,7 +51,7 @@ const STARS = generateStars(150);
 // Keep the projected north pole above the south pole throughout camera drags.
 const CAMERA_DEFAULT_YAW = Math.PI / 2;
 const CAMERA_DEFAULT_PITCH = -0.75;
-const CAMERA_YAW_LIMITS: readonly [number, number] = [0.9, Math.PI - 0.9];
+const CAMERA_FULL_TURN = 2 * Math.PI;
 const CAMERA_PITCH_LIMITS: readonly [number, number] = [-1.52, -0.65];
 
 const PLANE_META: Record<
@@ -61,7 +61,7 @@ const PLANE_META: Record<
   oblique3d: {
     title: 'Vedere oblică 3D — Mișcarea de revoluție și paralelismul axei',
     subtitle:
-      'Trage cu mouse-ul sau cu degetul pentru a roti camera; mișcarea este limitată astfel încât Polul Nord să rămână deasupra Polului Sud.',
+      'Rotește liber traiectoria și Pământul, cu mouse-ul sau cu degetul; înclinarea camerei rămâne limitată pentru ca Polul Nord să stea deasupra Polului Sud.',
     badge: 'Proiecție 3D interactivă',
   },
   topdown: {
@@ -1259,10 +1259,10 @@ export const OrbitCanvas: React.FC<OrbitCanvasProps> = ({
     const dy = e.clientY - dragRef.current.lastY;
     dragRef.current.lastX = e.clientX;
     dragRef.current.lastY = e.clientY;
-    setCamYaw((prev) => Math.max(
-      CAMERA_YAW_LIMITS[0],
-      Math.min(CAMERA_YAW_LIMITS[1], prev + dx * 0.0075)
-    ));
+    setCamYaw((prev) => {
+      const next = (prev + dx * 0.0075) % CAMERA_FULL_TURN;
+      return next < 0 ? next + CAMERA_FULL_TURN : next;
+    });
     setCamPitch((prev) => Math.max(
       CAMERA_PITCH_LIMITS[0],
       Math.min(CAMERA_PITCH_LIMITS[1], prev + dy * 0.0075)
