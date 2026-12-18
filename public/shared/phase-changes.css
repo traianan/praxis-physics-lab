@@ -31,6 +31,10 @@ body[data-praxis-course="transformari-stare-agregare"]::before{display:none}
 #praxis-original .learning-path .lesson-map-number{font-variant-numeric:tabular-nums;color:var(--praxis-color-muted);font-weight:600}
 @media(max-width:700px){#praxis-original .learning-paths{grid-template-columns:minmax(0,1fr);gap:.8rem}#praxis-original .learning-path-prompt{grid-column:auto}}
 #praxis-original #view-fierbere [hidden]{display:none!important}
+#praxis-original #view-fierbere>.grid-2:has(#fierbCanvas){grid-template-columns:minmax(0,1fr)}
+#praxis-original #view-fierbere>.grid-2:has(#fierbCanvas)>.demo{position:static;min-width:0}
+#praxis-original #view-fierbere .boiling-saturation{margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--praxis-color-border)}
+#praxis-original #view-fierbere #fierbCanvas{width:100%;min-width:0!important;max-width:100%;height:auto!important;aspect-ratio:2/1}
 #praxis-original #view-fierbere .phase-legend .melting{background:var(--accent)}
 #praxis-original .boil-events{font-size:.875rem;margin:.5rem 0;color:var(--praxis-color-muted)}
 #praxis-original .boiling-protocol{padding:.75rem 1rem;margin:1rem 0;border:1px solid var(--praxis-color-border);border-radius:var(--praxis-radius-card);background:var(--praxis-color-surface)}
@@ -105,13 +109,14 @@ body[data-praxis-workspace=transformari-stare-agregare] #praxis-original [data-w
  body[data-praxis-workspace=transformari-stare-agregare] #view-lichefiere [data-workspace-demo]{grid-template-columns:360px minmax(0,1fr)}
  body[data-praxis-workspace=transformari-stare-agregare] #view-lichefiere .sim-frame{max-width:none;width:100%}
  body[data-praxis-workspace=transformari-stare-agregare] #praxis-original #andrewsCanvas{max-width:1000px;min-width:0!important;width:100%;height:auto!important;aspect-ratio:5/3}
- body[data-praxis-workspace=transformari-stare-agregare] .phase-experiment[data-workspace-demo]{display:grid;grid-template-columns:minmax(340px,.8fr) minmax(0,1.2fr)}
+ body[data-praxis-workspace=transformari-stare-agregare] #view-fierbere .boiling-workspace{display:grid;grid-template-columns:minmax(320px,.72fr) minmax(0,1.28fr);column-gap:1rem}
  /* The activity selector already carries this exact heading; retain its
     semantic heading without repeating a second visible title above the scene. */
- body[data-praxis-workspace=transformari-stare-agregare] .phase-experiment>h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
- body[data-praxis-workspace=transformari-stare-agregare] .phase-experiment>.praxis-workspace-demo-controls,body[data-praxis-workspace=transformari-stare-agregare] .phase-experiment>.sim-frame{grid-row:1}
- body[data-praxis-workspace=transformari-stare-agregare] #praxis-original #fierbCanvas{width:100%;min-width:0!important;max-width:calc(33rem * 440 / 620);height:auto!important;aspect-ratio:440/620;margin-inline:auto}
- body[data-praxis-workspace=transformari-stare-agregare] .phase-experiment:has(#fierbCanvas) .readout{grid-template-columns:repeat(3,minmax(0,1fr))!important}
- body[data-praxis-workspace=transformari-stare-agregare] #praxis-original .phase-experiment>.phase-experiment-notes{grid-column:1;grid-row:2}
- body[data-praxis-workspace=transformari-stare-agregare] .phase-experiment:has(#fierbCanvas) .phase-legend{grid-column:2;grid-row:2}
+ body[data-praxis-workspace=transformari-stare-agregare] #view-fierbere .boiling-workspace>h3{grid-column:1/-1}
+ body[data-praxis-workspace=transformari-stare-agregare] #view-fierbere .boiling-controls{grid-column:1;grid-row:2;min-width:0}
+ body[data-praxis-workspace=transformari-stare-agregare] #view-fierbere .boiling-workspace>.sim-frame{grid-column:2;grid-row:2;align-self:start;min-width:0;width:100%;max-width:none}
+ body[data-praxis-workspace=transformari-stare-agregare] #praxis-original #fierbCanvas{max-width:none;margin:0}
+ body[data-praxis-workspace=transformari-stare-agregare] #view-fierbere .boiling-workspace>.phase-legend,body[data-praxis-workspace=transformari-stare-agregare] #view-fierbere .boiling-workspace>.boil-events{grid-column:2;grid-row:3}
+ body[data-praxis-workspace=transformari-stare-agregare] #view-fierbere .boiling-workspace .readout{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body[data-praxis-workspace=transformari-stare-agregare] #view-fierbere .boiling-workspace>:is(.demo-hint,.model-note,.boil-model-details){grid-column:1/-1}
 }

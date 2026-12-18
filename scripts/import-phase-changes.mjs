@@ -47,14 +47,16 @@ const protocol='<section class="boiling-protocol"><h3 data-i18n="boil.protocol.t
 body=body.replace('<div class="example" id="ex1521">',protocol+'<div class="example" id="ex1521">');
 if(!body.includes('boiling-protocol'))body=body.replace(/(<[a-z]+\b[^>]*class="example"[^>]*>)(?=\s*<h3><span class="ex-badge" data-i18n="problem\.2")/,protocol+'$1');
 if(!body.includes('boiling-protocol'))throw new Error('Syringe protocol was not mounted before the worked problem');
-body=body.replace(/(<h3 data-i18n="fie.demo.title">[\s\S]*?<\/h3>)/,'$1<div class="seg" id="boilModes"><button type="button" class="on" data-boil-mode="heat" aria-pressed="true" data-i18n="boil.mode.heat">'+locales.ro.strings['boil.mode.heat']+'</button><button type="button" data-boil-mode="syringe" aria-pressed="false" data-i18n="boil.mode.syringe">'+locales.ro.strings['boil.mode.syringe']+'</button></div><div id="boilHeatingControls">');
+body=body.replace(/(<h3 data-i18n="fie.demo.title">[\s\S]*?<\/h3>)/,'<section class="boiling-workspace">$1<div class="seg" id="boilModes"><button type="button" class="on" data-boil-mode="heat" aria-pressed="true" data-i18n="boil.mode.heat">'+locales.ro.strings['boil.mode.heat']+'</button><button type="button" data-boil-mode="syringe" aria-pressed="false" data-i18n="boil.mode.syringe">'+locales.ro.strings['boil.mode.syringe']+'</button></div><div id="boilHeatingControls">');
 body=body.replace(/(<div class="sim-frame"><canvas id="fierbCanvas")/,'</div>$1');
-body=body.replace('id="fierbCanvas" width="440" height="320"','id="fierbCanvas" width="440" height="620"');
+body=body.replace('id="fierbCanvas" width="440" height="320"','id="fierbCanvas" width="960" height="480"');
 body=body.replace(/(<canvas id="fierbCanvas"[^>]*><\/canvas><\/div>)/,'$1<ul class="phase-legend"><li><i class="melting"></i><span>T(t)</span></li><li id="boilThresholdLegend"><i class="vaporisation"></i><span>T_f(t)</span></li></ul><ol id="boilEvents" class="boil-events"></ol>');
 body=body.replace('<div><dt data-i18n="fie.demo.sat">','<div><dt data-i18n="fie.demo.sat">');
 body=body.replace(/(<dd id="fieSat">[^<]*<\/dd><\/div>)/,'$1<div><dt data-i18n="boil.pressure">'+locales.ro.strings['boil.pressure']+'</dt><dd id="boilPressure">760 torr</dd></div><div><dt data-i18n="boil.time">'+locales.ro.strings['boil.time']+'</dt><dd id="boilTime">0 s</dd></div>');
 body=body.replace('<button class="btn small" id="fieSyringe"','<button class="btn small" id="boilRun" type="button" data-i18n="boil.run">'+locales.ro.strings['boil.run']+'</button><button class="btn small" id="boilPush" type="button" data-i18n="boil.push">'+locales.ro.strings['boil.push']+'</button><button class="btn small" id="fieSyringe"');
 body=body.replace(/(<p class="demo-hint" data-i18n="fie.demo.hint">[\s\S]*?<\/p>)/,'$1<p class="model-note" data-i18n="boil.scale.note">'+locales.ro.strings['boil.scale.note']+'</p><details class="boil-model-details"><summary data-i18n="boil.model.details">'+locales.ro.strings['boil.model.details']+'</summary><p class="model-note" data-i18n="boil.note">'+locales.ro.strings['boil.note']+'</p></details>');
+body=body.replace('<h3 data-i18n="psat.demo.title"','</section><section class="boiling-saturation"><h3 data-i18n="psat.demo.title"');
+body=body.replace(/(<p class="demo-hint" data-i18n="psat\.demo\.hint">[\s\S]*?<\/p>)/,'$1</section>');
 body=body.replace(/\b1\.5(?:\.\d+)*\b/g,'').replaceAll('3,35','3,34');
 body=body.replace('id="evapT" min="270" max="380"','id="evapT" min="280" max="360"');
 body=body.replace('id="tubT" min="270" max="330"','id="tubT" min="270" max="305"');

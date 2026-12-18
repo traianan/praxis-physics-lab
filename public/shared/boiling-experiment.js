@@ -44,11 +44,11 @@
    function line(x1,y1,x2,y2,color=C.axis,width=1){g.strokeStyle=color;g.lineWidth=width;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();}
    text(tr(this.mode==='heat'?'boil.diagram.heat':'boil.diagram.syringe'),18,22,{bold:true});
    if(this.mode==='heat'){
-    g.strokeStyle=C.grid;g.lineWidth=1;g.strokeRect(18,40,252,260);
-    const x=35,y=68,bw=220,bh=192;g.fillStyle=C.cyan+'55';g.fillRect(x+3,y+46,bw-6,bh-49);g.strokeStyle=C.axis;g.lineWidth=2;g.beginPath();g.moveTo(x,y);g.lineTo(x,y+bh);g.lineTo(x+bw,y+bh);g.lineTo(x+bw,y);g.stroke();line(x-8,y+bh+18,x+bw+8,y+bh+18,C.axis,3);
-    if(this.running&&this.q>0)for(let i=0;i<5;i++){g.fillStyle=C.gold;g.beginPath();g.moveTo(x+25+i*40,y+bh+16);g.lineTo(x+32+i*40,y+bh+13-this.q*.09);g.lineTo(x+39+i*40,y+bh+16);g.fill();}
+    g.strokeStyle=C.grid;g.lineWidth=1;g.strokeRect(18,40,282,360);
+    const x=38,y=78,bw=242,bh=278;g.fillStyle=C.cyan+'55';g.fillRect(x+3,y+64,bw-6,bh-67);g.strokeStyle=C.axis;g.lineWidth=2;g.beginPath();g.moveTo(x,y);g.lineTo(x,y+bh);g.lineTo(x+bw,y+bh);g.lineTo(x+bw,y);g.stroke();line(x-8,y+bh+18,x+bw+8,y+bh+18,C.axis,3);
+    if(this.running&&this.q>0)for(let i=0;i<5;i++){g.fillStyle=C.gold;g.beginPath();g.moveTo(x+25+i*43,y+bh+16);g.lineTo(x+32+i*43,y+bh+13-this.q*.09);g.lineTo(x+39+i*43,y+bh+16);g.fill();}
    }else{
-    const x=62,y=110,bw=145,bh=160,head=this.pulled?120:180,handle=head-90;
+    const x=82,y=105,bw=170,bh=210,head=this.pulled?120:180,handle=head-90;
     g.fillStyle='#fff';g.fillRect(x,y,bw,bh);g.strokeStyle=C.axis;g.lineWidth=2;g.strokeRect(x,y,bw,bh);
     g.fillStyle=C.cyan+'66';g.fillRect(x+3,220,bw-6,47);g.fillStyle=C.axis;g.fillRect(x+3,head,bw-6,7);g.fillRect(x+bw/2-4,handle,8,90);line(x+bw/2-30,handle,x+bw/2+30,handle,C.axis,4);
     for(let j=0;j<6;j++)line(x+3,y+22+j*25,x+14,y+22+j*25,C.axis);
@@ -56,12 +56,12 @@
     text(tr('boil.diagram.closed'),x+bw+20,285,{size:12});
    }
    if(out.boil)for(let i=0;i<12;i++){const x=this.mode==='heat'?55+(i%6)*34:80+(i%4)*28,y=this.mode==='heat'?115+((i*29+this.time*24)%130):226+((i*13+this.time*20)%35);g.strokeStyle=C.blue||C.accent;g.lineWidth=1.4;g.beginPath();g.arc(x,y,3+(i%3)*1.2,0,Math.PI*2);g.stroke();}
-   text('T = '+n(this.T,this.mode==='syringe'?3:1)+' °C',W-16,60,{align:'right',bold:true});
-   text('p = '+n(out.p,1)+' torr',W-16,86,{align:'right'});
-   text('p_sat = '+n(out.psat,1)+' torr',W-16,112,{align:'right'});
-   text('T_f = '+n(out.Tb,1)+' °C',W-16,138,{align:'right'});
-   const left=68,right=W-22,top=356,bottom=H-62;
-   text(tr('boil.graph.title'),18,326,{bold:true});
+   text('T = '+n(this.T,this.mode==='syringe'?3:1)+' °C',320,82,{bold:true});
+   text('p = '+n(out.p,1)+' torr',320,112);
+   text('p_sat = '+n(out.psat,1)+' torr',320,142);
+   text('T_f = '+n(out.Tb,1)+' °C',320,172);
+   const left=468,right=W-28,top=104,bottom=H-58;
+   text(tr('boil.graph.title'),left,34,{bold:true});
    let lo=0,hi=130;if(this.mode==='syringe'){const values=this.history.map(p=>p.T);lo=Math.floor((Math.min(...values)-.02)*100)/100;hi=Math.ceil((Math.max(...values)+.02)*100)/100;}
    const maxTime=Math.max(this.mode==='syringe'?10:60,this.time),X=t=>left+t/maxTime*(right-left),Y=T=>bottom-(T-lo)/(hi-lo)*(bottom-top);
    for(let i=0;i<=4;i++){const T=lo+(hi-lo)*i/4,y=Y(T);line(left,y,right,y,C.grid);text(n(T,this.mode==='syringe'?2:0),left-8,y+4,{align:'right'});}
