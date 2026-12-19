@@ -168,12 +168,12 @@ export default function App() {
             })}
           </div>
 
-          <div className="relative shrink-0">
+          <div className="relative min-w-0">
             <button
               type="button"
               aria-expanded={prefsOpen}
               onClick={() => setPrefsOpen((o) => !o)}
-              className="min-h-[40px] px-3.5 py-1.5 rounded-lg border border-[#dce3db] dark:border-[#283930] text-xs font-semibold text-[#2d3e34] dark:text-[#d0ddd5] hover:bg-[#f2f6f2] dark:hover:bg-[#1b2922] inline-flex items-center gap-1.5 whitespace-nowrap"
+              className="min-h-[40px] max-w-full px-3.5 py-1.5 rounded-lg border border-[#dce3db] dark:border-[#283930] text-xs font-semibold text-[#2d3e34] dark:text-[#d0ddd5] hover:bg-[#f2f6f2] dark:hover:bg-[#1b2922] inline-flex items-center gap-1.5 whitespace-normal"
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
               <span>Preferințe și export</span>

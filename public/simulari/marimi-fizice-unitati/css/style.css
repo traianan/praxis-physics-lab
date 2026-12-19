@@ -507,7 +507,7 @@
   min-height: 42px;
   font-size: .82rem;
   color: var(--deep);
-  white-space: nowrap;
+  white-space: normal;
   transition: all .2s;
 }
 :where(#praxis-original) .chip:hover {

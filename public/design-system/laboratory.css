@@ -55,6 +55,13 @@ body[data-praxis-laboratory] :is(.ro dd,.sl output){font:600 var(--praxis-text-l
 
 body[data-praxis-laboratory] .praxis-lab-header *{font-family:var(--praxis-font-ui)!important}
 body[data-praxis-laboratory] option{font-family:var(--praxis-font-ui)!important;font-size:var(--praxis-text-label)!important}
+/* Keep lesson layouts and their grid/flex children within the viewport when
+   text is enlarged. Scoped sizing avoids changing the shared navigation shell. */
+body[data-praxis-laboratory] #praxis-original{box-sizing:border-box;min-width:0;max-width:100%}
+body[data-praxis-laboratory] #praxis-original :where(*){box-sizing:border-box;min-width:0}
+body[data-praxis-laboratory] #praxis-original :where(img,svg,canvas,video,iframe){max-width:100%}
+body[data-praxis-laboratory] #praxis-original :where(.scene-preferences,.scene-preference){min-width:0;max-width:100%;flex-wrap:wrap}
+body[data-praxis-laboratory] #praxis-original .scene-preferences select{max-width:100%}
 /* praxis:lab-discovery */
 /* Praxis rafinat: presentation only; scientific colours and drawing surfaces stay independent. */
 :root:not([data-board=true]):not([data-theme=dark]) body[data-praxis-laboratory] {

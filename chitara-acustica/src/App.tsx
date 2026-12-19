@@ -339,7 +339,6 @@ export default function App() {
                   <button
                     key={action.id}
                     type="button"
-                    aria-label={action.label}
                     title={action.label}
                     onClick={() => document.querySelector<HTMLButtonElement>(`#module-panel [data-guitar-quick-action="${action.id}"]`)?.click()}
                     className="guitar-quick-action"

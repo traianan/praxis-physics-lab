@@ -76,3 +76,7 @@ html[data-praxis-whiteboard] body[data-praxis-course="elemente-de-acustica"] #ro
   #root .acoustics-controls .grid-cols-2 button { padding-inline: .5rem; }
   #root .acoustics-harmonic-controls .grid-cols-2 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+/* Let the settings control wrap when text is enlarged. */
+#praxis-original .relative.min-w-0:has(>button[aria-expanded]){flex-shrink:1}
+#praxis-original button[aria-expanded]{white-space:normal;max-width:100%}

@@ -1000,3 +1000,9 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 - Verificare Chromium la 390 px: traducerea EN a eliminat toate cele 13 fragmente românești găsite în scanarea inițială; scanarea finală a tuturor secțiunilor, temelor și activităților a găsit 0. Corectat overflow-ul orizontal la mărirea textului 100%/200%; lățimea documentului rămâne 375 px pentru ambele.
 - Workflow-ul GitHub a trecut buildul, verificarea driftului, registrul, sintaxa și verificările CI. Auditul global de accesibilitate a semnalat în continuare overflow-uri la 200% zoom în mai multe alte lecții și o nepotrivire nume accesibil/text vizibil în lecția de chitară; acele fișiere sunt în afara modificării curente.
 - După corecția de overflow, re-auditul GitHub confirmă lecția Interferența fără overflow la 390 px/200% și fără încălcări axe. Jobul global eșuează încă pentru overflow la 200% pe alte lecții și o încălcare `label-content-name-mismatch` în lecția Chitară acustică virtuală.
+
+## Remedieri audit global accesibilitate — 2026-12-19
+
+- Corectate depășirile de lățime la text mărit: containerele flex/grid și media din laborator respectă lățimea disponibilă, formulele undelor pot fi micșorate în layout, preferințele optice se pot împacheta, iar chip-urile mărimilor fizice permit text pe mai multe rânduri.
+- Butonul Preferințe din acustică se poate restrânge și împacheta; butoanele rapide de chitară folosesc numele accesibil derivat din textul vizibil, fără `aria-label` divergent. Bundle-urile publicate au fost sincronizate punctual.
+- `node --check` pentru bundle-urile JS afectate și `git diff --check` au trecut. Buildul local complet nu a putut rula: lipsește `@tailwindcss/vite` din dependențele preinstalate reutilizabile; nu s-au instalat pachete. Auditul browser și buildul complet rămân de confirmat de workflow-ul GitHub după publicare.
