@@ -65,7 +65,7 @@ body[data-praxis-laboratory] #praxis-original :is(.model-note,.demo-hint,.sec-le
 
 /* Structural mathematics retains the surrounding reading size. */
 .science-math{min-width:0;max-width:100%;line-height:1.65}
-.science-math .wave-math-item{display:inline-flex;align-items:center;max-width:100%;padding:.15em .15em;vertical-align:middle;overflow-x:auto;overflow-y:hidden}
+.science-math .wave-math-item{display:inline-flex;align-items:center;min-width:0;max-width:100%;padding:.15em .15em;vertical-align:middle;overflow-x:auto;overflow-y:hidden}
 .science-math .wave-math-prose{white-space:normal;line-height:1.65}
 .science-math>.wave-math-item,.science-math>.wave-math-prose{margin-inline-end:.8em}
 .science-math .wave-math-item:last-child,.science-math .wave-math-prose:last-child{margin-inline-end:0}
