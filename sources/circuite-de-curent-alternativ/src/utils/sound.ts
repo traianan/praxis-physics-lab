@@ -2,7 +2,7 @@
 
 class SoundEngine {
   private ctx: AudioContext | null = null;
-  private enabled = true;
+  private enabled = false;
   private probeOsc: OscillatorNode | null = null;
   private probeGain: GainNode | null = null;
 

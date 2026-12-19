@@ -4,7 +4,7 @@ class SoundEngine {
   constructor() {
     this.ctx = null;
     this.master = null;
-    this.enabled = true;
+    this.enabled = false;
     this.volume = 0.7;
     this.drones = new Set();
   }

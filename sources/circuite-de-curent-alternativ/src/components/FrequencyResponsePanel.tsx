@@ -137,7 +137,7 @@ export const FrequencyResponsePanel: React.FC<FrequencyResponsePanelProps> = ({
 
   // Series bandwidth (-3 dB: I >= I_rez / sqrt(2))
   const bandwidthHz =
-    params.topology === 'rlc-series' && metrics.qualityFactor > 0
+    params.topology === 'rlc-series' && (metrics.qualityFactor ?? 0) > 0
       ? metrics.resonanceFreqHz / metrics.qualityFactor
       : 0;
   const f1 = Math.max(minFreq, metrics.resonanceFreqHz - bandwidthHz / 2);
@@ -556,7 +556,7 @@ export const FrequencyResponsePanel: React.FC<FrequencyResponsePanelProps> = ({
             {lang === 'ro' ? 'Factor de calitate Q' : 'Quality Factor Q'}
           </span>
           <strong className="font-mono text-sm text-[#115E4B] dark:text-[#34D399] tabular-nums break-words">
-            {hasResonance ? metrics.qualityFactor.toFixed(2) : '—'}
+            {hasResonance ? metrics.qualityFactor?.toFixed(2) ?? '—' : '—'}
           </strong>
         </div>
         <div className="bg-white dark:bg-[#141F1C] rounded-xl border border-[#E2E8E5] dark:border-[#263832] p-2.5 min-h-[62px] flex flex-col justify-between gap-1">

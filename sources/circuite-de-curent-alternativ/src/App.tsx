@@ -50,9 +50,18 @@ export default function App() {
   const [simTimeSec, setSimTimeSec] = useState<number>(0);
 
   // Accessibility & UI Preferences
-  const [soundEnabled, setSoundEnabled] = useState<boolean>(false);
+  const [soundEnabled, setSoundEnabled] = useState<boolean>(() => Boolean(window.PraxisSound?.enabled));
   const [acAudioProbe, setAcAudioProbe] = useState<boolean>(false);
   const [boardMode, setBoardMode] = useState<boolean>(false);
+  useEffect(() => {
+    const syncSound = (event: Event) => {
+      const eventEnabled = (event as CustomEvent<{ enabled?: boolean }>).detail?.enabled;
+      setSoundEnabled(typeof eventEnabled === 'boolean' ? eventEnabled : Boolean(window.PraxisSound?.enabled));
+    };
+    syncSound();
+    window.addEventListener('praxis-sound-change', syncSound);
+    return () => window.removeEventListener('praxis-sound-change', syncSound);
+  }, []);
   useEffect(() => {
     const syncKitFrame = () => {
       const frame = document.querySelector<HTMLIFrameElement>('[data-ac-kit-frame]');

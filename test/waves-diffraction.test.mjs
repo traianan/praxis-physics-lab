@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-const scope={window:{}};vm.runInNewContext(fs.readFileSync('public/shared/waves-diffraction-model.js','utf8'),scope);const api=scope.window.PraxisDiffraction;
+const scope={window:{}};vm.runInNewContext(fs.readFileSync(new URL('../public/shared/waves-diffraction-model.js',import.meta.url),'utf8'),scope);const api=scope.window.PraxisDiffraction;
 test('aperture quadrature is symmetric, in phase and spans only the opening',()=>{
  for(const a of [.3,1,2,6]){const s=api.aperture(a);assert.ok(s.every(p=>Math.abs(p.y)<a/2));assert.ok(Math.abs(s.reduce((n,p)=>n+p.weight,0)-a)<1e-12);const f=api.field(s,3,.7,8),g=api.field(s,3,-.7,8);assert.ok(Math.hypot(f.re-g.re,f.im-g.im)<1e-12);assert.deepEqual({...api.field(s,3,0,2)},{re:0,im:0});}
 });

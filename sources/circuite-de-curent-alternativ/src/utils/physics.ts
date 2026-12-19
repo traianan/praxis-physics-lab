@@ -36,7 +36,11 @@ export function computeCircuitMetrics(params: SimulationParams): ComputedMetrics
   const resonanceFreqHz = 1 / (2 * Math.PI * Math.sqrt(L * C));
   const thomsonPeriodMs = 2 * Math.PI * Math.sqrt(L * C) * 1000;
   const characteristicImpedance = Math.sqrt(L / C);
-  const qualityFactor = characteristicImpedance / R;
+  const qualityFactor = topology === 'rlc-series'
+    ? characteristicImpedance / R
+    : topology === 'rlc-parallel'
+      ? R / characteristicImpedance
+      : null;
 
   if (isOpenCircuit) {
     return {
@@ -405,20 +409,21 @@ export function detectCircuitAnomalies(
   const ratioLC = params.inductanceMh / Math.max(0.01, params.capacitanceUf);
 
   // 1. Extreme L/C ratio & High Quality Factor (numerical stiffness / sharp resonance jump)
-  if (isRlc && (metrics.qualityFactor >= 18 || ratioLC >= 60)) {
-    const isCritical = metrics.qualityFactor >= 45 || ratioLC >= 200;
+  if (isRlc && ((metrics.qualityFactor ?? 0) >= 18 || ratioLC >= 60)) {
+    const qualityFactor = metrics.qualityFactor ?? 0;
+    const isCritical = qualityFactor >= 45 || ratioLC >= 200;
     const isSmallCapLargeInd = params.capacitanceUf <= 10 && params.inductanceMh >= 300;
     anomalies.push({
       id: 'extreme-lc-stiff',
       severity: isCritical ? 'critical' : 'warning',
       titleRo: isSmallCapLargeInd
         ? `Instabilitate numerică: C mic (${cStr}) cu L mare (${lStr})`
-        : `Factor de calitate extrem (Q = ${metrics.qualityFactor.toFixed(1)})`,
+        : `Factor de calitate extrem (Q = ${qualityFactor.toFixed(1)})`,
       titleEn: isSmallCapLargeInd
         ? `Numerical Stiffness: tiny C (${cStr}) with large L (${lStr})`
-        : `Extreme Quality Factor (Q = ${metrics.qualityFactor.toFixed(1)})`,
-      descriptionRo: `Raportul L/C ridicat (Z₀ = ${z0Str}) și R mic produc o bandă de rezonanță foarte îngustă (Q = ${metrics.qualityFactor.toFixed(1)}), salturi abrupte de fază lângă ν₀ și sensibilitate numerică ridicată pe grafice.`,
-      descriptionEn: `High L/C ratio (Z₀ = ${z0Str}) with low damping yields an ultra-narrow resonance peak (Q = ${metrics.qualityFactor.toFixed(1)}), abrupt phase jumps near ν₀, and high numerical/plot sensitivity.`,
+        : `Extreme Quality Factor (Q = ${qualityFactor.toFixed(1)})`,
+      descriptionRo: `Raportul L/C ridicat (Z₀ = ${z0Str}) și R mic produc o bandă de rezonanță foarte îngustă (Q = ${qualityFactor.toFixed(1)}), salturi abrupte de fază lângă ν₀ și sensibilitate numerică ridicată pe grafice.`,
+      descriptionEn: `High L/C ratio (Z₀ = ${z0Str}) with low damping yields an ultra-narrow resonance peak (Q = ${qualityFactor.toFixed(1)}), abrupt phase jumps near ν₀, and high numerical/plot sensitivity.`,
       recommendationRo: 'Mărește capacitatea C sau rezistența R ori redu inductanța L pentru o curbă stabilă.',
       recommendationEn: 'Increase C or R, or reduce L for a numerically stable resonance curve.',
       suggestedPatch: {

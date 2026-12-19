@@ -433,6 +433,13 @@
     "Exportul notițelor a eșuat: {message}": "Notes export failed: {message}",
     "Arhiva Obsidian cu notițe Markdown conectate a fost descărcată.": "The Obsidian archive with linked Markdown notes was downloaded.",
     "Drumul dintre lecții": "Route between lessons",
-    "Rezultate căutare": "Search results"
+    "Rezultate căutare": "Search results",
+    "Experimente și măsurători": "Experiments and measurements",
+    "Tip de activitate": "Activity type",
+    "Teste și verificări": "Tests and checks",
+    "Rezultate filtrate după activitate": "Results filtered by activity",
+    "Toate activitățile": "All activities",
+    "Încearcă alți termeni sau alege un alt tip de activitate.": "Try different search terms or choose another activity type.",
+    "Nu există rezultate pentru filtrele selectate": "No results match the selected filters"
   }
 }

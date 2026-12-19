@@ -5,7 +5,7 @@ import {withLinkPresentation} from './link-presentation.mjs';
 import {preparePresentation} from './prepare-presentation.mjs';
 import {inlineStandaloneModule} from './standalone-module.mjs';
 if(!process.argv.includes('--skip-presentation'))await preparePresentation();
-import {cp,readFile,writeFile,mkdir,rm} from 'node:fs/promises';import {zipDirectory} from './zip.mjs';import path from 'node:path';import {fileURLToPath} from 'node:url';import {createHash} from 'node:crypto';import vm from 'node:vm';
+import {cp,readFile,writeFile,mkdir,rm,readdir} from 'node:fs/promises';import {zipDirectory} from './zip.mjs';import path from 'node:path';import {fileURLToPath} from 'node:url';import {createHash} from 'node:crypto';import vm from 'node:vm';
 const root=fileURLToPath(new URL('../',import.meta.url)),report=[];
 const courses=(await readManifest()).labs.filter(lab=>lab.offline.kind==='archive');
 const requested=process.argv.find(arg=>arg.startsWith('--course='))?.slice('--course='.length);
@@ -48,6 +48,14 @@ html=html.replace(/<script\b[^>]*data-praxis-offline-links[^>]*><\/script>/gi,''
   const bundle=await readFile(path.join(source,script[1]),'utf8');
   html=html.replace(script[0],()=>'<script type="module">'+bundle.replaceAll('</script','<\\x2fscript')+'</script>');
   if(astronomy){
+   const standaloneFonts=path.join(target,'assets','katex','fonts');
+   await cp(path.join(root,'public/vendor/katex/fonts'),standaloneFonts,{recursive:true});
+   await cp(path.join(root,'public/vendor/katex/LICENSE'),path.join(target,'assets','katex','LICENSE'));
+   for(const file of await readdir(path.join(target,'assets'))){
+    if(!file.endsWith('.css'))continue;
+    const cssPath=path.join(target,'assets',file),css=await readFile(cssPath,'utf8');
+    await writeFile(cssPath,css.replaceAll('../../../vendor/katex/fonts/','./katex/fonts/'),'utf8');
+   }
    const course=JSON.stringify(await readFile(path.join(root,'public/shared/course.js'),'utf8')).replaceAll('</script','<\\/script');
    html=html.replace("script.src='../../shared/course.js'",()=>`script.text=${course}`);
    html=html.replace('<script src="../../shared/site-navigation.js"></script>','');

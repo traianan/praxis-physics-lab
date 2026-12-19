@@ -12,6 +12,7 @@
  <script src="../shared/privacy.js"></script>
  <script src="../shared/site-navigation.js"></script>
  <script src="../shared/i18n.js"></script>
+ <script src="../shared/sound.js"></script>
  <script>window.PraxisOfflineI18nReady=window.PraxisI18n.init({baseUrl:'../locales/',namespaceList:['common']}).then(()=>{const apply=()=>window.PraxisI18n.apply(document);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});else apply();});</script>
  <script type="module" src="./app.js"></script>
 <style id="praxis-link-colors">/* One link colour across the library, imported lessons and standalone exports. */
@@ -45,6 +46,6 @@ html body a[href]:is(.button.primary,.btn.primary,.tab.active,.tab[aria-selected
    <ul id="available"></ul>
   </details>
  </main>
-<script>window.PraxisOfflineI18nReady.then(()=>{document.querySelector('#offline-language').append(window.PraxisI18n.createSelector());});</script>
+<script>window.PraxisOfflineI18nReady.then(()=>window.PraxisNavigation.mount(document.querySelector('header')));</script>
 </body>
 </html>

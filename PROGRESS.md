@@ -981,4 +981,13 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 - Revizuite și localizate toate cele cinci secțiuni principale, subsecțiunile, ghidul cu formule și surse, problemele, testul și fișa PDF. Indicii sunt randate ca elemente `<sub>` sau caractere Unicode, nu cu `_`; titlurile panourilor întunecate au contrast lizibil.
 - Izolată localizarea React de traducerea automată fragmentară a paginii, care altera un titlu de grafic. Corectată umbrirea funcției de traducere în animația canvas; consola nu mai raportează erori JavaScript la redarea globului.
 - Regenerat bundle-ul și arhiva offline bilingvă; manifestele și hash-urile arhivei au fost sincronizate. `npm run build`, verificarea esbuild, `node --check` și `git diff --check` au reușit. Chrome: verificate toate taburile în EN, subtaburile, titlul Earth view, selectorii de latitudine și fișa PDF; fără text românesc rezidual în conținut (numele proprii păstrate).
-- Urmează commit și push pe `main`, apoi verificarea workflow-urilor GitHub și a publicării arhivei offline.
+- Auditul Praxis-Fizica a fost aplicat într-un commit separat; vezi sumarul de mai jos.
+
+## Remedieri din auditul Praxis-Fizica — 2026-12-19
+
+- Filtre Home pentru experimente/măsurători și teste/verificări, cu etichete RO/EN și revenire la starea anterioară; antetul Arhive offline folosește navigarea comună.
+- Fonturi KaTeX WOFF2 centralizate pentru laboratoarele astronomice; ZIP-urile autonome primesc fonturile și licența local.
+- Rezonanța/curentul AC și sonificarea compunerii oscilațiilor existau deja; indicațiile audio din acustică și corzi erau deja vizibile la cererea redării.
+- Rămân de tradus complet lecția Interferență în EN și de adăugat sonificări flux-dependente Fotoelectric/Compton; sursele UI ale acestor două lecții lipsesc din checkout. ZIP-urile locale cu hash-uri diferite de release au fost păstrate.
+- Directoarele auxiliare kit-DC și transformatorul au fost clarificate în docs/SOURCE_PROVENANCE.md.
+- Importurile astronomice și Bohr au fost reconstruite. Nu s-au rulat teste sau verificări vizuale.

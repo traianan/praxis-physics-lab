@@ -45,7 +45,7 @@ export interface ComputedMetrics {
   powerFactor: number; // cos φ
   resonanceFreqHz: number; // ν_0 (Hz)
   thomsonPeriodMs: number; // T_0 (ms)
-  qualityFactor: number; // Q
+  qualityFactor: number | null; // Q, only defined for RLC topologies
   characteristicImpedance: number; // Z_0 (Ω)
   regime: RegimeType;
 }

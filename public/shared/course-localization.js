@@ -26,7 +26,7 @@
   root=original;let pending=false;
   const apply=()=>{pending=false;root.lang=i18n.language;i18n.apply(document.body);};
   const initialise=()=>{
-   i18n.apply(document);apply();new MutationObserver(()=>{if(!pending){pending=true;queueMicrotask(apply);}}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['title','aria-label','aria-valuetext','placeholder','alt']});
+   i18n.apply(document);apply();const changed=new Set();new MutationObserver(records=>{for(const record of records){if(record.type==='childList'){for(const node of record.addedNodes){if(node.nodeType===Node.ELEMENT_NODE)changed.add(node);else if(node.parentElement)changed.add(node.parentElement);}}else if(record.type==='characterData'){const value=record.target.textContent?.trim()||'';if(value&&!/^[\s\d.,+\-−/%°:·]*$/.test(value)&&record.target.parentElement)changed.add(record.target.parentElement);}else if(record.target instanceof Element)changed.add(record.target);}if(!pending&&changed.size){pending=true;queueMicrotask(()=>{pending=false;for(const target of changed)i18n.apply(target);changed.clear();});}}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['title','aria-label','aria-valuetext','placeholder','alt']});
    if(typeof ALL!=='undefined')for(const view of ALL)if(view.hit&&view.handles){const native=view.hit.bind(view);view.hit=function(px,py){if(!touch)return native(px,py);let best=null,distance=34;for(const handle of this.handles){const [x,y]=this.P(...handle.get()),d=Math.hypot(px-x,py-y);if(d<distance){distance=d;best=handle;}}return best;};}
    redraw();
   };

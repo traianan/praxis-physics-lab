@@ -11,9 +11,16 @@ export function getHomeSimulations(){
  const latest=[...getLatestSimulations(simulations.length),...simulations.filter(sim=>!sim.addedOn)];
  return chapters.flatMap(chapter=>latest.filter(sim=>sim.chapter===chapter.id).slice(0,2));
 }
-export function findSimulations(chapter='',query='',contentIndex={}) {
+export function findSimulations(chapter='',query='',contentIndex={},activity='all') {
  const words=normalize(query).trim().split(/\s+/).filter(Boolean);
- return simulations.filter(s=>(!chapter||s.chapter===chapter)&&words.every(w=>normalize([s.title,s.subtitle,s.description,s.keywords,...s.tags,contentIndex[s.id]||''].join(' ')).includes(w)));
+ const hasActivity=(sim)=>{
+  if(activity==='all')return true;
+  const text=normalize([sim.title,sim.subtitle,sim.description,sim.keywords,...(sim.tags||[])].join(' '));
+  if(activity==='experiment')return /experiment|measurement|measurements|măsur|masur|jurnal|lab log|export/.test(text);
+  if(activity==='assessment')return /test|quiz|verific|evaluat|auto.?evaluat|assessment|check/.test(text);
+  return true;
+ };
+ return simulations.filter(s=>(!chapter||s.chapter===chapter)&&hasActivity(s)&&words.every(w=>normalize([s.title,s.subtitle,s.description,s.keywords,...s.tags,contentIndex[s.id]||''].join(' ')).includes(w)));
 }
 export function localizeCatalog(getNamespace){
  for(const [index,chapter] of chapters.entries()){

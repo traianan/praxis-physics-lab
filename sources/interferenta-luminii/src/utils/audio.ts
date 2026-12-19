@@ -2,7 +2,7 @@
 
 class SoundEngine {
   private ctx: AudioContext | null = null;
-  private enabled = true;
+  private enabled = false;
   private volume = 0.35;
   private sonifyOsc: OscillatorNode | null = null;
   private sonifyGain: GainNode | null = null;

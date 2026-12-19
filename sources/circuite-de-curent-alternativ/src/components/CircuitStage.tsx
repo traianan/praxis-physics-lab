@@ -52,7 +52,7 @@ export const CircuitStage: React.FC<CircuitStageProps> = ({
       subtitle: `φ = ${metrics.phaseDeg >= 0 ? '+' : ''}${metrics.phaseDeg.toFixed(1)}° | XL = ${formatOhm(metrics.xl, unitSystem)} | XC = ${formatOhm(metrics.xc, unitSystem)}`,
       footerLines: [
         `U = ${params.voltageRms} V | ν = ${params.frequencyHz} Hz | R = ${formatOhm(params.resistanceOhm, unitSystem)} | L = ${formatInductance(params.inductanceMh, unitSystem)} | C = ${formatCapacitance(params.capacitanceUf, unitSystem)}`,
-        `Z = ${formatOhm(metrics.impedance, unitSystem)} | I = ${formatCurrent(metrics.currentRms, unitSystem)} | Q = ${metrics.qualityFactor.toFixed(2)} | cos φ = ${metrics.powerFactor.toFixed(3)}`,
+        `Z = ${formatOhm(metrics.impedance, unitSystem)} | I = ${formatCurrent(metrics.currentRms, unitSystem)} | Q = ${metrics.qualityFactor?.toFixed(2) ?? 'N/A'} | cos φ = ${metrics.powerFactor.toFixed(3)}`,
       ],
     });
   };
@@ -879,7 +879,7 @@ export const CircuitStage: React.FC<CircuitStageProps> = ({
                   XC = <strong className="font-mono text-[#B45309] dark:text-[#FBBF24]">{formatOhm(metrics.xc, unitSystem)}</strong>
                 </span>
                 <span className="shrink-0">
-                  Q = <strong className="font-mono text-[#115E4B] dark:text-[#34D399]">{metrics.qualityFactor.toFixed(2)}</strong>
+                  Q = <strong className="font-mono text-[#115E4B] dark:text-[#34D399]">{metrics.qualityFactor?.toFixed(2) ?? '—'}</strong>
                 </span>
               </div>
             </div>

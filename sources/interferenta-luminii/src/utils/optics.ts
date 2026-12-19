@@ -99,11 +99,12 @@ export function computeFringeSpacingMm(params: YoungParams): number {
 
 export function computePlateShiftMm(params: YoungParams): number {
   if (!params.hasPlate) return 0;
-  // Δ_k = (n_plate - n_medium) * e * D / a
+  // Δ_k = (n_plate - n_medium) * e * D / (n_medium * a)
   // Note: if medium is n, effective optical path added by plate replacing medium is (n_plate - n_medium) * e
   const eMm = params.plateThicknessUm * 1e-3;
   const dMm = params.screenDistanceM * 1000;
-  return ((params.plateIndex - params.mediumIndex) * eMm * dMm) / params.slitDistanceMm;
+  return ((params.plateIndex - params.mediumIndex) * eMm * dMm) /
+    (params.mediumIndex * params.slitDistanceMm);
 }
 
 export function evaluateYoungAtX(params: YoungParams, xMm: number): YoungPointMetrics {

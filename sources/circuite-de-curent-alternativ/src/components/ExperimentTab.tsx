@@ -820,7 +820,7 @@ export const ExperimentTab: React.FC<ExperimentTabProps> = ({
                     </span>
                   </div>
                   <span className="text-center whitespace-nowrap shrink-0 font-mono text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#E4F2EC] dark:bg-[#173A2F] text-[#0E5443] dark:text-[#6EE7B7]">
-                    {lang === 'ro' ? 'STABIL' : 'STABLE'} | Q={metrics.qualityFactor.toFixed(1)}
+                    {lang === 'ro' ? 'STABIL' : 'STABLE'} | Q={metrics.qualityFactor?.toFixed(1) ?? 'N/A'}
                   </span>
                 </div>
                 <div className="min-h-[34px] flex items-center">

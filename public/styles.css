@@ -23,6 +23,11 @@ dialog{border:1px solid #d9e4dc;border-radius:15px;color:var(--ink);padding:25px
 @media(max-width:850px){.mobile-guide{display:block}.runtime{margin-left:auto}.topbar{gap:14px}}
 @media(any-pointer:coarse){.view-switch button{width:44px;height:44px}.search-box input{font-size:16px}}
 
+.activity-filter{display:flex;align-items:center;gap:8px;min-height:44px;padding-inline:10px;border:1px solid var(--line);border-radius:8px;background:var(--praxis-color-surface);color:var(--ink);font-size:12px;white-space:nowrap}
+.activity-filter select{min-width:190px;min-height:42px;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.activity-filter select:focus-visible{outline:2px solid var(--praxis-color-primary);outline-offset:2px}
+@media(max-width:850px){.activity-filter{flex:1}.activity-filter select{min-width:0;width:100%}}
+
 /* Two-column experiment previews; the list toggle remains a one-column layout. */
 #simulations.simulation-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .home-more{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}

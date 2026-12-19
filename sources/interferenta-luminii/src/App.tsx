@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   BookOpen,
   ChevronLeft,
@@ -27,12 +27,42 @@ import {
   PreferencesModal,
 } from './components/LabModals';
 
+declare global {
+  interface Window {
+    PraxisSound?: {
+      enabled?: boolean;
+      setEnabled?: (enabled: boolean) => void;
+    };
+  }
+}
+
 export default function App() {
   const [activeTopicId, setActiveTopicId] = useState<string>(LESSON_TOPICS[0].id);
   const [activeActivity, setActiveActivity] = useState<ActivityKey>('teorie');
 
-  const [soundEnabled, setSoundEnabled] = useState<boolean>(false);
+  const [soundEnabled, setSoundEnabled] = useState<boolean>(() => Boolean(window.PraxisSound?.enabled));
   const [soundVolume, setSoundVolume] = useState<number>(0.35);
+
+  useEffect(() => {
+    const syncSound = (event?: Event) => {
+      const eventEnabled = (event as CustomEvent<{ enabled?: boolean }> | undefined)?.detail?.enabled;
+      const enabled = typeof eventEnabled === 'boolean'
+        ? eventEnabled
+        : Boolean(window.PraxisSound?.enabled);
+      setSoundEnabled(enabled);
+      soundEngine.setEnabled(enabled);
+    };
+    syncSound();
+    window.addEventListener('praxis-sound-change', syncSound);
+    return () => window.removeEventListener('praxis-sound-change', syncSound);
+  }, []);
+
+  useEffect(() => {
+    soundEngine.setEnabled(soundEnabled);
+    if (window.PraxisSound?.enabled !== soundEnabled) {
+      window.PraxisSound?.setEnabled?.(soundEnabled);
+    }
+  }, [soundEnabled]);
 
   const [prefs, setPrefs] = useState<LabPreferences>({
     textScale: 'normal',

@@ -240,6 +240,13 @@
     "Exportul notițelor a eșuat: {message}": "Exportul notițelor a eșuat: {message}",
     "Arhiva Obsidian cu notițe Markdown conectate a fost descărcată.": "Arhiva Obsidian cu notițe Markdown conectate a fost descărcată.",
     "Drumul dintre lecții": "Drumul dintre lecții",
-    "Rezultate căutare": "Rezultate căutare"
+    "Rezultate căutare": "Rezultate căutare",
+    "Experimente și măsurători": "Experimente și măsurători",
+    "Tip de activitate": "Tip de activitate",
+    "Teste și verificări": "Teste și verificări",
+    "Rezultate filtrate după activitate": "Rezultate filtrate după activitate",
+    "Toate activitățile": "Toate activitățile",
+    "Încearcă alți termeni sau alege un alt tip de activitate.": "Încearcă alți termeni sau alege un alt tip de activitate.",
+    "Nu există rezultate pentru filtrele selectate": "Nu există rezultate pentru filtrele selectate"
   }
 }

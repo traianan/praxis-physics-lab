@@ -1,4 +1,4 @@
-import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,7 +13,11 @@ const { labs } = JSON.parse(await readFile(path.join(root, 'labs.manifest.json')
 const { title, subtitle } = labs.find(lab => lab.metadata.id === id).metadata;
 const source = path.join(root, 'sources', id, 'lesson');
 const target = path.join(root, 'public', 'simulari', id);
+const distAssets = path.join(source, 'dist', 'assets');
 const viteCli = path.resolve(root, '..', 'Fizica-Interactiva', 'node_modules', 'vite', 'bin', 'vite.js');
+const katexPackage = path.resolve(root, '..', 'Fizica-Interactiva', 'node_modules', 'katex');
+const katexFontSource = path.join(katexPackage, 'dist', 'fonts');
+const sharedFontTarget = path.join(root, 'public', 'vendor', 'katex', 'fonts');
 
 const build = spawnSync(process.execPath, [viteCli, 'build', '--config', path.join(root, 'scripts', 'astronomy.vite.config.mjs')], {
   cwd: source,
@@ -26,7 +30,29 @@ if (build.status !== 0) process.exit(build.status ?? 1);
 await rm(target, { recursive: true, force: true });
 await mkdir(target, { recursive: true });
 await cp(path.join(source, 'dist', 'img'), path.join(target, 'img'), { recursive: true });
-await cp(path.join(source, 'dist', 'assets'), path.join(target, 'assets'), { recursive: true });
+const woff2Fonts = (await readdir(katexFontSource)).filter(file => /^KaTeX_.*\.woff2$/i.test(file));
+if (!woff2Fonts.length) throw new Error('KaTeX WOFF2 font set is missing');
+await mkdir(sharedFontTarget, { recursive: true });
+for (const font of woff2Fonts) await cp(path.join(katexFontSource, font), path.join(sharedFontTarget, font));
+await cp(path.join(katexPackage, 'LICENSE'), path.join(root, 'public', 'vendor', 'katex', 'LICENSE'));
+await cp(distAssets, path.join(target, 'assets'), {
+  recursive: true,
+  filter: file => !/^KaTeX_.*\.(?:woff2?|ttf)$/i.test(path.basename(file)),
+});
+const fontMap = new Map(woff2Fonts.map(font => [font.replace(/\.woff2$/i, ''), font]));
+for (const file of await readdir(path.join(target, 'assets'))) {
+  if (!file.endsWith('.css')) continue;
+  let css = await readFile(path.join(target, 'assets', file), 'utf8');
+  css = css.replace(/@font-face\s*\{[^}]*\}/g, block => block.replace(/src\s*:[^;}]+;?/, src => {
+    const url = src.match(/url\((['"]?)([^)'" ]+)\1\)/i);
+    if (!url) return src;
+    const hashedName = path.basename(url[2]);
+    const originalName = [...fontMap.keys()].sort((a, b) => b.length - a.length).find(name => hashedName.startsWith(`${name}-`));
+    if (!originalName) throw new Error(`Unknown KaTeX font asset: ${hashedName}`);
+    return `src:url("../../../vendor/katex/fonts/${fontMap.get(originalName)}") format("woff2");`;
+  }));
+  await writeFile(path.join(target, 'assets', file), css, 'utf8');
+}
 let html = await readFile(path.join(source, 'dist', 'index.html'), 'utf8');
 const namespaces = await labNamespaces(id);
 const embedded = { ro: {}, en: {} };
