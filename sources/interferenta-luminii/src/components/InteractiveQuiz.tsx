@@ -20,6 +20,7 @@ interface InteractiveQuizProps {
 }
 
 export const InteractiveQuiz: React.FC<InteractiveQuizProps> = ({ soundEnabled, onEnableSound }) => {
+  const translate = (text: string) => window.PraxisI18n?.tr?.(text) ?? text;
   const [currentIdx, setCurrentIdx] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [showHint, setShowHint] = useState(false);
@@ -85,25 +86,25 @@ export const InteractiveQuiz: React.FC<InteractiveQuizProps> = ({ soundEnabled, 
     soundEngine.playExport();
     const details = QUIZ_QUESTIONS.map((q) => ({
       id: q.id,
-      categorie: q.category,
-      intrebare: q.question,
-      raspunsAles: answers[q.id] !== undefined ? q.options[answers[q.id]] : 'Necompletat',
-      raspunsCorect: q.options[q.correctIndex],
-      corect: answers[q.id] === q.correctIndex ? 'Da' : 'Nu',
+      category: translate(q.category),
+      question: translate(q.question),
+      selectedAnswer: answers[q.id] !== undefined ? translate(q.options[answers[q.id]]) : translate('Necompletat'),
+      correctAnswer: translate(q.options[q.correctIndex]),
+      correct: answers[q.id] === q.correctIndex ? translate('Da') : translate('Nu'),
     }));
 
     if (fmt === 'json') {
       exportToJSON('rezultate-test-interferenta.json', {
-        scor: `${scoreStats.correct}/${scoreStats.total}`,
-        procent: `${scoreStats.pct}%`,
-        data: new Date().toISOString(),
-        detalii: details,
+        score: `${scoreStats.correct}/${scoreStats.total}`,
+        percentage: `${scoreStats.pct}%`,
+        date: new Date().toISOString(),
+        details,
       });
     } else {
       exportToCSV(
         'rezultate-test-interferenta.csv',
-        ['Item', 'Categorie', 'Întrebare', 'Răspuns ales', 'Răspuns corect', 'Corect'],
-        details.map((d) => [d.id, d.categorie, d.intrebare, d.raspunsAles, d.raspunsCorect, d.corect])
+        ['Item', 'Categorie', 'Întrebare', 'Răspuns ales', 'Răspuns corect', 'Corect'].map(translate),
+        details.map((d) => [d.id, d.category, d.question, d.selectedAnswer, d.correctAnswer, d.correct])
       );
     }
   };

@@ -404,7 +404,8 @@ export const labNamespaces = {
   "interferenta-luminii": [
     "common",
     "chapters/lumina-si-radiatii",
-    "courses/shared"
+    "courses/shared",
+    "courses/interferenta-luminii/ui"
   ],
   "laborator-de-mecanica": [
     "common",

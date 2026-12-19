@@ -991,3 +991,9 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 - Rămân de tradus complet lecția Interferență în EN și de adăugat sonificări flux-dependente Fotoelectric/Compton; sursele UI ale acestor două lecții lipsesc din checkout. ZIP-urile locale cu hash-uri diferite de release au fost păstrate.
 - Directoarele auxiliare kit-DC și transformatorul au fost clarificate în docs/SOURCE_PROVENANCE.md.
 - Importurile astronomice și Bohr au fost reconstruite. Nu s-au rulat teste sau verificări vizuale.
+
+## Interferența luminii — localizare engleză și sincronizare CI — 2026-12-19
+
+- Adăugate traducerile UI în engleză pentru lecția Interferența luminii și exporturi CSV/JSON cu etichete engleze stabile; manifestul include namespace-ul localizat, încorporat pentru utilizarea offline.
+- Regenerate artefactele canonice pentru manifest/offline și paginile detectate ca drift de workflow-ul GitHub.
+- Verificate importul, `node --check` pentru bundle și `generate-lab-registry.mjs --check`. Buildul complet nu a putut fi confirmat în checkout-ul izolat: lipsește `esbuild` local și nu s-au instalat dependențe.

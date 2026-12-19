@@ -65,6 +65,7 @@ export const WaveInterferenceSimulator: React.FC<SimulatorProps> = ({
   onClearSnapshots,
   onExportFeedback,
 }) => {
+  const translate = (text: string) => window.PraxisI18n?.tr?.(text) ?? text;
   const [playing, setPlaying] = useState(true);
   const [probeXMm, setProbeXMm] = useState(0); // -6 to +6 mm
   const [sonify, setSonify] = useState(false);
@@ -341,14 +342,14 @@ export const WaveInterferenceSimulator: React.FC<SimulatorProps> = ({
         'Diferență drum δ (nm)',
         'Intensitate I/Imax (%)',
         'Stare interferență',
-      ];
+      ].map(translate);
       const rows = snapshots.map((s) => [
         s.timestamp,
-        s.wavelengthLabel,
+        translate(s.wavelengthLabel),
         s.slitDistanceMm,
         s.screenDistanceM,
         s.mediumIndex,
-        s.hasPlate ? 'Da' : 'Nu',
+        s.hasPlate ? translate('Da') : translate('Nu'),
         s.plateThicknessUm,
         s.plateIndex,
         s.fringeSpacingMm,
@@ -356,7 +357,7 @@ export const WaveInterferenceSimulator: React.FC<SimulatorProps> = ({
         s.probeXMm,
         s.probeDeltaNm,
         s.probeIntensityPct,
-        s.probeState,
+        translate(s.probeState),
       ]);
       exportToCSV('interferenta-luminii-masuratori.csv', headers, rows);
       showNotice(`Exportat CSV cu ${snapshots.length} măsurători înregistrate.`);
@@ -369,14 +370,14 @@ export const WaveInterferenceSimulator: React.FC<SimulatorProps> = ({
         'Intensitate relativă I/Imax',
         'Ordin k',
         'Stare',
-      ];
+      ].map(translate);
       const rows = profile.map((p) => [
         p.x_mm,
         p.diferenta_drum_optic_nm,
         p.diferenta_faza_rad,
         p.intensitate_relativa,
         p.ordin_k,
-        p.stare,
+        translate(p.stare),
       ]);
       exportToCSV('interferenta-profil-intensitate.csv', headers, rows);
       showNotice('Exportat profilul spațial I(x) în timp real (101 puncte) în format CSV.');

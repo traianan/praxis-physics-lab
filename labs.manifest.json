@@ -3047,7 +3047,11 @@
       "locales": [
         "common",
         "chapters/lumina-si-radiatii",
-        "courses/shared"
+        "courses/shared",
+        "courses/interferenta-luminii/ui"
+      ],
+      "inlineLocales": [
+        "courses/interferenta-luminii/ui"
       ],
       "offline": {
         "kind": "web-only"

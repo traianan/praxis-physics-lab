@@ -29,6 +29,10 @@ import {
 
 declare global {
   interface Window {
+    PraxisI18n?: {
+      language?: 'ro' | 'en';
+      tr?: (text: string) => string;
+    };
     PraxisSound?: {
       enabled?: boolean;
       setEnabled?: (enabled: boolean) => void;
@@ -37,8 +41,25 @@ declare global {
 }
 
 export default function App() {
+  const [language, setLanguage] = useState<'ro' | 'en'>(() => window.PraxisI18n?.language === 'en' ? 'en' : 'ro');
+  const translate = (text: string) => window.PraxisI18n?.tr?.(text) ?? text;
   const [activeTopicId, setActiveTopicId] = useState<string>(LESSON_TOPICS[0].id);
   const [activeActivity, setActiveActivity] = useState<ActivityKey>('teorie');
+
+  useEffect(() => {
+    const syncLanguage = (event: Event) => {
+      const selected = (event as CustomEvent<{ language?: string }>).detail?.language;
+      setLanguage(selected === 'en' || window.PraxisI18n?.language === 'en' ? 'en' : 'ro');
+    };
+    window.addEventListener('praxis-language-change', syncLanguage);
+    return () => window.removeEventListener('praxis-language-change', syncLanguage);
+  }, []);
+
+  useEffect(() => {
+    document.title = language === 'en'
+      ? 'Light interference — Interactive laboratory'
+      : 'Interferența luminii — Laborator interactiv';
+  }, [language]);
 
   const [soundEnabled, setSoundEnabled] = useState<boolean>(() => Boolean(window.PraxisSound?.enabled));
   const [soundVolume, setSoundVolume] = useState<number>(0.35);
@@ -141,23 +162,23 @@ export default function App() {
     soundEngine.playExport();
     if (fmt === 'json') {
       exportToJSON('interferenta-luminii-laborator.json', {
-        lectie: 'Interferența luminii',
-        temaCurenta: activeTopic.title,
-        parametriSimulare: simParams,
-        masuratori: snapshots,
+        lesson: translate('Interferența luminii'),
+        currentTopic: translate(activeTopic.title),
+        simulationParameters: simParams,
+        measurements: snapshots,
       });
     } else {
       exportToCSV(
         'interferenta-luminii-parametri.csv',
-        ['Parametru', 'Valoare'],
+        [translate('Parametru'), translate('Valoare')],
         [
-          ['Lecție', 'Interferența luminii'],
-          ['Lungime de undă (nm)', simParams.whiteLight ? 'Lumină albă' : simParams.wavelengthNm],
-          ['Distanță fante a (mm)', simParams.slitDistanceMm],
-          ['Distanță ecran D (m)', simParams.screenDistanceM],
-          ['Indice mediu n', simParams.mediumIndex],
-          ['Lamă activă', simParams.hasPlate ? 'Da' : 'Nu'],
-          ['Număr măsurători salvate', snapshots.length],
+          [translate('Lecție'), translate('Interferența luminii')],
+          [translate('Lungime de undă (nm)'), simParams.whiteLight ? translate('Lumină albă') : simParams.wavelengthNm],
+          [translate('Distanță fante a (mm)'), simParams.slitDistanceMm],
+          [translate('Distanță ecran D (m)'), simParams.screenDistanceM],
+          [translate('Indice mediu n'), simParams.mediumIndex],
+          [translate('Lamă activă'), simParams.hasPlate ? translate('Da') : translate('Nu')],
+          [translate('Număr măsurători salvate'), snapshots.length],
         ]
       );
     }
