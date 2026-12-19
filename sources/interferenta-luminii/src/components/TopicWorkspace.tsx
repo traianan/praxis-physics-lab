@@ -56,6 +56,7 @@ export const TopicWorkspace: React.FC<TopicWorkspaceProps> = ({
 }) => {
   const [revealedSteps, setRevealedSteps] = useState<number>(3);
   const [expandedScenario, setExpandedScenario] = useState<string>(PRACTICAL_SCENARIOS[0].id);
+  const translate = (text: string) => window.PraxisI18n?.tr?.(text) ?? text;
 
   const renderTopicFormulaBlock = () => {
     switch (topic.id) {
@@ -157,7 +158,7 @@ export const TopicWorkspace: React.FC<TopicWorkspaceProps> = ({
         <div className="flex items-center gap-2.5 min-w-0">
           <BookOpen className="w-5 h-5 text-[#0D3B2E] shrink-0" />
           <h2 className="text-lg sm:text-xl font-bold text-[#111C18] tracking-tight break-words">
-            {topic.title}
+            {translate(topic.title)}
           </h2>
         </div>
 
@@ -196,7 +197,7 @@ export const TopicWorkspace: React.FC<TopicWorkspaceProps> = ({
       {/* Special Topic Views */}
       {topic.kind === 'simulator' && (
         <div className="space-y-4">
-          <p className="text-sm text-[#3F4E47] max-w-3xl">{topic.summary}</p>
+          <p className="text-sm text-[#3F4E47] max-w-3xl">{translate(topic.summary)}</p>
           <WaveInterferenceSimulator
             params={simParams}
             onChangeParams={onChangeSimParams}
@@ -211,7 +212,7 @@ export const TopicWorkspace: React.FC<TopicWorkspaceProps> = ({
 
       {topic.kind === 'calculator' && (
         <div className="space-y-4">
-          <p className="text-sm text-[#3F4E47] max-w-3xl">{topic.summary}</p>
+          <p className="text-sm text-[#3F4E47] max-w-3xl">{translate(topic.summary)}</p>
           <OpticsCalculator
             onSendToSimulator={(preset) => handleLoadPresetToSimulator(preset)}
           />
@@ -220,7 +221,7 @@ export const TopicWorkspace: React.FC<TopicWorkspaceProps> = ({
 
       {topic.kind === 'quiz' && (
         <div className="space-y-4">
-          <p className="text-sm text-[#3F4E47] max-w-3xl">{topic.summary}</p>
+          <p className="text-sm text-[#3F4E47] max-w-3xl">{translate(topic.summary)}</p>
           <InteractiveQuiz soundEnabled={soundEnabled} onEnableSound={onEnableSound} />
         </div>
       )}
@@ -230,8 +231,8 @@ export const TopicWorkspace: React.FC<TopicWorkspaceProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {topic.keyDefinitions.map((def) => (
               <div key={def.label} className="rounded-xl border border-[#DCE3DE] bg-[#F8FAF8] p-3.5">
-                <div className="text-xs font-bold text-[#0D3B2E] mb-1">{def.label}</div>
-                <p className="text-xs text-[#3F4E47] leading-relaxed">{def.text}</p>
+                <div className="text-xs font-bold text-[#0D3B2E] mb-1">{translate(def.label)}</div>
+                <p className="text-xs text-[#3F4E47] leading-relaxed">{translate(def.text)}</p>
               </div>
             ))}
           </div>
@@ -253,9 +254,9 @@ export const TopicWorkspace: React.FC<TopicWorkspaceProps> = ({
                     className="w-full min-h-[48px] flex items-center justify-between gap-3 px-4 py-3 text-left hover:bg-[#F8FAF8] transition-colors"
                   >
                     <div className="flex flex-wrap items-center gap-2 text-sm">
-                      <span className="text-xs font-semibold text-[#0D3B2E]">{sc.category}</span>
+                      <span className="text-xs font-semibold text-[#0D3B2E]">{translate(sc.category)}</span>
                       <span className="text-[#94A3B8]">·</span>
-                      <span className="font-semibold text-[#111C18]">{sc.title}</span>
+                      <span className="font-semibold text-[#111C18]">{translate(sc.title)}</span>
                     </div>
                     {isOpen ? (
                       <ChevronUp className="w-4 h-4 text-[#4A5952] shrink-0" />
@@ -266,10 +267,10 @@ export const TopicWorkspace: React.FC<TopicWorkspaceProps> = ({
 
                   {isOpen && (
                     <div className="border-t border-[#EEF2EF] bg-[#FAFBF9] p-4 space-y-3 text-xs sm:text-sm">
-                      <p className="text-[#2A3932] leading-relaxed">{sc.description}</p>
+                      <p className="text-[#2A3932] leading-relaxed">{translate(sc.description)}</p>
 
                       <div className="rounded-lg border border-[#DCE3DE] bg-white px-3.5 py-2 font-math font-semibold text-[#0D3B2E]">
-                        {sc.formulaLabel}
+                        {translate(sc.formulaLabel)}
                       </div>
 
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -277,7 +278,7 @@ export const TopicWorkspace: React.FC<TopicWorkspaceProps> = ({
                           <div className="text-xs font-semibold text-[#4A5952] mb-1.5">Date cunoscute</div>
                           <ul className="space-y-1 text-xs font-mono-tabular text-[#111C18]">
                             {sc.given.map((g) => (
-                              <li key={g}>• {g}</li>
+                              <li key={g}>• {translate(g)}</li>
                             ))}
                           </ul>
                         </div>
@@ -286,7 +287,7 @@ export const TopicWorkspace: React.FC<TopicWorkspaceProps> = ({
                           <ol className="space-y-1 text-xs text-[#2A3932]">
                             {sc.solutionSteps.map((st, idx) => (
                               <li key={idx}>
-                                <span className="font-semibold text-[#0D3B2E]">{idx + 1}.</span> {st}
+                                <span className="font-semibold text-[#0D3B2E]">{idx + 1}.</span> {translate(st)}
                               </li>
                             ))}
                           </ol>
@@ -295,7 +296,7 @@ export const TopicWorkspace: React.FC<TopicWorkspaceProps> = ({
 
                       <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                         <div className="text-xs font-semibold text-[#0D3B2E]">
-                          Rezultat: {sc.result}
+                          {translate(`Rezultat: ${sc.result}`)}
                         </div>
                         {sc.preset && (
                           <button
@@ -323,7 +324,7 @@ export const TopicWorkspace: React.FC<TopicWorkspaceProps> = ({
           {activeActivity === 'teorie' && (
             <div className="space-y-4">
               <p className="max-w-5xl text-sm sm:text-[15px] text-[#22302A] leading-relaxed">
-                {topic.summary}
+                {translate(topic.summary)}
               </p>
 
               {topicFormulaBlock && (
@@ -338,9 +339,9 @@ export const TopicWorkspace: React.FC<TopicWorkspaceProps> = ({
                     key={def.label}
                     className="rounded-xl border border-[#E2E8E4] bg-[#F8FAF8] p-3.5"
                   >
-                    <div className="text-xs font-bold text-[#0D3B2E] mb-1">{def.label}</div>
+                    <div className="text-xs font-bold text-[#0D3B2E] mb-1">{translate(def.label)}</div>
                     <p className="text-xs sm:text-sm text-[#32423A] leading-relaxed">
-                      {def.text}
+                      {translate(def.text)}
                     </p>
                   </div>
                 ))}
@@ -360,7 +361,7 @@ export const TopicWorkspace: React.FC<TopicWorkspaceProps> = ({
                         className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#DCE3DE] bg-white px-2.5 py-1 text-xs font-medium text-[#0D3B2E] hover:border-[#0D3B2E] hover:bg-emerald-50/40 transition-colors"
                       >
                         <ExternalLink className="w-3 h-3" />
-                        {lnk.label}
+                        {translate(lnk.label)}
                       </button>
                     ))}
                   </div>
@@ -372,7 +373,7 @@ export const TopicWorkspace: React.FC<TopicWorkspaceProps> = ({
           {activeActivity === 'diagrama' && topic.diagramType && (
             <div className="space-y-4">
               <p className="rounded-lg border border-[#DCE3DE] bg-[#F8FAF8] px-3.5 py-2.5 text-sm leading-relaxed text-[#3F4E47]">
-                Explorează reprezentarea: activează controalele diagramei și urmărește cum se schimbă desenul optic și rezultatele. Definițiile și formulele sunt în „Teorie și definiții”.
+                {translate('Explorează reprezentarea: activează controalele diagramei și urmărește cum se schimbă desenul optic și rezultatele. Definițiile și formulele sunt în „Teorie și definiții”.')}
               </p>
               <InteractiveDiagram
                 type={topic.diagramType}
@@ -385,7 +386,7 @@ export const TopicWorkspace: React.FC<TopicWorkspaceProps> = ({
                   <div className="text-xs font-bold text-[#0D3B2E]">Observații cheie</div>
                   {topic.figureObservations.map((obs, idx) => (
                     <p key={idx} className="text-xs sm:text-sm text-[#2A3932]">
-                      • {obs}
+                      {translate(`• ${obs}`)}
                     </p>
                   ))}
                 </div>
@@ -412,7 +413,7 @@ export const TopicWorkspace: React.FC<TopicWorkspaceProps> = ({
             <div className="space-y-4">
               <div className="rounded-xl border border-[#DCE3DE] bg-[#F8FAF8] p-4 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="text-base font-bold text-[#0D3B2E]">{topic.example.title}</h3>
+                  <h3 className="text-base font-bold text-[#0D3B2E]">{translate(topic.example.title)}</h3>
                   {topic.example.simulatorPreset && (
                     <button
                       type="button"
@@ -425,13 +426,13 @@ export const TopicWorkspace: React.FC<TopicWorkspaceProps> = ({
                   )}
                 </div>
 
-                <p className="text-sm text-[#22302A] leading-relaxed">{topic.example.scenario}</p>
+                <p className="text-sm text-[#22302A] leading-relaxed">{translate(topic.example.scenario)}</p>
 
                 <div className="rounded-lg border border-[#DCE3DE] bg-white p-3">
                   <div className="text-xs font-semibold text-[#55665E] mb-1">Datele problemei</div>
                   <div className="flex flex-wrap gap-x-4 gap-y-1 font-mono-tabular text-xs text-[#111C18]">
                     {topic.example.given.map((g) => (
-                      <span key={g}>• {g}</span>
+                      <span key={g}>• {translate(g)}</span>
                     ))}
                   </div>
                 </div>
@@ -460,8 +461,8 @@ export const TopicWorkspace: React.FC<TopicWorkspaceProps> = ({
                       className="rounded-lg border border-[#DCE3DE] bg-white p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                     >
                       <div>
-                        <div className="text-xs font-bold text-[#0D3B2E]">{step.label}</div>
-                        <div className="text-xs sm:text-sm text-[#2A3932] mt-0.5">{step.detail}</div>
+                        <div className="text-xs font-bold text-[#0D3B2E]">{translate(step.label)}</div>
+                        <div className="text-xs sm:text-sm text-[#2A3932] mt-0.5">{translate(step.detail)}</div>
                       </div>
                       <div className="font-mono-tabular text-xs font-semibold text-[#111C18] bg-[#F4F7F5] border border-[#DCE3DE] rounded-md px-2.5 py-1.5 shrink-0">
                         {step.result}
@@ -471,7 +472,7 @@ export const TopicWorkspace: React.FC<TopicWorkspaceProps> = ({
                 </div>
 
                 <div className="rounded-lg border border-emerald-700/30 bg-emerald-50/70 px-3.5 py-2.5 text-xs sm:text-sm font-medium text-[#0D3B2E]">
-                  Concluzie: {topic.example.finalAnswer}
+                  {translate(`Concluzie: ${topic.example.finalAnswer}`)}
                 </div>
               </div>
             </div>

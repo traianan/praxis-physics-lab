@@ -22,6 +22,12 @@
   max-width: 100%;
 }
 
+#praxis-original [data-praxis-interference-workspace] > main {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+
 body[data-praxis-course="interferenta-luminii"] > .praxis-lab-header,
 body[data-praxis-course="interferenta-luminii"] > .praxis-lab-intro,
 body[data-praxis-course="interferenta-luminii"] > .praxis-lab-nav,

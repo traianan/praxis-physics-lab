@@ -26,6 +26,7 @@ const panel = 'rounded-xl border border-[#DCE3DE] bg-[#F8FAF8] p-3 sm:p-4';
 
 export const TopicSimulation: React.FC<TopicSimulationProps> = (props) => {
   const { topic } = props;
+  const translate = (text: string) => window.PraxisI18n?.tr?.(text) ?? text;
   switch (topic.id) {
     case 'coerenta': return <CoherenceSimulation />;
     case 'superpozitie': return <SuperpositionSimulation />;
@@ -36,11 +37,12 @@ export const TopicSimulation: React.FC<TopicSimulationProps> = (props) => {
     case 'lama-plan-paralela': return <HaidingerSimulation />;
     case 'pana-newton': return <WedgeNewtonSimulation />;
     default:
-      return <p className="text-sm leading-relaxed text-[#3F4E47]">Această temă nu are o simulare numerică separată.</p>;
+      return <p className="text-sm leading-relaxed text-[#3F4E47]">{translate('Această temă nu are o simulare numerică separată.')}</p>;
   }
 };
 
 const CoherenceSimulation: React.FC = () => {
+  const translate = (text: string) => window.PraxisI18n?.tr?.(text) ?? text;
   const [coherent, setCoherent] = useState(true);
   const [phaseRad, setPhaseRad] = useState(0);
   const visibility = coherent ? 1 : 0;
@@ -57,7 +59,7 @@ const CoherenceSimulation: React.FC = () => {
 
   return (
     <div className="space-y-3">
-      <p className="text-sm leading-relaxed text-[#3F4E47]">Simulează vizibilitatea franjelor: faza rămâne fixă pentru surse coerente, iar media termenului de interferență dispare pentru surse independente.</p>
+      <p className="text-sm leading-relaxed text-[#3F4E47]">{translate('Simulează vizibilitatea franjelor: faza rămâne fixă pentru surse coerente, iar media termenului de interferență dispare pentru surse independente.')}</p>
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
         <div className={`lg:col-span-5 ${panel} space-y-3`}>
           <div className="flex flex-wrap gap-2" role="group" aria-label="Tipul surselor luminoase">

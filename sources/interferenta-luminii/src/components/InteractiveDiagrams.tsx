@@ -627,6 +627,7 @@ const YoungPlateDiagram: React.FC<{ onQuickAction?: (a: 'simulator' | 'calculato
 /* 5. Fresnel Mirrors Diagram */
 const FresnelMirrorsDiagram: React.FC = () => {
   const [angleDeg, setAngleDeg] = useState(8);
+  const translate = (text: string) => window.PraxisI18n?.tr?.(text) ?? text;
   const center = { x: 245, y: 135 };
   const source = { x: 215, y: 55 };
   const radius = Math.hypot(source.x - center.x, source.y - center.y);
@@ -672,7 +673,7 @@ const FresnelMirrorsDiagram: React.FC = () => {
           />
         </div>
         <span className="text-xs text-[#55665E]">
-          Separarea surselor virtuale S₁, S₂ crește odată cu 2α ({angleDeg * 2}°)
+          {translate(`Separarea surselor virtuale S₁, S₂ crește odată cu 2α (${angleDeg * 2}°)`)}
         </span>
       </div>
 
