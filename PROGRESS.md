@@ -1052,6 +1052,6 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 
 ## CO₂ — preset critic și selecție vizibilă — 2026-12-20
 
-- Butonul „Punctul critic” fixează simultan valorile reduse (T_r=1, v_r=1), deci afișează 30,98 °C, 0,129 L și 7,38 MPa. Cilindrul omogen primește contur auriu și un marcaj schematic C; nu este desenată o interfață lichid–vapori.
-- Preseturile Sub (T_c), Punctul critic și Peste (T_c) actualizează `aria-pressed` și clasa `.on` numai când perechea temperatură–volum corespunde; mișcarea sliderului deselectează presetul. Stilul selectat are contrast ridicat și indicator auriu.
-- Verificare în browser: toate cele trei preseturi și deselectarea prin slider; captură inspectată la 1920×1080. `node --test test/phase-changes.test.mjs` (10/10), `node --check` pentru scriptul simulatorului/adaptării și `git diff --check` au trecut. Arhiva offline a fost regenerată local, iar manifeste/catalog cache sunt sincronizate la hashul rezultat; fluxurile GitHub sunt relansate după corecția păstrării hashurilor originale ale stilurilor sursă.
+- Presetul „Punctul critic” a fost rafinat în „Izoterma critică”: pornește la T_r=1, v_r=4,5 și comprimarea se oprește exact la v_r=1, unde modelul raportează 30,98 °C și 7,38 MPa. Cilindrul arată creșterea densității la volum descrescător și marchează C la capăt.
+- Preseturile Sub (T_c), Izoterma critică și Peste (T_c) rămân selectate cât timp temperatura corespunde, inclusiv în timpul schimbării volumului; modificarea temperaturii le deselectează. Stilul selectat are contrast ridicat și indicator auriu.
+- Pentru actualizarea ulterioară: `node --check public/shared/andrews.js`, `node --check scripts/adaptations/liquefaction-content.mjs` și `git diff --check` au trecut. Rularea locală a ambalatorului offline a fost blocată de lipsa `esbuild` în worktree și de permisiunea OS la crearea junction-ului; fluxul GitHub reconstruiește ZIP-ul pe runner și va furniza digestul final.
