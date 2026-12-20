@@ -183,7 +183,7 @@
       <label class="slider-row"><span data-i18n="top.demo.m">Masa probei</span><input type="range" id="incM" min="20" max="500" step="10" value="100" /><output id="incMOut">100 g</output></label>
       <div class="sim-frame"><canvas id="incCanvas" width="440" height="300" role="img" aria-label="Grafic temperatură-timp cu un platou de topire pentru substanța cristalină și o curbă continuă pentru cea amorfă"></canvas></div>
       <dl class="readout four">
-        <div><dt>T</dt><dd id="incT">−20 °C</dd></div>
+        <div><dt>t</dt><dd id="incT">−20 °C</dd></div>
         <div class="accent"><dt data-i18n="top.demo.state">Starea</dt><dd id="incState">—</dd></div>
         <div><dt>Q</dt><dd id="incQ">0 J</dd></div>
         <div><dt data-i18n="top.demo.fused">Topit</dt><dd id="incFrac">0 %</dd></div>
@@ -213,7 +213,7 @@
       </div>
       <aside class="demo">
         <h3 data-i18n="etapa.demo.title">Demo · bugetul de căldură pe etape</h3>
-        <label class="slider-row"><span data-i18n="etapa.demo.t">Temperatura finală</span><input type="range" id="etapaT" min="-10" max="130" step="1" value="100" /><output id="etapaTOut">100 °C</output></label>
+        <label class="slider-row"><span data-i18n="etapa.demo.t">Temperatura finală, t (°C)</span><input type="range" id="etapaT" min="-10" max="130" step="1" value="100" /><output id="etapaTOut">100 °C</output></label>
         <label class="slider-row"><span data-i18n="etapa.demo.m">Masa</span><input type="range" id="etapaM" min="10" max="500" step="10" value="100" /><output id="etapaMOut">100 g</output></label>
         <div class="sim-frame short"><canvas id="etapaCanvas" width="440" height="220" role="img" aria-label="Grafic cu bare pentru căldura din fiecare etapă a încălzirii"></canvas></div>
         <div class="energy-split" id="etapaBar" aria-label="Împărțirea căldurii pe etape"></div>
@@ -417,7 +417,7 @@
     <aside class="demo">
       <h3 data-i18n="vid.demo.title">Demo · tuburile Torricelli cu eter</h3>
       <label class="slider-row"><span data-i18n="vid.demo.d">Cantitatea de eter injectată</span><input type="range" id="tubD" min="0" max="100" step="1" value="18" /><output id="tubDOut">18 %</output></label>
-      <label class="slider-row"><span data-i18n="vid.demo.t">Temperatura</span><input type="range" id="tubT" min="260" max="320" step="1" value="293" /><output id="tubTOut">20 °C</output></label>
+      <label class="slider-row"><span data-i18n="vid.demo.t">Temperatura, t (°C)</span><input type="range" id="tubT" min="260" max="320" step="1" value="293" /><output id="tubTOut">20 °C</output></label>
       <div class="sim-frame"><canvas id="tubCanvas" width="440" height="300" role="img" aria-label="Cinci tuburi barometrice cu mercur și eter, cu niveluri diferite în funcție de cantitatea injectată"></canvas></div>
       <dl class="readout three">
         <div class="accent"><dt>p eter</dt><dd id="tubP">0 kPa</dd></div>
@@ -520,8 +520,8 @@
       <label class="slider-row"><span data-i18n="fie.demo.q">Puterea arzătorului</span><input type="range" id="fieQ" min="0" max="100" step="1" value="60" /><output id="fieQOut">60 %</output></label>
       <div class="sim-frame"><canvas id="fierbCanvas" width="440" height="320" role="img" aria-label="Vas cu apă care fierbe, cu bule de abur crescând spre suprafață"></canvas></div>
       <dl class="readout four">
-        <div><dt>T</dt><dd id="fieT">20 °C</dd></div>
-        <div class="accent"><dt data-i18n="fie.demo.tb">T fierbere</dt><dd id="fieTb">100,0 °C</dd></div>
+        <div><dt>t</dt><dd id="fieT">20 °C</dd></div>
+        <div class="accent"><dt data-i18n="fie.demo.tb">t_fierbere (°C)</dt><dd id="fieTb">100,0 °C</dd></div>
         <div><dt data-i18n="fie.demo.state">Starea</dt><dd id="fieState">—</dd></div>
         <div><dt>p_sat</dt><dd id="fieSat">0 tori</dd></div>
       </dl>
@@ -529,10 +529,10 @@
         <button class="btn small" id="fieSyringe" type="button" data-i18n="fie.demo.syringe">Seriga: scade presiunea</button>
         <button class="btn small ghost" id="fieReset" type="button" data-i18n="ui.reset">Reset</button>
       </div>
-      <p class="demo-hint" data-i18n="fie.demo.hint">Repetă experimentul cu seringa: trage de piston și apa aflată la temperatura camerei reîncepe să fiarbă, pentru că p_sat(T) devine mai mare decât presiunea exterioară.</p>
+      <p class="demo-hint" data-i18n="fie.demo.hint">Repetă experimentul cu seringa: trage de piston și apa aflată la temperatura camerei reîncepe să fiarbă, pentru că p_sat(t) devine mai mare decât presiunea exterioară.</p>
 
-      <h3 data-i18n="psat.demo.title" style="margin-top:1rem">Demo · p_sat(T) pentru apă</h3>
-      <label class="slider-row"><span data-i18n="psat.demo.t">Temperatura</span><input type="range" id="psatT" min="0" max="200" step="1" value="100" /><output id="psatTOut">100 °C</output></label>
+      <h3 data-i18n="psat.demo.title" style="margin-top:1rem">Demo · p_sat(t) pentru apă</h3>
+      <label class="slider-row"><span data-i18n="psat.demo.t">Temperatura, t (°C)</span><input type="range" id="psatT" min="0" max="200" step="1" value="100" /><output id="psatTOut">100 °C</output></label>
       <div class="sim-frame"><canvas id="psatCanvas" width="440" height="260" role="img" aria-label="Curba presiunii vaporilor saturanți ai apei în funcție de temperatură"></canvas></div>
       <dl class="readout three">
         <div class="accent"><dt>p_sat</dt><dd id="psatP">760 tori</dd></div>

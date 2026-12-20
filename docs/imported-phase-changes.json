@@ -4,11 +4,11 @@
   "files": [
     {
       "path": "index.html",
-      "sha256": "32820c44fda922f4c908fd4c93989f29cb9675a356c3a24d5d41f098bc2a3171"
+      "sha256": "f80c66423f41850fc1f3413f4ee68332cf85b0492e5ade28da99f709bbc7acdd"
     },
     {
       "path": "css/styles.css",
-      "sha256": "4a16a1af0e5f9f14382ac09c14cb31beca2ecdd902650018ee9bb0129aadf91b"
+      "sha256": "4d083f9e2c8c6cd95a1483bef0536f1e364bbee1b777ab708c2ab70966ae4b5a"
     },
     {
       "path": "js/math.js",
@@ -16,7 +16,7 @@
     },
     {
       "path": "js/i18n.js",
-      "sha256": "e1966a6599224df68d0fda67c09f4cf41cabe2614bdd185c83247dbc565db0d1"
+      "sha256": "6710a362feb336e2f62a0197bf7c174b5e0e8341f6e0258e29ee29cdce7b2d0f"
     },
     {
       "path": "js/audio.js",
@@ -24,11 +24,11 @@
     },
     {
       "path": "js/sims.js",
-      "sha256": "285030f10e4ed84c9e641bed5c09b6d366e639dee885ab5feb473575a18dd919"
+      "sha256": "8b3a9a71a025154a48758fd6e6b90c06bb1b5c4f6165b170677c1a188fc5c5b1"
     },
     {
       "path": "js/quiz.js",
-      "sha256": "023063ed45afb5d2382e0a421ab4e81919cda04bf635a47c3ae036d6ac05afba"
+      "sha256": "ec185db7c3fd0d4f63b330cb49035412bd07200a4b2f6716161437c0c2d0e47d"
     },
     {
       "path": "js/app.js",

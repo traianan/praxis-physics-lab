@@ -444,7 +444,7 @@
       txt(g, '76 cm', W - 16, bathY - 76 * scale - 3, { align: 'right', size: 8.5 });
       dash(g, W - 60, bathY - 76 * scale, W - 8, bathY - 76 * scale, 'rgba(148,163,184,.35)');
       txt(g, 'p_atm = 760 tori', 16, 14, { size: 9 });
-      txt(g, 'T = ' + fmt(this.TK - 273.15, 1) + ' °C', W - 16, 14, { align: 'right', size: 9, color: COL.bright });
+      txt(g, 't = ' + fmt(this.TK - 273.15, 1) + ' °C', W - 16, 14, { align: 'right', size: 9, color: COL.bright });
       var pm = psatEther(this.TK);
       if (this.d > D_SAT && !this.wasSat) global.Sound.play('chime', 1);
       if (this.d > D_SAT && this.d < 100) global.Sound.beat('whoosh', 0.35, 1);

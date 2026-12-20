@@ -459,7 +459,7 @@
       txt(g, '76 cm', W - 16, bathY - 76 * scale - 3, { align: 'right', size: 8.5 });
       dash(g, W - 60, bathY - 76 * scale, W - 8, bathY - 76 * scale, 'rgba(148,163,184,.35)');
       txt(g, 'p_atm = 760 tori', 16, 14, { size: 9 });
-      txt(g, 'T = ' + fmt(this.TK - 273.15, 1) + ' °C', W - 16, 14, { align: 'right', size: 9, color: COL.bright });
+      txt(g, 't = ' + fmt(this.TK - 273.15, 1) + ' °C', W - 16, 14, { align: 'right', size: 9, color: COL.bright });
       var pm = psatEther(this.TK);
       if (this.d > D_SAT && !this.wasSat) global.Sound.play('chime', 1);
       if (this.d > D_SAT && this.d < 100) global.Sound.beat('whoosh', 0.35, 1);
@@ -656,7 +656,7 @@
       if (boil && this.q > 0) this.T = Math.min(this.T, Tb);      /* platoul AB */
       if (!boil && this.T > Tb) this.T = Tb;
       this.T = Math.max(20, Math.min(200, this.T));
-      /* istoricul pentru mini-graficul T(t) */
+      /* istoricul temperaturii Celsius în funcție de timpul simulat */
       this.ht += dt;
       if (this.ht > 0.1) { this.ht = 0; this.hist.push(this.T); if (this.hist.length > 150) this.hist.shift(); }
       /* vasul */
@@ -722,11 +722,11 @@
       var fr = Math.max(0.04, Math.min(1, (this.T - 20) / 200));
       g.fillStyle = this.T > 95 ? COL.red : COL.accent2;
       g.fillRect(tx + 2.5, ty + th - th * fr, 5, th * fr);
-      txt(g, fmt(this.T, 1) + ' °C', tx + 16, ty + th - th * fr + 4, { size: 10, bold: true, color: COL.bright });
+      txt(g, 't = ' + fmt(this.T, 1) + ' °C', tx + 16, ty + th - th * fr + 4, { size: 10, bold: true, color: COL.bright });
       /* presiunea exterioară */
       txt(g, 'p = ' + fmt(this.pExt(), 0) + ' tori', W - 12, 16, { align: 'right', size: 10, color: this.pulse > 0 ? COL.gold : COL.text });
       txt(g, 'p_sat = ' + fmt(ps, 1) + ' tori', W - 12, 30, { align: 'right', size: 9 });
-      /* mini-graficul T(t) cu platoul AB, fig. AE 1.5.2.4 */
+      /* mini-graficul t(τ), cu platoul AB, fig. AE 1.5.2.4 */
       var gx = W - 132, gy = 46, gw = 120, gh = 96;
       g.fillStyle = 'rgba(10,14,23,.72)'; g.fillRect(gx, gy, gw, gh);
       g.strokeStyle = 'rgba(148,163,184,.4)'; g.lineWidth = 1; g.strokeRect(gx, gy, gw, gh);
@@ -738,8 +738,8 @@
       });
       g.stroke();
       dash(g, gx + 2, Ym(Tb), gx + gw - 2, Ym(Tb), 'rgba(245,158,11,.6)');
-      txt(g, 'T_fierbere', gx + 4, Ym(Tb) - 3, { size: 8, color: COL.gold });
-      txt(g, 'T(t)', gx + gw - 4, gy + 11, { align: 'right', size: 8 });
+      txt(g, 't_fierbere', gx + 4, Ym(Tb) - 3, { size: 8, color: COL.gold });
+      txt(g, 't(τ)', gx + gw - 4, gy + 11, { align: 'right', size: 8 });
       /* sunete */
       if (boil && this.q > 0) {
         global.Sound.beat('bubble', 3 + this.q / 18, Math.min(1, (this.T - 20) / 120));

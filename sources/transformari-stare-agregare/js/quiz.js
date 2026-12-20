@@ -65,8 +65,8 @@
     },
     {
       type: 'mc', tag: 'AE Fierberea · p.44',
-      ro: { q: 'Când începe fierberea unui lichid?', opts: ['Când temperatura atinge 100 °C', 'Când presiunea vaporilor saturanți devine egală cu presiunea exterioară', 'Când tot lichidul s-a transformat în vapori', 'Când căldura latentă devine nulă'], why: 'Condiția este p_saturat(T_fierbere) = p_externă; de aceea apa fierbe la 100 °C la 760 tori, dar la 0 °C la 4,5 tori.' },
-      en: { q: 'When does a liquid start to boil?', opts: ['When the temperature reaches 100 °C', 'When its saturated-vapour pressure equals the external pressure', 'When all the liquid has turned into vapour', 'When the latent heat becomes zero'], why: 'The condition is p_saturated(T_boiling) = p_external; that is why water boils at 100 °C at 760 torr but at 0 °C at 4.5 torr.' },
+      ro: { q: 'Când începe fierberea unui lichid?', opts: ['Când temperatura atinge 100 °C', 'Când presiunea vaporilor saturanți devine egală cu presiunea exterioară', 'Când tot lichidul s-a transformat în vapori', 'Când căldura latentă devine nulă'], why: 'Condiția este p_saturat(t_fierbere) = p_externă; de aceea apa fierbe la 100 °C la 760 tori, dar la 0 °C la 4,5 tori.' },
+      en: { q: 'When does a liquid start to boil?', opts: ['When the temperature reaches 100 °C', 'When its saturated-vapour pressure equals the external pressure', 'When all the liquid has turned into vapour', 'When the latent heat becomes zero'], why: 'The condition is p_saturated(t_boiling) = p_external; that is why water boils at 100 °C at 760 torr but at 0 °C at 4.5 torr.' },
       ok: 1
     },
     {

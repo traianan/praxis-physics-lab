@@ -24,7 +24,7 @@
   const s={T:.94,v:4.5,direction:0,out:null};
   const tr=key=>window.I18N.t(key),num=(v,d=2)=>window.Util.num(v,d);
   s.report=function(){this.out={...state(this.T,this.v),T:this.T,v:this.v,...physical(this.T,this.v)};return this.out;};
-   s.sync=function(){const out=this.report(),values={andrTOut:num(out.celsius,2)+' °C',andrVOut:num(out.litres,3)+' L',andrTemp:num(out.celsius,2)+' °C',andrPressure:num(out.MPa,2)+' MPa',andrState:tr(out.kind),andrLiquid:out.liquid===null?'—':num(out.liquid*100,1)+' %'};for(const [id,value]of Object.entries(values)){const el=document.getElementById(id);if(el&&el.textContent!==value)el.textContent=value;}for(const [id,value]of [['andrT',this.T],['andrV',this.v]]){const input=document.getElementById(id);if(input){input.setAttribute('aria-valuetext',id==='andrT'?values.andrTOut:values.andrVOut);if(+input.value!==value){input.value=value;window.Util.paint(input);}}}for(const [id,T]of presets){const button=document.getElementById(id);if(button){const selected=Math.abs(this.T-T)<=.0005;button.classList.toggle('on',selected);button.setAttribute('aria-pressed',String(selected));}}const pause=document.getElementById('andrPause');if(pause)pause.disabled=!this.direction;};
+    s.sync=function(){const out=this.report(),temperature='t = '+num(out.celsius,2)+' °C',values={andrTOut:temperature,andrVOut:num(out.litres,3)+' L',andrTemp:temperature,andrPressure:num(out.MPa,2)+' MPa',andrState:tr(out.kind),andrLiquid:out.liquid===null?'—':num(out.liquid*100,1)+' %'};for(const [id,value]of Object.entries(values)){const el=document.getElementById(id);if(el&&el.textContent!==value)el.textContent=value;}for(const [id,value]of [['andrT',this.T],['andrV',this.v]]){const input=document.getElementById(id);if(input){input.setAttribute('aria-valuetext',id==='andrT'?values.andrTOut:values.andrVOut);if(+input.value!==value){input.value=value;window.Util.paint(input);}}}for(const [id,T]of presets){const button=document.getElementById(id);if(button){const selected=Math.abs(this.T-T)<=.0005;button.classList.toggle('on',selected);button.setAttribute('aria-pressed',String(selected));}}const pause=document.getElementById('andrPause');if(pause)pause.disabled=!this.direction;};
    s.init=function(){for(const [id,key]of [['andrT','T'],['andrV','v']])document.getElementById(id)?.addEventListener('input',event=>{this[key]=+event.target.value;this.direction=0;window.Util.paint(event.target);this.draw(0);});for(const [id,T,v]of [...presets,['andrReset',.94,4.5]])document.getElementById(id)?.addEventListener('click',()=>{this.T=T;this.v=v;this.direction=0;this.draw(0);});for(const [id,direction]of [['andrCompress',-1],['andrExpand',1],['andrPause',0]])document.getElementById(id)?.addEventListener('click',()=>{this.direction=direction;this.draw(0);});this.sync();};
   s.draw=function(dt=0){this.v=Math.max(.55,Math.min(20,this.v+this.direction*dt*.8));if(this.v===.55||this.v===20)this.direction=0;const out=this.report(),canvas=document.getElementById('andrewsCanvas');if(!canvas)return out;const {g,w:W,h:H}=fit(canvas),wide=W>=1000;const left=60,right=wide?W-290:W-24,top=44,bottom=556,X=v=>left+Math.log(v/.34)/Math.log(20/.34)*(right-left),Y=p=>bottom-p/1.5*(bottom-top);
    function label(text,x,y,opt={}){txt(g,text,x,y,{size:12,...opt});}
@@ -55,11 +55,11 @@
     line(X(anchorV),Y(anchorP),x+(align==='right'?-4:4),y-4,color,1);
     g.save();g.font='12px "Consolas","Segoe UI",monospace';const width=g.measureText(text).width,l=align==='right'?x-width:x;g.fillStyle='#ffffff';g.fillRect(l-3,y-13,width+6,17);g.restore();label(text,x,y,{align});
    }
-   curveLabel('C · '+num(TC-273.15,2)+' °C',1,1,X(1)+8,Y(1)-105,C.violet);
+    curveLabel('C · t_c = '+num(TC-273.15,2)+' °C',1,1,X(1)+8,Y(1)-105,C.violet);
    const shifts=[10,0,-8,-20,-40,-62];
-   isotherms.forEach((row,i)=>{const c=coexistence(row.T);curveLabel(num(row.celsius,0)+' °C',c.vg,c.p,X(c.vg)+18,Y(c.p)+shifts[i],C.gold);});
-   curveLabel(num(1.06*TC-273.15,1)+' °C',12,state(1.06,12).p,X(12),Y(state(1.06,12).p)-45,C.green,'right');
-   curveLabel(tr('liq.legend.current')+': '+num(out.celsius,1)+' °C',19,state(this.T,19).p,right-4,Y(state(this.T,19).p)+25,C.accent,'right');
+    isotherms.forEach((row,i)=>{const c=coexistence(row.T);curveLabel('t = '+num(row.celsius,0)+' °C',c.vg,c.p,X(c.vg)+18,Y(c.p)+shifts[i],C.gold);});
+    curveLabel('t = '+num(1.06*TC-273.15,2)+' °C',12,state(1.06,12).p,X(12),Y(state(1.06,12).p)-45,C.green,'right');
+    curveLabel(tr('liq.legend.current')+': t = '+num(out.celsius,1)+' °C',19,state(this.T,19).p,right-4,Y(state(this.T,19).p)+25,C.accent,'right');
    const lower=key=>tr(key).toLocaleLowerCase(window.I18N.lang);
    label(lower('liq.region.liquid'),X(.44),Y(1.1),{align:'center',bold:true,size:14,rot:-Math.PI/2});
    label(lower('liq.region.mixname'),X(1.5),Y(.3)-7,{align:'center',bold:true,size:14});
