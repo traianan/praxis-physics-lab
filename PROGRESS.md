@@ -1,3 +1,12 @@
+## Mecanica cerească — audit și remediere — 2026-12-20
+
+- Clarificată notația: K este constanta gravitațională universală G. Explicată normalizarea simulării în AU, mase solare și ani iulieni și diferența față de perioada Kepleriană cu parametrul solar NASA/JPL (~365,2569 zile la 1 AU).
+- Adăugat parcurs recomandat pentru o oră de clasă și extins exercițiul bilingv: calculul semiaxei, raportul perioadelor după cvadruplarea masei centrale și justificare scrisă, cu soluție de auto-verificare. Feedbackul celor două valori rămâne tradus la schimbarea RO/EN.
+- Regenerat ZIP-ul autonom prin fluxul complet: 447120 octeți, SHA-256 `3906554c9f0991d41942ce4ebbc6283bb786f7459aa034502573a7edce75e980`; actualizate amprentele din `offline-archives.release.json` și `docs/offline-courses.json` pentru fluxul release.
+- Verificare: `node --check` pentru app/content/QA, `git diff --check`, `npm run build:dist` și suita Playwright `node scripts/qa/celestial.mjs` au reușit. Suita browser a trecut 140 combinații de rezoluție, limbă și text, toate interacțiunile, exercițiile, quizul, exporturile și touch range/stepper; 0 erori JavaScript. Capturi inspectate la 1366 și 390 px.
+- `npm run check` a raportat eșecuri în teste globale care cer surse istorice inexistente în acest checkout: `sources/notiuni-termodinamice/site/js/baza.js` și `sources/unde-mecanice/Unde-Mecanice.html`. Nu sunt fișiere ale lecției Mecanica cerească.
+- Publicarea se face din worktree izolat pornit din vârful curent `origin/main`; nu include modificările necomise din checkout-ul principal.
+
 ## Corectarea forțelor din teoria mecanicii — 2026-12-15
 
 - Actualizate diagramele pentru planul înclinat, frecare, mașina Atwood și sistemul cu scripete. Eticheta „plan înclinat” și muchia oblică sunt explicite; vectorii G pornesc din centrele de masă; sunt afișate tensiunile, reacțiunea normală și frecarea cu direcții coerente.

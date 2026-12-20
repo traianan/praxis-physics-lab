@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-20T10:02:06.712Z",
+  "builtAt": "2026-12-20T10:54:53.204Z",
   "courses": [
     {
       "id": "unde-electromagnetice",
@@ -400,7 +400,7 @@
     {
       "id": "mecanica-cereasca",
       "file": "public/simulari/mecanica-cereasca/mecanica-cereasca.zip",
-      "sha256": "446fa7e1d7f33ef0dad31514829c3eae565060ddc997716a9906361064f01bb9",
+      "sha256": "3906554c9f0991d41942ce4ebbc6283bb786f7459aa034502573a7edce75e980",
       "languages": [
         "ro",
         "en"
