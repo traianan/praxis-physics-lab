@@ -1,3 +1,9 @@
+## Lățime comună pentru lecții — 2026-12-20
+
+- Corectată suprascrierea din `laboratory.css` care anula limita `--praxis-lesson-max-width` declarată în layoutul comun. Containerul lecției și aplicațiile React montate în el se centrează acum și se limitează la 1500 px pe ecrane largi; pe ecrane mai înguste continuă să ocupe lățimea disponibilă.
+- Verificare în Chrome: `Mișcările Pământului`, `Formarea anotimpurilor` și `Mecanica cerească` sunt centrate la 2560 px. La 1920, 1366, 390 și 3840 px containerul se adaptează fără depășire orizontală. Capturile lecțiilor de rotație și anotimpuri au fost inspectate.
+- `git diff --check` a trecut. Modificarea vizează doar regula CSS comună; nu schimbă geometria scenelor și comenzile lecțiilor.
+
 ## Mecanica cerească — audit și remediere — 2026-12-20
 
 - Clarificată notația: K este constanta gravitațională universală G. Explicată normalizarea simulării în AU, mase solare și ani iulieni și diferența față de perioada Kepleriană cu parametrul solar NASA/JPL (~365,2569 zile la 1 AU).

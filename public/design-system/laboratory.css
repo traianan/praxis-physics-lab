@@ -57,7 +57,7 @@ body[data-praxis-laboratory] .praxis-lab-header *{font-family:var(--praxis-font-
 body[data-praxis-laboratory] option{font-family:var(--praxis-font-ui)!important;font-size:var(--praxis-text-label)!important}
 /* Keep lesson layouts and their grid/flex children within the viewport when
    text is enlarged. Scoped sizing avoids changing the shared navigation shell. */
-body[data-praxis-laboratory] #praxis-original{box-sizing:border-box;min-width:0;max-width:100%}
+body[data-praxis-laboratory] #praxis-original{box-sizing:border-box;min-width:0;max-width:var(--praxis-lesson-max-width,100%)}
 body[data-praxis-laboratory] #praxis-original :where(*){box-sizing:border-box;min-width:0}
 body[data-praxis-laboratory] #praxis-original :where(img,svg,canvas,video,iframe){max-width:100%}
 body[data-praxis-laboratory] #praxis-original :where(.scene-preferences,.scene-preference){min-width:0;max-width:100%;flex-wrap:wrap}
