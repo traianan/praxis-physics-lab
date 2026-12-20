@@ -50,7 +50,7 @@ const STARS = generateStars(150);
 
 // Keep the projected north pole above the south pole throughout camera drags.
 // Show the axial tilt in the default view instead of looking along its ecliptic component.
-const CAMERA_DEFAULT_YAW = 0;
+const CAMERA_DEFAULT_YAW = 0.556382130429133;
 const CAMERA_DEFAULT_PITCH = -0.75;
 const CAMERA_FULL_TURN = 2 * Math.PI;
 const CAMERA_PITCH_LIMITS: readonly [number, number] = [-1.52, -0.65];
