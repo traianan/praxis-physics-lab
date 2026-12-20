@@ -273,7 +273,8 @@ main{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:clamp(1.
   font-size:.82rem;cursor:pointer;font-weight:600;white-space:nowrap;
 }
 .seg button:hover{color:#fff}
-.seg button.on{background:var(--accent);color:#fff}
+#praxis-original .andrews-grid .seg button.on,#praxis-original .andrews-grid .seg button[aria-pressed="true"]{background:var(--praxis-color-primary)!important;color:#fff!important;box-shadow:inset 0 -3px 0 var(--gold)!important;font-weight:700!important}
+.seg button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .seg.small button{font-family:var(--mono);font-size:.78rem}
 .slider-row{display:grid;grid-template-columns:1fr;gap:.25rem;margin:.65rem 0;font-size:.85rem;color:var(--text-muted)}
 .slider-row>span{letter-spacing:.03em}

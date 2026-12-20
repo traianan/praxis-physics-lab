@@ -1049,3 +1049,9 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 - Eliminată umplerea falsă a cilindrului cu lichid: randarea folosește numai fracția de volum lichid furnizată explicit de model; stările supracritice nu primesc fracție lichidă. Modelul de fază sub Tc și punctul critic rămân neschimbate.
 - Verificare în browser pentru 241 temperaturi reduse între 0,86 și 1,10 Tc: nicio clasificare greșită; la 0,94 Tc cilindrul are umplerea lichidă așteptată, la 1,06 Tc diferența pixelilor din interior față de exterior este 0.
 - Regenerat ZIP-ul lecției și actualizate SHA-256/numărul de octeți în `docs/offline-courses.json` și `offline-archives.release.json`. `node --check public/shared/andrews.js`, `git diff --check` și verificarea locală a hashului ZIP au trecut. Rularea suitei dedicate Playwright nu este disponibilă în acest worktree (pachetul `playwright` lipsește); verificarea browserului a fost făcută prin `agent-browser`, fără instalarea de dependențe.
+
+## CO₂ — preset critic și selecție vizibilă — 2026-12-20
+
+- Butonul „Punctul critic” fixează simultan valorile reduse (T_r=1, v_r=1), deci afișează 30,98 °C, 0,129 L și 7,38 MPa. Cilindrul omogen primește contur auriu și un marcaj schematic C; nu este desenată o interfață lichid–vapori.
+- Preseturile Sub (T_c), Punctul critic și Peste (T_c) actualizează `aria-pressed` și clasa `.on` numai când perechea temperatură–volum corespunde; mișcarea sliderului deselectează presetul. Stilul selectat are contrast ridicat și indicator auriu.
+- Verificare în browser: toate cele trei preseturi și deselectarea prin slider; captură inspectată la 1920×1080. `node --check` pentru scriptul simulatorului/adaptării și `git diff --check` au trecut. Arhiva offline a fost regenerată local, iar manifeste/catalog cache sincronizate la hashul rezultat; publicarea și CI sunt în curs.
