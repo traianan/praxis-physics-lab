@@ -882,9 +882,9 @@ export const OrbitCanvas: React.FC<OrbitCanvasProps> = ({
       if (preferences.showEquatorAndTropics) {
         for (const latitudeDeg of [-66.56, -23.44, 0, 23.44, 66.56]) {
           const latitude = (latitudeDeg * Math.PI) / 180;
-          const centerY = ey - earthR * Math.sin(latitude) * sinTilt;
+          const centerX = ex + earthR * Math.sin(latitude) * sinTilt;
           ctx.beginPath();
-          ctx.ellipse(ex, centerY, earthR * Math.cos(latitude), earthR * Math.cos(latitude) * cosTilt, 0, 0, Math.PI * 2);
+          ctx.ellipse(centerX, ey, earthR * Math.cos(latitude) * cosTilt, earthR * Math.cos(latitude), 0, 0, Math.PI * 2);
           ctx.strokeStyle = latitudeDeg === 0 ? 'rgba(250,204,21,0.9)' : 'rgba(251,146,60,0.75)';
           ctx.lineWidth = latitudeDeg === 0 ? 1.2 : 0.9;
           ctx.setLineDash(latitudeDeg === 0 ? [] : [2, 2]);
@@ -900,7 +900,7 @@ export const OrbitCanvas: React.FC<OrbitCanvasProps> = ({
       ctx.stroke();
       ctx.fillStyle = '#F8FAFC';
       ctx.beginPath();
-      ctx.arc(ex, ey - earthR * sinTilt, 2.2, 0, Math.PI * 2);
+      ctx.arc(ex + earthR * sinTilt, ey, 2.2, 0, Math.PI * 2);
       ctx.fill();
 
       // Ecliptic longitude readout

@@ -139,6 +139,11 @@ export const TopBar: React.FC<TopBarProps> = ({
           <button
             type="button"
             onClick={onToggleSound}
+            title={!preferences.soundEnabled
+              ? (language === 'en'
+                ? 'Turn on sound for the equinox and solstice harmonies.'
+                : 'Activează sunetul pentru acordurile de la echinocții și solstiții.')
+              : undefined}
             className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               preferences.soundEnabled
                 ? 'bg-[#EAF3EE] text-[#0F4C3A] border-[#9EC7B5]'
@@ -154,6 +159,9 @@ export const TopBar: React.FC<TopBarProps> = ({
               <>
                 <VolumeX className="w-3.5 h-3.5" />
                 <span>{t('Sunet inactiv', language)}</span>
+                <span className="hidden 2xl:inline text-[11px] opacity-75">
+                  {language === 'en' ? 'Enable to hear seasonal harmonies' : 'Activează pentru acorduri sezoniere'}
+                </span>
               </>
             )}
           </button>

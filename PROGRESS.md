@@ -1016,3 +1016,10 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 - Regenerarea `npm run import:seasons` și `npm run build:dist` au reușit. Chrome DevTools a verificat RO↔EN, vederea ecliptică și ecranele 1024×768, 1920×1080 și 3840×2160; fără erori JavaScript. Console a semnalat doar două selectoare fără `id`/`name`, ambele cu etichete ARIA.
 - Astropy/Python a confirmat independent sin(ε)=0,397777, înălțimea la solstițiul de vară la 45°N = 68,44°, durata zilei = 15,426 h și masa de aer la h=3° = 19,107. Testele automate nu au fost rulate.
 - `npm run build` complet a fost blocat de lipsa `node_modules` în worktree; importul lecției a folosit instalarea existentă prin `PRAXIS_NODE_MODULES`. Aplicarea pe `origin/main` s-a făcut într-un worktree izolat; checkoutul local `main` a rămas neatins.
+## 2026-12-20 — Remediere audit Formarea anotimpurilor
+
+- În proiecția polară, deplasarea latitudinilor și a Polului Nord urmează acum axa globală +X; paralelele au elipsele orientate corect. Verificarea geometrică dă scor pozitiv al axei față de Soare în iunie, negativ în decembrie și zero la echinocțiu.
+- Promptul bilingv pentru acordurile sezoniere apare lângă controlul de sunet doar când sunetul este oprit și ecranul are cel puțin 1441 px; pe ecrane mai mici rămâne explicația la hover/focus.
+- Regenerate bundle-ul aplicației și arhiva offline. SHA-256 și dimensiunea arhivei coincid în `offline-archives.release.json` și `public/offline/archives.json`; commitul pe `main` declanșează workflow-ul de publicare a release-ului offline.
+- Verificări locale: registry valid, sintaxă 554 JS fără erori, transformare TSX și verificări syntax pe fișierele modificate, build `dist` și `git diff --check` reușite.
+- Limite locale: `npm run build` nu a putut rula deoarece Windows a refuzat junction-ul temporar către dependențele worktree-ului; verificarea vizuală în browser nu a putut accesa serverul local din sandbox. CI-ul complet va valida buildul după push.
