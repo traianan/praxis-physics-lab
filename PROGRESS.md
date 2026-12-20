@@ -1023,3 +1023,9 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 - Regenerate bundle-ul aplicației și arhiva offline. SHA-256 și dimensiunea arhivei coincid în `offline-archives.release.json` și `public/offline/archives.json`; commitul pe `main` declanșează workflow-ul de publicare a release-ului offline.
 - Verificări locale: registry valid, sintaxă 554 JS fără erori, transformare TSX și verificări syntax pe fișierele modificate, build `dist` și `git diff --check` reușite.
 - Limite locale: `npm run build` nu a putut rula deoarece Windows a refuzat junction-ul temporar către dependențele worktree-ului; verificarea vizuală în browser nu a putut accesa serverul local din sandbox. Pe commitul publicat, CI complet, auditul de accesibilitate, publicarea arhivelor offline și statusul Vercel au trecut.
+
+## 2026-12-20 — Formarea anotimpurilor: claritate în planul lateral și enunțuri
+
+- Mutată eticheta unghiului 23°26′ în stânga axei/Polului Nord pentru a elimina suprapunerea din planul lateral.
+- Enunțurile problemelor rezolvate folosesc acum 14 px; regula locală are prioritate asupra tipografiei globale a laboratoarelor.
+- Regenerat bundle-ul, stilurile și arhiva offline. Urmează verificarea vizuală după publicare și sincronizarea hashului arhivei cu release-ul CI.

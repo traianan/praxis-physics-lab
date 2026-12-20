@@ -93,7 +93,7 @@ export const SolvedProblemsTab: React.FC<SolvedProblemsTabProps> = ({
 
               {isOpen && (
                 <div className="px-5 pb-5 pt-2 border-t border-[#EEF1EC] space-y-4">
-                  <p className="text-sm text-[#1F352D] leading-relaxed">{prob.statement}</p>
+                  <p className="praxis-season-problem-statement text-sm text-[#1F352D] leading-relaxed">{prob.statement}</p>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div className="bg-[#F6F7F4] border border-[#E2E6E0] rounded-lg p-3.5">

@@ -1017,7 +1017,9 @@ export const OrbitCanvas: React.FC<OrbitCanvasProps> = ({
 
         ctx.fillStyle = '#FBBF24';
         ctx.font = '600 11px "JetBrains Mono", monospace';
-        ctx.fillText('23°26′', ex + 14, ey - earthR * 1.42);
+        ctx.textAlign = 'right';
+        ctx.fillText('23°26′', ex - earthR * 0.55, ey - earthR * 1.42);
+        ctx.textAlign = 'left';
       }
 
       drawMiniEarth(
