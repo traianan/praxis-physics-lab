@@ -132,3 +132,6 @@ body[data-praxis-workspace=transformari-stare-agregare] #praxis-original [data-w
  body[data-praxis-workspace=transformari-stare-agregare] #view-fierbere .boiling-saturation-info>.demo-hint{margin:0}
 }
 #praxis-original #view-fierbere #psatCanvas{width:100%;min-width:0!important;max-width:100%;height:auto!important;aspect-ratio:22/13}
+
+#praxis-original .andrews-grid .seg button.on,#praxis-original .andrews-grid .seg button[aria-pressed="true"]{background:var(--praxis-color-primary)!important;color:#fff!important;box-shadow:inset 0 -3px 0 var(--gold)!important;font-weight:700!important}
+#praxis-original .andrews-grid .seg button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
