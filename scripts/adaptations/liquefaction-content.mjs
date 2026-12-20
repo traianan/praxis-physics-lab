@@ -26,7 +26,7 @@ export function liquefactionStrings(lang){
  'liq.demo.above':['Peste T_c','Above T_c'],
  'liq.demo.compress':['Comprimă izoterm','Compress isothermally'],
  'liq.demo.expand':['Destinde izoterm','Expand isothermally'],
- 'liq.demo.hint':['La T < T_c, comprimă și urmărește platoul G–L. Butonul Izoterma critică pornește la T_c, dintr-un volum mare; comprimă gazul până la punctul C. La T > T_c presiunea crește continuu, fără platou de lichefiere.','Below T_c, compress and follow the G–L plateau. Critical isotherm starts at T_c and a large volume; compress the gas to point C. Above T_c, pressure rises continuously without a liquefaction plateau.'],
+ 'liq.demo.hint':['La T < T_c, comprimă și urmărește platoul G–L. Butonul Izoterma critică pornește la T_c și volum mare; comprimă prin punctul C și continuă pe ramura de volum mic, unde presiunea crește. La T > T_c nu apare un platou de lichefiere.','Below T_c, compress and follow the G–L plateau. Critical isotherm starts at T_c and a large volume; compress through point C and continue along the low-volume branch, where pressure rises. Above T_c, no liquefaction plateau appears.'],
  'liq.legend.current':['Izoterma selectată','Selected isotherm'],
  'liq.legend.below':['Izoterme subcritice: −10…29 °C','Subcritical isotherms: −10…29 °C'],
  'liq.legend.critical':['T_c = 30,98 °C · C: punct critic','T_c = 30.98 °C · C: critical point'],

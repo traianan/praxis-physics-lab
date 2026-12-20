@@ -1052,6 +1052,6 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 
 ## CO₂ — preset critic și selecție vizibilă — 2026-12-20
 
-- Presetul „Punctul critic” a fost rafinat în „Izoterma critică”: pornește la T_r=1, v_r=4,5 și comprimarea se oprește exact la v_r=1, unde modelul raportează 30,98 °C și 7,38 MPa. Cilindrul arată creșterea densității la volum descrescător și marchează C la capăt.
+- Presetul „Izoterma critică” pornește la T_r=1, v_r=4,5; comprimarea traversează C și continuă pe ramura de volum mic până la limita modelului, cu presiune în creștere. Cilindrul nu mai are sfera decorativă C; punctul critic rămâne marcat numai pe grafic.
 - Preseturile Sub (T_c), Izoterma critică și Peste (T_c) rămân selectate cât timp temperatura corespunde, inclusiv în timpul schimbării volumului; modificarea temperaturii le deselectează. Stilul selectat are contrast ridicat și indicator auriu.
 - Pentru actualizarea ulterioară: `node --check public/shared/andrews.js`, `node --check scripts/adaptations/liquefaction-content.mjs` și `git diff --check` au trecut. Rularea locală a ambalatorului offline a fost blocată de lipsa `esbuild` în worktree și de permisiunea OS la crearea junction-ului; fluxul GitHub reconstruiește ZIP-ul pe runner și va furniza digestul final.

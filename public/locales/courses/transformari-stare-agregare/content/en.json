@@ -436,7 +436,7 @@
     "liq.demo.above": "Above T_c",
     "liq.demo.compress": "Compress isothermally",
     "liq.demo.expand": "Expand isothermally",
-    "liq.demo.hint": "Below T_c, compress and follow the G–L plateau. Critical isotherm starts at T_c and a large volume; compress the gas to point C. Above T_c, pressure rises continuously without a liquefaction plateau.",
+    "liq.demo.hint": "Below T_c, compress and follow the G–L plateau. Critical isotherm starts at T_c and a large volume; compress through point C and continue along the low-volume branch, where pressure rises. Above T_c, no liquefaction plateau appears.",
     "liq.legend.current": "Selected isotherm",
     "liq.legend.below": "Subcritical isotherms: −10…29 °C",
     "liq.legend.critical": "T_c = 30.98 °C · C: critical point",

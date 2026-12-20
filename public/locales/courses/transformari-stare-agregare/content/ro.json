@@ -436,7 +436,7 @@
     "liq.demo.above": "Peste T_c",
     "liq.demo.compress": "Comprimă izoterm",
     "liq.demo.expand": "Destinde izoterm",
-    "liq.demo.hint": "La T < T_c, comprimă și urmărește platoul G–L. Butonul Izoterma critică pornește la T_c, dintr-un volum mare; comprimă gazul până la punctul C. La T > T_c presiunea crește continuu, fără platou de lichefiere.",
+    "liq.demo.hint": "La T < T_c, comprimă și urmărește platoul G–L. Butonul Izoterma critică pornește la T_c și volum mare; comprimă prin punctul C și continuă pe ramura de volum mic, unde presiunea crește. La T > T_c nu apare un platou de lichefiere.",
     "liq.legend.current": "Izoterma selectată",
     "liq.legend.below": "Izoterme subcritice: −10…29 °C",
     "liq.legend.critical": "T_c = 30,98 °C · C: punct critic",
