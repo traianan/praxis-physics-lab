@@ -66,7 +66,7 @@
    label(lower('liq.region.vapour'),X(8),Y(.225),{align:'center',bold:true,size:12,rot:.44,base:'middle'});
    label(lower('liq.region.gas'),X(8),Y(1.25),{align:'center',bold:true,size:14});
    const pistonLeft=wide?W-260:18;label(tr('liq.diagram.piston'),pistonLeft,wide?130:665,{bold:true});const x=wide?W-250:48,y=wide?170:690,width=(wide?80:100)+Math.log(this.v/.55)/Math.log(20/.55)*(wide?140:W-190),height=96;
-   g.strokeStyle=C.axis;g.lineWidth=2;g.strokeRect(x,y,width,height);const fraction=out.volumeLiquid??(out.p>1?1:0);g.fillStyle=out.liquid===null?C.cyan+'35':C.accent+'60';g.fillRect(x+2,y+2,Math.max(0,(width-4)*fraction),height-4);
+   g.strokeStyle=C.axis;g.lineWidth=2;g.strokeRect(x,y,width,height);const fraction=out.volumeLiquid??0;g.fillStyle=out.liquid===null?C.cyan+'35':C.accent+'60';g.fillRect(x+2,y+2,Math.max(0,(width-4)*fraction),height-4);
    if(out.liquid===null||out.liquid===0||out.liquid<1){const start=x+Math.max(0,width*fraction)+8,space=Math.max(0,width*(1-fraction)-16);for(let i=0;i<14&&space>2;i++){g.fillStyle=C.cyan;g.beginPath();g.arc(start+(i*47%100)/100*space,y+14+(i*23%70),2.8,0,Math.PI*2);g.fill();}}
    g.fillStyle=C.axis;g.fillRect(x+width-5,y-4,9,height+8);line(x+width+4,y+height/2,Math.min(W-14,x+width+45),y+height/2,C.axis,5);
    if(wide){const words=tr('liq.diagram.constant').split(' ');let line='',row=0;for(const word of words){const next=line?line+' '+word:word;if(next.length>31&&line){label(line,pistonLeft,320+row++*20,{size:12});line=word;}else line=next;}if(line)label(line,pistonLeft,320+row*20,{size:12});}else label(tr('liq.diagram.constant'),18,H-20,{size:12});this.sync();return out;

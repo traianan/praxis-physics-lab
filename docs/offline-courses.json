@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-20T10:54:53.204Z",
+  "builtAt": "2026-12-20T17:07:44.683Z",
   "courses": [
     {
       "id": "unde-electromagnetice",
@@ -246,7 +246,7 @@
     {
       "id": "transformari-stare-agregare",
       "file": "public/simulari/transformari-stare-agregare/transformari-stare-agregare.zip",
-      "sha256": "ba9dff390d9c39c04c83c0d5111ab1417d547e08dfb34a4951252a07c5fc21d3",
+      "sha256": "d06374b134dfc67cea17a8c351c086d099287c874245cac138abb3c74ecd22b6",
       "languages": [
         "ro",
         "en"

@@ -1044,3 +1044,8 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 - Mutată eticheta unghiului 23°26′ în stânga axei/Polului Nord pentru a elimina suprapunerea din planul lateral.
 - Enunțurile problemelor rezolvate folosesc acum 14 px; regula locală are prioritate asupra tipografiei globale a laboratoarelor.
 - Regenerat bundle-ul, stilurile și arhiva offline. Verificarea vizuală live a confirmat separarea etichetelor și text de 14 px; hashul/byte count al arhivei a fost sincronizat după reconstruirea Linux CI.
+## CO₂ — izotermele deasupra punctului critic — 2026-12-20
+
+- Eliminată umplerea falsă a cilindrului cu lichid: randarea folosește numai fracția de volum lichid furnizată explicit de model; stările supracritice nu primesc fracție lichidă. Modelul de fază sub Tc și punctul critic rămân neschimbate.
+- Verificare în browser pentru 241 temperaturi reduse între 0,86 și 1,10 Tc: nicio clasificare greșită; la 0,94 Tc cilindrul are umplerea lichidă așteptată, la 1,06 Tc diferența pixelilor din interior față de exterior este 0.
+- Regenerat ZIP-ul lecției și actualizate SHA-256/numărul de octeți în `docs/offline-courses.json` și `offline-archives.release.json`. `node --check public/shared/andrews.js`, `git diff --check` și verificarea locală a hashului ZIP au trecut. Rularea suitei dedicate Playwright nu este disponibilă în acest worktree (pachetul `playwright` lipsește); verificarea browserului a fost făcută prin `agent-browser`, fără instalarea de dependențe.
