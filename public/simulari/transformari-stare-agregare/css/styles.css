@@ -158,15 +158,15 @@ main{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:clamp(1.
 .prose,.example,.notice,.table-wrap,.quiz-shell,.link-grid{scroll-margin-top:calc(var(--header-h) + 14px)}
 
 .hl{
-  background:var(--accent-soft);border:1px solid rgba(59,130,246,.35);border-left:3px solid var(--accent);
+  background:var(--accent-soft);border:1px solid rgba(59,130,246,.35);
   border-radius:var(--radius-sm);padding:.7rem .9rem;margin:.7rem 0;overflow-x:auto;
 }
 .hl small{display:block;color:var(--accent-2);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.25rem}
-.hl-gold{background:var(--gold-soft);border-color:rgba(245,158,11,.38);border-left-color:var(--gold)}
+.hl-gold{background:var(--gold-soft);border-color:rgba(245,158,11,.38)}
 .hl-gold small{color:var(--gold)}
 .quote{
-  border-left:3px solid var(--violet);background:rgba(167,139,250,.08);padding:.7rem .9rem;
-  border-radius:0 var(--radius-sm) var(--radius-sm) 0;font-size:.92rem;color:#d5d9e2;margin:.8rem 0;
+  border:1px solid rgba(167,139,250,.34);background:rgba(167,139,250,.08);padding:.7rem .9rem;
+  border-radius:var(--radius-sm);font-size:.92rem;color:#d5d9e2;margin:.8rem 0;
 }
 .callout{
   background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.3);border-radius:var(--radius-sm);
@@ -327,7 +327,7 @@ table.synth .fx{font-size:.94rem}
   font-family:var(--mono);font-size:.76rem;background:var(--gold);color:#1a1206;padding:.2rem .55rem;
   border-radius:7px;font-weight:700;letter-spacing:.03em;
 }
-.statement{background:var(--bg-inset);border-left:3px solid var(--cyan);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:.7rem .9rem;font-size:.94rem;color:#dbe1ea}
+.statement{background:var(--bg-inset);border:1px solid rgba(34,211,238,.34);border-radius:var(--radius-sm);padding:.7rem .9rem;font-size:.94rem;color:#dbe1ea}
 .steps{list-style:none;padding:0;margin:.9rem 0 0;counter-reset:step}
 .steps>li{
   counter-increment:step;border:1px solid var(--border-soft);border-radius:var(--radius-sm);
@@ -354,7 +354,7 @@ table.synth .fx{font-size:.94rem}
 }
 .answer:empty{display:none}
 .err-flag{
-  margin-top:.8rem;background:rgba(244,63,94,.08);border-left:3px solid var(--red);border-radius:0 var(--radius-sm) var(--radius-sm) 0;
+  margin-top:.8rem;background:rgba(244,63,94,.08);border:1px solid rgba(244,63,94,.34);border-radius:var(--radius-sm);
   padding:.6rem .85rem;font-size:.88rem;color:#fecdd3;
 }
 .err-flag b{color:var(--red);display:block;font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;margin-bottom:.2rem}
