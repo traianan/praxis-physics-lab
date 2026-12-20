@@ -1028,4 +1028,4 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 
 - Mutată eticheta unghiului 23°26′ în stânga axei/Polului Nord pentru a elimina suprapunerea din planul lateral.
 - Enunțurile problemelor rezolvate folosesc acum 14 px; regula locală are prioritate asupra tipografiei globale a laboratoarelor.
-- Regenerat bundle-ul, stilurile și arhiva offline. Urmează verificarea vizuală după publicare și sincronizarea hashului arhivei cu release-ul CI.
+- Regenerat bundle-ul, stilurile și arhiva offline. Verificarea vizuală live a confirmat separarea etichetelor și text de 14 px; hashul/byte count al arhivei a fost sincronizat după reconstruirea Linux CI.
