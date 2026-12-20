@@ -642,13 +642,14 @@
     {
       "id": "formarea-anotimpurilor",
       "file": "public/simulari/formarea-anotimpurilor/formarea-anotimpurilor.zip",
-      "sha256": "21bfa5bec8e669f9972404e02d38ea5cbff239736ec7707bbffbb7d8506c94a4",
+      "sha256": "e1936df438a160f6bd510f9355c5582152c633b758f8ddfa9723d6a8679aca38",
       "languages": [
         "ro",
         "en"
       ],
       "sharedDependencies": "inlined",
-      "localResources": true
+      "localResources": true,
+      "bytes": 562195
     }
   ]
 }
