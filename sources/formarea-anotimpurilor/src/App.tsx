@@ -43,7 +43,7 @@ import { SolvedProblemsTab } from './components/SolvedProblemsTab';
 import { QuizTab } from './components/QuizTab';
 import { GuideFormulasTab } from './components/GuideFormulasTab';
 import { PrintableSheetModal } from './components/PrintableSheetModal';
-import { lessonDate, t, translateTree, useLessonLanguage } from './i18n';
+import { lessonDate, t, translateSubsolarLabel, translateTree, useLessonLanguage } from './i18n';
 
 const DEFAULT_PREFERENCES: LabPreferences = {
   soundEnabled: false,
@@ -93,6 +93,26 @@ export function App() {
       // ignore
     }
   }, [preferences]);
+
+  useEffect(() => {
+    type PraxisSoundApi = { enabled: boolean; setEnabled: (value: boolean, options?: { persist?: boolean; userGesture?: boolean }) => void };
+    const praxisSound = (window as Window & { PraxisSound?: PraxisSoundApi }).PraxisSound;
+    const syncSound = () => {
+      const enabled = praxisSound?.enabled ?? false;
+      setPreferences((current) => current.soundEnabled === enabled ? current : { ...current, soundEnabled: enabled });
+    };
+    const stopAmbientWhenHidden = () => { if (document.hidden) soundEngine.stopAmbient(); };
+    syncSound();
+    window.addEventListener('praxis-sound-change', syncSound);
+    document.addEventListener('visibilitychange', stopAmbientWhenHidden);
+    window.addEventListener('pagehide', stopAmbientWhenHidden);
+    return () => {
+      window.removeEventListener('praxis-sound-change', syncSound);
+      document.removeEventListener('visibilitychange', stopAmbientWhenHidden);
+      window.removeEventListener('pagehide', stopAmbientWhenHidden);
+      soundEngine.stopAmbient();
+    };
+  }, []);
 
   const snapshot = useMemo(
     () => computeAstronomy(dayOfYear, latitudeDeg),
@@ -152,6 +172,7 @@ export function App() {
 
   const handleToggleSound = () => {
     const next = !preferences.soundEnabled;
+    (window as Window & { PraxisSound?: { setEnabled: (value: boolean, options?: { persist?: boolean; userGesture?: boolean }) => void } }).PraxisSound?.setEnabled(next, { persist: false, userGesture: true });
     if (next) {
       soundEngine.unlock();
       soundEngine.playActivationChime(true);
@@ -442,7 +463,7 @@ export function App() {
                         {formatDegMin(snapshot.solarDeclinationDeg, true)}
                       </div>
                       <div className="text-[11px] text-[#0F4C3A] mt-0.5 truncate">
-                        {language === 'en' ? 'Zenith:' : 'Zenit:'} {snapshot.subsolarLabel}
+                        {language === 'en' ? 'Zenith:' : 'Zenit:'} {translateSubsolarLabel(snapshot.subsolarLabel, language)}
                       </div>
                     </div>
 
@@ -829,7 +850,7 @@ export function App() {
                 onClick={() => setActiveModal(null)}
                 className="px-4 py-2 rounded-lg bg-[#0F4C3A] text-white text-xs font-semibold hover:bg-[#0B3A2C] cursor-pointer"
               >
-                Închide
+                {t('Închide', language)}
               </button>
             </div>
           </div>

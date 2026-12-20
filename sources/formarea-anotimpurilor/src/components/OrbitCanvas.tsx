@@ -856,8 +856,52 @@ export const OrbitCanvas: React.FC<OrbitCanvasProps> = ({
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // Illuminated half facing Sun, dark half away, plus projected North Pole tilt (+X direction)
-      drawMiniEarth(ctx, ex, ey, 20, cx, cy, 1, 0, t * 2, 1, true);
+      // Polar projection: the axial poles are displaced by sin(ε), and latitude
+      // circles become ellipses when viewed from above the ecliptic.
+      const earthR = 20;
+      const sinTilt = Math.sin(AXIAL_TILT_RAD);
+      const cosTilt = Math.cos(AXIAL_TILT_RAD);
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(ex, ey, earthR, 0, Math.PI * 2);
+      ctx.clip();
+      const polarOcean = ctx.createRadialGradient(ex - 5, ey - 6, 2, ex, ey, earthR);
+      polarOcean.addColorStop(0, '#38BDF8');
+      polarOcean.addColorStop(1, '#075985');
+      ctx.fillStyle = polarOcean;
+      ctx.fillRect(ex - earthR, ey - earthR, earthR * 2, earthR * 2);
+
+      const sunAngle = Math.atan2(cy - ey, cx - ex);
+      ctx.beginPath();
+      ctx.moveTo(ex, ey);
+      ctx.arc(ex, ey, earthR, sunAngle + Math.PI / 2, sunAngle + Math.PI * 1.5);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(2, 6, 23, 0.72)';
+      ctx.fill();
+
+      if (preferences.showEquatorAndTropics) {
+        for (const latitudeDeg of [-66.56, -23.44, 0, 23.44, 66.56]) {
+          const latitude = (latitudeDeg * Math.PI) / 180;
+          const centerY = ey - earthR * Math.sin(latitude) * sinTilt;
+          ctx.beginPath();
+          ctx.ellipse(ex, centerY, earthR * Math.cos(latitude), earthR * Math.cos(latitude) * cosTilt, 0, 0, Math.PI * 2);
+          ctx.strokeStyle = latitudeDeg === 0 ? 'rgba(250,204,21,0.9)' : 'rgba(251,146,60,0.75)';
+          ctx.lineWidth = latitudeDeg === 0 ? 1.2 : 0.9;
+          ctx.setLineDash(latitudeDeg === 0 ? [] : [2, 2]);
+          ctx.stroke();
+        }
+        ctx.setLineDash([]);
+      }
+      ctx.restore();
+      ctx.strokeStyle = 'rgba(186, 230, 253, 0.95)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.arc(ex, ey, earthR, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = '#F8FAFC';
+      ctx.beginPath();
+      ctx.arc(ex, ey - earthR * sinTilt, 2.2, 0, Math.PI * 2);
+      ctx.fill();
 
       // Ecliptic longitude readout
       ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';

@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { Sunrise, Sunset, Clock, Globe2 } from 'lucide-react';
 import { AstronomicalSnapshot } from '../types/lesson';
 import { computeAstronomy, formatDegMin, formatHoursToHM } from '../utils/astronomy';
-import { lessonDate, MathText, t, useLessonLanguage } from '../i18n';
+import { lessonDate, MathText, t, translateSubsolarLabel, useLessonLanguage } from '../i18n';
 
 interface DayLengthExplorerProps {
   snapshot: AstronomicalSnapshot;
@@ -102,7 +102,7 @@ export const DayLengthExplorer: React.FC<DayLengthExplorerProps> = ({
         <div className="bg-[#F6F7F4] border border-[#E2E6E0] rounded-xl p-3.5">
           <div className="text-xs text-[#556961]">{t('Punct subsolar (Zenit 90°)', language)}</div>
           <div className="text-lg font-bold text-[#10241D] mt-1 leading-tight">
-            {snapshot.subsolarLabel}
+            {translateSubsolarLabel(snapshot.subsolarLabel, language)}
           </div>
           <div className="text-[11px] text-[#556961] font-mono mt-0.5">
             δ = {formatDegMin(snapshot.solarDeclinationDeg, true)}
@@ -160,10 +160,10 @@ export const DayLengthExplorer: React.FC<DayLengthExplorerProps> = ({
               />
               {/* Cardinal markers */}
               <text x={50} y={arcCy + 4} fill="#FDE68A" fontSize="11" fontWeight="700">
-                EST
+                {t('EST', language)}
               </text>
               <text x={372} y={arcCy + 4} fill="#FDE68A" fontSize="11" fontWeight="700">
-                VEST
+                {t('VEST', language)}
               </text>
               <text x={arcCx} y={arcCy + 20} textAnchor="middle" fill="#94A3B8" fontSize="10">
                 {language === 'en' ? 'SOUTH (noon meridian)' : 'SUD (meridianul amiezii)'}
@@ -297,7 +297,7 @@ export const DayLengthExplorer: React.FC<DayLengthExplorerProps> = ({
                 id="daylight-latitude"
                 name="daylight-latitude"
                 type="range"
-                aria-label="Latitudine pentru durata zilei"
+                aria-label={t('Latitudine pentru durata zilei', language)}
                 min={-90}
                 max={90}
                 step={0.5}

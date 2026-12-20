@@ -97,7 +97,7 @@
     const parts=Array.isArray(content)?content:[content];
     if(!card||parts.some(part=>!part)||card.querySelector(`[data-sidebar-disclosure="${key}"]`))return;
     const button=document.createElement('button');button.type='button';button.className='button secondary praxis-sidebar-disclosure';button.dataset.sidebarDisclosure=key;button.setAttribute('aria-expanded','false');
-    button.style.cssText='display:flex;justify-content:flex-start;width:100%;margin-top:8px;padding:8px 10px;font-size:12px;min-height:36px;';
+    button.style.cssText='display:flex;justify-content:flex-start;width:100%;margin-top:8px;padding:8px 10px;font-size:0.875rem;min-height:44px;';
     parts.forEach(part=>part.hidden=true);
     const updateLabel=()=>{const language=i18n?.language==='en'?'en':'ro';button.textContent=button.getAttribute('aria-expanded')==='true'?(key==='explanation'?(language==='en'?'Hide explanation':'Restrânge explicația'):(language==='en'?'Hide section':'Restrânge secțiunea')):labels[key][language];};
     button.addEventListener('click',()=>{const expanded=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(expanded));parts.forEach(part=>part.hidden=!expanded);updateLabel();});
@@ -135,6 +135,8 @@
   const row=document.createElement('span');row.className='praxis-range-stepper';range.before(row);row.append(range);
   for(const direction of [-1,1]){const button=document.createElement('button');button.type='button';button.textContent=direction<0?'−':'+';button.setAttribute('aria-label',(direction<0?'Scade ':'Crește ')+name+' cu '+(range.step||1));button.dataset.sound='none';button.addEventListener('click',e=>{e.preventDefault();range[direction<0?'stepDown':'stepUp']();range.dispatchEvent(new Event('input',{bubbles:true}));range.dispatchEvent(new Event('change',{bubbles:true}));window.PraxisSound.play('select');});direction<0?row.prepend(button):row.append(button);}
  }}
+ const relabelSteppers=()=>{const english=i18n?.language==='en';original.querySelectorAll('input[type=range]').forEach(range=>{const row=range.closest('.praxis-range-stepper');if(!row)return;const name=range.getAttribute('aria-label')||range.id||'value';[...row.querySelectorAll('button')].forEach((button,index)=>button.setAttribute('aria-label',(english?(index===0?'Decrease ':'Increase '):(index===0?'Scade ':'Crește '))+name+(english?' by ':' cu ')+(range.step||1)));});};
+ window.addEventListener('praxis-language-change',()=>{requestAnimationFrame(()=>requestAnimationFrame(relabelSteppers));});
  installSteppers();new MutationObserver(records=>{if(records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&(n.matches('input[type=range]')||n.querySelector('input[type=range]')))))installSteppers();}).observe(original,{childList:true,subtree:true});
  }
  if(script.dataset.course==='unde-mecanice'&&!document.querySelector('.lesson-redesign')){const observer=new MutationObserver(()=>{if(document.querySelector('.lesson-redesign')){observer.disconnect();mountCourse();}});observer.observe(document.getElementById('root'),{childList:true,subtree:true});}else if(script.dataset.waitForTabs==='true'){const rootElement=document.getElementById('root'),mountWhenReady=()=>{if(document.getElementById('praxis-original').querySelector('.tabs [data-tab]')){mountCourse();return true;}return false;};if(!mountWhenReady()){const observer=new MutationObserver(()=>{if(mountWhenReady())observer.disconnect();});observer.observe(rootElement,{childList:true,subtree:true});}}else mountCourse();

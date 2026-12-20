@@ -1,6 +1,15 @@
 import React, { useEffect, useState } from 'react';
 
 const EN: Record<string, string> = Object.fromEntries([
+  ["Deasupra Ecuatorului (0°)", "Over the equator (0°)"],
+  ["Tropicul Racului (23°26′ N)", "Tropic of Cancer (23°26′ N)"],
+  ["Tropicul Capricornului (23°26′ S)", "Tropic of Capricorn (23°26′ S)"],
+  ["Emisfera Nordică", "Northern Hemisphere"],
+  ["Ziua:", "Daylight:"],
+  ["Click pe reperele orbitale pentru salt rapid", "Click an orbital marker to jump to that date"],
+  ["EST", "EAST"],
+  ["VEST", "WEST"],
+  ["Latitudine pentru durata zilei", "Day length latitude"],
   ["Principiu fundamental", "Key principle"],
   ["De ce se formează anotimpurile?", "Why do seasons form?"],
   ["Combinația dintre mișcarea de revoluție și înclinarea constantă a axei Pământului.", "The combination of Earth’s revolution and the constant tilt of its axis."],
@@ -481,6 +490,13 @@ export function useLessonLanguage(): LessonLanguage {
   return language;
 }
 export const t = (text: string, language: LessonLanguage = lessonLanguage()): string => language === 'en' ? (EN[text] ?? text) : text;
+export const translateSubsolarLabel = (label: string, language: LessonLanguage): string => {
+  if (language === 'ro') return label;
+  for (const [ro, en] of [["Deasupra Ecuatorului (0°)", "Over the equator (0°)"], ["Tropicul Racului (23°26′ N)", "Tropic of Cancer (23°26′ N)"], ["Tropicul Capricornului (23°26′ S)", "Tropic of Capricorn (23°26′ S)"], ["Emisfera Nordică", "Northern Hemisphere"]]) {
+    label = label.replace(ro, en);
+  }
+  return label.replace(/(\d+°\d+′) lat\. ([NS])$/, '$1 latitude $2');
+};
 export const MathText: React.FC<{ text: string; language?: LessonLanguage }> = ({ text, language }) => {
   const display = t(text, language);
   const pieces = display.split(/(_[\p{L}\d]+)/gu);

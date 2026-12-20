@@ -62,7 +62,7 @@ export const InsolationSimulator: React.FC<InsolationSimulatorProps> = ({
 
   // Atmospheric air mass approximation (1 / sin(h) capped)
   const airMass =
-    snapshot.solarAltitudeDeg > 3 ? (1 / Math.sin(altRad)).toFixed(2) : '> 15';
+    snapshot.solarAltitudeDeg > 3 ? (1 / Math.sin(altRad)).toFixed(2) : '> 19';
 
   return (
     <div className="space-y-4">

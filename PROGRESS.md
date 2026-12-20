@@ -1006,3 +1006,13 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 - Corectate depășirile de lățime la text mărit: containerele flex/grid și media din laborator respectă lățimea disponibilă, formulele undelor pot fi micșorate în layout, preferințele optice se pot împacheta, iar chip-urile mărimilor fizice permit text pe mai multe rânduri.
 - Butonul Preferințe din acustică se poate restrânge și împacheta; butoanele rapide de chitară folosesc numele accesibil derivat din textul vizibil, fără `aria-label` divergent. Bundle-urile publicate au fost sincronizate punctual.
 - `node --check` pentru bundle-urile JS afectate și `git diff --check` au trecut. Buildul local complet nu a putut rula: lipsește `@tailwindcss/vite` din dependențele preinstalate reutilizabile; nu s-au instalat pachete. Workflow-ul GitHub #494 a trecut buildul complet, verificarea driftului, sintaxa, verificările CI și auditul global Chrome.
+
+## 2026-12-20 — Remedieri pentru Formarea anotimpurilor
+
+- Corectată vederea de sus a Pământului: proiecție polară cu axa Nordului în sus, pol deplasat cu sin(ε), paralele eliptice și iluminare/umbrire în direcția Soarelui.
+- Sincronizat sunetul lecției cu `PraxisSound`; drona se oprește la ascunderea filei, la `pagehide` și la demontarea aplicației. Cheia `seasons_lab_prefs_v1` respectă consimțământul comun pentru preferințe.
+- Reparată localizarea punctului subsolar, a etichetelor East/West și a închiderii modale. Etichetele tastabile ale sliderelor se actualizează după schimbarea RO/EN. Butoanele pliabile din integrare au ținte de 44 px și text de 14 px.
+- Corectată limita afișată pentru masa de aer la `> 19×`; plafonarea desenului fasciculului la unghiuri foarte mici rămâne o limită grafică, în timp ce valoarea numerică se actualizează.
+- Regenerarea `npm run import:seasons` și `npm run build:dist` au reușit. Chrome DevTools a verificat RO↔EN, vederea ecliptică și ecranele 1024×768, 1920×1080 și 3840×2160; fără erori JavaScript. Console a semnalat doar două selectoare fără `id`/`name`, ambele cu etichete ARIA.
+- Astropy/Python a confirmat independent sin(ε)=0,397777, înălțimea la solstițiul de vară la 45°N = 68,44°, durata zilei = 15,426 h și masa de aer la h=3° = 19,107. Testele automate nu au fost rulate.
+- `npm run build` complet a fost blocat de lipsa `node_modules` în worktree; importul lecției a folosit instalarea existentă prin `PRAXIS_NODE_MODULES`. Aplicarea pe `origin/main` s-a făcut într-un worktree izolat; checkoutul local `main` a rămas neatins.
