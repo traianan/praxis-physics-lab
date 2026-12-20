@@ -454,7 +454,7 @@
     "liq.region.liquid": "Lichid",
     "liq.region.mixture": "Lichid + vapori",
     "liq.region.gas": "Gaz",
-    "liq.state.gas": "Gaz (T > T_c)",
+    "liq.state.gas": "Gaz",
     "liq.region.vapour": "Vapori",
     "liq.legend.envelope": "Curba de saturație (punctată)",
     "liq.envelope": "Curba punctată unește capetele palierelor subcritice: lichid saturat pe ramura stângă, vapori saturați pe cea dreaptă. Ramurile se întâlnesc în maximul C. Izotermele de −10, 0, 10, 20, 25 și 29 °C arată cum palierul se scurtează și dispare la T_c ≈ 30,98 °C.",

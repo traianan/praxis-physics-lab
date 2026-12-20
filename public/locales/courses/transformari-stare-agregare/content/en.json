@@ -454,7 +454,7 @@
     "liq.region.liquid": "Liquid",
     "liq.region.mixture": "Liquid + vapour",
     "liq.region.gas": "Gas",
-    "liq.state.gas": "Gas (T > T_c)",
+    "liq.state.gas": "Gas",
     "liq.region.vapour": "Vapour",
     "liq.legend.envelope": "Saturation boundary (dotted)",
     "liq.envelope": "The dotted boundary joins subcritical plateau endpoints: saturated liquid on the left and saturated vapour on the right. The branches meet at their maximum C. Isotherms at −10, 0, 10, 20, 25 and 29 °C show the plateau shortening and vanishing at T_c ≈ 30.98 °C.",

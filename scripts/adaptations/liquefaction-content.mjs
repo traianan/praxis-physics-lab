@@ -44,7 +44,7 @@ export function liquefactionStrings(lang){
  'liq.region.liquid':['Lichid','Liquid'],
  'liq.region.mixture':['Lichid + vapori','Liquid + vapour'],
  'liq.region.gas':['Gaz','Gas'],
- 'liq.state.gas':['Gaz (T > T_c)','Gas (T > T_c)'],
+ 'liq.state.gas':['Gaz','Gas'],
  'liq.region.vapour':['Vapori','Vapour'],
  'liq.legend.envelope':['Curba de saturație (punctată)','Saturation boundary (dotted)'],
  'liq.envelope':['Curba punctată unește capetele palierelor subcritice: lichid saturat pe ramura stângă, vapori saturați pe cea dreaptă. Ramurile se întâlnesc în maximul C. Izotermele de −10, 0, 10, 20, 25 și 29 °C arată cum palierul se scurtează și dispare la T_c ≈ 30,98 °C.','The dotted boundary joins subcritical plateau endpoints: saturated liquid on the left and saturated vapour on the right. The branches meet at their maximum C. Isotherms at −10, 0, 10, 20, 25 and 29 °C show the plateau shortening and vanishing at T_c ≈ 30.98 °C.'],
