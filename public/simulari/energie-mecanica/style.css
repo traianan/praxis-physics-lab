@@ -622,7 +622,8 @@
   background: var(--paper-2);
   border: 1px solid var(--line);
   border-radius: 5px;
-  padding: 1px 6px;
+  padding: 4px 8px;
+  line-height: 1.2;
   color: var(--teal);
 }
 :where(#praxis-original) .lm-note {
@@ -692,7 +693,7 @@
   background: rgba(255, 255, 255, 0.92);
   border: 1px solid var(--line);
   border-radius: 6px;
-  padding: 2px 8px;
+  padding: 8px 10px;
 }
 :where(#praxis-original) .s-lbl {
   font-family: var(--mono);
