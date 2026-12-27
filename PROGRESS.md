@@ -1067,3 +1067,10 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 - Eliminată dublarea butoanelor ± prin recunoașterea steppers-elor existente, micșorată lățimea lor și extinsă zona utilă a sliderelor în toate cele 15 controale.
 - Graficul energiei elastice are curbă vizibilă încă de la prima randare; readout-ul păstrează dimensiuni stabile în oscilație. Vectorul de frecare are o lungime minimă vizibilă pentru valori mici; antetul lecției este centrat pe aceeași axă ca spațiul lecției.
 - Regenerate pagina publică și arhiva offline. Au trecut `node --check` pe importer și bundle, validarea registry-ului și `git diff --check`. Browserul Chrome nu a putut accesa serverul local din acest mediu; verificarea vizuală live rămâne neconfirmată.
+
+## Energia mecanică — piston fin, pistă editabilă și animație stabilă — 2026-12-26
+
+- Sliderelor li s-au adăugat perechi ± cu pas fin, păstrând butoanele de pas grosier. Pasul este aliniat la valoarea minimă; resortul poate ajunge acum exact la x=0.
+- Oscilația elastică are dimensiuni rezervate pentru readout, iar ancorele de scroll sunt dezactivate în conținutul animat. La navigarea în alt tab se opresc animațiile ascunse. Corectat și accesul la viteza de după punctul de întoarcere din laborator.
+- Adăugat subtabul „Pistă editabilă” în Laborator: cinci înălțimi controlabile cu slider sau drag, profil cubic shape-preserving, bilă cu viteză semnată, masă, poziție inițială și frecare. Bilantul energiei include disiparea în canalul ghidat și opritoare elastice.
+- Verificare independentă în Python: spline-ul rămâne în limite și păstrează tangentele în 4 profiluri; pasul fin duce −0,02 la 0,00; eroarea maximă de bilanț energetic pe 3 s este 0,0012 J la μ=0 și 0,0009 J la μ=0,15. `node --check`, registry și `git diff --check` trec. Verificarea vizuală live rămâne indisponibilă din cauza conexiunii locale a browserului.

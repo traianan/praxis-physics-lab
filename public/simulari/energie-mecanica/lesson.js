@@ -127,6 +127,33 @@
     r.addEventListener('input', () => fillRange(r));
   });
 
+  $$('input[type="range"]').forEach(range => {
+    const wrap = range.closest('.lm-range-wrap');
+    if (!wrap || !range.id || wrap.querySelector('.lm-step-btn-fine')) return;
+    const baseStep = Number(range.step) || 1;
+    const fineStep = baseStep >= 10 ? 5 : baseStep >= 0.1 ? Math.min(baseStep, 0.1) : 0.01;
+    range.step = String(fineStep);
+    const controlName = range.closest('.lm-ctrl')?.querySelector('.lm-ctrl-l b')?.textContent.trim() || range.id;
+    for (const direction of [-1, 1]) {
+      const fineButton = document.createElement('button');
+      fineButton.type = 'button';
+      fineButton.className = 'lm-step-btn lm-step-btn-fine';
+      fineButton.dataset.stepTarget = range.id;
+      fineButton.dataset.step = String(direction * fineStep);
+      fineButton.textContent = direction < 0 ? '−' : '+';
+      fineButton.dataset.fineControl = direction < 0 ? 'decrease' : 'increase';
+      wrap.insertBefore(fineButton, direction < 0 ? range : range.nextElementSibling);
+      const setLabel = () => {
+        const english = document.documentElement.lang === 'en';
+        const action = direction < 0 ? (english ? 'Decrease' : 'Scade') : (english ? 'Increase' : 'Crește');
+        fineButton.setAttribute('aria-label', `${action} ${controlName} ${english ? 'by' : 'cu'} ${fineStep}`);
+        fineButton.title = english ? `Fine step: ${fineStep}` : `Pas fin: ${fineStep}`;
+      };
+      setLabel();
+      window.addEventListener('praxis-language-change', setLabel);
+    }
+  });
+
   $$('[data-step-target]').forEach(btn => {
     btn.addEventListener('click', () => {
       const target = $('#' + btn.dataset.stepTarget);
@@ -146,6 +173,14 @@
      NAVIGATION (Tabs, Subtabs, Deep Links)
      ============================================================ */
   function selectTab(name) {
+    if (name !== 'teorie' && epeOsc) {
+      epeOsc = false;
+      cancelAnimationFrame(epeRaf);
+    }
+    if (name !== 'laborator') {
+      if (labRunning) { labRunning = false; cancelAnimationFrame(labRaf); }
+      if (customRunning) { customRunning = false; cancelAnimationFrame(customRaf); }
+    }
     $$('#mainTabs .lm-tab').forEach(t => {
       const on = t.dataset.tab === name;
       t.setAttribute('aria-selected', String(on));
@@ -155,13 +190,21 @@
     });
   }
 
-  function selectSub(sub) {
-    const bar = $('.lm-subbar[data-group="teorie"]');
+  function selectSub(sub, group = 'teorie') {
+    const bar = $(`.lm-subbar[data-group="${group}"]`);
     if (!bar) return;
+    if (group === 'teorie' && sub !== 'epe' && epeOsc) {
+      epeOsc = false;
+      cancelAnimationFrame(epeRaf);
+    }
+    if (group === 'laborator') {
+      if (sub !== 'parabolica' && labRunning) { labRunning = false; cancelAnimationFrame(labRaf); }
+      if (sub !== 'editabila' && customRunning) { customRunning = false; cancelAnimationFrame(customRaf); }
+    }
     $$('.lm-subtabs button', bar).forEach(b => {
       b.setAttribute('aria-selected', String(b.dataset.sub === sub));
     });
-    $$('#panel-teorie .lm-sub').forEach(s => {
+    $$('#panel-' + group + ' .lm-sub').forEach(s => {
       s.classList.toggle('is-on', s.dataset.subp === sub);
     });
   }
@@ -175,7 +218,7 @@
 
   $$('.lm-subtabs button').forEach(btn => {
     btn.addEventListener('click', () => {
-      selectSub(btn.dataset.sub);
+      selectSub(btn.dataset.sub, btn.closest('.lm-subbar')?.dataset.group || 'teorie');
       sfx.nav();
     });
   });
@@ -816,7 +859,7 @@
         const newSlope = labSlope(labX);
         const newArc = Math.sqrt(1 + newSlope * newSlope);
         const newGravityAcceleration = -g * newSlope / newArc;
-        if (Math.abs(newSpeed) < 1e-6 && (Math.abs(newSlope) <= mu || newGravityAcceleration === 0)) {
+        if (Math.abs(nextSpeed) < 1e-6 && (Math.abs(newSlope) <= mu || newGravityAcceleration === 0)) {
           labSpeed = 0;
           stopped = true;
           break;
@@ -887,6 +930,246 @@
       sfx.nav();
     });
   });
+
+  /* ============================================================
+     LAB 2: USER-SHAPED TRACK (natural cubic spline)
+     ============================================================ */
+  const customIds = ['customH0', 'customH1', 'customH2', 'customH3', 'customH4'];
+  const customHeightInputs = customIds.map(id => $('#' + id));
+  const customKnotX = [0, 4, 8, 12, 16]; // horizontal metres
+  const customStepWidth = 4; // metres between knots
+  let customSlopeAtKnots = [0, 0, 0, 0, 0];
+  let customRunning = false;
+  let customRaf = null;
+  let customLast = 0;
+  let customX = 1;
+  let customSpeed = 0; // signed tangential speed, m/s
+  let customThermal = 0;
+  let customEnergy0 = 0;
+
+  function customHeights() { return customHeightInputs.map(input => Number(input.value)); }
+
+  function customSplineSlopes(heights) {
+    const secants = heights.slice(1).map((height, index) => (height - heights[index]) / customStepWidth);
+    const slopes = Array(heights.length).fill(0);
+    const endpoint = (first, next) => {
+      let value = (3 * first - next) / 2;
+      if (Math.sign(value) !== Math.sign(first)) value = 0;
+      else if (Math.sign(first) !== Math.sign(next) && Math.abs(value) > 3 * Math.abs(first)) value = 3 * first;
+      return value;
+    };
+    slopes[0] = endpoint(secants[0], secants[1]);
+    slopes[slopes.length - 1] = endpoint(secants.at(-1), secants.at(-2));
+    for (let index = 1; index < slopes.length - 1; index++) {
+      const before = secants[index - 1];
+      const after = secants[index];
+      slopes[index] = before * after <= 0 ? 0 : (2 * before * after) / (before + after);
+    }
+    return slopes;
+  }
+
+  function customCurveAt(x) {
+    const heights = customHeights();
+    const position = clamp(x, customKnotX[0], customKnotX.at(-1));
+    const segment = Math.min(customKnotX.length - 2, Math.floor(position / customStepWidth));
+    const x0 = customKnotX[segment];
+    const t = (position - x0) / customStepWidth;
+    const t2 = t * t;
+    const t3 = t2 * t;
+    const y0 = heights[segment];
+    const y1 = heights[segment + 1];
+    const m0 = customSlopeAtKnots[segment];
+    const m1 = customSlopeAtKnots[segment + 1];
+    const height = (2 * t3 - 3 * t2 + 1) * y0 + (t3 - 2 * t2 + t) * customStepWidth * m0
+      + (-2 * t3 + 3 * t2) * y1 + (t3 - t2) * customStepWidth * m1;
+    const slope = (6 * t2 - 6 * t) * y0 / customStepWidth + (3 * t2 - 4 * t + 1) * m0
+      + (-6 * t2 + 6 * t) * y1 / customStepWidth + (3 * t2 - 2 * t) * m1;
+    const second = (12 * t - 6) * y0 / customStepWidth ** 2 + (6 * t - 4) * m0 / customStepWidth
+      + (-12 * t + 6) * y1 / customStepWidth ** 2 + (6 * t - 2) * m1 / customStepWidth;
+    const curvature = second / (1 + slope ** 2) ** 1.5;
+    return { height, slope, curvature };
+  }
+
+  function updateCustomCurve() {
+    const heights = customHeights();
+    customSlopeAtKnots = customSplineSlopes(heights);
+    let path = '';
+    for (let index = 0; index <= 120; index++) {
+      const x = 16 * index / 120;
+      const { height } = customCurveAt(x);
+      path += `${index ? ' L ' : 'M '}${(70 + x * 30).toFixed(1)} ${(250 - height * 24).toFixed(1)}`;
+    }
+    $('#customTrackPath').setAttribute('d', path);
+    $('#customGuidePath').setAttribute('d', `M ${70 + customX * 30} ${250 - customCurveAt(customX).height * 24} V 264`);
+    customHeightInputs.forEach((input, index) => {
+      const height = Number(input.value);
+      $(`#${input.id}v`).textContent = `${f(height, 1)} m`;
+      const handle = $(`.custom-track-handle[data-knot="${index}"]`);
+      handle.setAttribute('cy', String(250 - height * 24));
+      handle.setAttribute('aria-valuenow', String(height));
+      handle.setAttribute('aria-valuetext', `${f(height, 1)} m`);
+    });
+  }
+
+  function customAcceleration(x, speed, mu) {
+    const { slope, curvature } = customCurveAt(x);
+    const cos = 1 / Math.sqrt(1 + slope ** 2);
+    const sin = slope * cos;
+    const normalPerMass = g * cos + speed ** 2 * curvature;
+    const gravityAlong = -g * sin;
+    if (Math.abs(speed) < 1e-8) {
+      if (Math.abs(gravityAlong) <= mu * g * cos + 1e-8) return 0;
+      return gravityAlong - mu * g * cos * Math.sign(gravityAlong);
+    }
+    return gravityAlong - mu * Math.abs(normalPerMass) * Math.sign(speed);
+  }
+
+  function renderCustom() {
+    const mass = Number($('#customM').value);
+    const mu = Number($('#customMu').value);
+    const { height } = customCurveAt(customX);
+    const kinetic = 0.5 * mass * customSpeed ** 2;
+    const potential = mass * g * height;
+    const mechanical = kinetic + potential;
+    const denominator = Math.max(1, customEnergy0);
+    $('#customBall').setAttribute('cx', (70 + customX * 30).toFixed(2));
+    $('#customBall').setAttribute('cy', (250 - height * 24).toFixed(2));
+    $('#customGuidePath').setAttribute('d', `M ${(70 + customX * 30).toFixed(2)} ${(250 - height * 24).toFixed(2)} V 264`);
+    $('#customMv').textContent = `${f(mass, 1)} kg`;
+    $('#customX0v').textContent = `${f(Number($('#customX0').value), 1)} m`;
+    $('#customV0v').textContent = `${signed(Number($('#customV0').value), 1)} m/s`;
+    $('#customMuv').textContent = f(mu, 2);
+    $('#customEc').textContent = `${f(kinetic, 1)} J`;
+    $('#customEp').textContent = `${f(potential, 1)} J`;
+    $('#customEt').textContent = `${f(customThermal, 1)} J`;
+    $('#customEm').textContent = `${f(mechanical, 1)} J`;
+    $('#customEcBar').style.width = `${clamp(kinetic / denominator * 100, 0, 100)}%`;
+    $('#customEpBar').style.width = `${clamp(potential / denominator * 100, 0, 100)}%`;
+    $('#customEtBar').style.width = `${clamp(customThermal / denominator * 100, 0, 100)}%`;
+    $('#customEmBar').style.width = `${clamp(mechanical / denominator * 100, 0, 100)}%`;
+    $('#customSpeed').innerHTML = `${signed(customSpeed, 1)} <small>m/s</small>`;
+    $('#customHeight').textContent = `h = ${f(height, 2)} m`;
+    $('#customBadge').textContent = mu === 0 ? 'E_m conservată' : 'E_m scade (frecare)';
+    $('#customBadge').className = mu === 0 ? 'lm-badge' : 'lm-badge neg';
+  }
+
+  function resetCustom() {
+    customRunning = false;
+    cancelAnimationFrame(customRaf);
+    customX = Number($('#customX0').value);
+    customSpeed = Number($('#customV0').value);
+    customThermal = 0;
+    customEnergy0 = Number($('#customM').value) * g * customCurveAt(customX).height
+      + 0.5 * Number($('#customM').value) * customSpeed ** 2;
+    renderCustom();
+  }
+
+  function stepCustom(timestamp) {
+    if (!customRunning) return;
+    if (!customLast) customLast = timestamp;
+    const frameDt = Math.min(0.035, (timestamp - customLast) / 1000);
+    customLast = timestamp;
+    const mass = Number($('#customM').value);
+    const mu = Number($('#customMu').value);
+    if (Math.abs(customSpeed) < 1e-8 && customAcceleration(customX, 0, mu) === 0) {
+      customSpeed = 0;
+      customRunning = false;
+      renderCustom();
+      return;
+    }
+    const count = Math.max(1, Math.ceil(frameDt * 240));
+    const dt = frameDt / count;
+    for (let index = 0; index < count; index++) {
+      const before = customCurveAt(customX);
+      const cosBefore = 1 / Math.sqrt(1 + before.slope ** 2);
+      const acceleration = customAcceleration(customX, customSpeed, mu);
+      if (customSpeed === 0 && acceleration === 0) continue;
+      const midSpeed = customSpeed + 0.5 * acceleration * dt;
+      const midX = clamp(customX + 0.5 * customSpeed * cosBefore * dt, 0, 16);
+      const mid = customCurveAt(midX);
+      const cosMid = 1 / Math.sqrt(1 + mid.slope ** 2);
+      const midAcceleration = customAcceleration(midX, midSpeed, mu);
+      let nextSpeed = customSpeed + midAcceleration * dt;
+      let nextX = customX + midSpeed * cosMid * dt;
+      if (customSpeed * nextSpeed < 0) {
+        const turnTime = clamp(-customSpeed / midAcceleration, 0, dt);
+        nextX = customX + customSpeed * cosBefore * turnTime
+          + 0.5 * acceleration * cosBefore * turnTime ** 2;
+        const remaining = dt - turnTime;
+        const turn = customCurveAt(nextX);
+        const turnCos = 1 / Math.sqrt(1 + turn.slope ** 2);
+        const afterTurn = customAcceleration(nextX, 0, mu);
+        nextSpeed = afterTurn * remaining;
+        nextX += 0.5 * afterTurn * turnCos * remaining ** 2;
+      }
+      if (nextX < 0 || nextX > 16) nextSpeed = -nextSpeed;
+      customX = clamp(nextX, 0, 16);
+      customSpeed = Math.abs(nextSpeed) < 1e-8 ? 0 : nextSpeed;
+      const normalPerMass = g * cosMid + midSpeed ** 2 * mid.curvature;
+      customThermal = Math.min(customEnergy0, customThermal + mu * mass * Math.abs(normalPerMass) * Math.abs(midSpeed) * dt);
+    }
+    renderCustom();
+    customRaf = requestAnimationFrame(stepCustom);
+  }
+
+  function changeCustomHeight(index, value) {
+    const input = customHeightInputs[index];
+    input.value = String(clamp(Math.round(value * 10) / 10, 0, 8));
+    fillRange(input);
+    updateCustomCurve();
+    resetCustom();
+  }
+
+  $$('.custom-track-handle').forEach(handle => {
+    const index = Number(handle.dataset.knot);
+    handle.addEventListener('pointerdown', event => {
+      event.preventDefault();
+      handle.setPointerCapture(event.pointerId);
+    });
+    handle.addEventListener('pointermove', event => {
+      if (!handle.hasPointerCapture(event.pointerId)) return;
+      const rect = $('#customTrackSvg').getBoundingClientRect();
+      const viewY = (event.clientY - rect.top) * 300 / rect.height;
+      changeCustomHeight(index, (250 - viewY) / 24);
+    });
+    handle.addEventListener('keydown', event => {
+      const input = customHeightInputs[index];
+      if (event.key === 'ArrowUp' || event.key === 'ArrowRight') {
+        event.preventDefault(); changeCustomHeight(index, Number(input.value) + 0.1);
+      } else if (event.key === 'ArrowDown' || event.key === 'ArrowLeft') {
+        event.preventDefault(); changeCustomHeight(index, Number(input.value) - 0.1);
+      } else if (event.key === 'Home' || event.key === 'End') {
+        event.preventDefault(); changeCustomHeight(index, event.key === 'Home' ? 0 : 8);
+      }
+    });
+  });
+
+  customHeightInputs.forEach(input => input.addEventListener('input', () => {
+    updateCustomCurve();
+    resetCustom();
+  }));
+  ['customM', 'customX0', 'customV0', 'customMu'].forEach(id => $('#' + id)?.addEventListener('input', resetCustom));
+  $('#customPlayBtn')?.addEventListener('click', () => {
+    customRunning = !customRunning;
+    if (customRunning) { customLast = 0; sfx.launch(); customRaf = requestAnimationFrame(stepCustom); }
+    else { cancelAnimationFrame(customRaf); sfx.tick(); }
+  });
+  $('#customResetBtn')?.addEventListener('click', () => { resetCustom(); sfx.tick(); });
+  $$('[data-custom-preset]').forEach(button => button.addEventListener('click', () => {
+    const presets = {
+      valley: [6, 4, 1.5, 3.8, 5.5],
+      hill: [1, 3.5, 7, 3.5, 1]
+    };
+    presets[button.dataset.customPreset].forEach((value, index) => {
+      customHeightInputs[index].value = String(value);
+      fillRange(customHeightInputs[index]);
+    });
+    $$('[data-custom-preset]').forEach(item => item.classList.toggle('is-on', item === button));
+    updateCustomCurve();
+    resetCustom();
+  }));
+  updateCustomCurve();
+  resetCustom();
 
   /* ============================================================
      TAB 4: PROBLEME REZOLVATE

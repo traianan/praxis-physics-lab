@@ -688,7 +688,7 @@
   right: 10px;
   z-index: 2;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ink-3);
   background: rgba(255, 255, 255, 0.92);
   border: 1px solid var(--line);
@@ -744,7 +744,7 @@
 :where(#praxis-original) .lm-range-wrap {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 5px;
 }
 :where(#praxis-original) .lm-step-btn {
   width: 30px;
@@ -763,6 +763,11 @@
 :where(#praxis-original) .lm-step-btn:hover {
   border-color: var(--teal-2);
   background: var(--mint-2);
+  color: var(--teal);
+}
+:where(#praxis-original) .lm-step-btn-fine {
+  width: 22px;
+  font-size: 13px;
   color: var(--teal);
 }
 :where(#praxis-original) .lm-step-btn:active {
@@ -907,11 +912,22 @@
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
+:where(#praxis-original) #epeXv {
+  min-width: 5.2em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+:where(#praxis-original) #epeOut {
+  min-width: 4.5em;
+  font-variant-numeric: tabular-nums;
+}
 :where(#praxis-original) .lm-sub[data-subp=epe] .lm-readout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
   align-items: center;
+  height: 84px;
   min-height: 84px;
+  overflow-anchor: none;
 }
 :where(#praxis-original) .lm-sub[data-subp=epe] .ro-side {
   min-width: 0;
@@ -1263,6 +1279,51 @@
   :where(#praxis-original) .lm-sub[data-subp=epe] #epeFormula {
     white-space: normal;
   }
+  :where(#praxis-original) .lm-sub[data-subp=epe] .lm-readout {
+    height: 116px;
+    min-height: 116px;
+  }
+}
+:where(#praxis-original) #lesson {
+  overflow-anchor: none;
+}
+:where(#praxis-original) .custom-track-handle {
+  fill: #fffefa;
+  stroke: #17685a;
+  stroke-width: 2.5;
+  cursor: ns-resize;
+  touch-action: none;
+}
+:where(#praxis-original) .custom-track-handle:hover,
+:where(#praxis-original) .custom-track-handle:focus-visible {
+  fill: #dceee7;
+  stroke-width: 3.5;
+  outline: none;
+}
+:where(#praxis-original) .custom-track-scene {
+  touch-action: none;
+}
+:where(#praxis-original) .custom-curve-controls .lm-ctrl {
+  margin-top: 5px;
+}
+:where(#praxis-original) .custom-parameters-heading {
+  margin-top: 18px;
+}
+:where(#praxis-original) .custom-readout {
+  min-height: 84px;
+  overflow-anchor: none;
+}
+:where(#praxis-original) .custom-readout #customSpeed {
+  min-width: 6.5em;
+  font-variant-numeric: tabular-nums;
+}
+:where(#praxis-original) .custom-readout #customHeight {
+  min-height: 18px;
+}
+:where(#praxis-original) .custom-energy-bars .en-bar-top b {
+  min-width: 4.5em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 @media (prefers-reduced-motion: reduce) {
   :where(#praxis-original) *,

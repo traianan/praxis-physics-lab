@@ -162,3 +162,12 @@ Finalizat: lecția a fost importată în aplicație și arhiva offline; vectorii
 4. Verifică UI în browser, buildul și pachetul integrat; publicarea cere o solicitare separată. Buildul importerului și inspectarea browserului sunt momentan blocate de limitele mediului, conform PROGRESS.
 
 Fazele 1–3 sunt implementate și verificate numeric/static. Faza 4 rămâne deschisă: browserul nu expune DOM/capturi în această sesiune, iar regenerarea importerului cere `esbuild`, absent local. Nu au fost instalate dependențe și nu au fost publicate schimbări.
+
+# Energia mecanică — reglaje fine, animație stabilă și pistă editabilă — 2026-12-26
+
+1. [x] Faceți toate butoanele sliderelor să aibă pereche grosieră existentă plus pereche fină; aliniați `step` HTML la increment, astfel încât deformarea resortului să poată ajunge exact la zero.
+2. [x] Eliminați reflow-ul în timpul oscilației și remediați inversarea la zero din simularea pistei.
+3. [x] Adăugați subtab „Pistă editabilă” cu spline cubică cu formă păstrată, puncte de control accesibile, viteză/frecare și animație separată de randare.
+4. [x] Verificați unitățile, limitele și bilanțul energetic; reconstruiți pagina și arhiva offline, verificați sintaxa/registry-ul și publicați pe `main`.
+
+Finalizat local; înainte de livrare sunt necesare revizia diff-ului și publicarea commitului.

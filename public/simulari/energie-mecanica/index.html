@@ -572,7 +572,14 @@
         <div style="font-size:13.5px;color:var(--ink-2)">Simulare completă pe pistă curbată cu resort și frecare reglabilă</div>
         <button class="lm-next" data-goto="cazuri">Mai departe: cazuri particulare <span aria-hidden="true">→</span></button>
       </div>
+      <div class="lm-subbar" data-group="laborator">
+        <div class="lm-subtabs" role="tablist" aria-label="Alege pista simulată">
+          <button type="button" class="is-on" data-sub="parabolica" aria-selected="true">Pistă parabolică</button>
+          <button type="button" data-sub="editabila" aria-selected="false">Pistă editabilă</button>
+        </div>
+      </div>
 
+      <div class="lm-sub is-on" data-subp="parabolica">
       <div class="lm-g2">
         <div class="lm-card">
           <div class="lm-card-h">
@@ -677,6 +684,69 @@
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <div class="lm-sub" data-subp="editabila">
+        <div class="lm-g2">
+          <div class="lm-card">
+            <div class="lm-card-h">
+              <div class="lm-card-t">Pistă editabilă <span>· formă, urcare și coborâre</span></div>
+              <span class="lm-tag">canal ghidat</span>
+            </div>
+            <div class="lm-card-b">
+              <div class="lm-scene custom-track-scene" style="aspect-ratio:620/300">
+                <span class="lm-scene-note" id="customTrackNote">Trage punctele pistei sau folosește cursoarele</span>
+                <svg viewBox="0 0 620 300" id="customTrackSvg" role="img" aria-label="Pistă cu profil reglabil și bilă care se mișcă sub acțiunea gravitației">
+                  <line x1="20" y1="264" x2="600" y2="264" stroke="#BFCBC1" stroke-width="1.6"/>
+                  <path id="customTrackPath" d="" fill="none" stroke="#3E544C" stroke-width="4" stroke-linecap="round"/>
+                  <path id="customGuidePath" d="" fill="none" stroke="#17685A" stroke-width="1.5" stroke-dasharray="3 5" opacity="0.5"/>
+                  <circle id="customBall" cx="100" cy="100" r="11" fill="#17685A" stroke="#FFFEFA" stroke-width="2"/>
+                  <g id="customHandles" aria-label="Puncte de control ale pistei">
+                    <circle class="custom-track-handle" data-knot="0" cx="70" cy="106" r="7" tabindex="0" role="slider" aria-label="Înălțimea pistei la punctul 1" aria-valuemin="0" aria-valuemax="8" aria-valuenow="6"/>
+                    <circle class="custom-track-handle" data-knot="1" cx="190" cy="154" r="7" tabindex="0" role="slider" aria-label="Înălțimea pistei la punctul 2" aria-valuemin="0" aria-valuemax="8" aria-valuenow="4"/>
+                    <circle class="custom-track-handle" data-knot="2" cx="310" cy="214" r="7" tabindex="0" role="slider" aria-label="Înălțimea pistei la punctul 3" aria-valuemin="0" aria-valuemax="8" aria-valuenow="1.5"/>
+                    <circle class="custom-track-handle" data-knot="3" cx="430" cy="160" r="7" tabindex="0" role="slider" aria-label="Înălțimea pistei la punctul 4" aria-valuemin="0" aria-valuemax="8" aria-valuenow="3.8"/>
+                    <circle class="custom-track-handle" data-knot="4" cx="550" cy="118" r="7" tabindex="0" role="slider" aria-label="Înălțimea pistei la punctul 5" aria-valuemin="0" aria-valuemax="8" aria-valuenow="5.5"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="en-bars custom-energy-bars" aria-label="Energiile bilei pe pista editabilă">
+                <div class="en-bar-item"><div class="en-bar-top"><span>E<sub>c</sub></span><b id="customEc">0,0 J</b></div><div class="en-bar-track"><div class="en-bar-fill" id="customEcBar" style="width:0%;background:#17685A"></div></div></div>
+                <div class="en-bar-item"><div class="en-bar-top"><span>E<sub>pg</sub></span><b id="customEp">0,0 J</b></div><div class="en-bar-track"><div class="en-bar-fill" id="customEpBar" style="width:0%;background:#C79A4C"></div></div></div>
+                <div class="en-bar-item"><div class="en-bar-top"><span>E<sub>term</sub></span><b id="customEt">0,0 J</b></div><div class="en-bar-track"><div class="en-bar-fill" id="customEtBar" style="width:0%;background:#A4533F"></div></div></div>
+                <div class="en-bar-item"><div class="en-bar-top"><span>E<sub>m</sub></span><b id="customEm">0,0 J</b></div><div class="en-bar-track"><div class="en-bar-fill" id="customEmBar" style="width:100%;background:#0E4F45"></div></div></div>
+              </div>
+              <p class="lm-model-note">Între puncte, înălțimea urmează o curbă cubică lină care nu depășește valorile alese. Bila se deplasează într-un canal ghidat, inclusiv pe porțiunile în care pierde contactul cu partea superioară a pistei. Frecarea transformă energia mecanică în energie termică; capetele reflectă bila elastic.</p>
+              <div class="lm-actions">
+                <button class="lm-btn primary" type="button" id="customPlayBtn">Pornește / Pauză</button>
+                <button class="lm-btn" type="button" id="customResetBtn">Resetează</button>
+                <button class="lm-preset" type="button" data-custom-preset="valley">Vale</button>
+                <button class="lm-preset" type="button" data-custom-preset="hill">Deal</button>
+              </div>
+            </div>
+          </div>
+          <div class="lm-stack">
+            <div class="lm-card"><div class="lm-card-b pad">
+              <div class="lm-ov">Înălțimile punctelor pistei</div>
+              <div class="lm-ctrl-row custom-curve-controls" style="grid-template-columns:1fr">
+                <div class="lm-ctrl"><label class="lm-ctrl-l" for="customH0"><b>Punctul 1 · x = 0 m</b><output id="customH0v">6,0 m</output></label><div class="lm-range-wrap"><button class="lm-step-btn step" type="button" data-step-target="customH0" data-step="-1">−</button><input type="range" id="customH0" min="0" max="8" step="0.1" value="6"><button class="lm-step-btn step" type="button" data-step-target="customH0" data-step="1">+</button></div></div>
+                <div class="lm-ctrl"><label class="lm-ctrl-l" for="customH1"><b>Punctul 2 · x = 4 m</b><output id="customH1v">4,0 m</output></label><div class="lm-range-wrap"><button class="lm-step-btn step" type="button" data-step-target="customH1" data-step="-1">−</button><input type="range" id="customH1" min="0" max="8" step="0.1" value="4"><button class="lm-step-btn step" type="button" data-step-target="customH1" data-step="1">+</button></div></div>
+                <div class="lm-ctrl"><label class="lm-ctrl-l" for="customH2"><b>Punctul 3 · x = 8 m</b><output id="customH2v">1,5 m</output></label><div class="lm-range-wrap"><button class="lm-step-btn step" type="button" data-step-target="customH2" data-step="-1">−</button><input type="range" id="customH2" min="0" max="8" step="0.1" value="1.5"><button class="lm-step-btn step" type="button" data-step-target="customH2" data-step="1">+</button></div></div>
+                <div class="lm-ctrl"><label class="lm-ctrl-l" for="customH3"><b>Punctul 4 · x = 12 m</b><output id="customH3v">3,8 m</output></label><div class="lm-range-wrap"><button class="lm-step-btn step" type="button" data-step-target="customH3" data-step="-1">−</button><input type="range" id="customH3" min="0" max="8" step="0.1" value="3.8"><button class="lm-step-btn step" type="button" data-step-target="customH3" data-step="1">+</button></div></div>
+                <div class="lm-ctrl"><label class="lm-ctrl-l" for="customH4"><b>Punctul 5 · x = 16 m</b><output id="customH4v">5,5 m</output></label><div class="lm-range-wrap"><button class="lm-step-btn step" type="button" data-step-target="customH4" data-step="-1">−</button><input type="range" id="customH4" min="0" max="8" step="0.1" value="5.5"><button class="lm-step-btn step" type="button" data-step-target="customH4" data-step="1">+</button></div></div>
+              </div>
+              <div class="lm-ov custom-parameters-heading">Condiții inițiale</div>
+              <div class="lm-ctrl-row" style="grid-template-columns:1fr">
+                <div class="lm-ctrl"><label class="lm-ctrl-l" for="customM"><b>Masa bilei m</b><output id="customMv">2,0 kg</output></label><div class="lm-range-wrap"><button class="lm-step-btn step" type="button" data-step-target="customM" data-step="-1">−</button><input type="range" id="customM" min="1" max="10" step="0.1" value="2"><button class="lm-step-btn step" type="button" data-step-target="customM" data-step="1">+</button></div></div>
+                <div class="lm-ctrl"><label class="lm-ctrl-l" for="customX0"><b>Poziția inițială x₀</b><output id="customX0v">1,0 m</output></label><div class="lm-range-wrap"><button class="lm-step-btn step" type="button" data-step-target="customX0" data-step="-0.5">−</button><input type="range" id="customX0" min="0" max="16" step="0.1" value="1"><button class="lm-step-btn step" type="button" data-step-target="customX0" data-step="0.5">+</button></div></div>
+                <div class="lm-ctrl"><label class="lm-ctrl-l" for="customV0"><b>Viteza inițială v₀</b><output id="customV0v">0,0 m/s</output></label><div class="lm-range-wrap"><button class="lm-step-btn step" type="button" data-step-target="customV0" data-step="-1">−</button><input type="range" id="customV0" min="-6" max="6" step="0.1" value="0"><button class="lm-step-btn step" type="button" data-step-target="customV0" data-step="1">+</button></div></div>
+                <div class="lm-ctrl"><label class="lm-ctrl-l" for="customMu"><b>Coeficient de frecare μ</b><output id="customMuv">0,00</output></label><div class="lm-range-wrap"><button class="lm-step-btn step" type="button" data-step-target="customMu" data-step="-0.05">−</button><input type="range" id="customMu" min="0" max="0.5" step="0.01" value="0"><button class="lm-step-btn step" type="button" data-step-target="customMu" data-step="0.05">+</button></div></div>
+              </div>
+              <div class="lm-readout custom-readout"><div><div class="ro-k">Viteză curentă</div><div class="ro-v" id="customSpeed">0,0 <small>m/s</small></div></div><div class="ro-side"><span class="lm-badge" id="customBadge">Energie mecanică conservată</span><div class="ro-formula" id="customHeight">h = 5,7 m</div></div></div>
+            </div></div>
           </div>
         </div>
       </div>
