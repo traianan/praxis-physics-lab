@@ -5,8 +5,8 @@ import { chapters, simulations, findSimulations, getHomeSimulations, getLatestSi
 
 test('latest laboratories follow documented addition dates and the addition order within the same day',()=>{
  const original=simulations.map(sim=>sim.id),latest=getLatestSimulations();
-  assert.deepEqual(latest.map(sim=>sim.id),['formarea-anotimpurilor','laborator-de-mecanica','circuite-de-curent-alternativ']);
-  assert.deepEqual(latest.map(sim=>sim.addedOn),['2026-12-15','2026-12-12','2026-12-08']);
+  assert.deepEqual(latest.map(sim=>sim.id),['energie-mecanica','formarea-anotimpurilor','laborator-de-mecanica']);
+  assert.deepEqual(latest.map(sim=>sim.addedOn),['2026-12-26','2026-12-15','2026-12-12']);
  assert.equal(getLatestSimulations(1)[0].id,'formarea-anotimpurilor');
  assert.deepEqual(simulations.map(sim=>sim.id),original);
 });
@@ -25,8 +25,8 @@ test('eight chapters including mathematical foundations, with unique stable ids'
  assert.equal(chapters.length,8); assert.equal(new Set(chapters.map(c=>c.id)).size,8);
  assert.deepEqual(chapters.map(c=>c.id),['miscare','sunete-si-unde','lucru-energie-putere','caldura-termodinamica','fenomene-cuantice','lumina-si-radiatii','electricitate-magnetism-circuite','elemente-de-matematica']);
 });
-test('sixty-five real local laboratories include the seasons lesson and existing science topics', async () => {
-  assert.equal(simulations.length,65);
+test('sixty-six real local laboratories include the mechanical energy and seasons lessons', async () => {
+  assert.equal(simulations.length,66);
  assert.equal(simulations.find(s=>s.id==='functia-gradul-al-doilea').chapter,'elemente-de-matematica');
  assert.equal(simulations.find(s=>s.id==='miscarea-in-camp-gravitational').chapter,'miscare');
  assert.equal(simulations.find(s=>s.id==='polarizarea-luminii').chapter,'lumina-si-radiatii');
@@ -58,7 +58,7 @@ test('search is accent-insensitive and combines chapter and all search words',()
 });
 test('chapter results contain their registered laboratories',()=>{
  assert.equal(findSimulations('miscare').length,13);
- assert.deepEqual(findSimulations('lucru-energie-putere').map(s=>s.id),['lucru-mecanic-putere','legea-lui-hooke']);
+ assert.deepEqual(findSimulations('lucru-energie-putere').map(s=>s.id),['lucru-mecanic-putere','energie-mecanica','legea-lui-hooke']);
  assert.deepEqual(findSimulations('fenomene-cuantice').map(s=>s.id).sort(),['dualismul-unda-corpuscul','efectul-compton','efectul-fotoelectric-extern','modelul-atomic-bohr']);
 });
 

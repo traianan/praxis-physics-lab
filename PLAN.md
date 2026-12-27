@@ -177,4 +177,4 @@ Finalizat local; înainte de livrare sunt necesare revizia diff-ului și publica
 1. [x] Adaugă reperul punctat al nivelului inițial și mută readout-ul de viteză sub animația pistei editabile.
 2. [x] Stabilizează layoutul oscilației, păstrează vizibil graficul energiei și adaugă viteze de redare selectabile.
 3. [x] Sincronizează cele trei fișiere generate semnalate de Actions; verifică sintaxa, registrul și diff-ul.
-4. [x] Publică lecția pe `main` (Actions pentru primul commit a detectat drift; sincronizarea generată este în așteptarea noii rulări).
+4. [ ] Publică lecția pe `main` și confirmă verificările Actions; actualizează așteptările de catalog și așteaptă rerularea CI.
