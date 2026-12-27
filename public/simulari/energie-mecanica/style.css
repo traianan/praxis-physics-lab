@@ -932,6 +932,36 @@
   min-height: 84px;
   overflow-anchor: none;
 }
+:where(#praxis-original) .custom-readout {
+  display: grid;
+  box-sizing: border-box;
+  min-height: 84px;
+  height: 84px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+  overflow: hidden;
+  overflow-anchor: none;
+}
+:where(#praxis-original) .custom-readout > :first-child {
+  min-width: 9.5rem;
+}
+:where(#praxis-original) .custom-readout .ro-v,
+:where(#praxis-original) .custom-readout .ro-formula,
+:where(#praxis-original) .custom-readout .lm-badge,
+:where(#praxis-original) .custom-energy-bars .en-bar-top b {
+  font-variant-numeric: tabular-nums;
+}
+:where(#praxis-original) .custom-readout .ro-side {
+  min-width: 0;
+}
+:where(#praxis-original) .custom-readout #customBadge {
+  min-width: 11.5rem;
+  justify-content: center;
+  white-space: nowrap;
+}
+:where(#praxis-original) .custom-readout #customHeight {
+  min-height: 1.2em;
+  white-space: nowrap;
+}
 :where(#praxis-original) .lm-sub[data-subp=epe] .ro-side {
   min-width: 0;
 }
@@ -1306,6 +1336,17 @@
   :where(#praxis-original) .lm-sub[data-subp=epe] .lm-readout {
     height: 116px;
     min-height: 116px;
+  }
+  :where(#praxis-original) .custom-readout {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 84px;
+  }
+  :where(#praxis-original) .custom-readout .ro-side {
+    text-align: left;
+  }
+  :where(#praxis-original) .custom-readout #customBadge {
+    min-width: 0;
   }
 }
 :where(#praxis-original) #lesson {

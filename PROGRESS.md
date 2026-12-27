@@ -1082,3 +1082,10 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 - Commitul `88245c7` a fost publicat pe `main`; Actions a trecut buildul, dar a semnalat trei ieșiri generate rămase: indexul de căutare și paginile generate ale celor două lecții. Aceste fișiere au fost sincronizate punctual cu generatoarele existente, fără a regenera alte pagini.
 - Pentru commitul `ad2dddd`, buildul, deriva generată, registrul și sintaxa au trecut. `check-ci` a găsit trei așteptări de catalog învechite de la 65 laboratoare și fără noua intrare. După actualizarea listei recente, totalului și capitolului, Actions a indicat încă vechiul `getLatestSimulations(1)`; l-am aliniat la ultima lecție. Nu am rulat suita de teste local.
 - Buildul local complet nu poate rula: lipsește `node_modules/konva`; Windows a refuzat junction-ul temporar către instalarea existentă. Nu am instalat dependențe. Acțiunile Chrome/localhost au expirat, deci aspectul final în browser nu a fost verificat vizual.
+
+## Energia mecanică — glisarea lui x₀ și stabilizare — 2026-12-27
+
+- Adăugat reper vertical auriu pentru x₀, cu pointer capture, conversie coordonate SVG și sincronizare cu sliderul existent; tastatura deplasează reperul în pași de 0,1 m sau Shift+0,5 m.
+- Pista continuă să actualizeze bila la fiecare cadru, iar textele și barele energetice se actualizează la 10 Hz. Readout-ul are dimensiuni rezervate. Oscilația resortului păstrează randarea poziției continue după actualizarea numerică rară.
+- `npm run import:mechanical-energy`, `node --check` pe sursă și pagina publică, `node scripts/generate-lab-registry.mjs --check` și `git diff --check` au trecut. Verificarea completă `check-syntax` a rămas fără proces Node activ și a fost oprită. Buildul local nu poate porni din cauza pachetului `konva` absent; Chrome MCP a expirat la loopback, iar agent-browser nu poate scrie socket-ul în profilul global.
+- Ultimul run GitHub verificat (f5cca9c) a trecut buildul, drift-ul generat, registrul, sintaxa și `check-ci`; singurul pas eșuat a fost auditul de accesibilitate al site-ului. Raportul JSON a fost încărcat ca artifact de Actions.

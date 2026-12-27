@@ -967,6 +967,7 @@
   let customSpeed = 0; // signed tangential speed, m/s
   let customThermal = 0;
   let customEnergy0 = 0;
+  let customLastUiTs = 0;
 
   function customHeights() { return customHeightInputs.map(input => Number(input.value)); }
 
@@ -1049,7 +1050,7 @@
     return gravityAlong - mu * Math.abs(normalPerMass) * Math.sign(speed);
   }
 
-  function renderCustom() {
+  function renderCustom(updateReadout = true) {
     const mass = Number($('#customM').value);
     const mu = Number($('#customMu').value);
     const { height } = customCurveAt(customX);
@@ -1059,26 +1060,35 @@
     const denominator = Math.max(1, customEnergy0);
     $('#customBall').setAttribute('cx', (70 + customX * 30).toFixed(2));
     $('#customBall').setAttribute('cy', (250 - height * 24).toFixed(2));
-    const startY = (250 - customCurveAt(Number($('#customX0').value)).height * 24).toFixed(2);
+    const startX = Number($('#customX0').value);
+    const startPixelX = 70 + startX * 30;
+    const startY = (250 - customCurveAt(startX).height * 24).toFixed(2);
     $('#customStartLevel').setAttribute('y1', startY);
     $('#customStartLevel').setAttribute('y2', startY);
+    $('#customStartMarker').setAttribute('x1', startPixelX.toFixed(2));
+    $('#customStartMarker').setAttribute('x2', startPixelX.toFixed(2));
+    $('#customStartMarker').setAttribute('y1', startY);
+    $('#customStartDragTarget').setAttribute('x1', startPixelX.toFixed(2));
+    $('#customStartDragTarget').setAttribute('x2', startPixelX.toFixed(2));
+    $('#customStartDragTarget').setAttribute('aria-valuenow', startX.toFixed(1));
+    $('#customStartDragTarget').setAttribute('aria-valuetext', `${f(startX, 1)} m`);
+    $('#customStartPoint').setAttribute('cx', startPixelX.toFixed(2));
+    $('#customStartPoint').setAttribute('cy', startY);
     $('#customGuidePath').setAttribute('d', `M ${(70 + customX * 30).toFixed(2)} ${(250 - height * 24).toFixed(2)} V 264`);
-    $('#customMv').textContent = `${f(mass, 1)} kg`;
-    $('#customX0v').textContent = `${f(Number($('#customX0').value), 1)} m`;
-    $('#customV0v').textContent = `${signed(Number($('#customV0').value), 1)} m/s`;
-    $('#customMuv').textContent = f(mu, 2);
-    $('#customEc').textContent = `${f(kinetic, 1)} J`;
-    $('#customEp').textContent = `${f(potential, 1)} J`;
-    $('#customEt').textContent = `${f(customThermal, 1)} J`;
-    $('#customEm').textContent = `${f(mechanical, 1)} J`;
-    $('#customEcBar').style.width = `${clamp(kinetic / denominator * 100, 0, 100)}%`;
-    $('#customEpBar').style.width = `${clamp(potential / denominator * 100, 0, 100)}%`;
-    $('#customEtBar').style.width = `${clamp(customThermal / denominator * 100, 0, 100)}%`;
-    $('#customEmBar').style.width = `${clamp(mechanical / denominator * 100, 0, 100)}%`;
-    $('#customSpeed').innerHTML = `${signed(customSpeed, 1)} <small>m/s</small>`;
-    $('#customHeight').textContent = `h = ${f(height, 2)} m`;
-    $('#customBadge').textContent = mu === 0 ? 'E_m conservată' : 'E_m scade (frecare)';
-    $('#customBadge').className = mu === 0 ? 'lm-badge' : 'lm-badge neg';
+    if (updateReadout) {
+      $('#customEc').textContent = `${f(kinetic, 1)} J`;
+      $('#customEp').textContent = `${f(potential, 1)} J`;
+      $('#customEt').textContent = `${f(customThermal, 1)} J`;
+      $('#customEm').textContent = `${f(mechanical, 1)} J`;
+      $('#customEcBar').style.width = `${clamp(kinetic / denominator * 100, 0, 100)}%`;
+      $('#customEpBar').style.width = `${clamp(potential / denominator * 100, 0, 100)}%`;
+      $('#customEtBar').style.width = `${clamp(customThermal / denominator * 100, 0, 100)}%`;
+      $('#customEmBar').style.width = `${clamp(mechanical / denominator * 100, 0, 100)}%`;
+      $('#customSpeed').innerHTML = `${signed(customSpeed, 1)} <small>m/s</small>`;
+      $('#customHeight').textContent = `h = ${f(height, 2)} m`;
+      $('#customBadge').textContent = mu === 0 ? 'E_m conservată' : 'E_m scade (frecare)';
+      $('#customBadge').className = mu === 0 ? 'lm-badge' : 'lm-badge neg';
+    }
   }
 
   function resetCustom() {
@@ -1136,9 +1146,44 @@
       const normalPerMass = g * cosMid + midSpeed ** 2 * mid.curvature;
       customThermal = Math.min(customEnergy0, customThermal + mu * mass * Math.abs(normalPerMass) * Math.abs(midSpeed) * dt);
     }
-    renderCustom();
+    renderCustom(timestamp - customLastUiTs >= 100);
+    if (timestamp - customLastUiTs >= 100) customLastUiTs = timestamp;
     customRaf = requestAnimationFrame(stepCustom);
   }
+
+  function setCustomStartFromPointer(event) {
+    const svg = $('#customTrackSvg');
+    const pointer = svg.createSVGPoint();
+    pointer.x = event.clientX;
+    pointer.y = event.clientY;
+    const svgX = pointer.matrixTransform(svg.getScreenCTM().inverse()).x;
+    const x0 = clamp(Math.round(((svgX - 70) / 30) * 10) / 10, 0, 16);
+    const input = $('#customX0');
+    if (Number(input.value) === x0) return;
+    input.value = x0.toFixed(1);
+    fillRange(input);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+
+  const customStartDragTarget = $('#customStartDragTarget');
+  customStartDragTarget?.addEventListener('pointerdown', event => {
+    event.preventDefault();
+    customStartDragTarget.setPointerCapture(event.pointerId);
+    setCustomStartFromPointer(event);
+  });
+  customStartDragTarget?.addEventListener('pointermove', event => {
+    if (customStartDragTarget.hasPointerCapture(event.pointerId)) setCustomStartFromPointer(event);
+  });
+  customStartDragTarget?.addEventListener('keydown', event => {
+    const input = $('#customX0');
+    const step = event.shiftKey ? 0.5 : 0.1;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowDown' || event.key === 'ArrowRight' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      const direction = event.key === 'ArrowLeft' || event.key === 'ArrowDown' ? -1 : 1;
+      input.value = clamp(Number(input.value) + direction * step, 0, 16).toFixed(1);
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+  });
 
   function changeCustomHeight(index, value) {
     const input = customHeightInputs[index];

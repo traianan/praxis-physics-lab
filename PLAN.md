@@ -178,3 +178,10 @@ Finalizat local; înainte de livrare sunt necesare revizia diff-ului și publica
 2. [x] Stabilizează layoutul oscilației, păstrează vizibil graficul energiei și adaugă viteze de redare selectabile.
 3. [x] Sincronizează cele trei fișiere generate semnalate de Actions; verifică sintaxa, registrul și diff-ul.
 4. [ ] Publică lecția pe `main` și confirmă verificările Actions; actualizează așteptările de catalog și așteaptă rerularea CI.
+
+# Energia mecanică — x₀ prin glisare și animație stabilă — 2026-12-27
+
+1. [x] Adaugă un reper vertical auriu, trasabil pe pistă și sincronizat bidirecțional cu sliderul x₀; păstrează controalele existente.
+2. [x] Separă poziția fizică animată de afișările numerice și rezervă geometria readout-urilor pentru a preveni reflow-ul repetat.
+3. [x] Regenerează lecția și arhiva offline; verifică sintaxa fișierelor lecției, registrul și diff-ul.
+4. [ ] Publică pe `main` și verifică Actions. Inspecția vizuală locală este blocată de lipsa `node_modules/konva` la build și de imposibilitatea browserului MCP de a accesa loopback.

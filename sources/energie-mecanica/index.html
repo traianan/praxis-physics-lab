@@ -745,13 +745,16 @@
             </div>
             <div class="lm-card-b">
               <div class="lm-scene custom-track-scene" style="aspect-ratio:620/300">
-                <span class="lm-scene-note" id="customTrackNote">Trage punctele pistei sau folosește cursoarele</span>
+                <span class="lm-scene-note" id="customTrackNote">Trage punctele pistei și reperul vertical auriu x₀; poți folosi și cursoarele</span>
                 <svg viewBox="0 0 620 300" id="customTrackSvg" role="img" aria-label="Pistă cu profil reglabil și bilă care se mișcă sub acțiunea gravitației">
                   <line x1="20" y1="264" x2="600" y2="264" stroke="#BFCBC1" stroke-width="1.6"/>
                   <line id="customStartLevel" x1="20" x2="600" y1="106" y2="106" stroke="#C79A4C" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.72"/>
                   <path id="customTrackPath" d="" fill="none" stroke="#3E544C" stroke-width="4" stroke-linecap="round"/>
                   <path id="customGuidePath" d="" fill="none" stroke="#17685A" stroke-width="1.5" stroke-dasharray="3 5" opacity="0.5"/>
                   <circle id="customBall" cx="100" cy="100" r="11" fill="#17685A" stroke="#FFFEFA" stroke-width="2"/>
+                  <line id="customStartMarker" x1="100" x2="100" y1="106" y2="264" stroke="#C79A4C" stroke-width="1.5" stroke-dasharray="4 5" opacity="0.95" pointer-events="none"/>
+                  <circle id="customStartPoint" cx="100" cy="106" r="5" fill="#C79A4C" stroke="#FFFEFA" stroke-width="2" pointer-events="none"/>
+                  <line id="customStartDragTarget" x1="100" x2="100" y1="30" y2="264" stroke="transparent" stroke-width="24" style="cursor:ew-resize;touch-action:none" tabindex="0" role="slider" aria-label="Poziția inițială x₀ pe pistă" aria-valuemin="0" aria-valuemax="16" aria-valuenow="1"/>
                   <g id="customHandles" aria-label="Puncte de control ale pistei">
                     <circle class="custom-track-handle" data-knot="0" cx="70" cy="106" r="7" tabindex="0" role="slider" aria-label="Înălțimea pistei la punctul 1" aria-valuemin="0" aria-valuemax="8" aria-valuenow="6"/>
                     <circle class="custom-track-handle" data-knot="1" cx="190" cy="154" r="7" tabindex="0" role="slider" aria-label="Înălțimea pistei la punctul 2" aria-valuemin="0" aria-valuemax="8" aria-valuenow="4"/>

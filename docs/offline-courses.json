@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-27T17:27:53.751Z",
+  "builtAt": "2026-12-27T18:07:00.774Z",
   "courses": [
     {
       "id": "unde-electromagnetice",
@@ -653,7 +653,7 @@
     {
       "id": "energie-mecanica",
       "file": "public/simulari/energie-mecanica/energie-mecanica.zip",
-      "sha256": "ff8672fc6115f85c5c181fc1e5b3a52e7ad95b16ec71424f1c23d1dc504b36ba",
+      "sha256": "797967050f505170f12be607b5ebd48482b3854390ab371d61833d05904b47d0",
       "languages": [
         "ro",
         "en"
