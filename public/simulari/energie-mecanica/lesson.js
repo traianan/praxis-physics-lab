@@ -1121,6 +1121,10 @@
     customX = Number($('#customX0').value);
     customSpeed = Number($('#customV0').value);
     customThermal = 0;
+    $('#customMv').textContent = `${f(Number($('#customM').value), 1)} kg`;
+    $('#customX0v').textContent = `${f(customX, 1)} m`;
+    $('#customV0v').textContent = `${f(customSpeed, 1)} m/s`;
+    $('#customMuv').textContent = f(Number($('#customMu').value), 2);
     customEnergy0 = Number($('#customM').value) * g * customCurveAt(customX).height
       + 0.5 * Number($('#customM').value) * customSpeed ** 2;
     renderCustom();
