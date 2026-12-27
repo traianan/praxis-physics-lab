@@ -7,7 +7,7 @@ test('latest laboratories follow documented addition dates and the addition orde
  const original=simulations.map(sim=>sim.id),latest=getLatestSimulations();
   assert.deepEqual(latest.map(sim=>sim.id),['energie-mecanica','formarea-anotimpurilor','laborator-de-mecanica']);
   assert.deepEqual(latest.map(sim=>sim.addedOn),['2026-12-26','2026-12-15','2026-12-12']);
- assert.equal(getLatestSimulations(1)[0].id,'formarea-anotimpurilor');
+ assert.equal(getLatestSimulations(1)[0].id,'energie-mecanica');
  assert.deepEqual(simulations.map(sim=>sim.id),original);
 });
 test('home previews show at most two per chapter while chapter/search retain the full registry',()=>{
