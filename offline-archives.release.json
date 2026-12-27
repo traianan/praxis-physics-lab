@@ -75,6 +75,14 @@
       "sha256": "73e4395fc3a5b84dd7f08577f46b2d767b5e506e2cf7084086cd113c5bd8cb02"
     },
     {
+      "id": "energie-mecanica",
+      "title": "Energia mecanică",
+      "sourceFile": "energie-mecanica.zip",
+      "asset": "energie-mecanica.zip",
+      "bytes": 453526,
+      "sha256": "a5a553c1283a1f8974bb70647520d49413389a20271099a006ffb891240ca452"
+    },
+    {
       "id": "legea-lui-hooke",
       "title": "Legea lui Hooke",
       "sourceFile": "legea-lui-hooke.zip",

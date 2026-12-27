@@ -65,6 +65,7 @@
     "import:resistor-grouping": "npm run registry:generate && node scripts/import-resistor-grouping.mjs && node scripts/build-courses-offline.mjs --course=gruparea-rezistoarelor && npm run build",
     "import:generator-grouping": "node scripts/configure-generator-grouping.mjs && npm run registry:generate && node scripts/import-generator-grouping.mjs && node scripts/build-courses-offline.mjs --course=gruparea-generatoarelor-electrice",
     "import:work-power": "npm run registry:generate && node scripts/import-work-power.mjs",
+    "import:mechanical-energy": "npm run registry:generate && node scripts/import-mechanical-energy.mjs && node scripts/build-courses-offline.mjs --course=energie-mecanica",
     "import:guitar": "npm run registry:generate && npm run build --prefix chitara-acustica && node scripts/import-acoustic-guitar.mjs && node scripts/build-courses-offline.mjs --course=chitara-acustica-virtuala && npm run build",
     "import:bohr": "node scripts/import-bohr.mjs && node scripts/generate-lab-registry.mjs",
     "import:electromagnetic-waves": "npm run registry:generate && node scripts/import-electromagnetic-waves.mjs && node scripts/build-courses-offline.mjs --course=unde-electromagnetice",

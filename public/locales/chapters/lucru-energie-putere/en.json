@@ -5,7 +5,8 @@
   "messages": {
     "Lucru mecanic, energie și putere": "Work, energy and power",
     "LUCRU MECANIC, ENERGIE ȘI PUTERE": "WORK, ENERGY AND POWER",
-    "Legea lui Hooke": "Hooke’s law"
+    "Legea lui Hooke": "Hooke’s law",
+    "Energia mecanică": "Mechanical energy"
   },
   "simulations": {
     "legea-lui-hooke": {
@@ -19,6 +20,14 @@
         "Energy"
       ],
       "keywords": "hooke spring elasticity stiffness deformation compression work energy power"
+    },
+    "energie-mecanica": {
+      "title": "Mechanical energy",
+      "subtitle": "Kinetic energy, potential energy and conservation",
+      "description": "Explore kinetic, gravitational and elastic potential energy, the work–energy theorem, and conservation through simulations, worked examples and an interactive review.",
+      "alt": "Object on a curved track with mechanical energy displays",
+      "tags": ["Mechanics", "Energy", "Conservation", "Lab", "Touch"],
+      "keywords": "mechanical energy kinetic potential gravitational elastic work friction conservation work energy theorem"
     }
   }
 }

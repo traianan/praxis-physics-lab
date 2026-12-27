@@ -5,7 +5,8 @@
   "messages": {
     "Lucru mecanic, energie și putere": "Lucru mecanic, energie și putere",
     "LUCRU MECANIC, ENERGIE ȘI PUTERE": "LUCRU MECANIC, ENERGIE ȘI PUTERE",
-    "Legea lui Hooke": "Legea lui Hooke"
+    "Legea lui Hooke": "Legea lui Hooke",
+    "Energia mecanică": "Energia mecanică"
   },
   "simulations": {
     "legea-lui-hooke": {
@@ -19,6 +20,14 @@
         "Energie"
       ],
       "keywords": "hooke resort elastic constantă elastică deformare compresie lucru mecanic energie putere"
+    },
+    "energie-mecanica": {
+      "title": "Energia mecanică",
+      "subtitle": "Energie cinetică, energii potențiale și conservare",
+      "description": "Explorează energiile cinetică, gravitațională și elastică, teorema variației energiei cinetice și conservarea energiei mecanice prin simulări, exemple rezolvate și evaluare interactivă.",
+      "alt": "Corp pe o pistă curbată și reprezentarea energiilor mecanice",
+      "tags": ["Mecanică", "Energie", "Conservare", "Laborator", "Touch"],
+      "keywords": "energie mecanica cinetica potentiala gravitationala elastica lucru mecanic frecare conservare teorema energiei"
     }
   }
 }

@@ -248,6 +248,10 @@
         "power"
       ]
     },
+    "energie-mecanica": {
+      "concepts": ["work-energy", "mechanics", "oscillation"],
+      "quantities": ["mass", "velocity", "energy", "work", "displacement"]
+    },
     "legea-lui-hooke": {
       "concepts": [
         "elasticity",

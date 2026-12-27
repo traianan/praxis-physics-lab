@@ -232,6 +232,27 @@ export const simulations = [
     "status": "available"
   },
   {
+    "id": "energie-mecanica",
+    "addedOn": "2026-12-26",
+    "addedOrder": 2,
+    "chapter": "lucru-energie-putere",
+    "title": "Energia mecanică",
+    "subtitle": "Energie cinetică, energii potențiale și conservare",
+    "description": "Explorează energiile cinetică, gravitațională și elastică, teorema variației energiei cinetice și conservarea energiei mecanice prin simulări, exemple rezolvate și evaluare interactivă.",
+    "href": "./simulari/energie-mecanica/index.html",
+    "image": "./assets/lucru-mecanic-putere.svg",
+    "alt": "Corp pe o pistă curbată și reprezentarea energiilor mecanice",
+    "tags": [
+      "Mecanică",
+      "Energie",
+      "Conservare",
+      "Laborator",
+      "Touch"
+    ],
+    "keywords": "energie mecanica cinetica potentiala gravitationala elastica lucru mecanic frecare conservare teorema energiei",
+    "status": "available"
+  },
+  {
     "id": "legea-lui-hooke",
     "addedOn": "2026-11-04",
     "addedOrder": 3,

@@ -54,6 +54,12 @@ export const labNamespaces = {
     "chapters/lucru-energie-putere",
     "courses/lucru-mecanic-putere/ui"
   ],
+  "energie-mecanica": [
+    "common",
+    "courses/shared",
+    "chapters/lucru-energie-putere",
+    "courses/energie-mecanica/ui"
+  ],
   "legea-lui-hooke": [
     "common",
     "courses/shared",

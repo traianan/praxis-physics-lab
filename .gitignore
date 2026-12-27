@@ -11,6 +11,8 @@ sources/*
 !sources/interferenta-luminii/
 !sources/laborator-de-mecanica/
 !sources/laborator-de-mecanica/**
+!sources/energie-mecanica/
+!sources/energie-mecanica/**
 
 # Local tooling and private configuration
 .serena/

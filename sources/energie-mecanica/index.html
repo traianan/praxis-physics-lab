@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0E4F45">
+  <title>Energia mecanică · Praxis Science Lab</title>
+  <meta name="description" content="Lecție interactivă despre energia cinetică, energia potențială gravitațională și elastică, energia mecanică, teorema variației energiei cinetice și legea conservării energiei mecanice.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwRTRGNDUiLz48dGV4dCB4PSIxNSIgeT0iNDYiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSI1NCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IndoaXRlIj5wPC90ZXh0PjxjaXJjbGUgY3g9IjUyIiBjeT0iNDciIHI9IjUiIGZpbGw9IiNDNUU4QTUiLz48L3N2Zz4K">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-praxis-course="energia-mecanica" data-praxis-laboratory="true">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ar-teal" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#17685A"/></marker>
+    <marker id="ar-gold" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#73551F"/></marker>
+    <marker id="ar-clay" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#A4533F"/></marker>
+    <marker id="ar-green" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#2E7754"/></marker>
+  </defs>
+</svg>
+
+<!-- ================= TOP BAR ================= -->
+<header class="lm-top">
+  <div class="lm-top-in">
+    <div class="lm-top-left">
+      <a class="lm-brand" href="#top" title="Praxis Science Lab">
+        <span class="lm-brand-mark">p</span>
+        <span class="lm-brand-txt">
+          <strong>praxis</strong>
+          <span>Science Lab</span>
+        </span>
+      </a>
+      <button class="lm-tool" id="toggleHeroBtn" type="button" aria-pressed="false" title="Ascunde sau arată antetul lecției">
+        <svg viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></svg>
+        <span id="toggleHeroLbl">Ascunde antetul</span>
+      </button>
+    </div>
+
+    <div class="lm-top-tools">
+      <nav class="lm-top-links" aria-label="Navigare rapidă">
+        <a href="#teorie" data-goto="teorie">Teorie</a>
+        <a href="#laborator" data-goto="laborator">Laborator</a>
+        <a href="#probleme" data-goto="probleme">Probleme</a>
+        <a href="#evaluare" data-goto="evaluare">Evaluare</a>
+      </nav>
+      <button class="lm-tool" id="textScaleBtn" type="button" title="Mărește sau micșorează textul">
+        <svg viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
+        <span id="textScaleLbl">Text 100%</span>
+      </button>
+      <button class="lm-tool" id="guideBtn" type="button" title="Ghid rapid al lecției">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 0 1 4.9.6c0 1.7-2.5 1.9-2.5 3.6"/><path d="M12 17h.01"/></svg>
+        <span>Ghid</span>
+      </button>
+      <button class="lm-tool" id="boardBtn" type="button" aria-pressed="false" title="Mod tablă interactivă">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+        <span>Mod tablă</span>
+      </button>
+      <button class="lm-tool" id="soundBtn" type="button" aria-pressed="true" title="Activează sau oprește sunetele">
+        <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg>
+        <span id="soundLbl">Sunet activ</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="lm-lesson" id="lesson">
+  <div class="lm-wrap">
+    <!-- Breadcrumb -->
+    <nav class="lm-crumb" aria-label="Breadcrumb">
+      <a href="#top" data-goto="teorie">Bibliotecă</a>
+      <span class="sep">/</span>
+      <a href="#teorie" data-goto="teorie">Lucru mecanic, energie și putere</a>
+      <span class="sep">/</span>
+      <span>Energia mecanică</span>
+    </nav>
+
+    <!-- Hero Banner -->
+    <section class="lm-hero" aria-label="Prezentarea lecției">
+      <div class="lm-hero-copy">
+        <h1>Energia mecanică</h1>
+        <p>Energie cinetică, energie potențială (gravitațională și elastică), teorema variației E<sub>c</sub> și conservarea energiei — teorie, simulări animate și evaluare</p>
+      </div>
+      <div class="lm-hero-right">
+        <aside class="lm-formula-card" aria-label="Formulele lecției">
+          <div class="fc-label"><span>Formulele lecției</span><span class="lm-live-dot" title="actualizate în timp real"></span></div>
+          <div class="fc-main">E<sub>m</sub> = E<sub>c</sub> + E<sub>pg</sub> + E<sub>pe</sub></div>
+          <div class="fc-sub"><b>ΔE<sub>c</sub></b> = L<sub>total</sub> &nbsp;·&nbsp; <b>ΔE<sub>m</sub></b> = L<sub>necons</sub></div>
+          <div class="fc-sub" style="font-size:11.5px;color:#53635C">se consideră g = 10 m/s²</div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Main Tabs -->
+    <div class="lm-tabs-bar">
+      <nav class="lm-tabs" role="tablist" aria-label="Secțiunile lecției" id="mainTabs">
+        <button class="lm-tab" role="tab" aria-selected="true" aria-controls="panel-teorie" id="tab-teorie" data-tab="teorie">
+          <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg>
+          Teorie
+        </button>
+        <button class="lm-tab" role="tab" aria-selected="false" aria-controls="panel-laborator" id="tab-laborator" data-tab="laborator">
+          <svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v5l-5 8.6A2.4 2.4 0 0 0 7.2 20h9.6a2.4 2.4 0 0 0 2.2-3.4L14 8V3"/><path d="M7.3 15h9.4"/></svg>
+          Laborator
+        </button>
+        <button class="lm-tab" role="tab" aria-selected="false" aria-controls="panel-cazuri" id="tab-cazuri" data-tab="cazuri">
+          <svg viewBox="0 0 24 24"><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/><circle cx="12" cy="12" r="3.6"/></svg>
+          Cazuri particulare
+        </button>
+        <button class="lm-tab" role="tab" aria-selected="false" aria-controls="panel-probleme" id="tab-probleme" data-tab="probleme">
+          <svg viewBox="0 0 24 24"><path d="m4 20 1.2-4.4L16 4.8a2.1 2.1 0 0 1 3 3L8.4 18.8z"/><path d="m14.2 6.6 3 3"/></svg>
+          Probleme rezolvate
+        </button>
+        <button class="lm-tab" role="tab" aria-selected="false" aria-controls="panel-evaluare" id="tab-evaluare" data-tab="evaluare">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.2 2.6 2.6L16.4 9"/></svg>
+          Evaluare
+        </button>
+      </nav>
+      <div class="lm-tabs-right"><span><b>5</b> secțiuni</span><span>·</span><span>interactiv · offline</span></div>
+    </div>
+
+    <!-- ================= TAB 1: TEORIE ================= -->
+    <section class="lm-panel is-on" id="panel-teorie" role="tabpanel" aria-labelledby="tab-teorie">
+      <div class="lm-subbar" data-group="teorie">
+        <div class="lm-subtabs" role="tablist" aria-label="Subsecțiuni teorie">
+          <button role="tab" aria-selected="true" data-sub="ec">Energia cinetică</button>
+          <button role="tab" aria-selected="false" data-sub="epg">Ep gravitațională</button>
+          <button role="tab" aria-selected="false" data-sub="epe">Ep elastică</button>
+          <button role="tab" aria-selected="false" data-sub="tvec">Teorema variației E<sub>c</sub></button>
+          <button role="tab" aria-selected="false" data-sub="cons">Energia mecanică &amp; conservarea</button>
+        </div>
+        <button class="lm-next" data-goto="laborator">Mai departe: laborator <span aria-hidden="true">→</span></button>
+      </div>
+
+      <!-- T1: Energia cinetică -->
+      <div class="lm-sub is-on" data-subp="ec">
+        <div class="lm-g2">
+          <div class="lm-card">
+            <div class="lm-card-h">
+              <div class="lm-card-t">Pistă de lansare <span>· masă și viteză</span></div>
+              <span class="lm-tag">interactiv</span>
+            </div>
+            <div class="lm-card-b">
+              <div class="lm-scene" style="aspect-ratio:560/245">
+                <span class="lm-scene-note">E<sub>c</sub> = ½ · m · v²</span>
+                <svg viewBox="0 0 560 245" role="img" aria-label="Simulare energie cinetică pentru un cărucior în mișcare">
+                  <line x1="24" y1="192" x2="536" y2="192" stroke="#BFCBC1" stroke-width="1.6"/>
+                  <path d="M32 198l8-6M56 198l8-6M80 198l8-6M104 198l8-6M128 198l8-6M152 198l8-6M176 198l8-6M200 198l8-6M224 198l8-6M248 198l8-6M272 198l8-6M296 198l8-6M320 198l8-6M344 198l8-6M368 198l8-6M392 198l8-6M416 198l8-6M440 198l8-6M464 198l8-6M488 198l8-6M512 198l8-6" stroke="#D5DED4" stroke-width="1"/>
+                  <!-- Speed trail -->
+                  <g id="ecTrail" opacity="0.55"></g>
+                  <!-- Cart -->
+                  <g id="ecCart" transform="translate(80, 0)">
+                    <rect x="0" y="136" width="76" height="44" rx="7" fill="#E4EBDD" stroke="#17685A" stroke-width="2"/>
+                    <text id="ecMassTxt" x="38" y="163" class="s-val" fill="#0E4F45" text-anchor="middle">4 kg</text>
+                    <circle cx="18" cy="184" r="8" fill="#FFFFFF" stroke="#3E544C" stroke-width="2.2"/>
+                    <circle cx="58" cy="184" r="8" fill="#FFFFFF" stroke="#3E544C" stroke-width="2.2"/>
+                    <line id="ecVec" x1="76" y1="158" x2="146" y2="158" stroke="#17685A" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ar-teal)"/>
+                    <text id="ecVecLbl" x="111" y="149" class="s-val" fill="#17685A" text-anchor="middle">v = 5 m/s</text>
+                  </g>
+                  <!-- Energy bar inside canvas -->
+                  <rect x="26" y="22" width="180" height="46" rx="8" fill="rgba(255,255,255,0.9)" stroke="#E3E1D6"/>
+                  <text x="36" y="39" class="s-lbl">Energie cinetică (scară)</text>
+                  <rect x="36" y="47" width="160" height="10" rx="5" fill="#E8ECE4"/>
+                  <rect id="ecBarSvg" x="36" y="47" width="20" height="10" rx="5" fill="#17685A"/>
+                </svg>
+              </div>
+
+              <div class="lm-ctrl-row">
+                <div class="lm-ctrl">
+                  <label class="lm-ctrl-l" for="ecM"><b>Masa m</b><output id="ecMv">4,0 kg</output></label>
+                  <div class="lm-range-wrap">
+                    <button class="lm-step-btn" type="button" data-step-target="ecM" data-step="-1" aria-label="Scade masa">−</button>
+                    <input type="range" id="ecM" min="1" max="20" step="1" value="4">
+                    <button class="lm-step-btn" type="button" data-step-target="ecM" data-step="1" aria-label="Crește masa">+</button>
+                  </div>
+                </div>
+                <div class="lm-ctrl">
+                  <label class="lm-ctrl-l" for="ecV"><b>Viteza v</b><output id="ecVv">5,0 m/s</output></label>
+                  <div class="lm-range-wrap">
+                    <button class="lm-step-btn" type="button" data-step-target="ecV" data-step="-1" aria-label="Scade viteza">−</button>
+                    <input type="range" id="ecV" min="0" max="20" step="1" value="5">
+                    <button class="lm-step-btn" type="button" data-step-target="ecV" data-step="1" aria-label="Crește viteza">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lm-actions">
+                <button class="lm-btn primary" type="button" id="ecPlayBtn">Pornește animația</button>
+                <button class="lm-btn" type="button" id="ecDoubleVBtn">Dublează viteza (2v)</button>
+                <button class="lm-btn" type="button" id="ecResetBtn">Resetează</button>
+              </div>
+
+              <div class="lm-readout">
+                <div>
+                  <div class="ro-k">Energia cinetică</div>
+                  <div class="ro-v" id="ecOut">50,0 <small>J</small></div>
+                </div>
+                <div class="ro-side">
+                  <span class="lm-badge" id="ecBadge">în mișcare</span>
+                  <div class="ro-formula" id="ecFormula">E<sub>c</sub> = ½ · 4 · 5² = 50,0 J</div>
+                </div>
+              </div>
+              <div class="lm-legend">
+                <span><i style="background:#17685A"></i>viteza v și energia cinetică E<sub>c</sub></span>
+                <span><i class="dash" style="border-color:#73551F"></i>dublarea vitezei → 4× E<sub>c</sub></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lm-stack">
+            <div class="lm-card">
+              <div class="lm-card-b pad">
+                <div class="lm-ov">Definiție</div>
+                <p><strong>Energia cinetică</strong> este energia pe care o are un corp datorită <strong>mișcării</strong> sale. Pentru un corp de masă <em>m</em> care se deplasează cu viteza <em>v</em>:</p>
+                <div class="lm-formula">E<sub>c</sub> = ½ · m · v²</div>
+                <p style="font-size:13.5px;color:var(--ink-2)">Este o mărime scalară, întotdeauna pozitivă sau nulă (<span class="lm-mk">E<sub>c</sub> ≥ 0</span>). Depinde liniar de masă și <strong>pătratic de viteză</strong>.</p>
+              </div>
+            </div>
+            <div class="lm-card">
+              <div class="lm-card-b pad">
+                <div class="lm-ov">Unitatea de măsură</div>
+                <div style="display:flex;align-items:baseline;gap:8px;margin:2px 0 6px">
+                  <span style="font-family:var(--mono);font-size:20px;color:var(--teal);font-weight:700">1 J</span>
+                  <span style="font-size:12px;color:var(--ink-3)">= 1 kg · m² / s²</span>
+                </div>
+                <div class="lm-note">Reper practic: un măr de ~200 g aruncat cu ~3,16 m/s are o energie cinetică de aproximativ <b>1 J</b>.</div>
+              </div>
+            </div>
+            <div class="lm-card">
+              <div class="lm-card-b pad">
+                <div class="lm-ov">Atenție la capcane</div>
+                <p style="font-size:13.5px">Energia cinetică depinde de <strong>sistemul de referință</strong> (viteza este relativă!). Un pasager din tren are <span class="lm-mk">E<sub>c</sub> = 0</span> față de tren, dar <span class="lm-mk">E<sub>c</sub> &gt; 0</span> față de sol.</p>
+                <div style="margin-top:10px">
+                  <button class="lm-ilink" type="button" data-goto-sub="tvec">Vezi teorema variației E<sub>c</sub> <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- T2: Energia potențială gravitațională -->
+      <div class="lm-sub" data-subp="epg">
+        <div class="lm-g2">
+          <div class="lm-card">
+            <div class="lm-card-h">
+              <div class="lm-card-t">Platformă de ridicare <span>· înălțime și nivel de referință</span></div>
+              <span class="lm-tag ochre">E<sub>pg</sub> = m g h</span>
+            </div>
+            <div class="lm-card-b">
+              <div class="lm-scene" style="aspect-ratio:560/255">
+                <span class="lm-scene-note">g = 10 m/s²</span>
+                <svg viewBox="0 0 560 255" role="img" aria-label="Corp ridicat la înălțimea h față de nivelul de referință">
+                  <!-- Tower -->
+                  <rect x="64" y="26" width="12" height="206" rx="3" fill="#DDE6D8" stroke="#A8B9A6"/>
+                  <rect x="64" y="26" width="190" height="10" rx="3" fill="#DDE6D8" stroke="#A8B9A6"/>
+                  <!-- Reference level -->
+                  <line id="epgRefLine" x1="30" y1="210" x2="530" y2="210" stroke="#73551F" stroke-width="2" stroke-dasharray="6 4"/>
+                  <text id="epgRefLbl" x="524" y="204" class="s-lbl" fill="#73551F" text-anchor="end">nivel h = 0 m</text>
+                  <!-- Cable & Mass -->
+                  <line id="epgCable" x1="210" y1="36" x2="210" y2="110" stroke="#53635C" stroke-width="2"/>
+                  <g id="epgBox" transform="translate(184, 110)">
+                    <rect x="0" y="0" width="52" height="40" rx="6" fill="#F8F2E3" stroke="#73551F" stroke-width="2"/>
+                    <text id="epgMassTxt" x="26" y="25" class="s-val" fill="#73551F" text-anchor="middle">2 kg</text>
+                  </g>
+                  <!-- Height dimension -->
+                  <line id="epgHLine" x1="268" y1="150" x2="268" y2="210" stroke="#17685A" stroke-width="1.8" marker-start="url(#ar-teal)" marker-end="url(#ar-teal)"/>
+                  <text id="epgHTxt" x="280" y="184" class="s-val" fill="#17685A">h = +3,0 m</text>
+                  <!-- Energy gauge -->
+                  <rect x="360" y="34" width="170" height="72" rx="10" fill="rgba(255,255,255,0.92)" stroke="#E3E1D6"/>
+                  <text x="372" y="54" class="s-lbl">Energia potențială</text>
+                  <text id="epgSvgVal" x="372" y="82" class="s-val" fill="#73551F" style="font-size:17px">+60,0 J</text>
+                </svg>
+              </div>
+
+              <div class="lm-ctrl-row">
+                <div class="lm-ctrl">
+                  <label class="lm-ctrl-l" for="epgM"><b>Masa m</b><output id="epgMv">2,0 kg</output></label>
+                  <div class="lm-range-wrap">
+                    <button class="lm-step-btn" type="button" data-step-target="epgM" data-step="-1">−</button>
+                    <input type="range" id="epgM" min="1" max="15" step="1" value="2">
+                    <button class="lm-step-btn" type="button" data-step-target="epgM" data-step="1">+</button>
+                  </div>
+                </div>
+                <div class="lm-ctrl">
+                  <label class="lm-ctrl-l" for="epgH"><b>Înălțimea h</b><output id="epgHv">+3,0 m</output></label>
+                  <div class="lm-range-wrap">
+                    <button class="lm-step-btn" type="button" data-step-target="epgH" data-step="-0.5">−</button>
+                    <input type="range" id="epgH" min="-3" max="8" step="0.5" value="3">
+                    <button class="lm-step-btn" type="button" data-step-target="epgH" data-step="0.5">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lm-presets">
+                <span style="font-size:12px;color:var(--ink-3);margin-right:4px">Nivel de referință:</span>
+                <button class="lm-preset is-on" type="button" data-epg-ref="sol">Sol (h = 0)</button>
+                <button class="lm-preset" type="button" data-epg-ref="masa">Masă (+2 m)</button>
+                <button class="lm-preset" type="button" data-epg-ref="subsol">Subsol (−2 m)</button>
+              </div>
+
+              <div class="lm-readout">
+                <div>
+                  <div class="ro-k">Energia potențială gravitațională</div>
+                  <div class="ro-v" id="epgOut">60,0 <small>J</small></div>
+                </div>
+                <div class="ro-side">
+                  <span class="lm-badge warn" id="epgBadge">deasupra nivelului 0</span>
+                  <div class="ro-formula" id="epgFormula">E<sub>pg</sub> = 2 · 10 · 3,0 = 60,0 J</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lm-stack">
+            <div class="lm-card">
+              <div class="lm-card-b pad">
+                <div class="lm-ov">Definiție</div>
+                <p><strong>Energia potențială gravitațională</strong> este energia de interacțiune dintre corp și Pământ, măsurată față de un nivel de referință ales arbitrar (<span class="lm-mk">h = 0</span>):</p>
+                <div class="lm-formula">E<sub>pg</sub> = m · g · h</div>
+                <p style="font-size:13.5px;color:var(--ink-2)">Spre deosebire de energia cinetică, <strong>E<sub>pg</sub> poate fi pozitivă, nulă sau negativă</strong> (când corpul se află sub nivelul de referință).</p>
+              </div>
+            </div>
+            <div class="lm-card">
+              <div class="lm-card-b pad">
+                <div class="lm-ov">Legătura cu lucrul mecanic</div>
+                <div class="lm-formula sm">L<sub>G</sub> = −ΔE<sub>pg</sub> = m·g·(h<sub>1</sub> − h<sub>2</sub>)</div>
+                <p style="font-size:13.5px">Greutatea este o <strong>forță conservativă</strong>: lucrul ei nu depinde de forma drumului, ci doar de diferența de înălțime <span class="lm-mk">Δh</span>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- T3: Energia potențială elastică -->
+      <div class="lm-sub" data-subp="epe">
+        <div class="lm-g2">
+          <div class="lm-card">
+            <div class="lm-card-h">
+              <div class="lm-card-t">Resort orizontal <span>· comprimare și alungire</span></div>
+              <span class="lm-tag">E<sub>pe</sub> = ½ k x²</span>
+            </div>
+            <div class="lm-card-b">
+              <div class="lm-scene" style="aspect-ratio:560/250">
+                <span class="lm-scene-note">F<sub>el</sub> = −k · x</span>
+                <svg viewBox="0 0 560 250" role="img" aria-label="Resort elastic cu bloc la deformarea x și graficul energiei potențiale elastice">
+                  <!-- Wall & floor -->
+                  <rect x="24" y="68" width="12" height="122" fill="#DDE6D8" stroke="#8DA094"/>
+                  <line x1="24" y1="190" x2="355" y2="190" stroke="#BFCBC1" stroke-width="1.6"/>
+                  <!-- Equilibrium line -->
+                  <line x1="195" y1="86" x2="195" y2="208" stroke="#73551F" stroke-width="1.2" stroke-dasharray="4 4"/>
+                  <text x="195" y="224" class="s-lbl" fill="#73551F" text-anchor="middle">x = 0 (echilibru)</text>
+                  <!-- Spring path -->
+                  <path id="epeSpringPath" d="" fill="none" stroke="#17685A" stroke-width="2.5" stroke-linejoin="round"/>
+                  <!-- Block -->
+                  <rect id="epeBlock" x="195" y="138" width="46" height="50" rx="6" fill="#E4EBDD" stroke="#17685A" stroke-width="2"/>
+                  <text id="epeXTxt" x="218" y="168" class="s-val" fill="#0E4F45" text-anchor="middle">x</text>
+                  <!-- Mini parabola Epe(x) -->
+                  <rect x="372" y="26" width="166" height="176" rx="10" fill="rgba(255,255,255,0.92)" stroke="#E3E1D6"/>
+                  <text x="455" y="44" class="s-lbl" text-anchor="middle">Grafic E<sub>pe</sub>(x)</text>
+                  <line x1="390" y1="176" x2="520" y2="176" stroke="#BFCBC1" stroke-width="1"/>
+                  <line x1="455" y1="56" x2="455" y2="182" stroke="#BFCBC1" stroke-width="1"/>
+                  <path id="epeParabola" d="" fill="none" stroke="#73551F" stroke-width="2"/>
+                  <circle id="epeDot" cx="455" cy="176" r="5" fill="#A4533F" stroke="#fff" stroke-width="1.5"/>
+                </svg>
+              </div>
+
+              <div class="lm-ctrl-row">
+                <div class="lm-ctrl">
+                  <label class="lm-ctrl-l" for="epeK"><b>Constanta k</b><output id="epeKv">200 N/m</output></label>
+                  <div class="lm-range-wrap">
+                    <button class="lm-step-btn" type="button" data-step-target="epeK" data-step="-25">−</button>
+                    <input type="range" id="epeK" min="50" max="500" step="25" value="200">
+                    <button class="lm-step-btn" type="button" data-step-target="epeK" data-step="25">+</button>
+                  </div>
+                </div>
+                <div class="lm-ctrl">
+                  <label class="lm-ctrl-l" for="epeX"><b>Deformarea x</b><output id="epeXv">+0,20 m</output></label>
+                  <div class="lm-range-wrap">
+                    <button class="lm-step-btn" type="button" data-step-target="epeX" data-step="-0.05">−</button>
+                    <input type="range" id="epeX" min="-0.40" max="0.40" step="0.02" value="0.20">
+                    <button class="lm-step-btn" type="button" data-step-target="epeX" data-step="0.05">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lm-actions">
+                <button class="lm-btn primary" type="button" id="epeOscBtn">Eliberează resortul (oscilație)</button>
+                <button class="lm-btn" type="button" id="epeStopBtn">Oprește</button>
+              </div>
+
+              <div class="lm-readout">
+                <div>
+                  <div class="ro-k">Energia potențială elastică</div>
+                  <div class="ro-v" id="epeOut">4,00 <small>J</small></div>
+                </div>
+                <div class="ro-side">
+                  <span class="lm-badge" id="epeBadge">resort întins</span>
+                  <div class="ro-formula" id="epeFormula">E<sub>pe</sub> = ½ · 200 · (0,20)² = 4,00 J</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lm-stack">
+            <div class="lm-card">
+              <div class="lm-card-b pad">
+                <div class="lm-ov">Definiție</div>
+                <p><strong>Energia potențială elastică</strong> este energia înmagazinată într-un corp deformat elastic (resort, arc) cu constanta elastică <em>k</em> și deformarea <em>x</em> față de poziția de echilibru:</p>
+                <div class="lm-formula">E<sub>pe</sub> = ½ · k · x²</div>
+                <p style="font-size:13.5px;color:var(--ink-2)">Pentru că <em>x</em> apare la pătrat, atât <strong>comprimarea</strong> (<span class="lm-mk">x &lt; 0</span>) cât și <strong>alungirea</strong> (<span class="lm-mk">x &gt; 0</span>) produc energie pozitivă.</p>
+              </div>
+            </div>
+            <div class="lm-card">
+              <div class="lm-card-b pad">
+                <div class="lm-ov">Lucrul forței elastice</div>
+                <div class="lm-formula sm">L<sub>el</sub> = −ΔE<sub>pe</sub> = ½kx<sub>1</sub>² − ½kx<sub>2</sub>²</div>
+                <p style="font-size:13.5px">Aria triunghiului de sub graficul <span class="lm-mk">F(x) = k·x</span> este chiar energia potențială elastică <span class="lm-mk">½kx²</span>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- T4: Teorema variației energiei cinetice -->
+      <div class="lm-sub" data-subp="tvec">
+        <div class="lm-g2">
+          <div class="lm-card">
+            <div class="lm-card-h">
+              <div class="lm-card-t">Bilanț de lucru mecanic <span>· accelerare și frânare</span></div>
+              <span class="lm-tag clay">ΔE<sub>c</sub> = L<sub>total</sub></span>
+            </div>
+            <div class="lm-card-b">
+              <div class="lm-scene" style="aspect-ratio:560/240">
+                <span class="lm-scene-note">L<sub>total</sub> = (F − F<sub>f</sub>) · d</span>
+                <svg viewBox="0 0 560 240" role="img" aria-label="Corp tras de forța F și frânat de frecarea Ff pe distanța d">
+                  <line x1="24" y1="186" x2="536" y2="186" stroke="#BFCBC1" stroke-width="1.6"/>
+                  <!-- Start & End markers -->
+                  <line x1="76" y1="176" x2="76" y2="205" stroke="#73551F" stroke-width="1.2" stroke-dasharray="3 3"/>
+                  <line id="tvEndMark" x1="396" y1="176" x2="396" y2="205" stroke="#73551F" stroke-width="1.2" stroke-dasharray="3 3"/>
+                  <line id="tvDistLine" x1="76" y1="205" x2="396" y2="205" stroke="#73551F" stroke-width="1.6" marker-end="url(#ar-gold)"/>
+                  <text id="tvDistTxt" x="236" y="222" class="s-val" fill="#73551F" text-anchor="middle">d = 0,0 m</text>
+                  <!-- Block -->
+                  <g id="tvBlock" transform="translate(52, 0)">
+                    <rect x="0" y="136" width="56" height="48" rx="6" fill="#E4EBDD" stroke="#3E544C" stroke-width="2"/>
+                    <text id="tvMassTxt" x="28" y="165" class="s-val" fill="#1B2A26" text-anchor="middle">2 kg</text>
+                    <line id="tvFVec" x1="56" y1="154" x2="116" y2="154" stroke="#2E7754" stroke-width="2.4" marker-end="url(#ar-green)"/>
+                    <text id="tvFLbl" x="86" y="145" class="s-lbl" fill="#2E7754" text-anchor="middle">F</text>
+                    <line id="tvFfVec" x1="0" y1="170" x2="-36" y2="170" stroke="#A4533F" stroke-width="2.4" marker-end="url(#ar-clay)"/>
+                    <text id="tvFfLbl" x="-18" y="161" class="s-lbl" fill="#A4533F" text-anchor="middle">F_f</text>
+                  </g>
+                  <!-- Initial & Final Speed -->
+                  <rect x="24" y="20" width="210" height="44" rx="8" fill="rgba(255,255,255,0.9)" stroke="#E3E1D6"/>
+                  <text id="tvVelTxt" x="36" y="46" class="s-val" fill="#0E4F45">vᵢ = 2,0 m/s → v_f = 9,2 m/s</text>
+                </svg>
+              </div>
+
+              <div class="lm-ctrl-row">
+                <div class="lm-ctrl">
+                  <label class="lm-ctrl-l" for="tvVi"><b>Viteza inițială v<sub>i</sub></b><output id="tvViv">2,0 m/s</output></label>
+                  <div class="lm-range-wrap">
+                    <button class="lm-step-btn" type="button" data-step-target="tvVi" data-step="-1">−</button>
+                    <input type="range" id="tvVi" min="0" max="12" step="1" value="2">
+                    <button class="lm-step-btn" type="button" data-step-target="tvVi" data-step="1">+</button>
+                  </div>
+                </div>
+                <div class="lm-ctrl">
+                  <label class="lm-ctrl-l" for="tvF"><b>Forța motoare F</b><output id="tvFv">12 N</output></label>
+                  <div class="lm-range-wrap">
+                    <button class="lm-step-btn" type="button" data-step-target="tvF" data-step="-2">−</button>
+                    <input type="range" id="tvF" min="0" max="30" step="2" value="12">
+                    <button class="lm-step-btn" type="button" data-step-target="tvF" data-step="2">+</button>
+                  </div>
+                </div>
+                <div class="lm-ctrl">
+                  <label class="lm-ctrl-l" for="tvFf"><b>Forța de frecare F<sub>f</sub></b><output id="tvFfv">4 N</output></label>
+                  <div class="lm-range-wrap">
+                    <button class="lm-step-btn" type="button" data-step-target="tvFf" data-step="-1">−</button>
+                    <input type="range" id="tvFf" min="0" max="20" step="1" value="4">
+                    <button class="lm-step-btn" type="button" data-step-target="tvFf" data-step="1">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lm-actions">
+                <button class="lm-btn primary" type="button" id="tvPlayBtn">Rulează deplasarea (d = 10 m)</button>
+                <button class="lm-btn" type="button" id="tvBrakePreset">Preset: Frânare înainte de 10 m</button>
+              </div>
+
+              <div class="lm-readout">
+                <div>
+                  <div class="ro-k">Variația energiei cinetice (ΔE<sub>c</sub> = L<sub>total</sub>)</div>
+                  <div class="ro-v" id="tvOut">+80,0 <small>J</small></div>
+                </div>
+                <div class="ro-side">
+                  <span class="lm-badge" id="tvBadge">viteza crește</span>
+                  <div class="ro-formula" id="tvFormula">E<sub>ci</sub> = 4 J → E<sub>cf</sub> = 84 J</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lm-stack">
+            <div class="lm-card">
+              <div class="lm-card-b pad">
+                <div class="lm-ov">Enunțul teoremei</div>
+                <p>Variația energiei cinetice a unui corp între două poziții este egală cu <strong>lucrul mecanic total</strong> al tuturor forțelor care acționează asupra sa:</p>
+                <div class="lm-formula">ΔE<sub>c</sub> = E<sub>cf</sub> − E<sub>ci</sub> = L<sub>total</sub></div>
+                <p style="font-size:13.5px;color:var(--ink-2)">Este valabilă <strong>întotdeauna</strong> (și cu frecare, și cu forțe variabile, și pe traiectorii curbe!).</p>
+              </div>
+            </div>
+            <div class="lm-card">
+              <div class="lm-card-b pad">
+                <div class="lm-ov">Consecințe rapide</div>
+                <p style="font-size:13.5px">Teorema compară stările inițială și finală: <span class="lm-mk">L<sub>total</sub> = ΔE<sub>c</sub></span>. Dacă lucrul total este pozitiv, energia cinetică și modulul vitezei finale sunt mai mari; dacă este negativ, sunt mai mici. Dacă este zero, modulele vitezelor la capetele deplasării sunt egale — viteza poate varia între timp.</p>
+                <div style="margin-top:10px">
+                  <button class="lm-ilink" type="button" data-goto="laborator">Deschide Laboratorul complet <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- T5: Energia mecanică și conservarea -->
+      <div class="lm-sub" data-subp="cons">
+        <div class="lm-g2">
+          <div class="lm-card">
+            <div class="lm-card-h">
+              <div class="lm-card-t">Cădere liberă <span>· transferul E<sub>pg</sub> ↔ E<sub>c</sub></span></div>
+              <span class="lm-tag">E<sub>m</sub> = const</span>
+            </div>
+            <div class="lm-card-b">
+              <div class="lm-scene" style="aspect-ratio:560/255">
+                <span class="lm-scene-note">ΔE<sub>m</sub> = 0 (fără frecare)</span>
+                <svg viewBox="0 0 560 255" role="img" aria-label="Cădere liberă cu transformarea energiei potențiale în energie cinetică">
+                  <line x1="24" y1="224" x2="536" y2="224" stroke="#BFCBC1" stroke-width="1.8"/>
+                  <!-- Height scale -->
+                  <line x1="68" y1="34" x2="68" y2="224" stroke="#C9D4CA" stroke-width="1.2" stroke-dasharray="4 4"/>
+                  <text x="54" y="40" class="s-lbl" text-anchor="end">h₀</text>
+                  <text x="54" y="226" class="s-lbl" text-anchor="end">0 m</text>
+                  <!-- Falling ball -->
+                  <circle id="consBall" cx="140" cy="48" r="14" fill="#17685A" stroke="#0E4F45" stroke-width="2"/>
+                  <!-- Live Bar Chart in SVG -->
+                  <rect x="260" y="24" width="270" height="184" rx="10" fill="rgba(255,255,255,0.92)" stroke="#E3E1D6"/>
+                  <text x="276" y="44" class="s-lbl">Bilanț energetic instantaneu</text>
+                  <!-- Bars -->
+                  <rect x="290" y="182" width="44" height="0" rx="4" fill="#17685A" id="consBarEc"/>
+                  <rect x="372" y="64" width="44" height="118" rx="4" fill="#C79A4C" id="consBarEp"/>
+                  <rect x="454" y="64" width="44" height="118" rx="4" fill="#0E4F45" id="consBarEm"/>
+                  <line x1="276" y1="182" x2="516" y2="182" stroke="#BFCBC1" stroke-width="1.2"/>
+                  <text x="312" y="198" class="s-lbl" text-anchor="middle">E_c</text>
+                  <text x="394" y="198" class="s-lbl" text-anchor="middle">E_pg</text>
+                  <text x="476" y="198" class="s-lbl" text-anchor="middle">E_m</text>
+                </svg>
+              </div>
+
+              <div class="lm-ctrl-row">
+                <div class="lm-ctrl">
+                  <label class="lm-ctrl-l" for="consH0"><b>Înălțimea inițială h<sub>0</sub></b><output id="consH0v">10,0 m</output></label>
+                  <div class="lm-range-wrap">
+                    <button class="lm-step-btn" type="button" data-step-target="consH0" data-step="-1">−</button>
+                    <input type="range" id="consH0" min="2" max="20" step="1" value="10">
+                    <button class="lm-step-btn" type="button" data-step-target="consH0" data-step="1">+</button>
+                  </div>
+                </div>
+                <div class="lm-ctrl">
+                  <label class="lm-ctrl-l" for="consM"><b>Masa m</b><output id="consMv">2,0 kg</output></label>
+                  <div class="lm-range-wrap">
+                    <button class="lm-step-btn" type="button" data-step-target="consM" data-step="-1">−</button>
+                    <input type="range" id="consM" min="1" max="10" step="1" value="2">
+                    <button class="lm-step-btn" type="button" data-step-target="consM" data-step="1">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lm-actions">
+                <button class="lm-btn primary" type="button" id="consPlayBtn">Eliberează bila</button>
+                <button class="lm-btn" type="button" id="consResetBtn">Resetează sus</button>
+              </div>
+
+              <div class="lm-readout">
+                <div>
+                  <div class="ro-k">Energia mecanică totală (constantă)</div>
+                  <div class="ro-v" id="consOut">200,0 <small>J</small></div>
+                </div>
+                <div class="ro-side">
+                  <span class="lm-badge">E<sub>c</sub> + E<sub>pg</sub> = constant</span>
+                  <div class="ro-formula" id="consSub">h = 10,0 m · v = 0,0 m/s</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lm-stack">
+            <div class="lm-card">
+              <div class="lm-card-b pad">
+                <div class="lm-ov">Energia mecanică totală</div>
+                <div class="lm-formula">E<sub>m</sub> = E<sub>c</sub> + E<sub>p</sub></div>
+                <p style="font-size:13.5px">unde <span class="lm-mk">E<sub>p</sub> = E<sub>pg</sub> + E<sub>pe</sub></span>. Reprezintă capacitatea totală a sistemului de a efectua lucru mecanic.</p>
+              </div>
+            </div>
+            <div class="lm-card">
+              <div class="lm-card-b pad">
+                <div class="lm-ov">Legea conservării energiei mecanice</div>
+                <div class="lm-formula sm">E<sub>c1</sub> + E<sub>p1</sub> = E<sub>c2</sub> + E<sub>p2</sub></div>
+                <p style="font-size:13.5px">Este valabilă când asupra sistemului acționează <strong>doar forțe conservative</strong> (greutatea, forța elastică) sau forțe perpendiculare pe deplasare.</p>
+                <div class="lm-note">Dacă există frecare, energia mecanică scade: <span class="lm-mk">ΔE<sub>m</sub> = L<sub>f</sub> &lt; 0</span> (se transformă în căldură).</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: LABORATOR ================= -->
+    <section class="lm-panel" id="panel-laborator" role="tabpanel" aria-labelledby="tab-laborator">
+      <div class="lm-subbar">
+        <div style="font-size:13.5px;color:var(--ink-2)">Simulare completă pe pistă curbată cu resort și frecare reglabilă</div>
+        <button class="lm-next" data-goto="cazuri">Mai departe: cazuri particulare <span aria-hidden="true">→</span></button>
+      </div>
+
+      <div class="lm-g2">
+        <div class="lm-card">
+          <div class="lm-card-h">
+            <div class="lm-card-t">Pistă parabolică &amp; resort <span>· conservare vs. disipare</span></div>
+            <span class="lm-tag">simulator fizic</span>
+          </div>
+          <div class="lm-card-b">
+            <div class="lm-scene" style="aspect-ratio:620/300">
+              <span class="lm-scene-note" id="labModeNote">Alunecare ideală · fără frecare</span>
+              <svg viewBox="0 0 620 300" id="labSvg" role="img" aria-label="Pistă parabolică cu bilă și grafic de energie în timp real">
+                <!-- Ground -->
+                <line x1="20" y1="264" x2="600" y2="264" stroke="#BFCBC1" stroke-width="1.6"/>
+                <!-- Parabolic track -->
+                <path id="labTrack" d="" fill="none" stroke="#3E544C" stroke-width="4" stroke-linecap="round"/>
+                <!-- Rigid end stops: the ball rebounds elastically at the track limits. -->
+                <line x1="70" y1="202" x2="70" y2="264" stroke="#A4533F" stroke-width="5" stroke-linecap="round"/>
+                <line x1="550" y1="202" x2="550" y2="264" stroke="#A4533F" stroke-width="5" stroke-linecap="round"/>
+                <!-- Height guide -->
+                <line id="labH0Line" x1="40" y1="80" x2="580" y2="80" stroke="#C79A4C" stroke-width="1" stroke-dasharray="5 5" opacity="0.7"/>
+                <text id="labH0Txt" x="574" y="74" class="s-lbl" fill="#73551F" text-anchor="end">h₀</text>
+                <!-- Ball -->
+                <circle id="labBall" cx="110" cy="80" r="12" fill="#17685A" stroke="#FFFEFA" stroke-width="2"/>
+              </svg>
+            </div>
+
+            <div class="en-bars" aria-label="Bare de energie în timp real">
+              <div class="en-bar-item">
+                <div class="en-bar-top"><span>E<sub>c</sub> (cinetică)</span><b id="labEcVal">0,0 J</b></div>
+                <div class="en-bar-track"><div class="en-bar-fill" id="labEcBar" style="width:0%;background:#17685A"></div></div>
+              </div>
+              <div class="en-bar-item">
+                <div class="en-bar-top"><span>E<sub>pg</sub> (potențială)</span><b id="labEpVal">0,0 J</b></div>
+                <div class="en-bar-track"><div class="en-bar-fill" id="labEpBar" style="width:100%;background:#C79A4C"></div></div>
+              </div>
+              <div class="en-bar-item">
+                <div class="en-bar-top"><span>E<sub>term</sub> (frecare)</span><b id="labEtVal">0,0 J</b></div>
+                <div class="en-bar-track"><div class="en-bar-fill" id="labEtBar" style="width:0%;background:#A4533F"></div></div>
+              </div>
+              <div class="en-bar-item">
+                <div class="en-bar-top"><span>E<sub>m</sub> (mecanică)</span><b id="labEmVal">0,0 J</b></div>
+                <div class="en-bar-track"><div class="en-bar-fill" id="labEmBar" style="width:100%;background:#0E4F45"></div></div>
+              </div>
+            </div>
+            <p class="lm-model-note">Model: bila alunecă pe pistă; frecarea este <span class="lm-mk">F<sub>f</sub> = μN</span>, cu reacțiunea normală calculată din curbura pistei. Capetele pistei sunt opritoare rigide, elastice.</p>
+
+            <div class="lm-actions">
+              <button class="lm-btn primary" type="button" id="labPlayBtn">Pornește / Pauză</button>
+              <button class="lm-btn" type="button" id="labResetBtn">Resetează</button>
+              <button class="lm-preset is-on" type="button" data-lab-preset="ideal">Ideal (μ = 0)</button>
+              <button class="lm-preset" type="button" data-lab-preset="frecare">Cu frecare (μ = 0,15)</button>
+              <button class="lm-preset" type="button" data-lab-preset="lansare">Lansare (v₀ = 6 m/s)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lm-stack">
+          <div class="lm-card">
+            <div class="lm-card-b pad">
+              <div class="lm-ov">Parametri experimentali</div>
+              <div class="lm-ctrl-row" style="grid-template-columns:1fr">
+                <div class="lm-ctrl">
+                  <label class="lm-ctrl-l" for="labM"><b>Masa bilei m</b><output id="labMv">2,0 kg</output></label>
+                  <div class="lm-range-wrap">
+                    <button class="lm-step-btn" type="button" data-step-target="labM" data-step="-0.5">−</button>
+                    <input type="range" id="labM" min="0.5" max="10" step="0.5" value="2">
+                    <button class="lm-step-btn" type="button" data-step-target="labM" data-step="0.5">+</button>
+                  </div>
+                </div>
+                <div class="lm-ctrl">
+                  <label class="lm-ctrl-l" for="labH0"><b>Înălțimea inițială h<sub>0</sub></b><output id="labH0v">5,0 m</output></label>
+                  <div class="lm-range-wrap">
+                    <button class="lm-step-btn" type="button" data-step-target="labH0" data-step="-0.5">−</button>
+                    <input type="range" id="labH0" min="1" max="8" step="0.5" value="5">
+                    <button class="lm-step-btn" type="button" data-step-target="labH0" data-step="0.5">+</button>
+                  </div>
+                </div>
+                <div class="lm-ctrl">
+                  <label class="lm-ctrl-l" for="labV0"><b>Viteza inițială v<sub>0</sub></b><output id="labV0v">0,0 m/s</output></label>
+                  <div class="lm-range-wrap">
+                    <button class="lm-step-btn" type="button" data-step-target="labV0" data-step="-1">−</button>
+                    <input type="range" id="labV0" min="0" max="10" step="1" value="0">
+                    <button class="lm-step-btn" type="button" data-step-target="labV0" data-step="1">+</button>
+                  </div>
+                </div>
+                <div class="lm-ctrl">
+                  <label class="lm-ctrl-l" for="labMu"><b>Coeficient de frecare μ</b><output id="labMuv">0,00</output></label>
+                  <div class="lm-range-wrap">
+                    <button class="lm-step-btn" type="button" data-step-target="labMu" data-step="-0.05">−</button>
+                    <input type="range" id="labMu" min="0" max="0.4" step="0.05" value="0">
+                    <button class="lm-step-btn" type="button" data-step-target="labMu" data-step="0.05">+</button>
+                  </div>
+                </div>
+              </div>
+              <div class="lm-readout">
+                <div>
+                  <div class="ro-k">Stare curentă</div>
+                  <div class="ro-v" id="labStateV">0,0 <small>m/s</small></div>
+                </div>
+                <div class="ro-side">
+                  <span class="lm-badge" id="labConservBadge">E_m conservată</span>
+                  <div class="ro-formula" id="labStateH">h = 5,00 m</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: CAZURI PARTICULARE ================= -->
+    <section class="lm-panel" id="panel-cazuri" role="tabpanel" aria-labelledby="tab-cazuri">
+      <div class="lm-subbar">
+        <div style="font-size:13.5px;color:var(--ink-2)">Situații-limită și capcane frecvente la examene</div>
+        <button class="lm-next" data-goto="probleme">Mai departe: probleme rezolvate <span aria-hidden="true">→</span></button>
+      </div>
+
+      <div class="lm-cases-grid">
+        <article class="lm-case-card">
+          <h3><span>1. Forțe perpendiculare pe viteză</span><span class="lm-tag">L = 0</span></h3>
+          <p>Normala pe un plan înclinat sau forța centripetă în mișcarea circulară uniformă sunt mereu perpendiculare pe deplasare (<span class="lm-mk">α = 90°</span>). Ele <strong>nu efectuează lucru mecanic</strong> și nu modifică energia cinetică.</p>
+          <button class="lm-ilink" type="button" data-goto="teorie" data-goto-sub="tvec">Verifică în Teorema E<sub>c</sub> →</button>
+        </article>
+
+        <article class="lm-case-card">
+          <h3><span>2. Independența de traiectorie</span><span class="lm-tag ochre">v = √(2gh)</span></h3>
+          <p>Un corp care alunecă fără frecare de la înălțimea <em>h</em> ajunge jos cu aceeași viteză <span class="lm-mk">v = √(2gh)</span>, indiferent dacă coboară vertical, pe un plan înclinat sau pe un tobogan curb.</p>
+          <button class="lm-ilink" type="button" data-goto="laborator">Testează pe pista curbă →</button>
+        </article>
+
+        <article class="lm-case-card">
+          <h3><span>3. E<sub>pg</sub> negativă sub nivelul 0</span><span class="lm-tag clay">semn −</span></h3>
+          <p>Dacă alegem nivelul de referință la suprafața solului, un corp aflat într-o fântână la adâncimea <em>d</em> are <span class="lm-mk">E<sub>pg</sub> = −m·g·d &lt; 0</span>. Diferența de energie <span class="lm-mk">ΔE<sub>pg</sub></span> rămâne însă aceeași!</p>
+          <button class="lm-ilink" type="button" data-goto="teorie" data-goto-sub="epg">Testează nivelul de referință →</button>
+        </article>
+
+        <article class="lm-case-card">
+          <h3><span>4. Transfer complet E<sub>pg</sub> → E<sub>pe</sub></span><span class="lm-tag">mgh = ½kx²</span></h3>
+          <p>Când un corp cade de la înălțimea <em>h</em> pe un resort vertical sau alunecă și comprimă un resort orizontal, la oprirea instantanee (<span class="lm-mk">v = 0</span>) toată energia mecanică devine energie potențială elastică.</p>
+          <button class="lm-ilink" type="button" data-goto="probleme">Vezi problema 3 →</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= TAB 4: PROBLEME REZOLVATE ================= -->
+    <section class="lm-panel" id="panel-probleme" role="tabpanel" aria-labelledby="tab-probleme">
+      <div class="lm-subbar">
+        <div style="font-size:13.5px;color:var(--ink-2)">Modele de rezolvare pas cu pas (g = 10 m/s²)</div>
+        <button class="lm-next" data-goto="evaluare">Mai departe: evaluare <span aria-hidden="true">→</span></button>
+      </div>
+
+      <div class="lm-prob-list">
+        <article class="lm-prob-card" id="prob-1">
+          <div class="lm-prob-head">
+            <span class="lm-prob-num">PROBLEMA 1 · TEOREMA ΔE<sub>c</sub></span>
+            <span class="lm-tag">frânare</span>
+          </div>
+          <p>Un automobil cu masa <span class="lm-mk">m = 1000 kg</span> se deplasează cu viteza <span class="lm-mk">v<sub>i</sub> = 20 m/s</span> și frânează până la oprire pe distanța <span class="lm-mk">d = 40 m</span>. Calculați forța medie de frânare.</p>
+          <div class="lm-actions">
+            <button class="lm-btn primary" type="button" data-toggle-prob="p1">Arată rezolvarea</button>
+          </div>
+          <div class="lm-prob-steps" id="p1">
+            <p><strong>1.</strong> Aplicăm teorema variației energiei cinetice: <span class="lm-mk">E<sub>cf</sub> − E<sub>ci</sub> = L<sub>f</sub></span>.</p>
+            <p><strong>2.</strong> La oprire <span class="lm-mk">v<sub>f</sub> = 0 ⇒ E<sub>cf</sub> = 0</span>. Lucrul forței de frânare este negativ: <span class="lm-mk">L<sub>f</sub> = −F<sub>f</sub> · d</span>.</p>
+            <p><strong>3.</strong> <span class="lm-mk">0 − ½·1000·20² = −F<sub>f</sub> · 40 ⇒ −200 000 = −40·F<sub>f</sub> ⇒ <b>F<sub>f</sub> = 5000 N</b></span>.</p>
+          </div>
+        </article>
+
+        <article class="lm-prob-card" id="prob-2">
+          <div class="lm-prob-head">
+            <span class="lm-prob-num">PROBLEMA 2 · CONSERVARE E<sub>m</sub></span>
+            <span class="lm-tag ochre">cădere liberă</span>
+          </div>
+          <p>Un corp este lăsat să cadă liber de la înălțimea <span class="lm-mk">H = 30 m</span>. La ce înălțime <em>h</em> energia sa cinetică va fi dublă față de energia potențială gravitațională (<span class="lm-mk">E<sub>c</sub> = 2·E<sub>pg</sub></span>)?</p>
+          <div class="lm-actions">
+            <button class="lm-btn primary" type="button" data-toggle-prob="p2">Arată rezolvarea</button>
+          </div>
+          <div class="lm-prob-steps" id="p2">
+            <p><strong>1.</strong> Energia mecanică se conservă: <span class="lm-mk">E<sub>m</sub> = m·g·H</span>.</p>
+            <p><strong>2.</strong> La înălțimea <em>h</em>: <span class="lm-mk">E<sub>m</sub> = E<sub>c</sub> + E<sub>pg</sub> = 2·E<sub>pg</sub> + E<sub>pg</sub> = 3·E<sub>pg</sub> = 3·m·g·h</span>.</p>
+            <p><strong>3.</strong> Egalăm: <span class="lm-mk">m·g·H = 3·m·g·h ⇒ h = H / 3 = 30 / 3 = <b>10 m</b></span>.</p>
+          </div>
+        </article>
+
+        <article class="lm-prob-card" id="prob-3">
+          <div class="lm-prob-head">
+            <span class="lm-prob-num">PROBLEMA 3 · RESORT + RAMPĂ</span>
+            <span class="lm-tag">E<sub>pe</sub> → E<sub>pg</sub></span>
+          </div>
+          <p>Un resort cu constanta <span class="lm-mk">k = 400 N/m</span> este comprimat cu <span class="lm-mk">x = 0,5 m</span> și lansează un corp cu masa <span class="lm-mk">m = 2 kg</span> pe o rampă fără frecare. Ce înălțime maximă atinge corpul?</p>
+          <div class="lm-actions">
+            <button class="lm-btn primary" type="button" data-toggle-prob="p3">Arată rezolvarea</button>
+          </div>
+          <div class="lm-prob-steps" id="p3">
+            <p><strong>1.</strong> Inițial (<span class="lm-mk">v = 0, h = 0</span>): <span class="lm-mk">E<sub>m1</sub> = ½·k·x² = ½·400·0,25 = 50 J</span>.</p>
+            <p><strong>2.</strong> La înălțimea maximă (<span class="lm-mk">v = 0, x = 0</span>): <span class="lm-mk">E<sub>m2</sub> = m·g·h<sub>max</sub></span>.</p>
+            <p><strong>3.</strong> Din conservare: <span class="lm-mk">2 · 10 · h<sub>max</sub> = 50 ⇒ <b>h<sub>max</sub> = 2,5 m</b></span>.</p>
+          </div>
+        </article>
+
+        <article class="lm-prob-card" id="prob-4">
+          <div class="lm-prob-head">
+            <span class="lm-prob-num">PROBLEMA 4 · CU FRECARE</span>
+            <span class="lm-tag clay">disipare</span>
+          </div>
+          <p>Un schior cu masa <span class="lm-mk">m = 60 kg</span> coboară de la <span class="lm-mk">h = 20 m</span> pornind din repaus și ajunge la bază cu <span class="lm-mk">v = 16 m/s</span>. Câtă energie s-a disipat prin frecare?</p>
+          <div class="lm-actions">
+            <button class="lm-btn primary" type="button" data-toggle-prob="p4">Arată rezolvarea</button>
+          </div>
+          <div class="lm-prob-steps" id="p4">
+            <p><strong>1.</strong> Energie inițială: <span class="lm-mk">E<sub>m1</sub> = m·g·h = 60·10·20 = 12 000 J</span>.</p>
+            <p><strong>2.</strong> Energie finală: <span class="lm-mk">E<sub>m2</sub> = ½·m·v² = ½·60·256 = 7680 J</span>.</p>
+            <p><strong>3.</strong> Energia disipată: <span class="lm-mk">|ΔE<sub>m</sub>| = 12 000 − 7680 = <b>4320 J</b></span>.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= TAB 5: EVALUARE ================= -->
+    <section class="lm-panel" id="panel-evaluare" role="tabpanel" aria-labelledby="tab-evaluare">
+      <div class="lm-subbar">
+        <div style="font-size:13.5px;color:var(--ink-2)">Test rapid · 8 întrebări cu verificare instantanee</div>
+        <button class="lm-next" data-goto="teorie">Reia teoria <span aria-hidden="true">→</span></button>
+      </div>
+
+      <div class="lm-quiz-wrap">
+        <div class="lm-card">
+          <div class="lm-card-b pad" id="quizContainer">
+            <div class="lm-q-prog">
+              <span id="qCounter">Întrebarea 1 din 8</span>
+              <span id="qScoreTxt">Scor: 0 / 0</span>
+            </div>
+            <div class="lm-q-track"><div class="lm-q-fill" id="qProgressFill" style="width:12.5%"></div></div>
+            <h3 id="qPrompt" style="font-size:1.05rem;line-height:1.45"></h3>
+            <div class="lm-q-opts" id="qOptions"></div>
+            <div class="lm-q-feedback" id="qFeedback"></div>
+            <div class="lm-actions" style="margin-top:14px;justify-content:space-between">
+              <button class="lm-btn" type="button" id="qRestartBtn">Reia testul</button>
+              <button class="lm-btn primary" type="button" id="qNextBtn" disabled>Următoarea întrebare →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+<footer class="lm-footer">
+  <span><b>Praxis Science Lab</b> · Energia mecanică · Fizică</span>
+  <span>model ideal · g = 10 m/s² · audio Web Audio API · offline</span>
+</footer>
+
+<div class="lm-toast" id="lmToast" role="status" aria-live="polite"></div>
+
+<dialog class="lm-dialog" id="guideDialog" aria-labelledby="guideTitle">
+  <div class="lm-dlg-h">
+    <strong id="guideTitle">Ghid rapid · Energia mecanică</strong>
+    <button class="lm-btn" type="button" id="closeGuideBtn">Închide</button>
+  </div>
+  <div class="lm-dlg-b">
+    <p>Această lecție este structurată în 5 secțiuni interactive:</p>
+    <ul>
+      <li><strong>Teorie:</strong> 5 subtaburi cu simulări animate pentru E<sub>c</sub>, E<sub>pg</sub>, E<sub>pe</sub>, teorema variației E<sub>c</sub> și conservarea energiei.</li>
+      <li><strong>Laborator:</strong> pistă parabolică unde poți activa frecarea și urmări barele de energie în timp real.</li>
+      <li><strong>Cazuri particulare &amp; Probleme:</strong> situații-limită și 4 probleme rezolvate pas cu pas.</li>
+      <li><strong>Evaluare:</strong> test interactiv cu 8 întrebări și explicații imediate.</li>
+    </ul>
+  </div>
+</dialog>
+
+<script src="lesson.js"></script>
+</body>
+</html>

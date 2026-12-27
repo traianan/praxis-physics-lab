@@ -625,6 +625,7 @@
         "viteza vectorială"
       ],
       "chapters": [
+        "lucru-energie-putere",
         "miscare",
         "sunete-si-unde"
       ]
@@ -1730,6 +1731,38 @@
           "work",
           "energy",
           "power"
+        ]
+      },
+      "chapters": [
+        "lucru-energie-putere"
+      ]
+    },
+    {
+      "id": "lesson:energie-mecanica",
+      "type": "lesson",
+      "label": "Energia mecanică",
+      "href": "./simulari/energie-mecanica/index.html",
+      "chapter": "lucru-energie-putere",
+      "description": "Energie cinetică, energii potențiale și conservare",
+      "tags": [
+        "Mecanică",
+        "Energie",
+        "Conservare",
+        "Laborator",
+        "Touch"
+      ],
+      "semantics": {
+        "concepts": [
+          "work-energy",
+          "mechanics",
+          "oscillation"
+        ],
+        "quantities": [
+          "mass",
+          "velocity",
+          "energy",
+          "work",
+          "displacement"
         ]
       },
       "chapters": [
@@ -4548,6 +4581,159 @@
       "validation": "catalog",
       "references": [
         "lesson:lucru-mecanic-putere"
+      ],
+      "crossChapter": true
+    },
+    {
+      "id": "belongs_to|lesson:energie-mecanica|chapter:lucru-energie-putere",
+      "source": "lesson:energie-mecanica",
+      "target": "chapter:lucru-energie-putere",
+      "type": "chapter",
+      "relation": "belongs_to",
+      "label": "Aparține capitolului",
+      "labelEn": "Belongs to chapter",
+      "explanation": "Lecția este inclusă în acest capitol al catalogului.",
+      "explanationEn": "The lesson is listed in this catalog chapter.",
+      "directed": true,
+      "validation": "catalog",
+      "references": [
+        "lesson:energie-mecanica"
+      ],
+      "crossChapter": false
+    },
+    {
+      "id": "associated_with|concept:work-energy|lesson:energie-mecanica",
+      "source": "lesson:energie-mecanica",
+      "target": "concept:work-energy",
+      "type": "concept",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:energie-mecanica"
+      ],
+      "crossChapter": true
+    },
+    {
+      "id": "associated_with|concept:mechanics|lesson:energie-mecanica",
+      "source": "lesson:energie-mecanica",
+      "target": "concept:mechanics",
+      "type": "concept",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:energie-mecanica"
+      ],
+      "crossChapter": true
+    },
+    {
+      "id": "associated_with|concept:oscillation|lesson:energie-mecanica",
+      "source": "lesson:energie-mecanica",
+      "target": "concept:oscillation",
+      "type": "concept",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:energie-mecanica"
+      ],
+      "crossChapter": true
+    },
+    {
+      "id": "associated_with|lesson:energie-mecanica|quantity:mass",
+      "source": "lesson:energie-mecanica",
+      "target": "quantity:mass",
+      "type": "quantity",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:energie-mecanica"
+      ],
+      "crossChapter": true
+    },
+    {
+      "id": "associated_with|lesson:energie-mecanica|quantity:velocity",
+      "source": "lesson:energie-mecanica",
+      "target": "quantity:velocity",
+      "type": "quantity",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:energie-mecanica"
+      ],
+      "crossChapter": true
+    },
+    {
+      "id": "associated_with|lesson:energie-mecanica|quantity:energy",
+      "source": "lesson:energie-mecanica",
+      "target": "quantity:energy",
+      "type": "quantity",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:energie-mecanica"
+      ],
+      "crossChapter": true
+    },
+    {
+      "id": "associated_with|lesson:energie-mecanica|quantity:work",
+      "source": "lesson:energie-mecanica",
+      "target": "quantity:work",
+      "type": "quantity",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:energie-mecanica"
+      ],
+      "crossChapter": true
+    },
+    {
+      "id": "associated_with|lesson:energie-mecanica|quantity:displacement",
+      "source": "lesson:energie-mecanica",
+      "target": "quantity:displacement",
+      "type": "quantity",
+      "relation": "associated_with",
+      "label": "Asociere din catalog",
+      "labelEn": "Catalog association",
+      "explanation": "Elementul este asociat lecției prin catalogul Praxis.",
+      "explanationEn": "The element is associated with the lesson in the Praxis catalog.",
+      "directed": false,
+      "validation": "catalog",
+      "references": [
+        "lesson:energie-mecanica"
       ],
       "crossChapter": true
     },
@@ -12801,6 +12987,12 @@
           "subtitle": "Lucru mecanic, putere și randament"
         },
         {
+          "id": "energie-mecanica",
+          "title": "Energia mecanică",
+          "href": "./simulari/energie-mecanica/index.html",
+          "subtitle": "Energie cinetică, energii potențiale și conservare"
+        },
+        {
           "id": "legea-lui-hooke",
           "title": "Legea lui Hooke",
           "href": "./simulari/legea-lui-hooke/index.html",
@@ -13026,9 +13218,9 @@
     }
   ],
   "statistics": {
-    "nodes": 197,
-    "edges": 530,
-    "crossChapterEdges": 240,
+    "nodes": 198,
+    "edges": 539,
+    "crossChapterEdges": 248,
     "validatedCrossChapterEdges": 17,
     "sharedNodes": 37,
     "validatedAnalogies": 3,

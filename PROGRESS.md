@@ -1055,3 +1055,9 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 - Presetul „Izoterma critică” pornește la T_r=1, v_r=4,5; comprimarea traversează C și continuă pe ramura de volum mic până la limita modelului, cu presiune în creștere. Cilindrul nu mai are sfera decorativă C; punctul critic rămâne marcat numai pe grafic.
 - Preseturile Sub (T_c), Izoterma critică și Peste (T_c) rămân selectate cât timp temperatura corespunde, inclusiv în timpul schimbării volumului; modificarea temperaturii le deselectează. Stilul selectat are contrast ridicat și indicator auriu.
 - Pentru actualizarea ulterioară: `node --check public/shared/andrews.js`, `node --check scripts/adaptations/liquefaction-content.mjs` și `git diff --check` au trecut. Rularea locală a ambalatorului offline a fost blocată de lipsa `esbuild` în worktree și de permisiunea OS la crearea junction-ului; fluxul GitHub reconstruiește ZIP-ul pe runner și va furniza digestul final.
+
+## Integrare lecție Energia mecanică — 2026-12-26
+
+- Adăugată sursa și lecția Web în catalog, localele RO/EN pentru catalog și UI, graful cunoștințelor, indexul de căutare, sitemap și arhiva offline. Corectate explicația teoremei lucrului mecanic net, oprirea la frânare, dinamica pistei cu frecare și frecvența oscilației resortului.
+- `npm run registry:generate` și verificările `node --check` pentru importer și lecție au trecut; buildul complet a trecut în checkout-ul local înainte de sincronizarea cu `main`. În worktree-ul proaspăt buildul complet nu a putut rula deoarece Windows a refuzat junction-ul temporar către dependențele Node; registry generation a trecut.
+- Verificarea vizuală în browser rămâne blocată de refuzul sandboxului la loopback. ZIP-ul offline local nu este inclus în Git; publicarea lui în release necesită pasul de release.
