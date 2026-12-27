@@ -7,6 +7,7 @@ import { labNamespaces } from './lab-registry.mjs';
 
 const root = new URL('../', import.meta.url);
 const id = 'energie-mecanica';
+const courseAttribute = 'energia-mecanica';
 const source = 'sources/energie-mecanica/';
 const target = `public/simulari/${id}/`;
 const read = path => readFile(new URL(path, root), 'utf8');
@@ -40,7 +41,7 @@ html = html
   .replace(/<div class="lm-toast" id="lmToast" role="status" aria-live="polite"><\/div>/, '<div class="lm-toast" id="lmToast" role="status" aria-live="polite"></div>\n</div>\n</main>')
   .replace(/<script src="lesson\.js"><\/script>/, '<script src="lesson.js"><\/script>');
 if (html === original || !html.includes('</main>')) throw new Error('Could not adapt the lesson document wrapper.');
-html = html.replace(/<body>/, `<body data-praxis-course="${id}" data-praxis-laboratory="true">`);
+html = html.replace(/<body>/, `<body data-praxis-course="${courseAttribute}" data-praxis-laboratory="true">`);
 html = html.replace(/<h3 id="evQ">/g, '<h2 id="evQ">');
 const textColors = {
   '#8B9792': '#53635C', '#8b9792': '#53635C', '#5C7F76': '#3E695F', '#5c7f76': '#3E695F',
@@ -133,11 +134,11 @@ css += `
 #praxis-original .lm-lesson{--paper:#F5F8F3;--paper-2:#F8FAF6;--ink-3:#53635C;--teal-soft:#3E695F;--teal-3:#17685A}
 #praxis-original .lm-wrap{width:min(100%,96rem);max-width:96rem;margin:0 auto;padding:0 clamp(.65rem,2vw,1.5rem)}
 #praxis-original .lm-workspace{min-width:0;width:100%}
-:root:not([data-board=true]) body[data-praxis-course="${id}"][data-praxis-laboratory="true"] .praxis-lab-intro{box-sizing:border-box;position:relative;left:50%!important;transform:translateX(-50%)!important;width:min(1500px,calc(100vw - 48px))!important;max-width:1500px;margin-inline:0!important}
-body[data-praxis-course="${id}"][data-praxis-laboratory="true"] .lm-sub[data-subp="epe"] .lm-readout{box-sizing:border-box;height:84px;min-height:84px;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr)}
-body[data-praxis-course="${id}"][data-praxis-laboratory="true"] .lm-sub[data-subp="epe"] .ro-side{min-width:0}
-body[data-praxis-course="${id}"][data-praxis-laboratory="true"] .lm-sub[data-subp="epe"] #epeFormula{white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:1.35}
-@media(max-width:560px){body[data-praxis-course="${id}"][data-praxis-laboratory="true"] .lm-sub[data-subp="epe"] .lm-readout{height:120px;min-height:120px;grid-template-columns:minmax(0,1fr)}}
+:root:not([data-board=true]) body[data-praxis-course="${courseAttribute}"][data-praxis-laboratory="true"] .praxis-lab-intro{box-sizing:border-box;position:relative;left:50%!important;transform:translateX(-50%)!important;width:min(1500px,calc(100vw - 48px))!important;max-width:1500px;margin-inline:0!important}
+body[data-praxis-course="${courseAttribute}"][data-praxis-laboratory="true"] .lm-sub[data-subp="epe"] .lm-readout{box-sizing:border-box;height:84px;min-height:84px;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr)}
+body[data-praxis-course="${courseAttribute}"][data-praxis-laboratory="true"] .lm-sub[data-subp="epe"] .ro-side{min-width:0}
+body[data-praxis-course="${courseAttribute}"][data-praxis-laboratory="true"] .lm-sub[data-subp="epe"] #epeFormula{white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:1.35}
+@media(max-width:560px){body[data-praxis-course="${courseAttribute}"][data-praxis-laboratory="true"] .lm-sub[data-subp="epe"] .lm-readout{height:120px;min-height:120px;grid-template-columns:minmax(0,1fr)}}
 #praxis-original .lm-top{display:none}
 #praxis-original .lm-lesson-summary{display:none}
 #praxis-original .lm-formula-card{min-width:0;width:max-content;max-width:100%;padding:12px 16px}
