@@ -133,7 +133,7 @@ css += `
 #praxis-original .lm-lesson{--paper:#F5F8F3;--paper-2:#F8FAF6;--ink-3:#53635C;--teal-soft:#3E695F;--teal-3:#17685A}
 #praxis-original .lm-wrap{width:min(100%,96rem);max-width:96rem;margin:0 auto;padding:0 clamp(.65rem,2vw,1.5rem)}
 #praxis-original .lm-workspace{min-width:0;width:100%}
-body[data-praxis-course="${id}"][data-praxis-laboratory="true"] .praxis-lab-intro{box-sizing:border-box;position:relative;left:50%!important;transform:translateX(-50%)!important;width:min(1500px,calc(100vw - 48px))!important;max-width:1500px;margin-inline:0!important}
+:root:not([data-board=true]) body[data-praxis-course="${id}"][data-praxis-laboratory="true"] .praxis-lab-intro{box-sizing:border-box;position:relative;left:50%!important;transform:translateX(-50%)!important;width:min(1500px,calc(100vw - 48px))!important;max-width:1500px;margin-inline:0!important}
 body[data-praxis-course="${id}"][data-praxis-laboratory="true"] .lm-sub[data-subp="epe"] .lm-readout{box-sizing:border-box;height:84px;min-height:84px;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr)}
 body[data-praxis-course="${id}"][data-praxis-laboratory="true"] .lm-sub[data-subp="epe"] .ro-side{min-width:0}
 body[data-praxis-course="${id}"][data-praxis-laboratory="true"] .lm-sub[data-subp="epe"] #epeFormula{white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:1.35}
