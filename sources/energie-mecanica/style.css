@@ -635,7 +635,7 @@ input:focus-visible,
   border: 1px solid #EAD9B7;
   border-radius: 9px;
   padding: 8px 11px;
-  font-size: 12px;
+  font-size: 13px;
   color: #5C4316;
   margin-top: 8px;
 }
@@ -1063,7 +1063,7 @@ input[type="range"]::-moz-range-thumb {
   flex-direction: column;
   gap: 8px;
 }
-.lm-case-card h3 {
+.lm-case-card h2 {
   font-size: 1rem;
   color: var(--teal);
   display: flex;

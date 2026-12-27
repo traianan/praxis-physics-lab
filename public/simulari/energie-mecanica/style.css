@@ -634,7 +634,7 @@
   border: 1px solid #EAD9B7;
   border-radius: 9px;
   padding: 8px 11px;
-  font-size: 12px;
+  font-size: 13px;
   color: #5C4316;
   margin-top: 8px;
 }
@@ -941,6 +941,27 @@
 }
 :where(#praxis-original) .lm-sub[data-subp=epe] #epeFormula {
   min-height: 18px;
+  width: 100%;
+  min-width: 260px;
+  text-align: right;
+}
+:where(#praxis-original) .lm-speed-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 4px;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+:where(#praxis-original) .lm-speed-control select {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
 }
 :where(#praxis-original) .lm-badge {
   display: inline-flex;
@@ -1050,7 +1071,7 @@
   flex-direction: column;
   gap: 8px;
 }
-:where(#praxis-original) .lm-case-card h3 {
+:where(#praxis-original) .lm-case-card h2 {
   font-size: 1rem;
   color: var(--teal);
   display: flex;
@@ -1315,6 +1336,9 @@
 :where(#praxis-original) .custom-readout {
   min-height: 84px;
   overflow-anchor: none;
+}
+:where(#praxis-original) .custom-readout {
+  margin-top: 12px;
 }
 :where(#praxis-original) .custom-readout #customSpeed {
   min-width: 6.5em;

@@ -376,6 +376,15 @@
         ],
         "createdAt": "2026-12-15T15:50:17.664Z",
         "reason": "Praxis-Fizica DESIGN_SYSTEM.md records the project-authorized ivory #F7F5EE and canvas #F7F5EE token; this lesson inherits that deliberate shared palette."
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "sources/energie-mecanica/index.html"
+        ],
+        "createdAt": "2026-12-27T17:43:43.393Z",
+        "reason": "False positive: the lm-stack contains sibling lm-card elements; none of the cards is nested inside another card."
       }
     ]
   }
