@@ -943,7 +943,12 @@ input[type="range"]::-moz-range-thumb {
 }
 .lm-sub[data-subp="epe"] #epeFormula {
   min-height: 18px;
+  width: 100%;
+  min-width: 260px;
+  text-align: right;
 }
+.lm-speed-control { display: inline-flex; align-items: center; gap: 8px; margin-left: 4px; color: var(--ink-2); font-size: 12px; font-weight: 600; }
+.lm-speed-control select { min-height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); color: var(--ink); font: inherit; }
 .lm-badge {
   display: inline-flex;
   align-items: center;
@@ -1293,6 +1298,7 @@ body.board-mode .lm-subtabs button {
 .custom-curve-controls .lm-ctrl { margin-top: 5px; }
 .custom-parameters-heading { margin-top: 18px; }
 .custom-readout { min-height: 84px; overflow-anchor: none; }
+.custom-readout { margin-top: 12px; }
 .custom-readout #customSpeed { min-width: 6.5em; font-variant-numeric: tabular-nums; }
 .custom-readout #customHeight { min-height: 18px; }
 .custom-energy-bars .en-bar-top b { min-width: 4.5em; text-align: right; font-variant-numeric: tabular-nums; }

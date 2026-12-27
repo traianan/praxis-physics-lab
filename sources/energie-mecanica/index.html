@@ -359,7 +359,7 @@
                   <text x="455" y="44" class="s-lbl" text-anchor="middle">Grafic E<sub>pe</sub>(x)</text>
                   <line x1="390" y1="176" x2="520" y2="176" stroke="#BFCBC1" stroke-width="1"/>
                   <line x1="455" y1="56" x2="455" y2="182" stroke="#BFCBC1" stroke-width="1"/>
-                  <path id="epeParabola" d="M 397 71 Q 455 281 513 71" fill="none" stroke="#73551F" stroke-width="2"/>
+                  <path id="epeParabola" d="M 397 71 Q 455 281 513 71" fill="none" stroke="#73551F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
                   <circle id="epeDot" cx="455" cy="176" r="5" fill="#A4533F" stroke="#fff" stroke-width="1.5"/>
                 </svg>
               </div>
@@ -386,6 +386,7 @@
               <div class="lm-actions">
                 <button class="lm-btn primary" type="button" id="epeOscBtn">Eliberează resortul (oscilație)</button>
                 <button class="lm-btn" type="button" id="epeStopBtn">Oprește</button>
+                <label class="lm-speed-control" for="epeSpeed"><span>Viteza animației</span><select id="epeSpeed" aria-label="Viteza oscilației resortului"><option value="0.25">0,25×</option><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
               </div>
 
               <div class="lm-readout">
@@ -747,6 +748,7 @@
                 <span class="lm-scene-note" id="customTrackNote">Trage punctele pistei sau folosește cursoarele</span>
                 <svg viewBox="0 0 620 300" id="customTrackSvg" role="img" aria-label="Pistă cu profil reglabil și bilă care se mișcă sub acțiunea gravitației">
                   <line x1="20" y1="264" x2="600" y2="264" stroke="#BFCBC1" stroke-width="1.6"/>
+                  <line id="customStartLevel" x1="20" x2="600" y1="106" y2="106" stroke="#C79A4C" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.72"/>
                   <path id="customTrackPath" d="" fill="none" stroke="#3E544C" stroke-width="4" stroke-linecap="round"/>
                   <path id="customGuidePath" d="" fill="none" stroke="#17685A" stroke-width="1.5" stroke-dasharray="3 5" opacity="0.5"/>
                   <circle id="customBall" cx="100" cy="100" r="11" fill="#17685A" stroke="#FFFEFA" stroke-width="2"/>
@@ -765,6 +767,7 @@
                 <div class="en-bar-item"><div class="en-bar-top"><span>E<sub>term</sub></span><b id="customEt">0,0 J</b></div><div class="en-bar-track"><div class="en-bar-fill" id="customEtBar" style="width:0%;background:#A4533F"></div></div></div>
                 <div class="en-bar-item"><div class="en-bar-top"><span>E<sub>m</sub></span><b id="customEm">0,0 J</b></div><div class="en-bar-track"><div class="en-bar-fill" id="customEmBar" style="width:100%;background:#0E4F45"></div></div></div>
               </div>
+              <div class="lm-readout custom-readout"><div><div class="ro-k">Viteză curentă</div><div class="ro-v" id="customSpeed">0,0 <small>m/s</small></div></div><div class="ro-side"><span class="lm-badge" id="customBadge">Energie mecanică conservată</span><div class="ro-formula" id="customHeight">h = 5,7 m</div></div></div>
               <p class="lm-model-note">Între puncte, înălțimea urmează o curbă cubică lină care nu depășește valorile alese. Bila se deplasează într-un canal ghidat, inclusiv pe porțiunile în care pierde contactul cu partea superioară a pistei. Frecarea transformă energia mecanică în energie termică; capetele reflectă bila elastic.</p>
               <div class="lm-actions">
                 <button class="lm-btn primary" type="button" id="customPlayBtn">Pornește / Pauză</button>
@@ -791,7 +794,6 @@
                 <div class="lm-ctrl"><label class="lm-ctrl-l" for="customV0"><b>Viteza inițială v₀</b><output id="customV0v">0,0 m/s</output></label><div class="lm-range-wrap"><button class="lm-step-btn" type="button" data-step-target="customV0" data-step="-1">−</button><input type="range" id="customV0" min="-6" max="6" step="0.1" value="0"><button class="lm-step-btn" type="button" data-step-target="customV0" data-step="1">+</button></div></div>
                 <div class="lm-ctrl"><label class="lm-ctrl-l" for="customMu"><b>Coeficient de frecare μ</b><output id="customMuv">0,00</output></label><div class="lm-range-wrap"><button class="lm-step-btn" type="button" data-step-target="customMu" data-step="-0.05">−</button><input type="range" id="customMu" min="0" max="0.5" step="0.01" value="0"><button class="lm-step-btn" type="button" data-step-target="customMu" data-step="0.05">+</button></div></div>
               </div>
-              <div class="lm-readout custom-readout"><div><div class="ro-k">Viteză curentă</div><div class="ro-v" id="customSpeed">0,0 <small>m/s</small></div></div><div class="ro-side"><span class="lm-badge" id="customBadge">Energie mecanică conservată</span><div class="ro-formula" id="customHeight">h = 5,7 m</div></div></div>
             </div></div>
           </div>
         </div>

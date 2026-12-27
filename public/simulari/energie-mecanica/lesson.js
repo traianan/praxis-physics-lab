@@ -403,6 +403,8 @@
   let epeRaf = null;
   let epePhase = 0;
   let epeLastTs = 0;
+  let epeLastUiTs = 0;
+  let epePlaybackRate = 1;
   const epeMass = 1; // kg, fixed in this visual oscillator
 
   function buildSpringPath(xStart, xEnd, yMid, coils = 10, amp = 14) {
@@ -467,19 +469,38 @@
     }
   }
 
+  function renderEpePosition(x) {
+    const blockX = 195 + x * 210;
+    const xNorm = x / 0.4;
+    $('#epeBlock').setAttribute('x', blockX.toFixed(1));
+    $('#epeXTxt').setAttribute('x', (blockX + 23).toFixed(1));
+    $('#epeSpringPath').setAttribute('d', buildSpringPath(36, blockX, 163));
+    $('#epeDot').setAttribute('cx', (455 + xNorm * 58).toFixed(1));
+    $('#epeDot').setAttribute('cy', (176 - xNorm * xNorm * 105).toFixed(1));
+  }
+
   function stepEpe(ts) {
     if (!epeOsc) return;
     if (!epeLastTs) epeLastTs = ts;
-    const dt = Math.min(0.05, (ts - epeLastTs) / 1000);
+    const dt = Math.max(0, (ts - epeLastTs) / 1000);
     epeLastTs = ts;
-    epePhase += Math.sqrt(parseFloat(epeK.value) / epeMass) * dt;
+    epePhase += Math.sqrt(parseFloat(epeK.value) / epeMass) * dt * epePlaybackRate;
     const amp = 0.34;
     const x = amp * Math.cos(epePhase);
-    epeX.value = x.toFixed(2);
-    fillRange(epeX);
-    renderEpe();
+    renderEpePosition(x);
+    if (ts - epeLastUiTs >= 100) {
+      epeLastUiTs = ts;
+      epeX.value = x.toFixed(2);
+      fillRange(epeX);
+      renderEpe();
+    }
     epeRaf = requestAnimationFrame(stepEpe);
   }
+
+  $('#epeSpeed')?.addEventListener('change', event => {
+    epePlaybackRate = Number(event.currentTarget.value);
+    epeLastTs = 0;
+  });
 
   epeK?.addEventListener('input', renderEpe);
   epeX?.addEventListener('input', () => {
@@ -1000,6 +1021,10 @@
       path += `${index ? ' L ' : 'M '}${(70 + x * 30).toFixed(1)} ${(250 - height * 24).toFixed(1)}`;
     }
     $('#customTrackPath').setAttribute('d', path);
+    const startHeight = customCurveAt(Number($('#customX0').value)).height;
+    const startY = (250 - startHeight * 24).toFixed(2);
+    $('#customStartLevel').setAttribute('y1', startY);
+    $('#customStartLevel').setAttribute('y2', startY);
     $('#customGuidePath').setAttribute('d', `M ${70 + customX * 30} ${250 - customCurveAt(customX).height * 24} V 264`);
     customHeightInputs.forEach((input, index) => {
       const height = Number(input.value);
@@ -1034,6 +1059,9 @@
     const denominator = Math.max(1, customEnergy0);
     $('#customBall').setAttribute('cx', (70 + customX * 30).toFixed(2));
     $('#customBall').setAttribute('cy', (250 - height * 24).toFixed(2));
+    const startY = (250 - customCurveAt(Number($('#customX0').value)).height * 24).toFixed(2);
+    $('#customStartLevel').setAttribute('y1', startY);
+    $('#customStartLevel').setAttribute('y2', startY);
     $('#customGuidePath').setAttribute('d', `M ${(70 + customX * 30).toFixed(2)} ${(250 - height * 24).toFixed(2)} V 264`);
     $('#customMv').textContent = `${f(mass, 1)} kg`;
     $('#customX0v').textContent = `${f(Number($('#customX0').value), 1)} m`;

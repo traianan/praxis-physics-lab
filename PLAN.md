@@ -171,3 +171,10 @@ Fazele 1–3 sunt implementate și verificate numeric/static. Faza 4 rămâne de
 4. [x] Verificați unitățile, limitele și bilanțul energetic; reconstruiți pagina și arhiva offline, verificați sintaxa/registry-ul și publicați pe `main`.
 
 Finalizat local; înainte de livrare sunt necesare revizia diff-ului și publicarea commitului.
+
+# Energia mecanică — ghidaj de pornire și stabilizare — 2026-12-27
+
+1. [ ] Adaugă reperul punctat al nivelului inițial și mută readout-ul de viteză sub animația pistei editabile.
+2. [ ] Stabilizează layoutul oscilației, păstrează vizibil graficul energiei și adaugă viteze de redare selectabile.
+3. [ ] Identifică și repară deriva fișierelor generate din Actions; verifică sursa, buildul relevant și diff-ul.
+4. [ ] Publică actualizarea lecției pe `main` și confirmă SHA-ul publicat.
