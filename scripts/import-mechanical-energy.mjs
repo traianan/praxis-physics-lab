@@ -122,7 +122,7 @@ const bootstrap = `<script src="../../shared/course.js" data-course="${id}" data
   const panel=list.closest('.lm-panel');tabs.forEach(tab=>{tab.setAttribute('role','tab');const body=panel?.querySelector('.lm-sub[data-subp="'+tab.dataset.sub+'"]');if(body){const tabId=panel.id+'-'+tab.dataset.sub;tab.id=tabId;body.id=tabId+'-panel';body.setAttribute('role','tabpanel');body.setAttribute('aria-labelledby',tabId);body.setAttribute('tabindex','0');}});
  }));
 })();</script>`;
-html = html.replace('</body>', bootstrap + '</body>');
+html = html.replace('</body>', `${bootstrap}<script defer src="../../shared/offline-links.js" data-praxis-offline-links data-asset="${id}.zip" data-repository="traianan/praxis-physics-lab" data-release="offline-archives-v1"></script></body>`);
 html = withLinkPresentation(withFavicon(html.replace(/<title>[\s\S]*?<\/title>/, '<title>Energia mecanică · Praxis Science Lab</title>')));
 
 let css = sourceCSS.replace(/@import\s+url\([^;]+\);?/gi,'').replace(/:root\b|\bhtml\b|\bbody\b/g, '#praxis-original').replaceAll('.lm-quiz h3', '.lm-quiz :is(h2,h3)');
