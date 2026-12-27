@@ -427,6 +427,7 @@
   let epeLastTs = 0;
   let epeLastUiTs = 0;
   let epePlaybackRate = 1;
+  let epeCurrentX = 0.2;
   const epeMass = 1; // kg, fixed in this visual oscillator
 
   function buildSpringPath(xStart, xEnd, yMid, coils = 10, amp = 14) {
@@ -460,6 +461,7 @@
     const k = parseFloat(epeK.value);
     const x = parseFloat(epeX.value);
     const Epe = 0.5 * k * x * x;
+    epeCurrentX = x;
 
     $('#epeKv').textContent = `${k} N/m`;
     $('#epeXv').textContent = `${signed(x, 2)} m`;
@@ -492,6 +494,7 @@
   }
 
   function renderEpePosition(x) {
+    epeCurrentX = x;
     const blockX = 195 + x * 210;
     const xNorm = x / 0.4;
     $('#epeBlock').setAttribute('x', blockX.toFixed(1));
@@ -499,6 +502,26 @@
     $('#epeSpringPath').setAttribute('d', buildSpringPath(36, blockX, 163));
     $('#epeDot').setAttribute('cx', (455 + xNorm * 58).toFixed(1));
     $('#epeDot').setAttribute('cy', (176 - xNorm * xNorm * 105).toFixed(1));
+  }
+
+  function renderEpeReadout(x) {
+    const k = parseFloat(epeK.value);
+    const Epe = 0.5 * k * x * x;
+    $('#epeXv').textContent = `${signed(x, 2)} m`;
+    $('#epeOut').innerHTML = `${f(Epe, 2)} <small>J</small>`;
+    $('#epeFormula').innerHTML = `E<sub>pe</sub> = ½ · ${k} · (${f(x, 2)})² = ${f(Epe, 2)} J`;
+
+    const badge = $('#epeBadge');
+    if (Math.abs(x) < 0.005) {
+      badge.textContent = 'echilibru';
+      badge.className = 'lm-badge warn';
+    } else if (x > 0) {
+      badge.textContent = 'resort alungit';
+      badge.className = 'lm-badge';
+    } else {
+      badge.textContent = 'resort comprimat';
+      badge.className = 'lm-badge neg';
+    }
   }
 
   function stepEpe(ts) {
@@ -512,9 +535,7 @@
     renderEpePosition(x);
     if (ts - epeLastUiTs >= 100) {
       epeLastUiTs = ts;
-      epeX.value = x.toFixed(2);
-      fillRange(epeX);
-      renderEpe();
+      renderEpeReadout(x);
     }
     epeRaf = requestAnimationFrame(stepEpe);
   }
@@ -545,6 +566,9 @@
   $('#epeStopBtn')?.addEventListener('click', () => {
     epeOsc = false;
     cancelAnimationFrame(epeRaf);
+    epeX.value = epeCurrentX.toFixed(2);
+    fillRange(epeX);
+    renderEpe();
     sfx.tick();
   });
 
