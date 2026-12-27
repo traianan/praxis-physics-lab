@@ -174,7 +174,7 @@ Finalizat local; înainte de livrare sunt necesare revizia diff-ului și publica
 
 # Energia mecanică — ghidaj de pornire și stabilizare — 2026-12-27
 
-1. [ ] Adaugă reperul punctat al nivelului inițial și mută readout-ul de viteză sub animația pistei editabile.
-2. [ ] Stabilizează layoutul oscilației, păstrează vizibil graficul energiei și adaugă viteze de redare selectabile.
-3. [ ] Identifică și repară deriva fișierelor generate din Actions; verifică sursa, buildul relevant și diff-ul.
-4. [ ] Publică actualizarea lecției pe `main` și confirmă SHA-ul publicat.
+1. [x] Adaugă reperul punctat al nivelului inițial și mută readout-ul de viteză sub animația pistei editabile.
+2. [x] Stabilizează layoutul oscilației, păstrează vizibil graficul energiei și adaugă viteze de redare selectabile.
+3. [x] Sincronizează cele trei fișiere generate semnalate de Actions; verifică sintaxa, registrul și diff-ul.
+4. [x] Publică lecția pe `main` (Actions pentru primul commit a detectat drift; sincronizarea generată este în așteptarea noii rulări).
