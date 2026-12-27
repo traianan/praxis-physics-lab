@@ -628,6 +628,7 @@ input:focus-visible,
   line-height: 1.2;
   color: var(--teal);
 }
+.lm-mk-wrap { line-height: 1.5; }
 
 .lm-note {
   background: var(--gold-soft);

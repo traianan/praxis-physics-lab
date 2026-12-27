@@ -626,6 +626,9 @@
   line-height: 1.2;
   color: var(--teal);
 }
+:where(#praxis-original) .lm-mk-wrap {
+  line-height: 1.5;
+}
 :where(#praxis-original) .lm-note {
   background: var(--gold-soft);
   border: 1px solid #EAD9B7;
