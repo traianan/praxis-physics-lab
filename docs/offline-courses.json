@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-20T18:56:44.093Z",
+  "builtAt": "2026-12-27T16:38:49.885Z",
   "courses": [
     {
       "id": "unde-electromagnetice",
@@ -643,6 +643,17 @@
       "id": "formarea-anotimpurilor",
       "file": "public/simulari/formarea-anotimpurilor/formarea-anotimpurilor.zip",
       "sha256": "863ba972784909102b139199ed4c7b133bb5f345fab5bea3c6f4090ec057b787",
+      "languages": [
+        "ro",
+        "en"
+      ],
+      "sharedDependencies": "inlined",
+      "localResources": true
+    },
+    {
+      "id": "energie-mecanica",
+      "file": "public/simulari/energie-mecanica/energie-mecanica.zip",
+      "sha256": "072d8beeb2cf2bac6af1a2c7e359435d9851f575c2be801c14128708f25cc5d8",
       "languages": [
         "ro",
         "en"

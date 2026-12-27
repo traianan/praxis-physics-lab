@@ -509,8 +509,9 @@
 
     $('#tvFfVec').style.display = Ff > 0 ? '' : 'none';
     $('#tvFfLbl').style.display = Ff > 0 ? '' : 'none';
-    $('#tvFfVec').setAttribute('x2', String(-Ff * 2.2));
-    $('#tvFfLbl').setAttribute('x', String(-Ff * 1.1));
+    const frictionArrowLength = Ff > 0 ? Math.max(18, Ff * 2.2) : 0;
+    $('#tvFfVec').setAttribute('x2', String(-frictionArrowLength));
+    $('#tvFfLbl').setAttribute('x', String(-frictionArrowLength / 2));
 
     $('#tvVelTxt').textContent = `vᵢ = ${f(vi, 1)} m/s → v = ${f(speed, 1)} m/s`;
     $('#tvOut').innerHTML = `${signed(Ec - Eci, 1)} <small>J</small>`;

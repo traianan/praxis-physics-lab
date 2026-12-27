@@ -20,6 +20,9 @@ const sourceCSS = await read(source + 'style.css');
 let js = await read(source + 'lesson.js');
 let html = original;
 
+// Let the shared course enhancer recognize the lesson's existing step controls.
+html = html.replaceAll('class="lm-step-btn"', 'class="lm-step-btn step"');
+
 const guide = html.match(/<button class="lm-tool" id="guideBtn"[\s\S]*?<\/button>/)?.[0];
 if (!guide || !html.includes('<div class="lm-lesson" id="lesson">')) throw new Error('Unexpected source lesson structure.');
 
@@ -129,6 +132,7 @@ css += `
 #praxis-original .lm-lesson{--paper:#F5F8F3;--paper-2:#F8FAF6;--ink-3:#53635C;--teal-soft:#3E695F;--teal-3:#17685A}
 #praxis-original .lm-wrap{width:min(100%,96rem);max-width:96rem;margin:0 auto;padding:0 clamp(.65rem,2vw,1.5rem)}
 #praxis-original .lm-workspace{min-width:0;width:100%}
+body[data-praxis-course="${id}"][data-praxis-laboratory="true"] .praxis-lab-intro{box-sizing:border-box;width:min(1500px,calc(100% - 48px))!important;max-width:1500px;margin-inline:auto!important}
 #praxis-original .lm-top{display:none}
 #praxis-original .lm-lesson-summary{display:none}
 #praxis-original .lm-formula-card{min-width:0;width:max-content;max-width:100%;padding:12px 16px}

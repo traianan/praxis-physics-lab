@@ -746,7 +746,7 @@
   gap: 8px;
 }
 :where(#praxis-original) .lm-step-btn {
-  width: 34px;
+  width: 30px;
   height: 34px;
   flex: none;
   border-radius: 8px;
@@ -779,6 +779,11 @@
       var(--teal-2) var(--p, 50%),
       #DDE2D8 var(--p, 50%));
   cursor: pointer;
+}
+:where(#praxis-original) .lm-range-wrap > input[type=range] {
+  flex: 1 1 0;
+  min-width: 48px;
+  width: auto;
 }
 :where(#praxis-original) input[type=range]::-webkit-slider-thumb {
   -webkit-appearance: none;
@@ -896,6 +901,26 @@
 }
 :where(#praxis-original) .ro-side {
   text-align: right;
+}
+:where(#praxis-original) #epeFormula {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+:where(#praxis-original) .lm-sub[data-subp=epe] .lm-readout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+  align-items: center;
+  min-height: 84px;
+}
+:where(#praxis-original) .lm-sub[data-subp=epe] .ro-side {
+  min-width: 0;
+}
+:where(#praxis-original) .lm-sub[data-subp=epe] #epeBadge {
+  min-width: 158px;
+  justify-content: center;
+}
+:where(#praxis-original) .lm-sub[data-subp=epe] #epeFormula {
+  min-height: 18px;
 }
 :where(#praxis-original) .lm-badge {
   display: inline-flex;
@@ -1227,6 +1252,17 @@
     display: none;
   }
 }
+@media (max-width: 560px) {
+  :where(#praxis-original) .lm-sub[data-subp=epe] .lm-readout {
+    grid-template-columns: 1fr;
+  }
+  :where(#praxis-original) .lm-sub[data-subp=epe] .ro-side {
+    text-align: left;
+  }
+  :where(#praxis-original) .lm-sub[data-subp=epe] #epeFormula {
+    white-space: normal;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   :where(#praxis-original) *,
   :where(#praxis-original) *::before,
@@ -1245,6 +1281,7 @@
 #praxis-original .lm-lesson{--paper:#F5F8F3;--paper-2:#F8FAF6;--ink-3:#53635C;--teal-soft:#3E695F;--teal-3:#17685A}
 #praxis-original .lm-wrap{width:min(100%,96rem);max-width:96rem;margin:0 auto;padding:0 clamp(.65rem,2vw,1.5rem)}
 #praxis-original .lm-workspace{min-width:0;width:100%}
+body[data-praxis-course="energie-mecanica"][data-praxis-laboratory="true"] .praxis-lab-intro{box-sizing:border-box;width:min(1500px,calc(100% - 48px))!important;max-width:1500px;margin-inline:auto!important}
 #praxis-original .lm-top{display:none}
 #praxis-original .lm-lesson-summary{display:none}
 #praxis-original .lm-formula-card{min-width:0;width:max-content;max-width:100%;padding:12px 16px}

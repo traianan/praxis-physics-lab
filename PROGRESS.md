@@ -1061,3 +1061,9 @@ Dacă un pas eșuează, notează lecția, comanda și ce s-a întâmplat. O foto
 - Adăugată sursa și lecția Web în catalog, localele RO/EN pentru catalog și UI, graful cunoștințelor, indexul de căutare, sitemap și arhiva offline. Corectate explicația teoremei lucrului mecanic net, oprirea la frânare, dinamica pistei cu frecare și frecvența oscilației resortului.
 - `npm run registry:generate` și verificările `node --check` pentru importer și lecție au trecut; buildul complet a trecut în checkout-ul local înainte de sincronizarea cu `main`. În worktree-ul proaspăt buildul complet nu a putut rula deoarece Windows a refuzat junction-ul temporar către dependențele Node; registry generation a trecut.
 - Verificarea vizuală în browser rămâne blocată de refuzul sandboxului la loopback. ZIP-ul offline local nu este inclus în Git; publicarea lui în release necesită pasul de release.
+
+## Energia mecanică — rafinarea lecției — 2026-12-26
+
+- Eliminată dublarea butoanelor ± prin recunoașterea steppers-elor existente, micșorată lățimea lor și extinsă zona utilă a sliderelor în toate cele 15 controale.
+- Graficul energiei elastice are curbă vizibilă încă de la prima randare; readout-ul păstrează dimensiuni stabile în oscilație. Vectorul de frecare are o lungime minimă vizibilă pentru valori mici; antetul lecției este centrat pe aceeași axă ca spațiul lecției.
+- Regenerate pagina publică și arhiva offline. Au trecut `node --check` pe importer și bundle, validarea registry-ului și `git diff --check`. Browserul Chrome nu a putut accesa serverul local din acest mediu; verificarea vizuală live rămâne neconfirmată.
