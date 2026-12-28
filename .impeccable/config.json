@@ -403,6 +403,15 @@
         ],
         "createdAt": "2026-12-28T16:08:26.040Z",
         "reason": "Codex: inspected the four pre-existing callout rules; .hl, .quote, .statement and .err-flag use their accent edge to distinguish formula, quotation, statement and error semantics, and the recent table-card edit did not change them."
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "public/simulari/principiul-i-aplicatii/css/styles.css"
+        ],
+        "createdAt": "2026-12-28T17:33:01.999Z",
+        "reason": "Agent: semantic callouts use distinct left accents for highlights, quotations, statements, and error states"
       }
     ]
   }
