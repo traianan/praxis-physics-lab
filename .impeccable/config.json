@@ -385,6 +385,24 @@
         ],
         "createdAt": "2026-12-27T17:43:43.393Z",
         "reason": "False positive: the lm-stack contains sibling lm-card elements; none of the cards is nested inside another card."
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "sources/principiul-i-aplicatii/index.html"
+        ],
+        "createdAt": "2026-12-28T15:49:51.721Z",
+        "reason": "Pre-existing .hl formula callouts intentionally pair the accent edge with a full border and tinted background (sources/principiul-i-aplicatii/css/styles.css:163-168); the table/video layout change did not alter these callouts."
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "sources/principiul-i-aplicatii/css/styles.css"
+        ],
+        "createdAt": "2026-12-28T16:08:26.040Z",
+        "reason": "Codex: inspected the four pre-existing callout rules; .hl, .quote, .statement and .err-flag use their accent edge to distinguish formula, quotation, statement and error semantics, and the recent table-card edit did not change them."
       }
     ]
   }
