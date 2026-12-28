@@ -4,6 +4,7 @@ import {readFile,writeFile,mkdir,cp} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import vm from 'node:vm';
 import {withFavicon} from './favicon.mjs';
+import {normalizePublicLinks} from './link-presentation.mjs';
 import {adaptApplicationsContent,adaptApplicationsBody} from './adaptations/first-law-applications-content.mjs';
 
 const root=new URL('../',import.meta.url),id='principiul-i-aplicatii';
@@ -64,6 +65,7 @@ const styles=['design-system/tokens.css','simulari/'+id+'/css/styles.css','desig
 const head=styles.map(p=>'<link rel="stylesheet" href="../../'+p+'">').join('')+'<link rel="stylesheet" href="./vendor/katex/katex.min.css"><script src="../../shared/i18n.js"></script><script>PraxisI18n.initEmbedded('+JSON.stringify({namespaceList:ns,embedded})+');window.PraxisApplicationsLocales='+JSON.stringify(locales).replaceAll('<','\\u003c')+';</script>'+['sound.js','lab-header.js','canvas-typography.js','scientific-colors.js','course-localization.js'].map(p=>'<script src="../../shared/'+p+'"></script>').join('');
 const scripts='<script src="../../shared/first-law-applications-canvas.js"></script><script src="../../shared/molecular-degrees.js"></script>'+['math','i18n','audio','sims','quiz','app'].map(p=>'<script src="js/'+p+'.js"></script>'+(p==='math'?'<script src="./vendor/katex/katex.min.js"></script><script src="../../shared/first-law-applications-math.js"></script>':'')).join('');
 await write('public/simulari/'+id+'/index.html',withFavicon('<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aplicații ale principiului I al termodinamicii — Praxis</title>'+head+'</head><body data-praxis-laboratory="true" data-praxis-course="'+id+'"><main id="praxis-original" lang="ro" data-no-i18n>'+body+'</main>'+scripts+'<script>(function(){var player=document.getElementById("moleculeVideo");function selectLanguage(){var next="./media/rotatii-"+(window.PraxisI18n.language==="en"?"en":"ro")+".mp4";if(player.dataset.activeSource===next)return;var time=player.currentTime,wasPlaying=!player.paused;player.dataset.activeSource=next;player.src=next;player.load();player.addEventListener("loadedmetadata",function restore(){player.removeEventListener("loadedmetadata",restore);player.currentTime=Math.min(time,Number.isFinite(player.duration)?player.duration:time);if(wasPlaying)player.play().catch(function(){});},{once:true});}window.addEventListener("praxis-language-change",selectLanguage);selectLanguage();})();</script><script src="../../shared/course.js" data-course="'+id+'" data-title="Aplicații ale principiului I al termodinamicii"></script><script src="../../shared/first-law-applications.js"></script></body></html>'));
+await normalizePublicLinks(new URL('public/simulari/'+id+'/',root));
 await write('public/simulari/'+id+'/css/styles.css',await read('sources/'+id+'/css/styles.css'));
 const patch=(text,from,to)=>{if(!text.includes(from))throw new Error('Import patch missing: '+from.slice(0,90));return text.replace(from,to);};
 for(const file of ['math','i18n','audio','sims','quiz','app']){
