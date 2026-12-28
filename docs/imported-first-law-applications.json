@@ -4,11 +4,11 @@
   "files": [
     {
       "path": "index.html",
-      "sha256": "d26f71f5fd16dd7cf7ef6230bee6a4a0a0cd26c0a06a67285c3d098d5ae6d4c8"
+      "sha256": "cb4f17ace7146c8998012ed7ee97421a03e3aa59f79783b4cd8c974d6e9d802a"
     },
     {
       "path": "css/styles.css",
-      "sha256": "2dda55b0d92ee08ad7c25b10ee8a28641504569657e2c68c872f2f8b62795762"
+      "sha256": "22f63deff399fb47fae566712235f8a4fde9f7fcf73bdc86996caa349eb71322"
     },
     {
       "path": "js/math.js",
@@ -16,7 +16,7 @@
     },
     {
       "path": "js/i18n.js",
-      "sha256": "5b4e76d462f563a468cd5d5dfb01e92d030c4447d2d968298120bb1d134b5c71"
+      "sha256": "32b39334e2d79fd3a0a2e9bc42f3861d1faf7431a7ce738eece3bfd0ddc1395d"
     },
     {
       "path": "js/audio.js",
