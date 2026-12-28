@@ -92,6 +92,39 @@ html body a[href]:is(.button.primary,.btn.primary,.tab.active,.tab[aria-selected
         <div class="hl"><small data-i18n="cal.mono">gaz monoatomic</small><div class="fx" data-fx="\gamma = \frac{5}{3} = 1{,}667"></div></div>
         <div class="hl"><small data-i18n="cal.bi">gaz biatomic</small><div class="fx" data-fx="\gamma = \frac{7}{5} = 1{,}400"></div></div>
       </div>
+      <div class="table-wrap molar-reference">
+        <table class="data">
+          <caption data-i18n="cal.ref.caption">Călduri molare și exponent adiabatic în modelul gazului ideal</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="cal.ref.gas">Tipul moleculei · exemple</th>
+              <th scope="col">i</th>
+              <th scope="col">C<sub>V</sub> [J/(mol·K)]</th>
+              <th scope="col">C<sub>p</sub> [J/(mol·K)]</th>
+              <th scope="col">γ = C<sub>p</sub>/C<sub>V</sub></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" data-i18n="cal.ref.mono">Monoatomică · He, Ne</th>
+              <td class="num">3</td><td class="num">3/2 R · 12,47</td><td class="num">5/2 R · 20,79</td><td class="num">5/3 · 1,667</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="cal.ref.di">Diatomică · N₂, O₂</th>
+              <td class="num">5</td><td class="num">5/2 R · 20,79</td><td class="num">7/2 R · 29,10</td><td class="num">7/5 · 1,400</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="cal.ref.linear">Poliatomică liniară · CO₂</th>
+              <td class="num">5</td><td class="num">5/2 R · 20,79</td><td class="num">7/2 R · 29,10</td><td class="num">7/5 · 1,400</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="cal.ref.nonlinear">Poliatomică neliniară · CH₄</th>
+              <td class="num">6</td><td class="num">3 R · 24,94</td><td class="num">4 R · 33,26</td><td class="num">4/3 · 1,333</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note" data-i18n="cal.ref.note">Aproximația clasică pentru molecule rigide: vibrațiile sunt neglijate, iar C<sub>p</sub> = C<sub>V</sub> + R. Valorile reale depind de temperatură; la temperaturi mai mari, modurile vibraționale pot contribui.</p>
     </div>
 
     <aside class="demo">
@@ -101,39 +134,6 @@ html body a[href]:is(.button.primary,.btn.primary,.tab.active,.tab[aria-selected
     </aside>
   </div>
 
-  <div class="table-wrap molar-reference">
-    <table class="data">
-      <caption data-i18n="cal.ref.caption">Călduri molare și exponent adiabatic în modelul gazului ideal</caption>
-      <thead>
-        <tr>
-          <th scope="col" data-i18n="cal.ref.gas">Tipul moleculei · exemple</th>
-          <th scope="col">i</th>
-          <th scope="col">C<sub>V</sub> [J/(mol·K)]</th>
-          <th scope="col">C<sub>p</sub> [J/(mol·K)]</th>
-          <th scope="col">γ = C<sub>p</sub>/C<sub>V</sub></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <th scope="row" data-i18n="cal.ref.mono">Monoatomică · He, Ne</th>
-          <td class="num">3</td><td class="num">3/2 R · 12,47</td><td class="num">5/2 R · 20,79</td><td class="num">5/3 · 1,667</td>
-        </tr>
-        <tr>
-          <th scope="row" data-i18n="cal.ref.di">Diatomică · N₂, O₂</th>
-          <td class="num">5</td><td class="num">5/2 R · 20,79</td><td class="num">7/2 R · 29,10</td><td class="num">7/5 · 1,400</td>
-        </tr>
-        <tr>
-          <th scope="row" data-i18n="cal.ref.linear">Poliatomică liniară · CO₂</th>
-          <td class="num">5</td><td class="num">5/2 R · 20,79</td><td class="num">7/2 R · 29,10</td><td class="num">7/5 · 1,400</td>
-        </tr>
-        <tr>
-          <th scope="row" data-i18n="cal.ref.nonlinear">Poliatomică neliniară · CH₄</th>
-          <td class="num">6</td><td class="num">3 R · 24,94</td><td class="num">4 R · 33,26</td><td class="num">4/3 · 1,333</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="table-note" data-i18n="cal.ref.note">Aproximația clasică pentru molecule rigide: vibrațiile sunt neglijate, iar C<sub>p</sub> = C<sub>V</sub> + R. Valorile reale depind de temperatură; la temperaturi mai mari, modurile vibraționale pot contribui.</p>
 </section>
 
 
