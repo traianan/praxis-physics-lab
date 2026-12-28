@@ -3,6 +3,7 @@
 body[data-praxis-course="principiul-i-aplicatii"]{background:var(--bg-deep);background-image:none;overflow-x:visible}
 body[data-praxis-course="principiul-i-aplicatii"]::before{display:none}
 #praxis-original{max-width:88rem;padding:0 1rem 2rem}
+body[data-praxis-course="principiul-i-aplicatii"] #praxis-original{width:100%;max-width:none;margin-inline:0}
 #main{max-width:none;padding:0}
 #praxis-original b,#praxis-original strong,#praxis-original .prose>p,#praxis-original .quote{color:var(--text)}
 #praxis-original .kicker,#praxis-original .eyebrow{display:none}
