@@ -4,6 +4,7 @@ import {readFile,writeFile,mkdir,cp} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import vm from 'node:vm';
 import {withFavicon} from './favicon.mjs';
+import {normalizePublicLinks} from './link-presentation.mjs';
 import {adaptApplicationsContent,adaptApplicationsBody} from './adaptations/first-law-applications-content.mjs';
 
 const root=new URL('../',import.meta.url),id='principiul-i-aplicatii';
@@ -11,6 +12,9 @@ const read=p=>readFile(new URL(p,root),'utf8');
 const write=async(p,value)=>{const url=new URL(p,root);await mkdir(new URL('./',url),{recursive:true});await writeFile(url,value);};
 const source=await read('sources/'+id+'/index.html'),dictionary=await read('sources/'+id+'/js/i18n.js');
 await mkdir(new URL('public/simulari/'+id+'/vendor/',root),{recursive:true});
+await mkdir(new URL('public/simulari/'+id+'/media/',root),{recursive:true});
+await cp(new URL('sources/'+id+'/media/rotatii-ro.mp4',root),new URL('public/simulari/'+id+'/media/rotatii-ro.mp4',root));
+await cp(new URL('sources/'+id+'/media/rotatii-en.mp4',root),new URL('public/simulari/'+id+'/media/rotatii-en.mp4',root));
 await cp(new URL('public/simulari/calorimetrie/vendor/katex/',root),new URL('public/simulari/'+id+'/vendor/katex/',root),{recursive:true});
 const window={};vm.runInNewContext(dictionary,{window});
 const locales={ro:{strings:window.STR.ro,steps:window.STEPS.ro},en:{strings:window.STR.en,steps:window.STEPS.en}};
@@ -53,13 +57,15 @@ let body=source.match(/<body>([\s\S]*?)<script src="js\/math.js">/)[1]
  .replace('<main id="main">','<div id="main" tabindex="-1">').replace('</main>','</div>')
  .replace(/target="_blank"\s*/g,'').replace('<b>5</b>','<b>6</b>');
 body=adaptApplicationsBody(body,locales.ro.strings);
-body=body.replace('width="360" height="190"','width="400" height="250"').replace('<dl class="readout" id="gammaReadout">','<p class="molecule-hint" data-i18n="cal.rotate"></p><div class="molecule-axes" id="moleculeAxes" role="group" aria-label="Axa de rotație"><span data-i18n="cal.axis"></span><button type="button" class="btn" data-axis="x" aria-pressed="false">Ox</button><button type="button" class="btn" data-axis="y" aria-pressed="true">Oy</button><button type="button" class="btn" data-axis="z" aria-pressed="false">Oz</button></div><button type="button" class="btn" id="moleculeReset" data-i18n="cal.resetView"></button><p id="degreesExplanation" class="degrees-explanation"></p><dl class="readout" id="gammaReadout">').replace('C (J/mol·K)','C [J/(mol·K)]');
+const rotationVideo='<figure class="rotation-video"><video id="moleculeVideo" controls playsinline preload="metadata" aria-label="Video despre gradele de libertate și rotația moleculelor"></video><figcaption data-i18n="cal.video.caption">Trei modele moleculare: translație, rotații permise și legătura cu exponentul adiabatic γ.</figcaption></figure>';
+body=body.replace(/<div class="seg" role="group" id="molType">[\s\S]*?<div class="formula-live" id="gammaFormula"><\/div>/,rotationVideo).replace('C (J/mol·K)','C [J/(mol·K)]');
 body='<nav id="mainNav" class="tabs" aria-label="Secțiunea lecției">'+topics.map(([key,title])=>'<a class="tab" href="#'+key+'" data-nav="'+key+'" data-tab="'+key+'">'+title+'</a>').join('')+'</nav>'+body;
 body+='<p class="offline-download"><a class="button secondary" href="./'+id+'.zip" download>Descarcă laboratorul offline</a></p>';
 const styles=['design-system/tokens.css','simulari/'+id+'/css/styles.css','design-system/components.css','shared/course.css','design-system/lab-layout.css','design-system/laboratory.css','shared/first-law-applications.css','design-system/compact.css'];
 const head=styles.map(p=>'<link rel="stylesheet" href="../../'+p+'">').join('')+'<link rel="stylesheet" href="./vendor/katex/katex.min.css"><script src="../../shared/i18n.js"></script><script>PraxisI18n.initEmbedded('+JSON.stringify({namespaceList:ns,embedded})+');window.PraxisApplicationsLocales='+JSON.stringify(locales).replaceAll('<','\\u003c')+';</script>'+['sound.js','lab-header.js','canvas-typography.js','scientific-colors.js','course-localization.js'].map(p=>'<script src="../../shared/'+p+'"></script>').join('');
 const scripts='<script src="../../shared/first-law-applications-canvas.js"></script><script src="../../shared/molecular-degrees.js"></script>'+['math','i18n','audio','sims','quiz','app'].map(p=>'<script src="js/'+p+'.js"></script>'+(p==='math'?'<script src="./vendor/katex/katex.min.js"></script><script src="../../shared/first-law-applications-math.js"></script>':'')).join('');
-await write('public/simulari/'+id+'/index.html',withFavicon('<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aplicații ale principiului I al termodinamicii — Praxis</title>'+head+'</head><body data-praxis-laboratory="true" data-praxis-course="'+id+'"><main id="praxis-original" lang="ro" data-no-i18n>'+body+'</main>'+scripts+'<script src="../../shared/course.js" data-course="'+id+'" data-title="Aplicații ale principiului I al termodinamicii"></script><script src="../../shared/first-law-applications.js"></script></body></html>'));
+await write('public/simulari/'+id+'/index.html',withFavicon('<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aplicații ale principiului I al termodinamicii — Praxis</title>'+head+'</head><body data-praxis-laboratory="true" data-praxis-course="'+id+'"><main id="praxis-original" lang="ro" data-no-i18n>'+body+'</main>'+scripts+'<script>(function(){var player=document.getElementById("moleculeVideo");function selectLanguage(){var next="./media/rotatii-"+(window.PraxisI18n.language==="en"?"en":"ro")+".mp4";if(player.dataset.activeSource===next)return;var time=player.currentTime,wasPlaying=!player.paused;player.dataset.activeSource=next;player.src=next;player.load();player.addEventListener("loadedmetadata",function restore(){player.removeEventListener("loadedmetadata",restore);player.currentTime=Math.min(time,Number.isFinite(player.duration)?player.duration:time);if(wasPlaying)player.play().catch(function(){});},{once:true});}window.addEventListener("praxis-language-change",selectLanguage);selectLanguage();})();</script><script src="../../shared/course.js" data-course="'+id+'" data-title="Aplicații ale principiului I al termodinamicii"></script><script src="../../shared/first-law-applications.js"></script></body></html>'));
+await normalizePublicLinks(new URL('public/simulari/'+id+'/',root));
 await write('public/simulari/'+id+'/css/styles.css',await read('sources/'+id+'/css/styles.css'));
 const patch=(text,from,to)=>{if(!text.includes(from))throw new Error('Import patch missing: '+from.slice(0,90));return text.replace(from,to);};
 for(const file of ['math','i18n','audio','sims','quiz','app']){

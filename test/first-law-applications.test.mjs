@@ -20,11 +20,13 @@ async function simulation(){
  vm.runInContext(await read('public/shared/first-law-applications-canvas.js'),sandbox);vm.runInContext(await read('public/shared/molecular-degrees.js'),sandbox);vm.runInContext(await read(dir+'js/math.js'),sandbox);vm.runInContext(await read(dir+'js/sims.js'),sandbox);window.Sims.init();
  return {window,canvases};
 }
-test('applications retain source provenance, eleven topics, nine simulations and all bilingual questions',async()=>{
+test('applications retain source provenance, eleven topics, eight canvas simulations, a bilingual rotation video and all questions',async()=>{
  const report=JSON.parse(await read('docs/imported-first-law-applications.json'));
  for(const file of report.files)assert.equal(createHash('sha256').update(await read(report.source+'/'+file.path)).digest('hex'),file.sha256);
  const [sim]=findSimulations('caldura-termodinamica','aplicatii principiul');assert.equal(sim.id,id);await stat(new URL('../public/'+sim.image,import.meta.url));
- const html=await read(dir+'index.html');assert.equal((html.match(/class="view/g)||[]).length,11);assert.equal((html.match(/<canvas /g)||[]).length,9);
+ const html=await read(dir+'index.html');assert.equal((html.match(/class="view/g)||[]).length,11);assert.equal((html.match(/<canvas /g)||[]).length,8);
+ assert.match(html,/id="moleculeVideo" controls playsinline/);assert.doesNotMatch(html,/id="molType"|id="molCanvas"/);
+ await stat(new URL('../'+dir+'media/rotatii-ro.mp4',import.meta.url));await stat(new URL('../'+dir+'media/rotatii-en.mp4',import.meta.url));
  assert.match(html,/shared\/course.js/);assert.match(html,/initEmbedded/);assert.doesNotMatch(html,/(?:src|href)="https?:/);
  for(const lang of ['ro','en']){
   const data=JSON.parse(await read('public/locales/courses/'+id+'/content/'+lang+'.json'));
@@ -72,19 +74,6 @@ test('rigid molecule preserves bond lengths with two diatomic and three nonlinea
  const pose=[mol.yaw,mol.pitch,mol.roll];mol.translate(23,-17);assert.deepEqual([mol.yaw,mol.pitch,mol.roll],pose);assert.deepEqual({...mol.pan},{x:23,y:-17});
  mol.set('poly');const before=mol.transform([0,58,0]);mol.axis='x';mol.rotate(.5);assert.notDeepEqual(mol.transform([0,58,0]),before);close(Math.hypot(...mol.transform([0,58,0])),58);
  mol.reset();assert.deepEqual({...mol.pan},{x:0,y:0});
-});
-
-test('reference axes stay fixed while atoms rotate about the selected world axis',async()=>{
- const {window:w}=await simulation(),mol=w.Sims.get('mol');mol.set('poly');mol.reset();
- const project=mol.project,drawn=[];mol.project=function(point,...args){const value=project.call(this,point,...args);drawn.push({...value});return value;};
- mol.draw(0);const axes=drawn.slice(0,3),atoms=drawn.slice(3);drawn.length=0;
- mol.axis='y';mol.rotate(Math.PI/2);mol.draw(0);
- assert.deepEqual(drawn.slice(0,3),axes);assert.notDeepEqual(drawn.slice(3),atoms);
- let v=mol.transform([1,0,0]);close(v[0],0);close(v[1],0);close(v[2],-1);
- mol.axis='x';mol.rotate(Math.PI/2);v=mol.transform([1,0,0]);
- close(v[0],0);close(v[1],1);close(v[2],0);
- mol.reset();v=mol.transform([1,0,0]);close(v[0],1);close(v[1],0);close(v[2],0);
- mol.set('di');const pose=mol.transform([40,0,0]);mol.axis='x';mol.rotate(.6);assert.deepEqual(mol.transform([40,0,0]),pose);
 });
 
 test('every imported and worked-solution formula parses in the local mathematical renderer',async()=>{

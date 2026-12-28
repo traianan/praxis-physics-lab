@@ -155,6 +155,9 @@ main{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:clamp(1.
 }
 .sim-frame.short{padding:.4rem}
 .mol-viz{background:var(--bg-inset);border:1px solid var(--border-soft);border-radius:var(--radius-sm);padding:.4rem;margin-bottom:.8rem}
+.rotation-video{width:min(100%,19rem);margin:.65rem auto 0}
+.rotation-video video{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#111;border:1px solid var(--border-soft);border-radius:var(--radius-sm)}
+.rotation-video figcaption{margin-top:.55rem;color:var(--text-muted);font-size:.82rem;line-height:1.45;text-align:center}
 .prose,.example,.notice,.table-wrap,.quiz-shell,.link-grid{scroll-margin-top:calc(var(--header-h) + 14px)}
 
 .hl{
