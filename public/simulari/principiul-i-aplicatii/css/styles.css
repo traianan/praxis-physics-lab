@@ -310,6 +310,11 @@ table.data th,table.data td{padding:.6rem .8rem;text-align:left;border-bottom:1p
 table.data thead th{background:var(--bg-elevated);color:var(--text-muted);font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;position:sticky;top:0}
 table.data tbody tr:hover{background:rgba(59,130,246,.06)}
 table.data td.num{font-family:var(--mono);text-align:right;color:#e2e8f0}
+.molar-reference{margin-top:1.25rem}
+.molar-reference table.data{min-width:760px}
+.molar-reference tbody th{padding:.6rem .8rem;text-align:left;border-bottom:1px solid var(--border-soft);font-weight:600;white-space:nowrap}
+.molar-reference td.num{white-space:nowrap;font-size:.86rem}
+.table-note{margin:-.75rem 0 1.5rem;color:var(--text-muted);font-size:.88rem;line-height:1.55}
 table.data .dev{font-family:var(--mono);font-size:.82rem}
 .dev.ok{color:var(--green)}
 .dev.mid{color:var(--gold)}
