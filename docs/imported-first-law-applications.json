@@ -4,11 +4,11 @@
   "files": [
     {
       "path": "index.html",
-      "sha256": "c9a0fa5efc32d8269743fad3366cae56fc29d1a3c2024438c2e6a7563fecd8e5"
+      "sha256": "3b8623f225a600572414fd121b59b553bd05183f3b0cfe0a73a9b63b5733b2e0"
     },
     {
       "path": "css/styles.css",
-      "sha256": "6926ace31cd99f798b2f135a780a45077c6d45a118a27be3a3ed25e310f24803"
+      "sha256": "82d64d2b2481debe99369e51d6a83c6f63c21a0a0a40c6d87e0fc4d1e8dd5d78"
     },
     {
       "path": "js/math.js",
