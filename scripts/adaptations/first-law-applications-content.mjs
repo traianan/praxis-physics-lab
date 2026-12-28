@@ -3,6 +3,8 @@ export function adaptApplicationsContent(data,lang){
  const ro=lang==='ro';
  Object.assign(data.strings,ro?{
   'cal.demo.poly':'Poliatomică neliniară',
+  'cal.demo.hint':'Urmărește modelele monoatomic, biatomic și poliatomic și observă gradele de libertate de rotație.',
+  'cal.video.caption':'Trei modele moleculare: translație, rotații permise și legătura cu exponentul adiabatic γ.',
   'cal.rotate':'Alege axa, apoi trage molecula cu mouseul sau degetul pentru a roti numai molecula; axele păstrează direcții fixe. Trage de originea O pentru a deplasa întregul sistem. Tastatură: săgeți pentru rotație, Alt + săgeți pentru deplasare, Home pentru resetare.',
   'cal.axis':'Axa de rotație',
   'cal.resetView':'Resetează perspectiva',
@@ -18,6 +20,8 @@ export function adaptApplicationsContent(data,lang){
   'ex1411.text':'Pentru o cantitate constantă de gaz ideal care urmează procesul liniar p = kV, determinați indicele politropic n, căldura molară C și lucrul mecanic L între temperaturile T_i și T_f.'
  }:{
   'cal.demo.poly':'Nonlinear polyatomic',
+  'cal.demo.hint':'Watch the monatomic, diatomic and polyatomic models and compare their rotational degrees of freedom.',
+  'cal.video.caption':'Three molecular models: translation, allowed rotations, and their connection to the adiabatic exponent γ.',
   'cal.rotate':'Choose an axis, then drag the molecule with a mouse or finger to rotate only the molecule; the axes keep fixed directions. Drag the origin O to move the whole system. Keyboard: arrows to rotate, Alt + arrows to move, Home to reset.',
   'cal.axis':'Rotation axis',
   'cal.resetView':'Reset view',
