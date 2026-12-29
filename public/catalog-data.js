@@ -220,7 +220,7 @@ export const simulations = [
     "description": "Înțelege semnul lucrului mecanic, explorează puterea și măsoară randamentul prin simulări, probleme ghidate și evaluare interactivă.",
     "href": "./simulari/lucru-mecanic-putere/index.html",
     "image": "./assets/lucru-mecanic-putere.svg",
-    "alt": "Un corp este tras pe un plan înclinat; vectorii forței și deplasării ilustrează lucrul mecanic.",
+    "alt": "Un corp se deplasează orizontal; forța este înclinată față de deplasare.",
     "tags": [
       "Mecanică",
       "Lucru mecanic",
@@ -240,7 +240,7 @@ export const simulations = [
     "subtitle": "Energie cinetică, energii potențiale și conservare",
     "description": "Explorează energiile cinetică, gravitațională și elastică, teorema variației energiei cinetice și conservarea energiei mecanice prin simulări, exemple rezolvate și evaluare interactivă.",
     "href": "./simulari/energie-mecanica/index.html",
-    "image": "./assets/lucru-mecanic-putere.svg",
+    "image": "./assets/energie-mecanica.svg",
     "alt": "Corp pe o pistă curbată și reprezentarea energiilor mecanice",
     "tags": [
       "Mecanică",
