@@ -429,7 +429,7 @@
         "subtitle": "Lucru mecanic, putere și randament",
         "description": "Înțelege semnul lucrului mecanic, explorează puterea și măsoară randamentul prin simulări, probleme ghidate și evaluare interactivă.",
         "href": "./simulari/lucru-mecanic-putere/index.html",
-        "image": "./assets/lucru-mecanic-putere.svg",
+        "image": "./assets/lucru-mecanic-putere-unghi.svg",
         "alt": "Un corp se deplasează orizontal; forța este înclinată față de deplasare.",
         "tags": [
           "Mecanică",
