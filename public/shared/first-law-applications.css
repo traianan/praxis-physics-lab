@@ -51,6 +51,8 @@ body[data-praxis-course="principiul-i-aplicatii"] .application-pan-hint{margin:.
 #praxis-original .answer{background:var(--praxis-color-primary-soft);border-color:var(--praxis-color-border);font-size:1rem;line-height:1.6}
 #praxis-original .math-error{color:var(--praxis-color-error)}
 #praxis-original .mol-viz{padding:.5rem;background:var(--praxis-color-surface)}
+html:not([data-praxis-whiteboard]) body[data-praxis-course="principiul-i-aplicatii"] #praxis-original .demo>.mol-viz{grid-row:2!important;align-self:start}
+html:not([data-praxis-whiteboard]) body[data-praxis-course="principiul-i-aplicatii"] #praxis-original .mol-viz canvas{height:auto!important}
 #praxis-original #molCanvas{cursor:grab;touch-action:none}
 #praxis-original #molCanvas:active{cursor:grabbing}
 #praxis-original .molecule-hint{font-size:.875rem;line-height:1.5;color:var(--praxis-color-muted);margin:.5rem 0}
