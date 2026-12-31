@@ -209,6 +209,7 @@
     "units.J": "J",
     "units.kJ": "kJ",
     "units.mol": "mol",
+    "cal.video.summary": "Watch the molecular rotation demo",
     "cal.video.caption": "Three molecular models: translation, allowed rotations, and their connection to the adiabatic exponent γ.",
     "cal.rotate": "Choose an axis, then drag the molecule with a mouse or finger to rotate only the molecule; the axes keep fixed directions. Drag the origin O to move the whole system. Keyboard: arrows to rotate, Alt + arrows to move, Home to reset.",
     "cal.axis": "Rotation axis",

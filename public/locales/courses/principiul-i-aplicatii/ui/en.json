@@ -204,6 +204,7 @@
     "J": "J",
     "kJ": "kJ",
     "moli": "mol",
+    "Vezi demonstrația video a rotațiilor": "Watch the molecular rotation demo",
     "Trei modele moleculare: translație, rotații permise și legătura cu exponentul adiabatic γ.": "Three molecular models: translation, allowed rotations, and their connection to the adiabatic exponent γ.",
     "Alege axa, apoi trage molecula cu mouseul sau degetul pentru a roti numai molecula; axele păstrează direcții fixe. Trage de originea O pentru a deplasa întregul sistem. Tastatură: săgeți pentru rotație, Alt + săgeți pentru deplasare, Home pentru resetare.": "Choose an axis, then drag the molecule with a mouse or finger to rotate only the molecule; the axes keep fixed directions. Drag the origin O to move the whole system. Keyboard: arrows to rotate, Alt + arrows to move, Home to reset.",
     "Axa de rotație": "Rotation axis",

@@ -209,6 +209,7 @@
     "units.J": "J",
     "units.kJ": "kJ",
     "units.mol": "moli",
+    "cal.video.summary": "Vezi demonstrația video a rotațiilor",
     "cal.video.caption": "Trei modele moleculare: translație, rotații permise și legătura cu exponentul adiabatic γ.",
     "cal.rotate": "Alege axa, apoi trage molecula cu mouseul sau degetul pentru a roti numai molecula; axele păstrează direcții fixe. Trage de originea O pentru a deplasa întregul sistem. Tastatură: săgeți pentru rotație, Alt + săgeți pentru deplasare, Home pentru resetare.",
     "cal.axis": "Axa de rotație",
