@@ -893,15 +893,10 @@
   }
 
   /* ---------------- bucla principală ---------------- */
-  var lastT = performance.now();
   var lastUi = 0;
 
-  function loop(now) {
-    var dtReal = Math.min(0.05, (now - lastT) / 1000);
-    lastT = now;
-
-    var visible=!document.hidden&&canvas.getClientRects().length>0;
-    if (!visible){requestAnimationFrame(loop);return;}
+  function loop(now, delta) {
+    var dtReal = Math.min(0.05, delta / 1000);
     if (!state.paused) {
       var dt = dtReal * state.speed;
       var C = cap();
@@ -928,14 +923,13 @@
 
     drawScene(state.tAnim*1000, state.paused?0:dtReal * state.speed);
     drawGraph();
-    requestAnimationFrame(loop);
   }
 
   window.CapacitorLab={snapshot:function(){return {...state,C:cap(),U:voltage(),I:CapacitorModel.current(state.q,cap(),state.E,R_MEASURE,state.mode),tauAnimation:tauAnimFor(cap()),tauPhysical:R_MEASURE*cap()};}};
   /* inițializare */
   updateReadouts();
   syncSwitchBtns();
-  requestAnimationFrame(loop);
+  window.runCapacitorCanvas(canvas, loop);
 
   /* la schimbarea geometriei cu sursa deconectată, sarcina rămâne — deci U variază */
   document.addEventListener('cond:geometry', updateReadouts);

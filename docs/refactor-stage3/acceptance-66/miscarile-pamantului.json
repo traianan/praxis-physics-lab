@@ -1,0 +1,114 @@
+{
+  "390": {
+    "frames": [],
+    "contexts": [
+      "2d"
+    ],
+    "text": 2430,
+    "scroll": 375,
+    "controls": 31,
+    "canvases": [
+      [
+        319,
+        319,
+        345,
+        345,
+        "block"
+      ]
+    ]
+  },
+  "1024": {
+    "frames": [
+      "p"
+    ],
+    "contexts": [
+      "2d"
+    ],
+    "text": 2436,
+    "scroll": 1009,
+    "controls": 31,
+    "canvases": [
+      [
+        546,
+        269,
+        545,
+        545,
+        "block"
+      ]
+    ]
+  },
+  "1920": {
+    "frames": [
+      "p"
+    ],
+    "contexts": [
+      "2d"
+    ],
+    "text": 2519,
+    "scroll": 1905,
+    "controls": 33,
+    "canvases": [
+      [
+        546,
+        378,
+        545,
+        545,
+        "block"
+      ]
+    ]
+  },
+  "3840": {
+    "frames": [
+      "p"
+    ],
+    "contexts": [
+      "2d"
+    ],
+    "text": 2519,
+    "scroll": 3825,
+    "controls": 33,
+    "canvases": [
+      [
+        546,
+        546,
+        545,
+        545,
+        "block"
+      ]
+    ]
+  },
+  "id": "miscarile-pamantului",
+  "errors": [],
+  "http": [],
+  "console": [],
+  "status": 200,
+  "path": "/simulari/miscarile-pamantului/index.html",
+  "hide": {
+    "stopped": [
+      "p"
+    ],
+    "afterShow": [
+      "p"
+    ]
+  },
+  "resume": {
+    "frames": [
+      "p"
+    ],
+    "contexts": [
+      "2d"
+    ],
+    "text": 2519,
+    "scroll": 1905,
+    "controls": 33,
+    "canvases": [
+      [
+        546,
+        315,
+        545,
+        545,
+        "block"
+      ]
+    ]
+  }
+}

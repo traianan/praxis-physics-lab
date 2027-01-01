@@ -5,6 +5,8 @@ import {dipoleField} from '../../shared/faraday-model.js';
 const instances=new WeakMap();
 const V=(x,y,z)=>new T.Vector3(x,y,z);
 export function createStand(canvas){
+ canvas.parentElement?.classList.add('praxis-webgl-host');
+ const fallback=document.createElement('p');fallback.className='praxis-webgl-fallback';fallback.setAttribute('role','status');fallback.setAttribute('aria-live','polite');fallback.hidden=true;fallback.textContent=window.PraxisI18n?.language==='en'?'3D rendering is temporarily unavailable. Data and controls remain active; retrying automatically.':'Randarea 3D este temporar indisponibilă. Datele și controalele rămân active; se reîncearcă automat.';canvas.parentElement?.append(fallback);
  const scene=new T.Scene();scene.background=new T.Color('#f7f5ee');
  const camera=new T.PerspectiveCamera(32,1,.1,80),renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,preserveDrawingBuffer:true});
  renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.3;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
@@ -137,7 +139,12 @@ export function createStand(canvas){
  for(const x of [-.35,.15]){cylinder(.075,.05,x,.075,1.43,materials.dark,pickupGroup);cylinder(.045,.12,x,.12,1.43,materials.brass,pickupGroup);}
  const ray=new T.Raycaster(),plane=new T.Plane(V(0,0,1),0);let lastWidth=0,lastHeight=0,lastRatio=0,lastActivity='',active='pickup';
  function size(){const b=canvas.getBoundingClientRect(),ratio=window.PraxisCanvasResolution.ratio(b.width,b.height);if(b.width===lastWidth&&b.height===lastHeight&&ratio===lastRatio&&lastActivity===active)return;lastActivity=active;lastWidth=b.width;lastHeight=b.height;lastRatio=ratio;if(!b.width||!b.height)return;renderer.setPixelRatio(ratio);renderer.setSize(b.width,b.height,false);camera.aspect=b.width/b.height;const distance=Math.max(5.7,3.7/(Math.tan(Math.PI*32/360)*camera.aspect));camera.position.set(distance*.16,distance*.44,distance);camera.lookAt(0,.75,.1);if(active==='magnet'){const d=Math.max(6.5,4/(Math.tan(Math.PI*32/360)*camera.aspect*1.2));camera.position.set(0,.9*d,.8*d);camera.lookAt(0,.3,-.5);}camera.updateProjectionMatrix();}
- function draw(name,s,p,tr){active=name;size();platform.scale.z=name==='magnet'?2.5:1;platform.position.z=name==='magnet'?-.8:.2;for(const [key,g]of Object.entries(groups))g.visible=key===name;const P=window.PraxisScientificColors.palette(document.documentElement.dataset.courseColors);materials.red.color.set(P.red);materials.blue.color.set(P.blue);materials.current.color.set(P.green);
+ let lastDraw;
+ const contextLost=()=>{fallback.hidden=false;};
+ const contextRestored=()=>{fallback.hidden=true;restore();};
+ function restore(){if(lastDraw)draw(...lastDraw);}
+ canvas.addEventListener('webglcontextlost',contextLost);canvas.addEventListener('webglcontextrestored',contextRestored);
+ function draw(name,s,p,tr){lastDraw=[name,s,p,tr];active=name;size();platform.scale.z=name==='magnet'?2.5:1;platform.position.z=name==='magnet'?-.8:.2;for(const [key,g]of Object.entries(groups))g.visible=key===name;const P=window.PraxisScientificColors.palette(document.documentElement.dataset.courseColors);materials.red.color.set(P.red);materials.blue.color.set(P.blue);materials.current.color.set(P.green);
   const it=items[name];if(it.switch)it.switch.rotation.z=p.open?.6:0;for(const item of [items.magnet.field,items.pickup.field])item.traverse(o=>{if(o.isLine)o.material.color.set(P.teal);});items.pickup.normal.setColor(P.teal);items.generator.normal.setColor(P.purple);if(name==='pickup'||name==='magnet'){const bar=it.bar;bar.group.rotation.y=p.m<0?Math.PI:0;if(name==='pickup'){bar.group.position.set(1.6-s.x*9.6,1,0);it.field.position.x=bar.group.position.x;it.field.position.y=1;it.field.scale.setScalar(.6);it.field.visible=p.m!==0;it.receiver.scale.set(1,p.a/.05,p.a/.05);if(it.radius!==p.a){it.radius=p.a;const y=1+.52*p.a/.05;for(const [wire,points] of [[it.redLead,[[1.29,y,0],[1.1,y+.08,.5],[1.45,.3,.8],[.72,.22,1.2]]],[it.blueLead,[[1.91,y,0],[2.2,y,.5],[1.75,.3,.8],[-.35,.12,1.43]]]]){wire.geometry.dispose();wire.geometry=new T.TubeGeometry(new T.CatmullRomCurve3(points.map(p=>V(...p))),24,.025,8,false);}}it.meter.pivot.rotation.z=-Math.max(-1,Math.min(1,s.current/0.00003))*.9;}else{it.field.visible=p.m!==0;it.probe.position.set(p.x*PROBE_SCALE,.3,-p.y*PROBE_SCALE);const b=dipoleField(p.m,p.x,p.y);it.needle.visible=!!b&&!!Math.hypot(b.bx,b.by);if(it.needle.visible)it.needle.rotation.z=Math.atan2(b.by,b.bx);}}
   if(name==='rl'){for(const [value,mark] of Object.entries(it.sourceMarks))mark.visible=Number(value)===p.U;it.meter.pivot.rotation.z=-s.current*.9;it.arrow.visible=Math.abs(s.B)>1e-12;it.arrow.position.x=s.B>=0?-.7:.7;it.arrow.setDirection(V(s.B>=0?1:-1,0,0));it.arrow.setColor(P.teal);}
   if(name==='transformer'){it.meter.pivot.rotation.z=-Math.max(-1,Math.min(1,s.u1/(p.N1*p.phi*p.omega||1)))*.9;it.meter2.pivot.rotation.z=-Math.max(-1,Math.min(1,s.u2/(p.N2*p.phi*p.omega||1)))*.9;it.arrow.visible=Math.abs(s.flux)>1e-12;it.arrow.position.x=s.flux>=0?-.5:.5;it.arrow.setDirection(V(s.flux>=0?1:-1,0,0));it.arrow.setColor(P.teal);}
@@ -145,10 +152,31 @@ export function createStand(canvas){
   renderer.render(scene,camera);
  }
  function pointer(x,y){size();ray.setFromCamera(new T.Vector2(x/lastWidth*2-1,1-y/lastHeight*2),camera);plane.set(active==='magnet'?V(0,1,0):V(0,0,1),active==='magnet'?-.3:0);const point=ray.ray.intersectPlane(plane,new T.Vector3());if(!point)return null;return active==='pickup'?{distance:(1.6-point.x)/9.6}:{x:point.x/PROBE_SCALE,y:-point.z/PROBE_SCALE};}
- function dispose(){renderer.dispose();scene.traverse(o=>{o.geometry?.dispose();if(o.material){for(const mat of Array.isArray(o.material)?o.material:[o.material]){mat.map?.dispose();mat.dispose();}}});}
+ function dispose(){
+  canvas.removeEventListener('webglcontextlost',contextLost);canvas.removeEventListener('webglcontextrestored',contextRestored);fallback.remove();
+  lastDraw=null;
+  const resources=new Set();
+  scene.traverse(o=>{
+   if(o.geometry)resources.add(o.geometry);
+   if(o.material)for(const mat of [o.material].flat()){
+    if(mat.map)resources.add(mat.map);
+    resources.add(mat);
+   }
+  });
+  for(const resource of resources){
+   resource.dispose();
+   if(resource.isCanvasTexture)resource.image.width=resource.image.height=0;
+  }
+  key.shadow.dispose();
+  renderer.dispose();
+ }
  return {draw,pointer,dispose,info:()=>({calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures})};
 }
 export function renderStand(canvas,activity,s,p,tr){let stand=instances.get(canvas);if(!stand){stand=createStand(canvas);instances.set(canvas,stand);}stand.draw(activity,s,p,tr);}
+export function disposeStand(canvas){
+ instances.get(canvas)?.dispose();
+ instances.delete(canvas);
+}
 export function pointerToModel(canvas,x,y){return instances.get(canvas)?.pointer(x,y);}
 export function standInfo(canvas){return instances.get(canvas)?.info();}
 

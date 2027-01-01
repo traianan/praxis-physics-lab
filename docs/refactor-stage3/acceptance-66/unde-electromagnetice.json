@@ -1,0 +1,234 @@
+{
+  "390": {
+    "frames": [
+      "loop"
+    ],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 1604,
+    "scroll": 375,
+    "controls": 26,
+    "canvases": [
+      [
+        259,
+        178,
+        518,
+        356,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ]
+    ]
+  },
+  "1024": {
+    "frames": [
+      "loop"
+    ],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 1675,
+    "scroll": 1009,
+    "controls": 26,
+    "canvases": [
+      [
+        407,
+        208,
+        814,
+        416,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ]
+    ]
+  },
+  "1920": {
+    "frames": [
+      "loop"
+    ],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 1679,
+    "scroll": 1905,
+    "controls": 26,
+    "canvases": [
+      [
+        649,
+        208,
+        1298,
+        416,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ]
+    ]
+  },
+  "3840": {
+    "frames": [
+      "loop"
+    ],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 1679,
+    "scroll": 3825,
+    "controls": 26,
+    "canvases": [
+      [
+        649,
+        208,
+        1298,
+        416,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ]
+    ]
+  },
+  "id": "unde-electromagnetice",
+  "errors": [],
+  "http": [],
+  "console": [],
+  "status": 200,
+  "path": "/simulari/unde-electromagnetice/index.html",
+  "hide": {
+    "stopped": [],
+    "afterShow": [
+      "loop"
+    ]
+  },
+  "resume": {
+    "frames": [
+      "loop"
+    ],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 1679,
+    "scroll": 1905,
+    "controls": 26,
+    "canvases": [
+      [
+        649,
+        208,
+        1298,
+        416,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ]
+    ]
+  }
+}

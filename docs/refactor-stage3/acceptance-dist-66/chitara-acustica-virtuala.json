@@ -1,0 +1,112 @@
+{
+  "390": {
+    "frames": [],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 2236,
+    "scroll": 375,
+    "controls": 71,
+    "canvases": [
+      [
+        297,
+        132,
+        1038,
+        132,
+        "block"
+      ]
+    ]
+  },
+  "1024": {
+    "frames": [],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 2256,
+    "scroll": 1009,
+    "controls": 71,
+    "canvases": [
+      [
+        522,
+        132,
+        1038,
+        132,
+        "block"
+      ]
+    ]
+  },
+  "1920": {
+    "frames": [],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 2339,
+    "scroll": 1905,
+    "controls": 73,
+    "canvases": [
+      [
+        1038,
+        132,
+        1038,
+        132,
+        "block"
+      ]
+    ]
+  },
+  "3840": {
+    "frames": [],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 2339,
+    "scroll": 3825,
+    "controls": 73,
+    "canvases": [
+      [
+        1048,
+        132,
+        1038,
+        132,
+        "block"
+      ]
+    ]
+  },
+  "id": "chitara-acustica-virtuala",
+  "errors": [],
+  "http": [],
+  "console": [],
+  "status": 200,
+  "path": "/simulari/chitara-acustica-virtuala/index.html",
+  "hide": {
+    "stopped": [],
+    "afterShow": []
+  },
+  "resume": {
+    "frames": [],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 2339,
+    "scroll": 1905,
+    "controls": 73,
+    "canvases": [
+      [
+        1038,
+        132,
+        1038,
+        132,
+        "block"
+      ]
+    ]
+  }
+}

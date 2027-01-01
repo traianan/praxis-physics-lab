@@ -1,0 +1,130 @@
+{
+  "390": {
+    "frames": [
+      "H",
+      "anonymous",
+      "R"
+    ],
+    "contexts": [
+      "2d"
+    ],
+    "text": 1881,
+    "scroll": 375,
+    "controls": 36,
+    "canvases": [
+      [
+        341,
+        398,
+        341,
+        398,
+        "block"
+      ]
+    ]
+  },
+  "1024": {
+    "frames": [
+      "H",
+      "anonymous",
+      "R"
+    ],
+    "contexts": [
+      "2d"
+    ],
+    "text": 1884,
+    "scroll": 1009,
+    "controls": 36,
+    "canvases": [
+      [
+        632,
+        739,
+        632,
+        739,
+        "block"
+      ]
+    ]
+  },
+  "1920": {
+    "frames": [
+      "H",
+      "R",
+      "anonymous"
+    ],
+    "contexts": [
+      "2d"
+    ],
+    "text": 2020,
+    "scroll": 1905,
+    "controls": 38,
+    "canvases": [
+      [
+        1082,
+        1265,
+        1082,
+        1265,
+        "block"
+      ]
+    ]
+  },
+  "3840": {
+    "frames": [
+      "H",
+      "R",
+      "anonymous"
+    ],
+    "contexts": [
+      "2d"
+    ],
+    "text": 2023,
+    "scroll": 3825,
+    "controls": 38,
+    "canvases": [
+      [
+        1082,
+        1265,
+        1082,
+        1265,
+        "block"
+      ]
+    ]
+  },
+  "id": "formarea-anotimpurilor",
+  "errors": [],
+  "http": [],
+  "console": [],
+  "status": 200,
+  "path": "/simulari/formarea-anotimpurilor/index.html",
+  "hide": {
+    "stopped": [
+      "H",
+      "anonymous",
+      "R"
+    ],
+    "afterShow": [
+      "H",
+      "anonymous",
+      "R"
+    ]
+  },
+  "resume": {
+    "frames": [
+      "H",
+      "R",
+      "anonymous"
+    ],
+    "contexts": [
+      "2d"
+    ],
+    "text": 2023,
+    "scroll": 1905,
+    "controls": 38,
+    "canvases": [
+      [
+        1082,
+        1265,
+        1082,
+        1265,
+        "block"
+      ]
+    ]
+  }
+}

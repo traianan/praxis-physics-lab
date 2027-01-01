@@ -1,0 +1,52 @@
+{
+  "390": {
+    "frames": [],
+    "contexts": [],
+    "text": 846,
+    "scroll": 375,
+    "controls": 16,
+    "canvases": []
+  },
+  "1024": {
+    "frames": [],
+    "contexts": [],
+    "text": 915,
+    "scroll": 1009,
+    "controls": 23,
+    "canvases": []
+  },
+  "1920": {
+    "frames": [],
+    "contexts": [],
+    "text": 919,
+    "scroll": 1920,
+    "controls": 23,
+    "canvases": []
+  },
+  "3840": {
+    "frames": [],
+    "contexts": [],
+    "text": 919,
+    "scroll": 3840,
+    "controls": 23,
+    "canvases": []
+  },
+  "id": "polarizarea-luminii",
+  "errors": [],
+  "http": [],
+  "console": [],
+  "status": 200,
+  "path": "/simulari/polarizarea-luminii/index.html",
+  "hide": {
+    "stopped": [],
+    "afterShow": []
+  },
+  "resume": {
+    "frames": [],
+    "contexts": [],
+    "text": 919,
+    "scroll": 1905,
+    "controls": 23,
+    "canvases": []
+  }
+}

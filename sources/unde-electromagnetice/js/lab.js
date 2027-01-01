@@ -443,6 +443,17 @@
 
   function fitScope() { if (sScope) sScope.fit(); }
 
+  function stopFrames() {
+    if (lab.raf != null) cancelAnimationFrame(lab.raf);
+    lab.raf = null;
+    lab.lastTs = 0;
+  }
+
+  function scheduleLab() {
+    if (lab.raf == null && lab.running && !document.hidden)
+      lab.raf = requestAnimationFrame(labTick);
+  }
+
   function labTick(ts) {
     lab.raf = requestAnimationFrame(labTick);
     if (!lab.running || document.hidden || !sScope?.cv.clientWidth) { lab.lastTs = ts; return; }
@@ -595,15 +606,18 @@
       document.getElementById("labStart").addEventListener("click", function () {
         lab.running = true;
         lab.lastTs = 0;
+        scheduleLab();
         if (w.PraxSound) w.PraxSound.play("tap");
         updateLabUI();
       });
       document.getElementById("labStop").addEventListener("click", function () {
         lab.running = false;
+        stopFrames();
         updateLabUI();
       });
       document.getElementById("labReset").addEventListener("click", function () {
         lab.running = false;
+        stopFrames();
         lab.clock = 0; lab.buf = []; lab.data = []; lab.acc = 0;
         lastTableUpdate = 0;
         updateLabUI();
@@ -638,7 +652,11 @@
       });
       updateLabUI();
     }
-    if (lab.raf == null) lab.raf = requestAnimationFrame(labTick);
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) stopFrames(); else scheduleLab();
+    });
+    w.addEventListener("pagehide", stopFrames);
+    w.addEventListener("pageshow", scheduleLab);
   }
 
   w.PraxLab = {

@@ -9,3 +9,11 @@
  --praxis-optics-calm-object:#ce963f;--praxis-optics-calm-image:#4f9698;--praxis-optics-vivid-object:#ffad00;--praxis-optics-vivid-image:#005be8;
  --praxis-motion-fast:150ms;--praxis-shadow-dialog:0 25px 100px #213d3426;
 }
+:root[data-theme=dark]{
+ color-scheme:dark;
+ --praxis-color-ink:#e3eee8;--praxis-color-muted:#a3b9ad;--praxis-color-surface:#1d2b28;--praxis-color-canvas:#14211d;--praxis-color-border:#3d5549;
+ --praxis-color-primary:#98d0bb;--praxis-color-primary-hover:#b4e1ca;--praxis-color-primary-soft:#263e32;--praxis-color-focus:#bde8d2;--praxis-color-error:#f1988c;
+ --praxis-color-petrol:#103f3b;--praxis-color-mint:#c5e8a5;--praxis-color-mint-hover:#d3efba;--praxis-color-gold:#e8b85c;
+ --ink:var(--praxis-color-ink);--ink-2:#cadcd1;--bg:var(--praxis-color-canvas);--card:var(--praxis-color-surface);--muted:var(--praxis-color-muted);--line:var(--praxis-color-border);--accent:var(--praxis-color-primary);
+ --paper:var(--praxis-color-canvas);--paper-2:#1a2924;--card-2:#24332e;--rule:var(--praxis-color-border);--accent-soft:var(--praxis-color-primary-soft);
+}

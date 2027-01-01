@@ -1,0 +1,196 @@
+{
+  "390": {
+    "frames": [
+      "animate"
+    ],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 1233,
+    "scroll": 375,
+    "controls": 24,
+    "canvases": [
+      [
+        309,
+        320,
+        618,
+        640,
+        "block"
+      ],
+      [
+        309,
+        185,
+        618,
+        370,
+        "block"
+      ],
+      [
+        309,
+        185,
+        618,
+        370,
+        "block"
+      ]
+    ]
+  },
+  "1024": {
+    "frames": [
+      "animate"
+    ],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 1302,
+    "scroll": 1009,
+    "controls": 26,
+    "canvases": [
+      [
+        544,
+        429,
+        1088,
+        859,
+        "block"
+      ],
+      [
+        931,
+        185,
+        1861,
+        370,
+        "block"
+      ],
+      [
+        931,
+        185,
+        1861,
+        370,
+        "block"
+      ]
+    ]
+  },
+  "1920": {
+    "frames": [
+      "animate"
+    ],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 1306,
+    "scroll": 1905,
+    "controls": 26,
+    "canvases": [
+      [
+        494,
+        390,
+        987,
+        779,
+        "block"
+      ],
+      [
+        386,
+        185,
+        773,
+        370,
+        "block"
+      ],
+      [
+        386,
+        185,
+        773,
+        370,
+        "block"
+      ]
+    ]
+  },
+  "3840": {
+    "frames": [
+      "animate"
+    ],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 1306,
+    "scroll": 3840,
+    "controls": 26,
+    "canvases": [
+      [
+        494,
+        390,
+        987,
+        779,
+        "block"
+      ],
+      [
+        386,
+        185,
+        773,
+        370,
+        "block"
+      ],
+      [
+        386,
+        185,
+        773,
+        370,
+        "block"
+      ]
+    ]
+  },
+  "id": "compunerea-oscilatiilor",
+  "errors": [],
+  "http": [],
+  "console": [],
+  "status": 200,
+  "path": "/simulari/compunerea-oscilatiilor/index.html",
+  "hide": {
+    "stopped": [
+      "animate"
+    ],
+    "afterShow": [
+      "animate"
+    ]
+  },
+  "resume": {
+    "frames": [
+      "animate"
+    ],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 1306,
+    "scroll": 1905,
+    "controls": 26,
+    "canvases": [
+      [
+        494,
+        390,
+        987,
+        779,
+        "block"
+      ],
+      [
+        386,
+        185,
+        773,
+        370,
+        "block"
+      ],
+      [
+        386,
+        185,
+        773,
+        370,
+        "block"
+      ]
+    ]
+  }
+}

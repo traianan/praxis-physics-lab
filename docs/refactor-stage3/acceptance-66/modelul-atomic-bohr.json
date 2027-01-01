@@ -1,0 +1,60 @@
+{
+  "390": {
+    "frames": [
+      "ye"
+    ],
+    "contexts": [],
+    "text": 1974,
+    "scroll": 375,
+    "controls": 32,
+    "canvases": []
+  },
+  "1024": {
+    "frames": [
+      "ye"
+    ],
+    "contexts": [],
+    "text": 1980,
+    "scroll": 1009,
+    "controls": 32,
+    "canvases": []
+  },
+  "1920": {
+    "frames": [
+      "ye"
+    ],
+    "contexts": [],
+    "text": 2074,
+    "scroll": 1905,
+    "controls": 35,
+    "canvases": []
+  },
+  "3840": {
+    "frames": [
+      "ye"
+    ],
+    "contexts": [],
+    "text": 2074,
+    "scroll": 3825,
+    "controls": 35,
+    "canvases": []
+  },
+  "id": "modelul-atomic-bohr",
+  "errors": [],
+  "http": [],
+  "console": [],
+  "status": 200,
+  "path": "/simulari/modelul-atomic-bohr/index.html",
+  "hide": {
+    "stopped": [],
+    "afterShow": []
+  },
+  "resume": {
+    "frames": [],
+    "contexts": [],
+    "text": 2074,
+    "scroll": 1905,
+    "controls": 35,
+    "canvases": []
+  }
+}

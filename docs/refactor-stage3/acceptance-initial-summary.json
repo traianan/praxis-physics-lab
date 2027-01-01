@@ -1,0 +1,22 @@
+{
+  "manifestLabs": 66,
+  "checked": 66,
+  "failures": [],
+  "overflows": [
+    {
+      "id": "modelul-atomic-bohr",
+      "width": 1024,
+      "scrollWidth": 1032
+    },
+    {
+      "id": "modelul-atomic-bohr",
+      "width": 1920,
+      "scrollWidth": 2113
+    },
+    {
+      "id": "modelul-atomic-bohr",
+      "width": 3840,
+      "scrollWidth": 4865
+    }
+  ]
+}

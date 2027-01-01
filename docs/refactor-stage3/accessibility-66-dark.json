@@ -1,0 +1,7898 @@
+{
+  "date": "2027-01-01T19:54:28.426Z",
+  "axe": "4.14.0",
+  "browser": "159.0.8154.113",
+  "reducedMotion": true,
+  "deep": false,
+  "pages": [
+    {
+      "route": "/",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 2
+            }
+          ],
+          "passes": 44
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 2
+            }
+          ],
+          "passes": 44
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/despre/",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 1
+            }
+          ],
+          "passes": 40
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/despre/",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 1
+            }
+          ],
+          "passes": 40
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/contact/",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 1
+            }
+          ],
+          "passes": 40
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/contact/",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 1
+            }
+          ],
+          "passes": 40
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/confidentialitate/",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 1
+            }
+          ],
+          "passes": 40
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/confidentialitate/",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 1
+            }
+          ],
+          "passes": 40
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/termeni/",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 1
+            }
+          ],
+          "passes": 40
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/termeni/",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 1
+            }
+          ],
+          "passes": 40
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/harta/",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 78
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 4
+            }
+          ],
+          "passes": 51
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/harta/",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 76
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 4
+            }
+          ],
+          "passes": 51
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/lectii/",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 1
+            }
+          ],
+          "passes": 47
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/lectii/",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 1
+            }
+          ],
+          "passes": 47
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/offline/",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 4
+            }
+          ],
+          "passes": 44
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/offline/",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 4
+            }
+          ],
+          "passes": 44
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/capitole/miscare/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [],
+          "passes": 21
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1366,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1366,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 390,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 390,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/capitole/miscare/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [],
+          "passes": 21
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1366,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1366,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 390,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 390,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/capitole/sunete-si-unde/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [],
+          "passes": 21
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1366,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1366,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 390,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 390,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/capitole/sunete-si-unde/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [],
+          "passes": 21
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1366,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1366,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 390,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 390,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/capitole/lucru-energie-putere/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [],
+          "passes": 21
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1366,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1366,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 390,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 390,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/capitole/lucru-energie-putere/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [],
+          "passes": 21
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1366,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1366,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 390,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 390,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/capitole/caldura-termodinamica/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [],
+          "passes": 21
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1366,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1366,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 390,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 390,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/capitole/caldura-termodinamica/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [],
+          "passes": 21
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1366,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1366,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 390,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 390,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/capitole/fenomene-cuantice/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [],
+          "passes": 21
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1366,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1366,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 390,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 390,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/capitole/fenomene-cuantice/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [],
+          "passes": 21
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1366,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1366,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 390,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 390,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/capitole/lumina-si-radiatii/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [],
+          "passes": 21
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1366,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1366,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 390,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 390,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/capitole/lumina-si-radiatii/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [],
+          "passes": 21
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1366,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1366,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 390,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 390,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/capitole/electricitate-magnetism-circuite/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [],
+          "passes": 21
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1366,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1366,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 390,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 390,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/capitole/electricitate-magnetism-circuite/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [],
+          "passes": 21
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1366,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1366,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 390,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 390,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/capitole/elemente-de-matematica/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [],
+          "passes": 21
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1366,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1366,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 390,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 390,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/capitole/elemente-de-matematica/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [],
+          "passes": 21
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1366,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1366,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 390,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 390,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/unde-electromagnetice/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 3
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 4
+            }
+          ],
+          "passes": 50
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 395,
+          "overflow": true
+        }
+      ]
+    },
+    {
+      "route": "/simulari/unde-electromagnetice/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 3
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 4
+            }
+          ],
+          "passes": 50
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 383,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/elemente-de-acustica/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 1
+            }
+          ],
+          "passes": 49
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 381,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/elemente-de-acustica/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 1
+            }
+          ],
+          "passes": 49
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 381,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/coarde-tuburi-sonore/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 10
+            }
+          ],
+          "passes": 47
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/coarde-tuburi-sonore/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 10
+            }
+          ],
+          "passes": 47
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/fourier-instrumente/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "aria-prohibited-attr",
+              "count": 1
+            },
+            {
+              "id": "color-contrast",
+              "count": 3
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 4
+            }
+          ],
+          "passes": 49
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/fourier-instrumente/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "aria-prohibited-attr",
+              "count": 1
+            },
+            {
+              "id": "color-contrast",
+              "count": 3
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 4
+            }
+          ],
+          "passes": 49
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/legea-lui-ohm/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 4
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 2
+            }
+          ],
+          "passes": 50
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/legea-lui-ohm/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 4
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 2
+            }
+          ],
+          "passes": 50
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/rezistenta-unui-fir/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 20
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 10
+            }
+          ],
+          "passes": 50
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/rezistenta-unui-fir/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 20
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 10
+            }
+          ],
+          "passes": 50
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/condensatorul/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 14
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 4
+            }
+          ],
+          "passes": 49
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/condensatorul/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 14
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 4
+            }
+          ],
+          "passes": 49
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/legea-lui-coulomb/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 16
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 6
+            }
+          ],
+          "passes": 50
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/legea-lui-coulomb/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 16
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 6
+            }
+          ],
+          "passes": 50
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/lucru-mecanic-putere/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 19
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 6
+            }
+          ],
+          "passes": 50
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/lucru-mecanic-putere/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 19
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 6
+            }
+          ],
+          "passes": 50
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/energie-mecanica/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 11
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 8
+            }
+          ],
+          "passes": 49
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/energie-mecanica/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 11
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 8
+            }
+          ],
+          "passes": 49
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/legea-lui-hooke/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 36
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 8
+            }
+          ],
+          "passes": 49
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/legea-lui-hooke/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 36
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 8
+            }
+          ],
+          "passes": 49
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/pila-daniell/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 39
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 6
+            }
+          ],
+          "passes": 49
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/pila-daniell/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 39
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 6
+            }
+          ],
+          "passes": 49
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/laboratorul-electromagnetic-faraday/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 15
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 8
+            }
+          ],
+          "passes": 49
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/laboratorul-electromagnetic-faraday/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 15
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 8
+            }
+          ],
+          "passes": 49
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/transformatorul/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 4
+            }
+          ],
+          "passes": 50
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/transformatorul/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 4
+            }
+          ],
+          "passes": 50
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/oglinzi-si-lentile/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "aria-prohibited-attr",
+              "count": 2
+            },
+            {
+              "id": "color-contrast",
+              "count": 32
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 9
+            }
+          ],
+          "passes": 48
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/oglinzi-si-lentile/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "aria-prohibited-attr",
+              "count": 2
+            },
+            {
+              "id": "color-contrast",
+              "count": 32
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 9
+            }
+          ],
+          "passes": 48
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 387,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/miscarea-rectilinie/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 1
+            }
+          ],
+          "passes": 54
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/miscarea-rectilinie/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 1
+            }
+          ],
+          "passes": 54
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/unde-mecanice/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 4
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 2
+            }
+          ],
+          "passes": 50
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/unde-mecanice/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 4
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 2
+            }
+          ],
+          "passes": 50
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/calcul-vectorial/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 12
+            }
+          ],
+          "passes": 52
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/calcul-vectorial/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 12
+            }
+          ],
+          "passes": 52
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/viteza-si-acceleratia/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 6
+            }
+          ],
+          "passes": 55
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/viteza-si-acceleratia/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 6
+            }
+          ],
+          "passes": 55
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/miscarea-curbilinie-plana/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 1
+            }
+          ],
+          "passes": 47
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/miscarea-curbilinie-plana/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 1
+            }
+          ],
+          "passes": 47
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/notiuni-termodinamice/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 14
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 2
+            }
+          ],
+          "passes": 51
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/notiuni-termodinamice/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 14
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 2
+            }
+          ],
+          "passes": 51
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/calorimetrie/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 16
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 4
+            }
+          ],
+          "passes": 55
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/calorimetrie/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 16
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 4
+            }
+          ],
+          "passes": 55
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/principiul-i-al-termodinamicii/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 3
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 4
+            }
+          ],
+          "passes": 50
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/principiul-i-al-termodinamicii/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 3
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 4
+            }
+          ],
+          "passes": 50
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/interactii-atomice/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 3
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 6
+            }
+          ],
+          "passes": 50
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/interactii-atomice/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 3
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 6
+            }
+          ],
+          "passes": 50
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/principiul-i-aplicatii/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 12
+            }
+          ],
+          "passes": 47
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/principiul-i-aplicatii/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 12
+            }
+          ],
+          "passes": 47
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/transformari-stare-agregare/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 7
+            }
+          ],
+          "passes": 47
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/transformari-stare-agregare/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 7
+            }
+          ],
+          "passes": 47
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/oscilator-mecanic/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 1
+            }
+          ],
+          "passes": 46
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/oscilator-mecanic/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 1
+            }
+          ],
+          "passes": 46
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/oscilatori-mecanici-cuplati/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 28
+            }
+          ],
+          "passes": 47
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/oscilatori-mecanici-cuplati/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 28
+            }
+          ],
+          "passes": 47
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/compunerea-oscilatiilor/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 5
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 8
+            }
+          ],
+          "passes": 49
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/compunerea-oscilatiilor/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 5
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 8
+            }
+          ],
+          "passes": 49
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/unde-seismice/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 3
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 4
+            }
+          ],
+          "passes": 51
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/unde-seismice/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 3
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 4
+            }
+          ],
+          "passes": 51
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/reflexia-refractia/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 15
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 4
+            }
+          ],
+          "passes": 49
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1356,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1356,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 380,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 380,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/reflexia-refractia/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 15
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 4
+            }
+          ],
+          "passes": 49
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1356,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1356,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 380,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 380,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/figuri-chladni/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 8
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 14
+            }
+          ],
+          "passes": 48
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/figuri-chladni/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 8
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 14
+            }
+          ],
+          "passes": 48
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/miscarea-circulara-uniforma/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 11
+            }
+          ],
+          "passes": 47
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/miscarea-circulara-uniforma/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 10
+            }
+          ],
+          "passes": 47
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/principiile-mecanicii-newtoniene/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 1
+            }
+          ],
+          "passes": 47
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/principiile-mecanicii-newtoniene/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 1
+            }
+          ],
+          "passes": 47
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/motoare-termice/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 1
+            }
+          ],
+          "passes": 48
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/motoare-termice/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 1
+            }
+          ],
+          "passes": 48
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/generator-electric/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "aria-valid-attr-value",
+              "count": 1
+            },
+            {
+              "id": "color-contrast",
+              "count": 7
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 12
+            }
+          ],
+          "passes": 51
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/generator-electric/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "aria-valid-attr-value",
+              "count": 1
+            },
+            {
+              "id": "color-contrast",
+              "count": 7
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 12
+            }
+          ],
+          "passes": 51
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/pendulul-gravitational/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 5
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 6
+            }
+          ],
+          "passes": 49
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/pendulul-gravitational/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 5
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 6
+            }
+          ],
+          "passes": 49
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/transformarea-politropa/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 19
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 8
+            }
+          ],
+          "passes": 50
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/transformarea-politropa/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 19
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 8
+            }
+          ],
+          "passes": 50
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/interactiunea-gravitationala/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 5
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 6
+            }
+          ],
+          "passes": 48
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/interactiunea-gravitationala/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 5
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 6
+            }
+          ],
+          "passes": 48
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/mecanica-cereasca/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 3
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 4
+            }
+          ],
+          "passes": 50
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/mecanica-cereasca/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 3
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 4
+            }
+          ],
+          "passes": 50
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/retele-electrice/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 21
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 6
+            }
+          ],
+          "passes": 49
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/retele-electrice/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 21
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 6
+            }
+          ],
+          "passes": 49
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/gruparea-generatoarelor-electrice/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "aria-prohibited-attr",
+              "count": 1
+            },
+            {
+              "id": "color-contrast",
+              "count": 11
+            }
+          ],
+          "passes": 48
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 407,
+          "overflow": true
+        }
+      ]
+    },
+    {
+      "route": "/simulari/gruparea-generatoarelor-electrice/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "aria-prohibited-attr",
+              "count": 1
+            },
+            {
+              "id": "color-contrast",
+              "count": 11
+            }
+          ],
+          "passes": 48
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 407,
+          "overflow": true
+        }
+      ]
+    },
+    {
+      "route": "/simulari/puterea-electrica/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "aria-prohibited-attr",
+              "count": 1
+            },
+            {
+              "id": "color-contrast",
+              "count": 19
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 6
+            }
+          ],
+          "passes": 52
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 381,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/puterea-electrica/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "aria-prohibited-attr",
+              "count": 1
+            },
+            {
+              "id": "color-contrast",
+              "count": 19
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 6
+            }
+          ],
+          "passes": 52
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 381,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/gruparea-rezistoarelor/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "aria-prohibited-attr",
+              "count": 1
+            },
+            {
+              "id": "color-contrast",
+              "count": 13
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 2
+            }
+          ],
+          "passes": 48
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 403,
+          "overflow": true
+        }
+      ]
+    },
+    {
+      "route": "/simulari/gruparea-rezistoarelor/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "aria-prohibited-attr",
+              "count": 1
+            },
+            {
+              "id": "color-contrast",
+              "count": 13
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 2
+            }
+          ],
+          "passes": 48
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 403,
+          "overflow": true
+        }
+      ]
+    },
+    {
+      "route": "/simulari/polarizarea-luminii/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 17
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 4
+            }
+          ],
+          "passes": 51
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/polarizarea-luminii/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 17
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 4
+            }
+          ],
+          "passes": 51
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/miscarea-in-camp-gravitational/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 16
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 8
+            }
+          ],
+          "passes": 52
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/miscarea-in-camp-gravitational/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 16
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 8
+            }
+          ],
+          "passes": 52
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/efectul-fotoelectric-extern/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 26
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 8
+            }
+          ],
+          "passes": 52
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/efectul-fotoelectric-extern/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 26
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 8
+            }
+          ],
+          "passes": 52
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/efectul-compton/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "aria-prohibited-attr",
+              "count": 1
+            },
+            {
+              "id": "color-contrast",
+              "count": 3
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 4
+            }
+          ],
+          "passes": 53
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/efectul-compton/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "aria-prohibited-attr",
+              "count": 1
+            },
+            {
+              "id": "color-contrast",
+              "count": 3
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 4
+            }
+          ],
+          "passes": 53
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/dualismul-unda-corpuscul/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 3
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 4
+            }
+          ],
+          "passes": 53
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/dualismul-unda-corpuscul/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 3
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 4
+            }
+          ],
+          "passes": 53
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/masurarea-unghiurilor/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 8
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 4
+            }
+          ],
+          "passes": 51
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/masurarea-unghiurilor/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 8
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 4
+            }
+          ],
+          "passes": 51
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/functia-gradul-intai/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 3
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 4
+            }
+          ],
+          "passes": 49
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/functia-gradul-intai/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 3
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 4
+            }
+          ],
+          "passes": 49
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/functia-gradul-al-doilea/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 24
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 6
+            }
+          ],
+          "passes": 49
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/functia-gradul-al-doilea/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 24
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 6
+            }
+          ],
+          "passes": 49
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/marimi-fizice-unitati/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 6
+            }
+          ],
+          "passes": 49
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/marimi-fizice-unitati/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 6
+            }
+          ],
+          "passes": 49
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/conice/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 9
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 6
+            }
+          ],
+          "passes": 50
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/conice/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 9
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 6
+            }
+          ],
+          "passes": 50
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/functii-trigonometrice/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 20
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 2
+            }
+          ],
+          "passes": 55
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 469,
+          "overflow": true
+        }
+      ]
+    },
+    {
+      "route": "/simulari/functii-trigonometrice/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 20
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 2
+            }
+          ],
+          "passes": 55
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 469,
+          "overflow": true
+        }
+      ]
+    },
+    {
+      "route": "/simulari/fetele-numarului-pi/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 3
+            }
+          ],
+          "passes": 51
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 401,
+          "overflow": true
+        }
+      ]
+    },
+    {
+      "route": "/simulari/fetele-numarului-pi/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 3
+            }
+          ],
+          "passes": 51
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 454,
+          "overflow": true
+        }
+      ]
+    },
+    {
+      "route": "/simulari/chitara-acustica-virtuala/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 41
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 4
+            }
+          ],
+          "passes": 48
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/chitara-acustica-virtuala/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 41
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 4
+            }
+          ],
+          "passes": 48
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/modelul-atomic-bohr/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 8
+            }
+          ],
+          "passes": 49
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1374,
+          "overflow": true
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1398,
+          "overflow": true
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 386,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 543,
+          "overflow": true
+        }
+      ]
+    },
+    {
+      "route": "/simulari/modelul-atomic-bohr/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 8
+            }
+          ],
+          "passes": 49
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1374,
+          "overflow": true
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1398,
+          "overflow": true
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 386,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 570,
+          "overflow": true
+        }
+      ]
+    },
+    {
+      "route": "/simulari/circuite-de-curent-alternativ/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 40
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 12
+            }
+          ],
+          "passes": 51
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/circuite-de-curent-alternativ/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 40
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 12
+            }
+          ],
+          "passes": 51
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 384,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/kit-pentru-circuite-de-curent-continuu/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 19
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 2
+            }
+          ],
+          "passes": 42
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 556,
+          "overflow": true
+        }
+      ]
+    },
+    {
+      "route": "/simulari/kit-pentru-circuite-de-curent-continuu/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 19
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 2
+            }
+          ],
+          "passes": 42
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 556,
+          "overflow": true
+        }
+      ]
+    },
+    {
+      "route": "/simulari/circuitul-oscilant/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 19
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 8
+            }
+          ],
+          "passes": 55
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/circuitul-oscilant/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 19
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 8
+            }
+          ],
+          "passes": 55
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/miscarile-pamantului/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 33
+            }
+          ],
+          "passes": 51
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 400,
+          "overflow": true
+        }
+      ]
+    },
+    {
+      "route": "/simulari/miscarile-pamantului/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 33
+            }
+          ],
+          "passes": 51
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 385,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/luna-faze-maree/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 45
+            }
+          ],
+          "passes": 50
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/luna-faze-maree/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 43
+            }
+          ],
+          "passes": 50
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 381,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/interferenta-luminii/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 1
+            }
+          ],
+          "passes": 48
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/interferenta-luminii/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 1
+            }
+          ],
+          "passes": 48
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/laborator-de-mecanica/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "aria-prohibited-attr",
+              "count": 1
+            },
+            {
+              "id": "color-contrast",
+              "count": 2
+            }
+          ],
+          "passes": 49
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/laborator-de-mecanica/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "aria-prohibited-attr",
+              "count": 1
+            },
+            {
+              "id": "color-contrast",
+              "count": 1
+            }
+          ],
+          "passes": 49
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/formarea-anotimpurilor/index.html",
+      "language": "ro",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 3
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 4
+            }
+          ],
+          "passes": 48
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "route": "/simulari/formarea-anotimpurilor/index.html",
+      "language": "en",
+      "states": [
+        {
+          "route": [
+            "initial"
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "count": 3
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "count": 4
+            }
+          ],
+          "passes": 48
+        }
+      ],
+      "complete": true,
+      "responsive": [
+        {
+          "width": 1366,
+          "textScale": 100,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "textScale": 200,
+          "scrollWidth": 1351,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 100,
+          "scrollWidth": 375,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "textScale": 200,
+          "scrollWidth": 375,
+          "overflow": false
+        }
+      ]
+    }
+  ],
+  "recheckOf": null
+}

@@ -1,0 +1,177 @@
+{
+  "390": {
+    "frames": [],
+    "contexts": [
+      "2d",
+      "2d"
+    ],
+    "text": 623,
+    "scroll": 375,
+    "controls": 9,
+    "canvases": [
+      [
+        341,
+        174,
+        682,
+        348,
+        "block"
+      ],
+      [
+        341,
+        124,
+        682,
+        248,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ]
+    ]
+  },
+  "1024": {
+    "frames": [],
+    "contexts": [
+      "2d",
+      "2d"
+    ],
+    "text": 682,
+    "scroll": 1009,
+    "controls": 14,
+    "canvases": [
+      [
+        623,
+        174,
+        1247,
+        348,
+        "block"
+      ],
+      [
+        623,
+        124,
+        1247,
+        248,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ]
+    ]
+  },
+  "1920": {
+    "frames": [],
+    "contexts": [
+      "2d",
+      "2d"
+    ],
+    "text": 686,
+    "scroll": 1920,
+    "controls": 14,
+    "canvases": [
+      [
+        924,
+        174,
+        1848,
+        348,
+        "block"
+      ],
+      [
+        924,
+        124,
+        1848,
+        248,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ]
+    ]
+  },
+  "3840": {
+    "frames": [],
+    "contexts": [
+      "2d",
+      "2d"
+    ],
+    "text": 686,
+    "scroll": 3840,
+    "controls": 14,
+    "canvases": [
+      [
+        924,
+        174,
+        1848,
+        348,
+        "block"
+      ],
+      [
+        924,
+        124,
+        1848,
+        248,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ]
+    ]
+  },
+  "id": "unde-seismice",
+  "errors": [],
+  "http": [],
+  "console": [],
+  "status": 200,
+  "path": "/simulari/unde-seismice/index.html",
+  "hide": {
+    "stopped": [],
+    "afterShow": []
+  },
+  "resume": {
+    "frames": [],
+    "contexts": [
+      "2d",
+      "2d"
+    ],
+    "text": 686,
+    "scroll": 1920,
+    "controls": 14,
+    "canvases": [
+      [
+        924,
+        174,
+        1848,
+        348,
+        "block"
+      ],
+      [
+        924,
+        124,
+        1848,
+        248,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ]
+    ]
+  }
+}

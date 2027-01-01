@@ -1,0 +1,196 @@
+{
+  "390": {
+    "frames": [
+      "animationLoop"
+    ],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 988,
+    "scroll": 375,
+    "controls": 17,
+    "canvases": [
+      [
+        273,
+        208,
+        273,
+        208,
+        "block"
+      ],
+      [
+        273,
+        208,
+        273,
+        208,
+        "block"
+      ],
+      [
+        0,
+        0,
+        320,
+        260,
+        "block"
+      ]
+    ]
+  },
+  "1024": {
+    "frames": [
+      "animationLoop"
+    ],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 1048,
+    "scroll": 1009,
+    "controls": 22,
+    "canvases": [
+      [
+        241,
+        261,
+        241,
+        261,
+        "block"
+      ],
+      [
+        292,
+        261,
+        292,
+        261,
+        "block"
+      ],
+      [
+        0,
+        0,
+        320,
+        260,
+        "block"
+      ]
+    ]
+  },
+  "1920": {
+    "frames": [
+      "animationLoop"
+    ],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 1052,
+    "scroll": 1905,
+    "controls": 22,
+    "canvases": [
+      [
+        402,
+        336,
+        402,
+        336,
+        "block"
+      ],
+      [
+        487,
+        336,
+        487,
+        336,
+        "block"
+      ],
+      [
+        0,
+        0,
+        320,
+        260,
+        "block"
+      ]
+    ]
+  },
+  "3840": {
+    "frames": [
+      "animationLoop"
+    ],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 1052,
+    "scroll": 3840,
+    "controls": 22,
+    "canvases": [
+      [
+        402,
+        336,
+        402,
+        336,
+        "block"
+      ],
+      [
+        487,
+        336,
+        487,
+        336,
+        "block"
+      ],
+      [
+        0,
+        0,
+        320,
+        260,
+        "block"
+      ]
+    ]
+  },
+  "id": "conice",
+  "errors": [],
+  "http": [],
+  "console": [],
+  "status": 200,
+  "path": "/simulari/conice/index.html",
+  "hide": {
+    "stopped": [
+      "animationLoop"
+    ],
+    "afterShow": [
+      "animationLoop"
+    ]
+  },
+  "resume": {
+    "frames": [
+      "animationLoop"
+    ],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 1052,
+    "scroll": 1905,
+    "controls": 22,
+    "canvases": [
+      [
+        402,
+        306,
+        402,
+        306,
+        "block"
+      ],
+      [
+        487,
+        306,
+        487,
+        306,
+        "block"
+      ],
+      [
+        0,
+        0,
+        320,
+        260,
+        "block"
+      ]
+    ]
+  }
+}

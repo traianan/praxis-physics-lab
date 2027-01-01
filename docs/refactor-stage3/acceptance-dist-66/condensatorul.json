@@ -1,0 +1,202 @@
+{
+  "390": {
+    "frames": [
+      "animateCapacitor"
+    ],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 1823,
+    "scroll": 375,
+    "controls": 24,
+    "canvases": [
+      [
+        349,
+        233,
+        698,
+        465,
+        "block"
+      ],
+      [
+        317,
+        160,
+        634,
+        320,
+        "block"
+      ],
+      [
+        0,
+        0,
+        820,
+        340,
+        "block"
+      ]
+    ]
+  },
+  "1024": {
+    "frames": [
+      "animateCapacitor",
+      "anonymous",
+      "anonymous",
+      "s",
+      "anonymous"
+    ],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 1829,
+    "scroll": 1009,
+    "controls": 27,
+    "canvases": [
+      [
+        342,
+        228,
+        684,
+        456,
+        "block"
+      ],
+      [
+        221,
+        160,
+        442,
+        320,
+        "block"
+      ],
+      [
+        0,
+        0,
+        820,
+        340,
+        "block"
+      ]
+    ]
+  },
+  "1920": {
+    "frames": [
+      "animateCapacitor"
+    ],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 1912,
+    "scroll": 1905,
+    "controls": 29,
+    "canvases": [
+      [
+        624,
+        416,
+        1248,
+        832,
+        "block"
+      ],
+      [
+        430,
+        160,
+        860,
+        320,
+        "block"
+      ],
+      [
+        0,
+        0,
+        820,
+        340,
+        "block"
+      ]
+    ]
+  },
+  "3840": {
+    "frames": [
+      "animateCapacitor",
+      "anonymous",
+      "anonymous",
+      "s",
+      "anonymous"
+    ],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 1912,
+    "scroll": 3825,
+    "controls": 29,
+    "canvases": [
+      [
+        624,
+        416,
+        1248,
+        832,
+        "block"
+      ],
+      [
+        430,
+        160,
+        860,
+        320,
+        "block"
+      ],
+      [
+        0,
+        0,
+        820,
+        340,
+        "block"
+      ]
+    ]
+  },
+  "id": "condensatorul",
+  "errors": [],
+  "http": [],
+  "console": [],
+  "status": 200,
+  "path": "/simulari/condensatorul/index.html",
+  "hide": {
+    "stopped": [],
+    "afterShow": [
+      "animateCapacitor"
+    ]
+  },
+  "resume": {
+    "frames": [
+      "animateCapacitor"
+    ],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 1912,
+    "scroll": 1905,
+    "controls": 29,
+    "canvases": [
+      [
+        624,
+        416,
+        1248,
+        832,
+        "block"
+      ],
+      [
+        430,
+        160,
+        860,
+        320,
+        "block"
+      ],
+      [
+        0,
+        0,
+        820,
+        340,
+        "block"
+      ]
+    ]
+  }
+}

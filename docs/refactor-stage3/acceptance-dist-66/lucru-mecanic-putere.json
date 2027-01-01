@@ -1,0 +1,52 @@
+{
+  "390": {
+    "frames": [],
+    "contexts": [],
+    "text": 1591,
+    "scroll": 375,
+    "controls": 23,
+    "canvases": []
+  },
+  "1024": {
+    "frames": [],
+    "contexts": [],
+    "text": 1597,
+    "scroll": 1009,
+    "controls": 23,
+    "canvases": []
+  },
+  "1920": {
+    "frames": [],
+    "contexts": [],
+    "text": 1707,
+    "scroll": 1905,
+    "controls": 26,
+    "canvases": []
+  },
+  "3840": {
+    "frames": [],
+    "contexts": [],
+    "text": 1707,
+    "scroll": 3825,
+    "controls": 26,
+    "canvases": []
+  },
+  "id": "lucru-mecanic-putere",
+  "errors": [],
+  "http": [],
+  "console": [],
+  "status": 200,
+  "path": "/simulari/lucru-mecanic-putere/index.html",
+  "hide": {
+    "stopped": [],
+    "afterShow": []
+  },
+  "resume": {
+    "frames": [],
+    "contexts": [],
+    "text": 1707,
+    "scroll": 1905,
+    "controls": 26,
+    "canvases": []
+  }
+}

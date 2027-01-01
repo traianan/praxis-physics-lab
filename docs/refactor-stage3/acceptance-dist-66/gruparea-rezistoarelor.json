@@ -1,0 +1,58 @@
+{
+  "390": {
+    "frames": [],
+    "contexts": [],
+    "text": 1664,
+    "scroll": 375,
+    "controls": 39,
+    "canvases": []
+  },
+  "1024": {
+    "frames": [
+      "S"
+    ],
+    "contexts": [],
+    "text": 1646,
+    "scroll": 1009,
+    "controls": 35,
+    "canvases": []
+  },
+  "1920": {
+    "frames": [
+      "S"
+    ],
+    "contexts": [],
+    "text": 1729,
+    "scroll": 1905,
+    "controls": 37,
+    "canvases": []
+  },
+  "3840": {
+    "frames": [
+      "S"
+    ],
+    "contexts": [],
+    "text": 1729,
+    "scroll": 3825,
+    "controls": 37,
+    "canvases": []
+  },
+  "id": "gruparea-rezistoarelor",
+  "errors": [],
+  "http": [],
+  "console": [],
+  "status": 200,
+  "path": "/simulari/gruparea-rezistoarelor/index.html",
+  "hide": {
+    "stopped": [],
+    "afterShow": []
+  },
+  "resume": {
+    "frames": [],
+    "contexts": [],
+    "text": 1729,
+    "scroll": 1905,
+    "controls": 37,
+    "canvases": []
+  }
+}

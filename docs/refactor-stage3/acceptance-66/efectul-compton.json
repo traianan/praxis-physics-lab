@@ -1,0 +1,142 @@
+{
+  "390": {
+    "frames": [],
+    "contexts": [
+      "2d",
+      "2d"
+    ],
+    "text": 598,
+    "scroll": 375,
+    "controls": 13,
+    "canvases": [
+      [
+        319,
+        203,
+        637,
+        405,
+        "block"
+      ],
+      [
+        319,
+        80,
+        637,
+        160,
+        "block"
+      ]
+    ]
+  },
+  "1024": {
+    "frames": [],
+    "contexts": [
+      "2d",
+      "2d"
+    ],
+    "text": 662,
+    "scroll": 1009,
+    "controls": 17,
+    "canvases": [
+      [
+        532,
+        184,
+        1065,
+        369,
+        "block"
+      ],
+      [
+        532,
+        80,
+        1065,
+        160,
+        "block"
+      ]
+    ]
+  },
+  "1920": {
+    "frames": [],
+    "contexts": [
+      "2d",
+      "2d"
+    ],
+    "text": 666,
+    "scroll": 1920,
+    "controls": 17,
+    "canvases": [
+      [
+        702,
+        225,
+        1405,
+        450,
+        "block"
+      ],
+      [
+        702,
+        80,
+        1405,
+        160,
+        "block"
+      ]
+    ]
+  },
+  "3840": {
+    "frames": [],
+    "contexts": [
+      "2d",
+      "2d"
+    ],
+    "text": 666,
+    "scroll": 3840,
+    "controls": 17,
+    "canvases": [
+      [
+        702,
+        225,
+        1405,
+        450,
+        "block"
+      ],
+      [
+        702,
+        80,
+        1405,
+        160,
+        "block"
+      ]
+    ]
+  },
+  "id": "efectul-compton",
+  "errors": [],
+  "http": [],
+  "console": [],
+  "status": 200,
+  "path": "/simulari/efectul-compton/index.html",
+  "hide": {
+    "stopped": [],
+    "afterShow": []
+  },
+  "resume": {
+    "frames": [],
+    "contexts": [
+      "2d",
+      "2d"
+    ],
+    "text": 666,
+    "scroll": 1920,
+    "controls": 17,
+    "canvases": [
+      [
+        702,
+        216,
+        1405,
+        432,
+        "block"
+      ],
+      [
+        702,
+        80,
+        1405,
+        160,
+        "block"
+      ]
+    ]
+  }
+}

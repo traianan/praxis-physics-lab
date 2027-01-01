@@ -90,7 +90,7 @@
     var rctx = rcCanvas.getContext('2d');
     var RCW = 820, RCH = 340;
     var mode = 'charge';
-    var t0 = performance.now();
+    var elapsed = 0;
     var DURATION = 3200;
 
     function fit() {
@@ -107,7 +107,7 @@
     fit();
     window.addEventListener('resize', fit);
 
-    function resetAnim() { t0 = performance.now(); }
+    function resetAnim() { elapsed = 0; }
 
     document.querySelectorAll('[data-rc-mode]').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -121,10 +121,8 @@
     var replay = document.getElementById('rcReplay');
     if (replay) replay.addEventListener('click', resetAnim);
 
-    var previous=performance.now();
-    function drawRC(now) {
-      var delta=now-previous;previous=now;
-      if(document.hidden||!rcCanvas.getClientRects().length){t0+=delta;requestAnimationFrame(drawRC);return;}
+    function drawRC(now, delta) {
+      elapsed += delta;
       var w = rcCanvas._w || RCW;
       var h = rcCanvas._h || RCH;
       var dpr = rcCanvas._dpr || 1;
@@ -137,7 +135,7 @@
       var plotH = h - padT - padB;
 
       /* progres 0..1 pe 5τ */
-      var p = Math.min(1, (now - t0) / DURATION);
+      var p = Math.min(1, elapsed / DURATION);
       var tMax = 5;                      /* 5τ */
       var tNow = p * tMax;
 
@@ -254,12 +252,11 @@
       c.restore();
 
       if (p >= 1) {
-        var again = (now - t0 - DURATION) / 2400;
-        if (again > 1.6) t0 = now;
+        var again = (elapsed - DURATION) / 2400;
+        if (again > 1.6) elapsed = 0;
       }
-      requestAnimationFrame(drawRC);
     }
-    requestAnimationFrame(drawRC);
+    window.runCapacitorCanvas(rcCanvas, drawRC);
   }
 
   /* ---------------- quiz ---------------- */

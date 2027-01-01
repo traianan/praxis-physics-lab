@@ -146,7 +146,14 @@
     }
   }
 
+  function stop() {
+    if (raf != null) cancelAnimationFrame(raf);
+    raf = null;
+    last = 0;
+  }
+
   function start() {
+    if (!cv || document.hidden || !motion || state.paused) return;
     if (raf == null) { last = 0; raf = requestAnimationFrame(loop); }
   }
 
@@ -162,9 +169,11 @@
   }
 
   document.addEventListener("visibilitychange", function () {
+    if (document.hidden) stop(); else start();
     if (document.hidden && w.__toneOn) stopAudio();
   });
-  w.addEventListener("pagehide", stopAudio);
+  w.addEventListener("pagehide", function () { stop(); stopAudio(); });
+  w.addEventListener("pageshow", start);
 
   function bind() {
     cv = document.getElementById("waveCanvas");
@@ -203,6 +212,7 @@
     var pause = document.getElementById("showPause");
     pause.addEventListener("change", function () {
       state.paused = pause.checked;
+      if (state.paused) stop(); else start();
       var st = document.getElementById("scopeStatus");
       if (st) st.textContent = state.paused ? "❚❚ îngheţat" : "● rulează";
     });
@@ -230,7 +240,7 @@
   w.PraxWave = {
     bind: bind,
     stopAudio: stopAudio,
-    setMotion: function (v) { motion = v; if (v) { last = 0; start(); } },
+    setMotion: function (v) { motion = v; if (v) start(); else stop(); },
     redraw: draw,
     resize: resize
   };

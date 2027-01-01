@@ -1,0 +1,154 @@
+{
+  "390": {
+    "frames": [
+      "h"
+    ],
+    "contexts": [
+      "2d",
+      "2d"
+    ],
+    "text": 1524,
+    "scroll": 375,
+    "controls": 22,
+    "canvases": [
+      [
+        281,
+        200,
+        562,
+        400,
+        "block"
+      ],
+      [
+        281,
+        208,
+        562,
+        416,
+        "block"
+      ]
+    ]
+  },
+  "1024": {
+    "frames": [
+      "h"
+    ],
+    "contexts": [
+      "2d",
+      "2d"
+    ],
+    "text": 1638,
+    "scroll": 1009,
+    "controls": 29,
+    "canvases": [
+      [
+        444,
+        200,
+        888,
+        400,
+        "block"
+      ],
+      [
+        444,
+        168,
+        888,
+        336,
+        "block"
+      ]
+    ]
+  },
+  "1920": {
+    "frames": [
+      "h"
+    ],
+    "contexts": [
+      "2d",
+      "2d"
+    ],
+    "text": 1642,
+    "scroll": 1905,
+    "controls": 29,
+    "canvases": [
+      [
+        516,
+        200,
+        1032,
+        400,
+        "block"
+      ],
+      [
+        426,
+        168,
+        852,
+        336,
+        "block"
+      ]
+    ]
+  },
+  "3840": {
+    "frames": [
+      "h"
+    ],
+    "contexts": [
+      "2d",
+      "2d"
+    ],
+    "text": 1642,
+    "scroll": 3825,
+    "controls": 29,
+    "canvases": [
+      [
+        516,
+        200,
+        1032,
+        400,
+        "block"
+      ],
+      [
+        426,
+        168,
+        852,
+        336,
+        "block"
+      ]
+    ]
+  },
+  "id": "rezistenta-unui-fir",
+  "errors": [],
+  "http": [],
+  "console": [],
+  "status": 200,
+  "path": "/simulari/rezistenta-unui-fir/index.html",
+  "hide": {
+    "stopped": [],
+    "afterShow": [
+      "h"
+    ]
+  },
+  "resume": {
+    "frames": [
+      "h"
+    ],
+    "contexts": [
+      "2d",
+      "2d"
+    ],
+    "text": 1642,
+    "scroll": 1905,
+    "controls": 29,
+    "canvases": [
+      [
+        516,
+        200,
+        1032,
+        400,
+        "block"
+      ],
+      [
+        426,
+        168,
+        852,
+        336,
+        "block"
+      ]
+    ]
+  }
+}

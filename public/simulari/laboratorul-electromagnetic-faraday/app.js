@@ -3,7 +3,7 @@ import {constrainProbe} from '../../shared/faraday-probe.js';
 import {dipoleField,pickup,movePickup,rlStep,transformer} from '../../shared/faraday-model.js';
 import {DEFAULTS as GENERATOR,stateAt,energyBetween} from '../../shared/generator-model.js';
 import {renderScene,renderGraphs,quantity,number,palette} from './view.js';
-import {pointerToModel,standInfo} from './scene3d.js';
+import {pointerToModel,standInfo,disposeStand} from './scene3d.js';
 import {activities,titles,predictions,limits,notes,questions,buildContent} from './content.js';
 const $=s=>document.querySelector(s),tr=s=>window.PraxisI18n.tr(s),id='laboratorul-electromagnetic-faraday';
 await window.PraxisI18n.init({baseUrl:'../../locales/',namespaceList:labNamespaces['laboratorul-electromagnetic-faraday']});
@@ -96,8 +96,16 @@ const answers={};function feedback(){questions.forEach((q,i)=>{const a=answers[i
 $('#quiz').addEventListener('change',event=>{if(event.target.name?.startsWith('q')){answers[Number(event.target.name.slice(1))]=Number(event.target.value);feedback();}});
 $('#problems').addEventListener('click',event=>{const el=event.target.closest('[data-reference]');if(el){selectTab('experiment');selectActivity(el.dataset.reference);reset();if(active==='magnet')current().p.x=.1;if(active==='rl'){current().p.U=10;current().s=measure(active,current());}draw();$('#play').focus();}});
 function translate(){buildContent(tr);feedback();for(const option of $('#activity').options)option.textContent=tr(titles[option.value]);controls();window.PraxisI18n.apply(document);if(document.documentElement.dataset.praxisStandalone==='true')document.querySelectorAll('[data-library-link],a[href$=".zip"]').forEach(el=>el.hidden=true);draw();}
-document.addEventListener('visibilitychange',()=>{cancel();endDrag();if(!document.hidden)schedule();});window.addEventListener('pagehide',()=>{cancel();endDrag();});window.addEventListener('pageshow',schedule);
-window.addEventListener('praxis-language-change',translate);for(const event of ['resize','praxis-course-presentation-change'])window.addEventListener(event,draw);new ResizeObserver(()=>{if(section==='experiment')draw();}).observe($('.faraday-visual'));
+document.addEventListener('visibilitychange',()=>{cancel();endDrag();if(!document.hidden)schedule();});window.addEventListener('pagehide',event=>{
+ cancel();endDrag();
+ if(event.persisted)return;
+ visualResize.disconnect();
+ window.visualViewport?.removeEventListener('resize',draw);
+ for(const type of ['resize','praxis-course-presentation-change'])window.removeEventListener(type,draw);
+ disposeStand($('#scene'));
+});window.addEventListener('pageshow',schedule);
+window.addEventListener('praxis-language-change',translate);for(const event of ['resize','praxis-course-presentation-change'])window.addEventListener(event,draw);const visualResize=new ResizeObserver(()=>{if(section==='experiment')draw();});
+visualResize.observe($('.faraday-visual'));
 const integration=document.createElement('script');integration.src='../../shared/course.js';integration.dataset.course=id;integration.dataset.title='Laboratorul electromagnetic Faraday';integration.onload=()=>{const subtitle=$('.praxis-lab-intro p');if(subtitle)subtitle.textContent='Câmp magnetic, inducție și transfer de energie';window.PraxisI18n.apply(document);window.PraxisLabWorkspace?.mount();};document.body.append(integration);
 window.PraxisFaraday=Object.freeze({snapshot:()=>structuredClone({active,section,running,parameters:current().p,t:current().t,state:current().s,history:current().history,energy:current().energy,source:current().source,heat:current().heat,dragging:!!drag,scene:standInfo($('#scene'))}),metricsCount:()=>metrics.total.length,startMetrics(){for(const values of Object.values(metrics))values.length=0;recording=true;},stopMetrics(){recording=false;return structuredClone({...metrics,viewport:[innerWidth,innerHeight],dpr:devicePixelRatio,browser:navigator.userAgent});}});
 window.visualViewport?.addEventListener('resize',draw);

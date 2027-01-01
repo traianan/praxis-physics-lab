@@ -22,6 +22,24 @@ type QuizAnswersState = Record<
   { isCorrect: boolean; selectedIdx?: number; numericInput?: string }
 >;
 
+// Keep time across tabs. Only the mounted experiment needs a render per tick.
+function createSimulationClock() {
+  let seconds = 0;
+  const listeners = new Set<() => void>();
+  return {
+    read: () => seconds,
+    subscribe(listener: () => void) {
+      listeners.add(listener);
+      return () => { listeners.delete(listener); };
+    },
+    set(value: number) {
+      if (seconds === value) return;
+      seconds = value;
+      listeners.forEach(listener => listener());
+    },
+  };
+}
+
 export default function App() {
   const [lang, setLang] = useState<Language>('ro');
   const [activeTab, setActiveTab] = useState<MainTab>('experiment');
@@ -47,15 +65,15 @@ export default function App() {
     }
     return 1;
   });
-  const [simTimeSec, setSimTimeSec] = useState<number>(0);
+  const [clock] = useState(createSimulationClock);
 
   // Accessibility & UI Preferences
   const [soundEnabled, setSoundEnabled] = useState<boolean>(() => Boolean(window.PraxisSound?.enabled));
   const [acAudioProbe, setAcAudioProbe] = useState<boolean>(false);
   const [boardMode, setBoardMode] = useState<boolean>(false);
   useEffect(() => {
-    const syncSound = (event: Event) => {
-      const eventEnabled = (event as CustomEvent<{ enabled?: boolean }>).detail?.enabled;
+    const syncSound = (event?: Event) => {
+      const eventEnabled = (event as CustomEvent<{ enabled?: boolean }> | undefined)?.detail?.enabled;
       setSoundEnabled(typeof eventEnabled === 'boolean' ? eventEnabled : Boolean(window.PraxisSound?.enabled));
     };
     syncSound();
@@ -303,7 +321,7 @@ export default function App() {
         const dtReal = Math.min(0.05, (ts - lastTsRef.current) / 1000);
         // Slow-motion factor so 50 Hz cycles (20 ms period) are clearly visible to students
         const visualScale = 0.006 * playbackSpeed;
-        setSimTimeSec((prev) => prev + dtReal * visualScale);
+        clock.set(clock.read() + dtReal * visualScale);
       }
       lastTsRef.current = ts;
       rafId = requestAnimationFrame(tick);
@@ -311,17 +329,17 @@ export default function App() {
 
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [isRunning, playbackSpeed]);
+  }, [isRunning, playbackSpeed, clock]);
 
   const handleStep = () => {
     setIsRunning(false);
     const periodSec = 1 / Math.max(0.1, params.frequencyHz);
-    setSimTimeSec((prev) => prev + periodSec / 12);
+    clock.set(clock.read() + periodSec / 12);
   };
 
   const handleReset = () => {
     setIsRunning(false);
-    setSimTimeSec(0);
+    clock.set(0);
     setParams(DEFAULT_SIMULATION_PARAMS);
   };
 
@@ -415,7 +433,7 @@ export default function App() {
               <ExperimentTab
                 params={params}
                 metrics={metrics}
-                simTimeSec={simTimeSec}
+                clock={clock}
                 isRunning={isRunning}
                 playbackSpeed={playbackSpeed}
                 acAudioProbe={acAudioProbe}

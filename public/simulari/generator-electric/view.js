@@ -3,6 +3,7 @@ import {stateAt} from '../../shared/generator-model.js';
 const tr=s=>window.PraxisI18n.tr(s);
 const number=(n,d=3)=>new Intl.NumberFormat(window.PraxisI18n.locale,{maximumFractionDigits:d}).format(Math.abs(n)<1e-10?0:n);
 let assembly;
+export function disposeScene(){assembly?.dispose();assembly=undefined;}
 export function renderScene(host,s,p){
  if(!assembly)assembly=mountGeneratorScene(host);
  assembly.seek(s,p);

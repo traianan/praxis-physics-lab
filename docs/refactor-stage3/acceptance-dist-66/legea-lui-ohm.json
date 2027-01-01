@@ -1,0 +1,154 @@
+{
+  "390": {
+    "frames": [],
+    "contexts": [
+      "2d",
+      "2d"
+    ],
+    "text": 1269,
+    "scroll": 375,
+    "controls": 27,
+    "canvases": [
+      [
+        294,
+        203,
+        294,
+        203,
+        "block"
+      ],
+      [
+        307,
+        143,
+        307,
+        143,
+        "block"
+      ]
+    ]
+  },
+  "1024": {
+    "frames": [
+      "g"
+    ],
+    "contexts": [
+      "2d",
+      "2d"
+    ],
+    "text": 1282,
+    "scroll": 1009,
+    "controls": 27,
+    "canvases": [
+      [
+        512,
+        184,
+        512,
+        184,
+        "block"
+      ],
+      [
+        382,
+        131,
+        382,
+        131,
+        "block"
+      ]
+    ]
+  },
+  "1920": {
+    "frames": [
+      "g"
+    ],
+    "contexts": [
+      "2d",
+      "2d"
+    ],
+    "text": 1355,
+    "scroll": 1905,
+    "controls": 28,
+    "canvases": [
+      [
+        793,
+        238,
+        793,
+        238,
+        "block"
+      ],
+      [
+        591,
+        184,
+        591,
+        184,
+        "block"
+      ]
+    ]
+  },
+  "3840": {
+    "frames": [
+      "g"
+    ],
+    "contexts": [
+      "2d",
+      "2d"
+    ],
+    "text": 1355,
+    "scroll": 3825,
+    "controls": 28,
+    "canvases": [
+      [
+        793,
+        280,
+        793,
+        280,
+        "block"
+      ],
+      [
+        591,
+        210,
+        591,
+        210,
+        "block"
+      ]
+    ]
+  },
+  "id": "legea-lui-ohm",
+  "errors": [],
+  "http": [],
+  "console": [],
+  "status": 200,
+  "path": "/simulari/legea-lui-ohm/index.html",
+  "hide": {
+    "stopped": [
+      "g"
+    ],
+    "afterShow": [
+      "g"
+    ]
+  },
+  "resume": {
+    "frames": [
+      "g"
+    ],
+    "contexts": [
+      "2d",
+      "2d"
+    ],
+    "text": 1355,
+    "scroll": 1905,
+    "controls": 28,
+    "canvases": [
+      [
+        793,
+        198,
+        793,
+        198,
+        "block"
+      ],
+      [
+        591,
+        153,
+        591,
+        153,
+        "block"
+      ]
+    ]
+  }
+}

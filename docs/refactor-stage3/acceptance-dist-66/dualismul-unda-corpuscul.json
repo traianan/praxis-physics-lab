@@ -1,0 +1,172 @@
+{
+  "390": {
+    "frames": [],
+    "contexts": [
+      "2d"
+    ],
+    "text": 764,
+    "scroll": 375,
+    "controls": 13,
+    "canvases": [
+      [
+        335,
+        236,
+        669,
+        473,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ]
+    ]
+  },
+  "1024": {
+    "frames": [],
+    "contexts": [
+      "2d"
+    ],
+    "text": 770,
+    "scroll": 1009,
+    "controls": 18,
+    "canvases": [
+      [
+        542,
+        215,
+        1084,
+        430,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ]
+    ]
+  },
+  "1920": {
+    "frames": [],
+    "contexts": [
+      "2d"
+    ],
+    "text": 853,
+    "scroll": 1905,
+    "controls": 20,
+    "canvases": [
+      [
+        702,
+        255,
+        1405,
+        510,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ]
+    ]
+  },
+  "3840": {
+    "frames": [],
+    "contexts": [
+      "2d"
+    ],
+    "text": 853,
+    "scroll": 3825,
+    "controls": 20,
+    "canvases": [
+      [
+        702,
+        255,
+        1405,
+        510,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ]
+    ]
+  },
+  "id": "dualismul-unda-corpuscul",
+  "errors": [],
+  "http": [],
+  "console": [],
+  "status": 200,
+  "path": "/simulari/dualismul-unda-corpuscul/index.html",
+  "hide": {
+    "stopped": [],
+    "afterShow": []
+  },
+  "resume": {
+    "frames": [],
+    "contexts": [
+      "2d"
+    ],
+    "text": 853,
+    "scroll": 1905,
+    "controls": 20,
+    "canvases": [
+      [
+        702,
+        252,
+        1405,
+        504,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ]
+    ]
+  }
+}

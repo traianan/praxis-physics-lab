@@ -1,0 +1,116 @@
+{
+  "390": {
+    "frames": [
+      "tt"
+    ],
+    "contexts": [
+      "2d"
+    ],
+    "text": 1151,
+    "scroll": 375,
+    "controls": 35,
+    "canvases": [
+      [
+        315,
+        260,
+        630,
+        520,
+        "block"
+      ]
+    ]
+  },
+  "1024": {
+    "frames": [
+      "tt"
+    ],
+    "contexts": [
+      "2d"
+    ],
+    "text": 1305,
+    "scroll": 1009,
+    "controls": 37,
+    "canvases": [
+      [
+        621,
+        190,
+        1242,
+        380,
+        "block"
+      ]
+    ]
+  },
+  "1920": {
+    "frames": [
+      "tt"
+    ],
+    "contexts": [
+      "2d"
+    ],
+    "text": 1309,
+    "scroll": 1905,
+    "controls": 37,
+    "canvases": [
+      [
+        944,
+        248,
+        1887,
+        497,
+        "block"
+      ]
+    ]
+  },
+  "3840": {
+    "frames": [
+      "tt"
+    ],
+    "contexts": [
+      "2d"
+    ],
+    "text": 1309,
+    "scroll": 3825,
+    "controls": 37,
+    "canvases": [
+      [
+        931,
+        300,
+        1863,
+        600,
+        "block"
+      ]
+    ]
+  },
+  "id": "elemente-de-acustica",
+  "errors": [],
+  "http": [],
+  "console": [],
+  "status": 200,
+  "path": "/simulari/elemente-de-acustica/index.html",
+  "hide": {
+    "stopped": [
+      "tt"
+    ],
+    "afterShow": [
+      "tt"
+    ]
+  },
+  "resume": {
+    "frames": [
+      "tt"
+    ],
+    "contexts": [
+      "2d"
+    ],
+    "text": 1309,
+    "scroll": 1905,
+    "controls": 37,
+    "canvases": [
+      [
+        944,
+        207,
+        1887,
+        414,
+        "block"
+      ]
+    ]
+  }
+}

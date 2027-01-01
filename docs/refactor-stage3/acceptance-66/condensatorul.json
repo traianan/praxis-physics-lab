@@ -1,0 +1,194 @@
+{
+  "390": {
+    "frames": [
+      "animateCapacitor"
+    ],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 1666,
+    "scroll": 375,
+    "controls": 22,
+    "canvases": [
+      [
+        333,
+        222,
+        666,
+        444,
+        "block"
+      ],
+      [
+        301,
+        160,
+        602,
+        320,
+        "block"
+      ],
+      [
+        0,
+        0,
+        820,
+        340,
+        "block"
+      ]
+    ]
+  },
+  "1024": {
+    "frames": [
+      "animateCapacitor"
+    ],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 1747,
+    "scroll": 1009,
+    "controls": 25,
+    "canvases": [
+      [
+        333,
+        222,
+        666,
+        444,
+        "block"
+      ],
+      [
+        214,
+        160,
+        428,
+        320,
+        "block"
+      ],
+      [
+        0,
+        0,
+        820,
+        340,
+        "block"
+      ]
+    ]
+  },
+  "1920": {
+    "frames": [
+      "animateCapacitor"
+    ],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 1751,
+    "scroll": 1905,
+    "controls": 25,
+    "canvases": [
+      [
+        624,
+        416,
+        1248,
+        832,
+        "block"
+      ],
+      [
+        430,
+        160,
+        860,
+        320,
+        "block"
+      ],
+      [
+        0,
+        0,
+        820,
+        340,
+        "block"
+      ]
+    ]
+  },
+  "3840": {
+    "frames": [
+      "animateCapacitor"
+    ],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 1751,
+    "scroll": 3840,
+    "controls": 25,
+    "canvases": [
+      [
+        624,
+        416,
+        1248,
+        832,
+        "block"
+      ],
+      [
+        430,
+        160,
+        860,
+        320,
+        "block"
+      ],
+      [
+        0,
+        0,
+        820,
+        340,
+        "block"
+      ]
+    ]
+  },
+  "id": "condensatorul",
+  "errors": [],
+  "http": [],
+  "console": [],
+  "status": 200,
+  "path": "/simulari/condensatorul/index.html",
+  "hide": {
+    "stopped": [],
+    "afterShow": [
+      "animateCapacitor"
+    ]
+  },
+  "resume": {
+    "frames": [
+      "animateCapacitor"
+    ],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 1751,
+    "scroll": 1905,
+    "controls": 25,
+    "canvases": [
+      [
+        624,
+        416,
+        1248,
+        832,
+        "block"
+      ],
+      [
+        430,
+        160,
+        860,
+        320,
+        "block"
+      ],
+      [
+        0,
+        0,
+        820,
+        340,
+        "block"
+      ]
+    ]
+  }
+}

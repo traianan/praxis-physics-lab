@@ -1,0 +1,58 @@
+{
+  "390": {
+    "frames": [],
+    "contexts": [],
+    "text": 1538,
+    "scroll": 375,
+    "controls": 22,
+    "canvases": []
+  },
+  "1024": {
+    "frames": [
+      "C"
+    ],
+    "contexts": [],
+    "text": 1538,
+    "scroll": 1009,
+    "controls": 22,
+    "canvases": []
+  },
+  "1920": {
+    "frames": [
+      "C"
+    ],
+    "contexts": [],
+    "text": 1538,
+    "scroll": 1905,
+    "controls": 22,
+    "canvases": []
+  },
+  "3840": {
+    "frames": [
+      "C"
+    ],
+    "contexts": [],
+    "text": 1538,
+    "scroll": 3825,
+    "controls": 22,
+    "canvases": []
+  },
+  "id": "interferenta-luminii",
+  "errors": [],
+  "http": [],
+  "console": [],
+  "status": 200,
+  "path": "/simulari/interferenta-luminii/index.html",
+  "hide": {
+    "stopped": [],
+    "afterShow": []
+  },
+  "resume": {
+    "frames": [],
+    "contexts": [],
+    "text": 1538,
+    "scroll": 1905,
+    "controls": 22,
+    "canvases": []
+  }
+}

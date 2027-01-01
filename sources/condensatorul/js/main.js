@@ -4,6 +4,39 @@
 (function () {
   'use strict';
 
+  // Keep the experiment clock independent of time spent on another panel.
+  window.runCapacitorCanvas = function (canvas, draw) {
+    var frame = null, previous = null, suspended = false;
+    function stop() {
+      if (frame !== null) cancelAnimationFrame(frame);
+      frame = previous = null;
+    }
+    function visible() {
+      return !suspended && !document.hidden && canvas.getClientRects().length > 0;
+    }
+    function animateCapacitor(now) {
+      if (!visible()) { stop(); return; }
+      var delta = previous === null ? 0 : now - previous;
+      previous = now;
+      draw(now, delta);
+      frame = requestAnimationFrame(animateCapacitor);
+    }
+    function sync() {
+      if (!visible()) stop();
+      else if (frame === null) frame = requestAnimationFrame(animateCapacitor);
+    }
+    var observer = new ResizeObserver(sync);
+    observer.observe(canvas);
+    document.addEventListener('visibilitychange', sync);
+    window.addEventListener('pagehide', function (event) {
+      suspended = true;
+      stop();
+      if (!event.persisted) observer.disconnect();
+    });
+    window.addEventListener('pageshow', function () { suspended = false; sync(); });
+    sync();
+  };
+
   /* ---------- toast ---------- */
   var host = document.createElement('div');
   host.className = 'toast-host';

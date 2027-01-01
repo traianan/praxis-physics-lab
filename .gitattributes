@@ -1,3 +1,9 @@
 # Import snapshots are evidence: preserve their original bytes on every platform.
 sources/** -text whitespace=cr-at-eol
 public/simulari/chitara-acustica-virtuala/index.html text eol=lf
+public/offline/archives.json text eol=lf
+# The import checks compare these text assets byte for byte with LF originals.
+public/simulari/calorimetrie/**/*.css text eol=lf
+public/simulari/calorimetrie/icons/icon.svg text eol=lf
+public/simulari/notiuni-termodinamice/**/*.css text eol=lf
+public/simulari/notiuni-termodinamice/icons/icon.svg text eol=lf

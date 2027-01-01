@@ -1,0 +1,172 @@
+{
+  "390": {
+    "frames": [],
+    "contexts": [
+      "2d"
+    ],
+    "text": 959,
+    "scroll": 375,
+    "controls": 17,
+    "canvases": [
+      [
+        333,
+        272,
+        666,
+        544,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ]
+    ]
+  },
+  "1024": {
+    "frames": [],
+    "contexts": [
+      "2d"
+    ],
+    "text": 965,
+    "scroll": 1009,
+    "controls": 24,
+    "canvases": [
+      [
+        553,
+        276,
+        1105,
+        553,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ]
+    ]
+  },
+  "1920": {
+    "frames": [],
+    "contexts": [
+      "2d"
+    ],
+    "text": 1048,
+    "scroll": 1905,
+    "controls": 26,
+    "canvases": [
+      [
+        707,
+        320,
+        1414,
+        640,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ]
+    ]
+  },
+  "3840": {
+    "frames": [],
+    "contexts": [
+      "2d"
+    ],
+    "text": 1048,
+    "scroll": 3825,
+    "controls": 26,
+    "canvases": [
+      [
+        707,
+        320,
+        1414,
+        640,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ]
+    ]
+  },
+  "id": "mecanica-cereasca",
+  "errors": [],
+  "http": [],
+  "console": [],
+  "status": 200,
+  "path": "/simulari/mecanica-cereasca/index.html",
+  "hide": {
+    "stopped": [],
+    "afterShow": []
+  },
+  "resume": {
+    "frames": [],
+    "contexts": [
+      "2d"
+    ],
+    "text": 1048,
+    "scroll": 1905,
+    "controls": 26,
+    "canvases": [
+      [
+        715,
+        320,
+        1430,
+        640,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ]
+    ]
+  }
+}

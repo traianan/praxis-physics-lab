@@ -14,7 +14,7 @@ html=html.replace(/<header class="topbar">[\s\S]*?<\/header>/,'').replace(/<foot
  .replace('<body>','<body data-praxis-course="'+id+'" data-praxis-laboratory="true" data-praxis-adaptive-lab="true">')
  .replace('<div class="wrap">','<main id="praxis-original" class="wrap" tabindex="-1">').replace(/<\/div>\s*<script src="lesson.js">/,'</main><script src="lesson.js">')
  .replace('id="btnDownload"','id="btnDownload" data-offline-download').replace('Descarcă lecția (HTML)','Descarcă lecția (ZIP)');
-html=html.replace(/<button class="pill" id="btnPrefs"[^>]*>[\s\S]*?<\/button>/,'').replace('class="popover" id="prefsPanel"','class="quadratic-preferences" id="prefsPanel"');
+html=html.replace(/<button\b[^>]*\bid="btnPrefs"[^>]*>[\s\S]*?<\/button>/,'').replace('class="popover" id="prefsPanel"','class="quadratic-preferences" id="prefsPanel"');
 html=html.replaceAll('<h4>','<p class="quadratic-preferences-heading" id="quadratic-graph-options-title">').replaceAll('</h4>','</p>')
  .replace('class="quadratic-preferences" id="prefsPanel"','class="quadratic-preferences" id="prefsPanel" role="group" aria-labelledby="quadratic-graph-options-title"');
 html=html.replaceAll('class="ctl-row"','class="ctl-row praxis-range-stepper"');

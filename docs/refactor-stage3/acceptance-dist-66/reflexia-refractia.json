@@ -1,0 +1,234 @@
+{
+  "390": {
+    "frames": [
+      "frame"
+    ],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 1121,
+    "scroll": 380,
+    "controls": 18,
+    "canvases": [
+      [
+        278,
+        273,
+        278,
+        273,
+        "block"
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        "block"
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        "block"
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        "block"
+      ]
+    ]
+  },
+  "1024": {
+    "frames": [
+      "frame"
+    ],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 1127,
+    "scroll": 1014,
+    "controls": 18,
+    "canvases": [
+      [
+        598,
+        586,
+        598,
+        586,
+        "block"
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        "block"
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        "block"
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        "block"
+      ]
+    ]
+  },
+  "1920": {
+    "frames": [
+      "frame"
+    ],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 1210,
+    "scroll": 1910,
+    "controls": 20,
+    "canvases": [
+      [
+        513,
+        503,
+        513,
+        503,
+        "block"
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        "block"
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        "block"
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        "block"
+      ]
+    ]
+  },
+  "3840": {
+    "frames": [
+      "frame"
+    ],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 1210,
+    "scroll": 3830,
+    "controls": 20,
+    "canvases": [
+      [
+        513,
+        503,
+        513,
+        503,
+        "block"
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        "block"
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        "block"
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        "block"
+      ]
+    ]
+  },
+  "id": "reflexia-refractia",
+  "errors": [],
+  "http": [],
+  "console": [],
+  "status": 200,
+  "path": "/simulari/reflexia-refractia/index.html",
+  "hide": {
+    "stopped": [],
+    "afterShow": [
+      "frame"
+    ]
+  },
+  "resume": {
+    "frames": [
+      "frame"
+    ],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 1210,
+    "scroll": 1910,
+    "controls": 20,
+    "canvases": [
+      [
+        513,
+        503,
+        513,
+        503,
+        "block"
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        "block"
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        "block"
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        "block"
+      ]
+    ]
+  }
+}

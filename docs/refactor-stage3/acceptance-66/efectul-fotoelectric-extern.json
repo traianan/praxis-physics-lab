@@ -1,0 +1,119 @@
+{
+  "390": {
+    "frames": [],
+    "contexts": [
+      "2d",
+      "2d"
+    ],
+    "text": 896,
+    "scroll": 375,
+    "controls": 16,
+    "canvases": [
+      [
+        654,
+        420,
+        654,
+        420,
+        "block"
+      ]
+    ]
+  },
+  "1024": {
+    "frames": [],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 972,
+    "scroll": 1009,
+    "controls": 23,
+    "canvases": [
+      [
+        524,
+        420,
+        524,
+        420,
+        "block"
+      ]
+    ]
+  },
+  "1920": {
+    "frames": [],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 976,
+    "scroll": 1920,
+    "controls": 23,
+    "canvases": [
+      [
+        690,
+        420,
+        690,
+        420,
+        "block"
+      ]
+    ]
+  },
+  "3840": {
+    "frames": [],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 976,
+    "scroll": 3840,
+    "controls": 23,
+    "canvases": [
+      [
+        690,
+        420,
+        690,
+        420,
+        "block"
+      ]
+    ]
+  },
+  "id": "efectul-fotoelectric-extern",
+  "errors": [],
+  "http": [],
+  "console": [],
+  "status": 200,
+  "path": "/simulari/efectul-fotoelectric-extern/index.html",
+  "hide": {
+    "stopped": [],
+    "afterShow": []
+  },
+  "resume": {
+    "frames": [],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d",
+      "2d",
+      "2d",
+      "2d",
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 976,
+    "scroll": 1905,
+    "controls": 23,
+    "canvases": [
+      [
+        690,
+        420,
+        690,
+        420,
+        "block"
+      ]
+    ]
+  }
+}

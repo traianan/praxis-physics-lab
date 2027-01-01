@@ -1,0 +1,73 @@
+{
+  "390": {
+    "frames": [
+      "loop",
+      "loop"
+    ],
+    "contexts": [],
+    "text": 781,
+    "scroll": 375,
+    "controls": 13,
+    "canvases": []
+  },
+  "1024": {
+    "frames": [
+      "loop",
+      "loop"
+    ],
+    "contexts": [],
+    "text": 865,
+    "scroll": 1009,
+    "controls": 22,
+    "canvases": []
+  },
+  "1920": {
+    "frames": [
+      "loop",
+      "loop"
+    ],
+    "contexts": [],
+    "text": 869,
+    "scroll": 1920,
+    "controls": 22,
+    "canvases": []
+  },
+  "3840": {
+    "frames": [
+      "loop",
+      "loop"
+    ],
+    "contexts": [],
+    "text": 869,
+    "scroll": 3840,
+    "controls": 22,
+    "canvases": []
+  },
+  "id": "retele-electrice",
+  "errors": [],
+  "http": [],
+  "console": [],
+  "status": 200,
+  "path": "/simulari/retele-electrice/index.html",
+  "hide": {
+    "stopped": [
+      "loop",
+      "loop"
+    ],
+    "afterShow": [
+      "loop",
+      "loop"
+    ]
+  },
+  "resume": {
+    "frames": [
+      "loop",
+      "loop"
+    ],
+    "contexts": [],
+    "text": 869,
+    "scroll": 1905,
+    "controls": 22,
+    "canvases": []
+  }
+}

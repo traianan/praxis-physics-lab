@@ -26,7 +26,7 @@ body[data-praxis-workspace] .praxis-workspace-activities{display:flex;flex-wrap:
 body[data-praxis-workspace] .praxis-workspace-activities button{min-height:44px;padding:8px 12px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--praxis-color-primary);font:600 var(--praxis-text-label)/1.4 var(--praxis-font-ui);white-space:normal;text-align:left}
 body[data-praxis-workspace] .praxis-workspace-activities button[aria-pressed=true]{background:var(--praxis-color-primary);color:var(--praxis-color-surface)}
 body[data-praxis-workspace] [data-workspace-layout=reading]{display:flex!important;flex-direction:column;gap:12px!important}
-body[data-praxis-workspace] [data-workspace-layout=reading]>:not(.praxis-workspace-disclosure){width:100%;order:0}
+body[data-praxis-workspace] [data-workspace-layout=reading]>:not(.praxis-workspace-disclosure):not(.praxis-lab-accessible-title){width:100%;order:0}
 body[data-praxis-workspace] [data-workspace-layout=reading]>.praxis-workspace-disclosure{order:1;width:100%;margin:0}
 body[data-praxis-workspace] [data-workspace-layout=reading] .fig{width:100%;max-width:none}
 body[data-praxis-workspace] [data-workspace-layout=motion]>.sim-side .transport{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;border-bottom:1px solid var(--praxis-color-border);padding-bottom:10px}

@@ -1,0 +1,187 @@
+{
+  "390": {
+    "frames": [],
+    "contexts": [
+      "2d",
+      "2d"
+    ],
+    "text": 1322,
+    "scroll": 375,
+    "controls": 28,
+    "canvases": [
+      [
+        275,
+        278,
+        550,
+        556,
+        "block"
+      ],
+      [
+        277,
+        150,
+        554,
+        300,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ]
+    ]
+  },
+  "1024": {
+    "frames": [
+      "C"
+    ],
+    "contexts": [
+      "2d",
+      "2d"
+    ],
+    "text": 1360,
+    "scroll": 1009,
+    "controls": 34,
+    "canvases": [
+      [
+        514,
+        278,
+        1028,
+        556,
+        "block"
+      ],
+      [
+        151,
+        150,
+        302,
+        300,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ]
+    ]
+  },
+  "1920": {
+    "frames": [
+      "C"
+    ],
+    "contexts": [
+      "2d",
+      "2d"
+    ],
+    "text": 1443,
+    "scroll": 1905,
+    "controls": 36,
+    "canvases": [
+      [
+        696,
+        278,
+        1392,
+        556,
+        "block"
+      ],
+      [
+        258,
+        150,
+        516,
+        300,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ]
+    ]
+  },
+  "3840": {
+    "frames": [
+      "C"
+    ],
+    "contexts": [
+      "2d",
+      "2d"
+    ],
+    "text": 1443,
+    "scroll": 3825,
+    "controls": 36,
+    "canvases": [
+      [
+        696,
+        278,
+        1392,
+        556,
+        "block"
+      ],
+      [
+        258,
+        150,
+        516,
+        300,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ]
+    ]
+  },
+  "id": "transformarea-politropa",
+  "errors": [],
+  "http": [],
+  "console": [],
+  "status": 200,
+  "path": "/simulari/transformarea-politropa/index.html",
+  "hide": {
+    "stopped": [],
+    "afterShow": [
+      "C"
+    ]
+  },
+  "resume": {
+    "frames": [
+      "C"
+    ],
+    "contexts": [
+      "2d",
+      "2d"
+    ],
+    "text": 1443,
+    "scroll": 1905,
+    "controls": 36,
+    "canvases": [
+      [
+        696,
+        278,
+        1392,
+        556,
+        "block"
+      ],
+      [
+        258,
+        150,
+        516,
+        300,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ]
+    ]
+  }
+}

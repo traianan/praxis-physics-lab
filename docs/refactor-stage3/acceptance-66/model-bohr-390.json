@@ -1,0 +1,67 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "scroll": [
+    375,
+    2784
+  ],
+  "offenders": [
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "class": "px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg border transition-colors whitespace-nowrap shr",
+      "left": 620,
+      "right": 773,
+      "width": 153,
+      "scroll": 151,
+      "client": 151,
+      "overflow": "visible"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "class": "px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg border transition-colors whitespace-nowrap shr",
+      "left": 450,
+      "right": 614,
+      "width": 164,
+      "scroll": 162,
+      "client": 162,
+      "overflow": "visible"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "class": "inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg border transiti",
+      "left": 476,
+      "right": 579,
+      "width": 103,
+      "scroll": 101,
+      "client": 101,
+      "overflow": "visible"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "class": "inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg border transiti",
+      "left": 369,
+      "right": 470,
+      "width": 101,
+      "scroll": 99,
+      "client": 99,
+      "overflow": "visible"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "class": "px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg border transition-colors whitespace-nowrap shr",
+      "left": 319,
+      "right": 444,
+      "width": 126,
+      "scroll": 124,
+      "client": 124,
+      "overflow": "visible"
+    }
+  ]
+}

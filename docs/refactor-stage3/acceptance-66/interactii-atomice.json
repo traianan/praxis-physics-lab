@@ -1,0 +1,119 @@
+{
+  "390": {
+    "frames": [
+      "loop"
+    ],
+    "contexts": [
+      "2d"
+    ],
+    "text": 1281,
+    "scroll": 375,
+    "controls": 15,
+    "canvases": [
+      [
+        341,
+        448,
+        682,
+        896,
+        "block"
+      ]
+    ]
+  },
+  "1024": {
+    "frames": [
+      "loop"
+    ],
+    "contexts": [
+      "2d"
+    ],
+    "text": 1355,
+    "scroll": 1009,
+    "controls": 15,
+    "canvases": [
+      [
+        975,
+        544,
+        1950,
+        1088,
+        "block"
+      ]
+    ]
+  },
+  "1920": {
+    "frames": [
+      "loop",
+      "s"
+    ],
+    "contexts": [
+      "2d"
+    ],
+    "text": 1360,
+    "scroll": 1905,
+    "controls": 15,
+    "canvases": [
+      [
+        758,
+        400,
+        1516,
+        800,
+        "block"
+      ]
+    ]
+  },
+  "3840": {
+    "frames": [
+      "loop",
+      "s"
+    ],
+    "contexts": [
+      "2d"
+    ],
+    "text": 1361,
+    "scroll": 3840,
+    "controls": 15,
+    "canvases": [
+      [
+        758,
+        400,
+        1516,
+        800,
+        "block"
+      ]
+    ]
+  },
+  "id": "interactii-atomice",
+  "errors": [],
+  "http": [],
+  "console": [],
+  "status": 200,
+  "path": "/simulari/interactii-atomice/index.html",
+  "hide": {
+    "stopped": [
+      "loop"
+    ],
+    "afterShow": [
+      "loop"
+    ]
+  },
+  "resume": {
+    "frames": [
+      "loop",
+      "s"
+    ],
+    "contexts": [
+      "2d"
+    ],
+    "text": 1359,
+    "scroll": 1905,
+    "controls": 15,
+    "canvases": [
+      [
+        758,
+        400,
+        1516,
+        800,
+        "block"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "390": {
+    "frames": [],
+    "contexts": [],
+    "text": 823,
+    "scroll": 375,
+    "controls": 14,
+    "canvases": []
+  },
+  "1024": {
+    "frames": [],
+    "contexts": [],
+    "text": 902,
+    "scroll": 1009,
+    "controls": 18,
+    "canvases": []
+  },
+  "1920": {
+    "frames": [],
+    "contexts": [],
+    "text": 906,
+    "scroll": 1920,
+    "controls": 18,
+    "canvases": []
+  },
+  "3840": {
+    "frames": [],
+    "contexts": [],
+    "text": 906,
+    "scroll": 3840,
+    "controls": 18,
+    "canvases": []
+  },
+  "id": "legea-lui-hooke",
+  "errors": [],
+  "http": [],
+  "console": [],
+  "status": 200,
+  "path": "/simulari/legea-lui-hooke/index.html",
+  "hide": {
+    "stopped": [],
+    "afterShow": []
+  },
+  "resume": {
+    "frames": [],
+    "contexts": [],
+    "text": 906,
+    "scroll": 1920,
+    "controls": 18,
+    "canvases": []
+  }
+}

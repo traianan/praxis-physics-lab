@@ -1,0 +1,221 @@
+{
+  "390": {
+    "frames": [
+      "loop"
+    ],
+    "contexts": [
+      "2d"
+    ],
+    "text": 751,
+    "scroll": 375,
+    "controls": 14,
+    "canvases": [
+      [
+        0,
+        0,
+        2968,
+        760,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ]
+    ]
+  },
+  "1024": {
+    "frames": [
+      "loop"
+    ],
+    "contexts": [
+      "2d"
+    ],
+    "text": 757,
+    "scroll": 1009,
+    "controls": 14,
+    "canvases": [
+      [
+        0,
+        0,
+        2968,
+        760,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ]
+    ]
+  },
+  "1920": {
+    "frames": [
+      "loop"
+    ],
+    "contexts": [
+      "2d"
+    ],
+    "text": 840,
+    "scroll": 1905,
+    "controls": 16,
+    "canvases": [
+      [
+        0,
+        0,
+        2968,
+        760,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ]
+    ]
+  },
+  "3840": {
+    "frames": [
+      "loop"
+    ],
+    "contexts": [
+      "2d"
+    ],
+    "text": 840,
+    "scroll": 3825,
+    "controls": 16,
+    "canvases": [
+      [
+        0,
+        0,
+        2968,
+        760,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ]
+    ]
+  },
+  "id": "miscarea-curbilinie-plana",
+  "errors": [],
+  "http": [],
+  "console": [],
+  "status": 200,
+  "path": "/simulari/miscarea-curbilinie-plana/index.html",
+  "hide": {
+    "stopped": [
+      "loop"
+    ],
+    "afterShow": [
+      "loop"
+    ]
+  },
+  "resume": {
+    "frames": [
+      "loop"
+    ],
+    "contexts": [
+      "2d"
+    ],
+    "text": 840,
+    "scroll": 1905,
+    "controls": 16,
+    "canvases": [
+      [
+        0,
+        0,
+        2968,
+        760,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "390": {
+    "frames": [],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 1016,
+    "scroll": 375,
+    "controls": 16,
+    "canvases": [
+      [
+        662,
+        260,
+        662,
+        260,
+        "block"
+      ]
+    ]
+  },
+  "1024": {
+    "frames": [],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 1085,
+    "scroll": 1009,
+    "controls": 23,
+    "canvases": [
+      [
+        1202,
+        260,
+        1202,
+        260,
+        "block"
+      ]
+    ]
+  },
+  "1920": {
+    "frames": [],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 1069,
+    "scroll": 1920,
+    "controls": 23,
+    "canvases": [
+      [
+        672,
+        540,
+        672,
+        540,
+        "block"
+      ]
+    ]
+  },
+  "3840": {
+    "frames": [],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 1069,
+    "scroll": 3840,
+    "controls": 23,
+    "canvases": [
+      [
+        672,
+        540,
+        672,
+        540,
+        "block"
+      ]
+    ]
+  },
+  "id": "miscarea-in-camp-gravitational",
+  "errors": [],
+  "http": [],
+  "console": [],
+  "status": 200,
+  "path": "/simulari/miscarea-in-camp-gravitational/index.html",
+  "hide": {
+    "stopped": [],
+    "afterShow": []
+  },
+  "resume": {
+    "frames": [],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d",
+      "2d",
+      "2d",
+      "2d",
+      "2d",
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 1069,
+    "scroll": 1905,
+    "controls": 23,
+    "canvases": [
+      [
+        672,
+        540,
+        672,
+        540,
+        "block"
+      ]
+    ]
+  }
+}

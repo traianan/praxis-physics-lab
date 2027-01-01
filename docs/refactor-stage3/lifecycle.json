@@ -1,0 +1,92 @@
+[
+  {
+    "route": "generator-electric",
+    "cycle": 1,
+    "heap_after_gc_mib": 1.147,
+    "nodes_after": 540,
+    "documents_after": 7,
+    "js_event_listeners_after": 0,
+    "mounted_nodes": 5030
+  },
+  {
+    "route": "generator-electric",
+    "cycle": 2,
+    "heap_after_gc_mib": 1.149,
+    "nodes_after": 540,
+    "documents_after": 7,
+    "js_event_listeners_after": 0,
+    "mounted_nodes": 5041
+  },
+  {
+    "route": "generator-electric",
+    "cycle": 3,
+    "heap_after_gc_mib": 1.15,
+    "nodes_after": 540,
+    "documents_after": 7,
+    "js_event_listeners_after": 0,
+    "mounted_nodes": 5041
+  },
+  {
+    "route": "generator-electric",
+    "cycle": 4,
+    "heap_after_gc_mib": 1.15,
+    "nodes_after": 540,
+    "documents_after": 7,
+    "js_event_listeners_after": 0,
+    "mounted_nodes": 5041
+  },
+  {
+    "route": "generator-electric",
+    "cycle": 5,
+    "heap_after_gc_mib": 1.152,
+    "nodes_after": 540,
+    "documents_after": 7,
+    "js_event_listeners_after": 0,
+    "mounted_nodes": 5041
+  },
+  {
+    "route": "laboratorul-electromagnetic-faraday",
+    "cycle": 1,
+    "heap_after_gc_mib": 1.153,
+    "nodes_after": 22,
+    "documents_after": 6,
+    "js_event_listeners_after": 0,
+    "mounted_nodes": 2599
+  },
+  {
+    "route": "laboratorul-electromagnetic-faraday",
+    "cycle": 2,
+    "heap_after_gc_mib": 1.153,
+    "nodes_after": 22,
+    "documents_after": 6,
+    "js_event_listeners_after": 0,
+    "mounted_nodes": 2589
+  },
+  {
+    "route": "laboratorul-electromagnetic-faraday",
+    "cycle": 3,
+    "heap_after_gc_mib": 1.153,
+    "nodes_after": 22,
+    "documents_after": 6,
+    "js_event_listeners_after": 0,
+    "mounted_nodes": 2589
+  },
+  {
+    "route": "laboratorul-electromagnetic-faraday",
+    "cycle": 4,
+    "heap_after_gc_mib": 1.153,
+    "nodes_after": 22,
+    "documents_after": 6,
+    "js_event_listeners_after": 0,
+    "mounted_nodes": 2593
+  },
+  {
+    "route": "laboratorul-electromagnetic-faraday",
+    "cycle": 5,
+    "heap_after_gc_mib": 1.153,
+    "nodes_after": 22,
+    "documents_after": 6,
+    "js_event_listeners_after": 0,
+    "mounted_nodes": 2589
+  }
+]

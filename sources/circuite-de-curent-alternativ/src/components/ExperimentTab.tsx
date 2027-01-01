@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import {
   Activity,
   AlertOctagon,
@@ -68,7 +68,7 @@ import { SpectrumAnalysisPanel } from './SpectrumAnalysisPanel';
 interface ExperimentTabProps {
   params: SimulationParams;
   metrics: ComputedMetrics;
-  simTimeSec: number;
+  clock: { read: () => number; subscribe: (listener: () => void) => () => void };
   isRunning: boolean;
   playbackSpeed: number;
   acAudioProbe: boolean;
@@ -184,7 +184,7 @@ const ParamSliderControl: React.FC<ParamSliderProps> = ({
 export const ExperimentTab: React.FC<ExperimentTabProps> = ({
   params,
   metrics,
-  simTimeSec,
+  clock,
   isRunning,
   playbackSpeed,
   acAudioProbe,
@@ -203,6 +203,7 @@ export const ExperimentTab: React.FC<ExperimentTabProps> = ({
   onClearMeasurements,
   onChangeExperimentNotes,
 }) => {
+  const simTimeSec = useSyncExternalStore(clock.subscribe, clock.read);
   const [showCommandsHelp, setShowCommandsHelp] = useState(false);
   const [showDataPanel, setShowDataPanel] = useState(false);
   const [subView, setSubView] = useState<'circuit' | 'phasors' | 'frequency' | 'oscilloscope' | 'power' | 'spectrum'>('circuit');

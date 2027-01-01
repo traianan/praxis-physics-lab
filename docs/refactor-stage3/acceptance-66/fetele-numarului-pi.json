@@ -1,0 +1,117 @@
+{
+  "390": {
+    "frames": [
+      "tick"
+    ],
+    "contexts": [
+      "2d"
+    ],
+    "text": 3584,
+    "scroll": 375,
+    "controls": 4,
+    "canvases": [
+      [
+        0,
+        0,
+        760,
+        500,
+        "block"
+      ]
+    ]
+  },
+  "1024": {
+    "frames": [
+      "tick"
+    ],
+    "contexts": [
+      "2d"
+    ],
+    "text": 3656,
+    "scroll": 1009,
+    "controls": 9,
+    "canvases": [
+      [
+        0,
+        0,
+        760,
+        500,
+        "block"
+      ]
+    ]
+  },
+  "1920": {
+    "frames": [
+      "tick"
+    ],
+    "contexts": [
+      "2d"
+    ],
+    "text": 3660,
+    "scroll": 1905,
+    "controls": 9,
+    "canvases": [
+      [
+        0,
+        0,
+        760,
+        500,
+        "block"
+      ]
+    ]
+  },
+  "3840": {
+    "frames": [
+      "tick"
+    ],
+    "contexts": [
+      "2d"
+    ],
+    "text": 3660,
+    "scroll": 3840,
+    "controls": 9,
+    "canvases": [
+      [
+        0,
+        0,
+        760,
+        500,
+        "block"
+      ]
+    ]
+  },
+  "id": "fetele-numarului-pi",
+  "errors": [],
+  "http": [],
+  "console": [],
+  "status": 200,
+  "path": "/simulari/fetele-numarului-pi/index.html",
+  "hide": {
+    "stopped": [
+      "tick"
+    ],
+    "afterShow": [
+      "tick",
+      "wakeEngine"
+    ]
+  },
+  "resume": {
+    "frames": [
+      "tick"
+    ],
+    "contexts": [
+      "2d"
+    ],
+    "text": 3660,
+    "scroll": 1905,
+    "controls": 9,
+    "canvases": [
+      [
+        0,
+        0,
+        760,
+        500,
+        "block"
+      ]
+    ]
+  }
+}

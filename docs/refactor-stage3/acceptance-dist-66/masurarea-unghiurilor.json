@@ -1,0 +1,52 @@
+{
+  "390": {
+    "frames": [],
+    "contexts": [],
+    "text": 732,
+    "scroll": 375,
+    "controls": 14,
+    "canvases": []
+  },
+  "1024": {
+    "frames": [],
+    "contexts": [],
+    "text": 738,
+    "scroll": 1009,
+    "controls": 20,
+    "canvases": []
+  },
+  "1920": {
+    "frames": [],
+    "contexts": [],
+    "text": 821,
+    "scroll": 1905,
+    "controls": 22,
+    "canvases": []
+  },
+  "3840": {
+    "frames": [],
+    "contexts": [],
+    "text": 821,
+    "scroll": 3825,
+    "controls": 22,
+    "canvases": []
+  },
+  "id": "masurarea-unghiurilor",
+  "errors": [],
+  "http": [],
+  "console": [],
+  "status": 200,
+  "path": "/simulari/masurarea-unghiurilor/index.html",
+  "hide": {
+    "stopped": [],
+    "afterShow": []
+  },
+  "resume": {
+    "frames": [],
+    "contexts": [],
+    "text": 821,
+    "scroll": 1905,
+    "controls": 22,
+    "canvases": []
+  }
+}

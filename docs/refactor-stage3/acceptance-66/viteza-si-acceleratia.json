@@ -1,0 +1,182 @@
+{
+  "390": {
+    "frames": [],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 6460,
+    "scroll": 375,
+    "controls": 15,
+    "canvases": [
+      [
+        0,
+        0,
+        920,
+        500,
+        "block"
+      ],
+      [
+        0,
+        0,
+        920,
+        520,
+        "block"
+      ],
+      [
+        0,
+        0,
+        920,
+        470,
+        "block"
+      ]
+    ]
+  },
+  "1024": {
+    "frames": [],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 6520,
+    "scroll": 1009,
+    "controls": 15,
+    "canvases": [
+      [
+        0,
+        0,
+        920,
+        500,
+        "block"
+      ],
+      [
+        0,
+        0,
+        920,
+        520,
+        "block"
+      ],
+      [
+        0,
+        0,
+        920,
+        470,
+        "block"
+      ]
+    ]
+  },
+  "1920": {
+    "frames": [],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 6537,
+    "scroll": 1905,
+    "controls": 15,
+    "canvases": [
+      [
+        0,
+        0,
+        920,
+        500,
+        "block"
+      ],
+      [
+        0,
+        0,
+        920,
+        520,
+        "block"
+      ],
+      [
+        0,
+        0,
+        920,
+        470,
+        "block"
+      ]
+    ]
+  },
+  "3840": {
+    "frames": [],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 6537,
+    "scroll": 3840,
+    "controls": 15,
+    "canvases": [
+      [
+        0,
+        0,
+        920,
+        500,
+        "block"
+      ],
+      [
+        0,
+        0,
+        920,
+        520,
+        "block"
+      ],
+      [
+        0,
+        0,
+        920,
+        470,
+        "block"
+      ]
+    ]
+  },
+  "id": "viteza-si-acceleratia",
+  "errors": [],
+  "http": [],
+  "console": [],
+  "status": 200,
+  "path": "/simulari/viteza-si-acceleratia/index.html",
+  "hide": {
+    "stopped": [],
+    "afterShow": []
+  },
+  "resume": {
+    "frames": [],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 6537,
+    "scroll": 1905,
+    "controls": 15,
+    "canvases": [
+      [
+        0,
+        0,
+        920,
+        500,
+        "block"
+      ],
+      [
+        0,
+        0,
+        920,
+        520,
+        "block"
+      ],
+      [
+        0,
+        0,
+        920,
+        470,
+        "block"
+      ]
+    ]
+  }
+}

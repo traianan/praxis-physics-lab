@@ -26,3 +26,16 @@ test('reference, Faraday, limits, conservation and stable energy',async()=>{
  const t=.031,h=1e-7;close(s(p,t).emf,-p.N*(s(p,t+h).flux-s(p,t-h).flux)/(2*h),1e-7);
  close(e(p,0,.2).mechanical,e(p,0,.07).mechanical+e(p,.07,.2).mechanical);
 });
+
+test('one full turn from a nonzero phase conserves energy for both rotation directions',async()=>{
+ const {DEFAULTS,energyBetween}=await import(moduleUrl);
+ // N B A = 1 Wb, |omega| = 2 rad/s, R + r = 4 ohm. Mean power = 0.5 W.
+ for(const omega of [-2,2]){
+  const p={...DEFAULTS,N:100,B:1,A:.01,R:3,r:1,theta0:.37,omega};
+  const e=energyBetween(p,1,1+Math.PI);
+  close(e.mechanical,Math.PI/2);
+  close(e.load,3*Math.PI/8);
+  close(e.copper,Math.PI/8);
+  assert.deepEqual(energyBetween({...p,open:true},1,1+Math.PI),{mechanical:0,load:0,copper:0});
+ }
+});

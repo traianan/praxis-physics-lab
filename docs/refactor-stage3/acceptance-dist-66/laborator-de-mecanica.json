@@ -1,0 +1,302 @@
+{
+  "390": {
+    "frames": [
+      "frameLoop"
+    ],
+    "contexts": [
+      "2d",
+      "2d"
+    ],
+    "text": 1950,
+    "scroll": 375,
+    "controls": 45,
+    "canvases": [
+      [
+        285,
+        160,
+        1000,
+        560,
+        "block"
+      ],
+      [
+        269,
+        57,
+        900,
+        190,
+        "block"
+      ],
+      [
+        0,
+        0,
+        720,
+        300,
+        "block"
+      ],
+      [
+        0,
+        0,
+        720,
+        300,
+        "block"
+      ],
+      [
+        0,
+        0,
+        720,
+        300,
+        "block"
+      ],
+      [
+        0,
+        0,
+        720,
+        300,
+        "block"
+      ]
+    ]
+  },
+  "1024": {
+    "frames": [
+      "frameLoop",
+      "anonymous",
+      "anonymous",
+      "anonymous"
+    ],
+    "contexts": [
+      "2d",
+      "2d"
+    ],
+    "text": 1892,
+    "scroll": 1009,
+    "controls": 45,
+    "canvases": [
+      [
+        691,
+        387,
+        1000,
+        560,
+        "block"
+      ],
+      [
+        675,
+        143,
+        900,
+        190,
+        "block"
+      ],
+      [
+        0,
+        0,
+        720,
+        300,
+        "block"
+      ],
+      [
+        0,
+        0,
+        720,
+        300,
+        "block"
+      ],
+      [
+        0,
+        0,
+        720,
+        300,
+        "block"
+      ],
+      [
+        0,
+        0,
+        720,
+        300,
+        "block"
+      ]
+    ]
+  },
+  "1920": {
+    "frames": [
+      "frameLoop"
+    ],
+    "contexts": [
+      "2d",
+      "2d"
+    ],
+    "text": 1975,
+    "scroll": 1905,
+    "controls": 47,
+    "canvases": [
+      [
+        740,
+        414,
+        1000,
+        560,
+        "block"
+      ],
+      [
+        724,
+        153,
+        900,
+        190,
+        "block"
+      ],
+      [
+        0,
+        0,
+        720,
+        300,
+        "block"
+      ],
+      [
+        0,
+        0,
+        720,
+        300,
+        "block"
+      ],
+      [
+        0,
+        0,
+        720,
+        300,
+        "block"
+      ],
+      [
+        0,
+        0,
+        720,
+        300,
+        "block"
+      ]
+    ]
+  },
+  "3840": {
+    "frames": [
+      "frameLoop"
+    ],
+    "contexts": [
+      "2d",
+      "2d"
+    ],
+    "text": 1975,
+    "scroll": 3825,
+    "controls": 47,
+    "canvases": [
+      [
+        740,
+        414,
+        1000,
+        560,
+        "block"
+      ],
+      [
+        724,
+        153,
+        900,
+        190,
+        "block"
+      ],
+      [
+        0,
+        0,
+        720,
+        300,
+        "block"
+      ],
+      [
+        0,
+        0,
+        720,
+        300,
+        "block"
+      ],
+      [
+        0,
+        0,
+        720,
+        300,
+        "block"
+      ],
+      [
+        0,
+        0,
+        720,
+        300,
+        "block"
+      ]
+    ]
+  },
+  "id": "laborator-de-mecanica",
+  "errors": [],
+  "http": [],
+  "console": [],
+  "status": 200,
+  "path": "/simulari/laborator-de-mecanica/index.html",
+  "hide": {
+    "stopped": [
+      "frameLoop"
+    ],
+    "afterShow": [
+      "frameLoop"
+    ]
+  },
+  "resume": {
+    "frames": [
+      "frameLoop",
+      "anonymous",
+      "anonymous",
+      "anonymous"
+    ],
+    "contexts": [
+      "2d",
+      "2d"
+    ],
+    "text": 1975,
+    "scroll": 1905,
+    "controls": 47,
+    "canvases": [
+      [
+        740,
+        414,
+        1000,
+        560,
+        "block"
+      ],
+      [
+        724,
+        153,
+        900,
+        190,
+        "block"
+      ],
+      [
+        0,
+        0,
+        720,
+        300,
+        "block"
+      ],
+      [
+        0,
+        0,
+        720,
+        300,
+        "block"
+      ],
+      [
+        0,
+        0,
+        720,
+        300,
+        "block"
+      ],
+      [
+        0,
+        0,
+        720,
+        300,
+        "block"
+      ]
+    ]
+  }
+}

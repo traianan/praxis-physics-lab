@@ -1,7 +1,7 @@
 import {labNamespaces} from '../../shared/lab-locales.js';
 import {prepareGeneratorMath,renderGeneratorLiveFormula} from './lesson-math.js';
 import {DEFAULTS,validateParameters,stateAt,energyBetween} from '../../shared/generator-model.js';
-import {renderScene,setSceneView,getSceneSnapshot,renderGraphs,renderReadouts,renderEffectiveReadouts} from './view.js';
+import {disposeScene,renderScene,setSceneView,getSceneSnapshot,renderGraphs,renderReadouts,renderEffectiveReadouts} from './view.js';
 const $=s=>document.querySelector(s),tr=s=>window.PraxisI18n.tr(s);
 await window.PraxisI18n.init({baseUrl:'../../locales/',namespaceList:labNamespaces['generator-electric']});
 let p={...DEFAULTS},t=0,running=false,frame=null,previous=null,section='experiment',graphDirty=true;
@@ -55,9 +55,15 @@ for(const button of document.querySelectorAll('[data-tab]')){button.addEventList
 $('#to-reference').addEventListener('click',()=>{selectTab('experiment');$('#preset').value='reference';reset();$('#play').focus();});
 function quizFeedback(){questions.forEach((q,n)=>{const answer=$(`input[name="question-${n}"]:checked`);$('#feedback-'+n).textContent=answer?tr(Number(answer.value)===q[2]?'Corect.':'Mai încearcă.')+' '+tr(q[3]):'';});}
 for(const input of document.querySelectorAll('[name^=question]'))input.addEventListener('change',quizFeedback);
-document.addEventListener('visibilitychange',()=>{cancel();if(!document.hidden)schedule();});window.addEventListener('pagehide',cancel);window.addEventListener('pageshow',()=>{previous=null;schedule();});
+document.addEventListener('visibilitychange',()=>{cancel();if(!document.hidden)schedule();});window.addEventListener('pagehide',event=>{
+ cancel();
+ if(event.persisted)return;
+ visualResize.disconnect();
+ disposeScene();
+});window.addEventListener('pageshow',()=>{previous=null;schedule();});
 for(const event of ['resize','praxis-language-change','praxis-course-presentation-change'])window.addEventListener(event,()=>{graphDirty=true;draw();quizFeedback();});
-new ResizeObserver(()=>{graphDirty=true;if(!running&&section==='experiment')draw();}).observe($('.generator-visual'));
+const visualResize=new ResizeObserver(()=>{graphDirty=true;if(!running&&section==='experiment')draw();});
+visualResize.observe($('.generator-visual'));
 $('#scene-view').addEventListener('change',()=>setSceneView($('#scene-view').value));
 const sceneDialog=$('#generator-scene-dialog'),sceneDialogContent=$('#generator-scene-expanded-content'),enlargeSceneButton=$('#enlarge-generator-scene');let expandedSceneNodes=[],expandedScenePlaceholders=[];
 function restoreExpandedScene(){if(!expandedSceneNodes.length)return;expandedSceneNodes.forEach((node,index)=>expandedScenePlaceholders[index].replaceWith(node));expandedSceneNodes=[];expandedScenePlaceholders=[];requestAnimationFrame(draw);enlargeSceneButton.focus();}

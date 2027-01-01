@@ -1,0 +1,156 @@
+{
+  "390": {
+    "frames": [
+      "loop"
+    ],
+    "contexts": [
+      "2d",
+      "2d"
+    ],
+    "text": 1350,
+    "scroll": 375,
+    "controls": 35,
+    "canvases": [
+      [
+        357,
+        270,
+        714,
+        540,
+        "block"
+      ],
+      [
+        341,
+        190,
+        682,
+        380,
+        "block"
+      ]
+    ]
+  },
+  "1024": {
+    "frames": [
+      "loop"
+    ],
+    "contexts": [
+      "2d",
+      "2d"
+    ],
+    "text": 1525,
+    "scroll": 1009,
+    "controls": 37,
+    "canvases": [
+      [
+        348,
+        300,
+        696,
+        600,
+        "block"
+      ],
+      [
+        315,
+        250,
+        630,
+        500,
+        "block"
+      ]
+    ]
+  },
+  "1920": {
+    "frames": [
+      "loop"
+    ],
+    "contexts": [
+      "2d",
+      "2d"
+    ],
+    "text": 1608,
+    "scroll": 1905,
+    "controls": 39,
+    "canvases": [
+      [
+        582,
+        518,
+        1163,
+        1037,
+        "block"
+      ],
+      [
+        512,
+        300,
+        1025,
+        600,
+        "block"
+      ]
+    ]
+  },
+  "3840": {
+    "frames": [
+      "loop"
+    ],
+    "contexts": [
+      "2d",
+      "2d"
+    ],
+    "text": 1606,
+    "scroll": 3825,
+    "controls": 39,
+    "canvases": [
+      [
+        582,
+        580,
+        1163,
+        1160,
+        "block"
+      ],
+      [
+        512,
+        300,
+        1025,
+        600,
+        "block"
+      ]
+    ]
+  },
+  "id": "pendulul-gravitational",
+  "errors": [],
+  "http": [],
+  "console": [],
+  "status": 200,
+  "path": "/simulari/pendulul-gravitational/index.html",
+  "hide": {
+    "stopped": [
+      "loop"
+    ],
+    "afterShow": [
+      "loop"
+    ]
+  },
+  "resume": {
+    "frames": [
+      "loop"
+    ],
+    "contexts": [
+      "2d",
+      "2d"
+    ],
+    "text": 1606,
+    "scroll": 1905,
+    "controls": 39,
+    "canvases": [
+      [
+        582,
+        432,
+        1163,
+        864,
+        "block"
+      ],
+      [
+        512,
+        300,
+        1025,
+        600,
+        "block"
+      ]
+    ]
+  }
+}

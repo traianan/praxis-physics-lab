@@ -1,0 +1,79 @@
+{
+  "390": {
+    "frames": [
+      "xe",
+      "anonymous",
+      "z",
+      "S"
+    ],
+    "contexts": [],
+    "text": 2863,
+    "scroll": 375,
+    "controls": 78,
+    "canvases": []
+  },
+  "1024": {
+    "frames": [
+      "xe",
+      "S"
+    ],
+    "contexts": [],
+    "text": 2870,
+    "scroll": 1009,
+    "controls": 78,
+    "canvases": []
+  },
+  "1920": {
+    "frames": [
+      "xe",
+      "S"
+    ],
+    "contexts": [],
+    "text": 2953,
+    "scroll": 1905,
+    "controls": 80,
+    "canvases": []
+  },
+  "3840": {
+    "frames": [
+      "xe",
+      "S"
+    ],
+    "contexts": [],
+    "text": 2953,
+    "scroll": 3825,
+    "controls": 80,
+    "canvases": []
+  },
+  "id": "circuite-de-curent-alternativ",
+  "errors": [],
+  "http": [],
+  "console": [],
+  "status": 200,
+  "path": "/simulari/circuite-de-curent-alternativ/index.html",
+  "hide": {
+    "stopped": [
+      "xe",
+      "anonymous"
+    ],
+    "afterShow": [
+      "xe",
+      "anonymous"
+    ]
+  },
+  "resume": {
+    "frames": [
+      "xe",
+      "anonymous"
+    ],
+    "contexts": [],
+    "text": 2956,
+    "scroll": 1905,
+    "controls": 80,
+    "canvases": []
+  },
+  "step": [
+    "277°",
+    "307°"
+  ]
+}

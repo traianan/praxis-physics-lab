@@ -1,0 +1,73 @@
+{
+  "390": {
+    "frames": [
+      "loop",
+      "loop"
+    ],
+    "contexts": [],
+    "text": 1610,
+    "scroll": 375,
+    "controls": 5,
+    "canvases": []
+  },
+  "1024": {
+    "frames": [
+      "loop",
+      "loop"
+    ],
+    "contexts": [],
+    "text": 1616,
+    "scroll": 1009,
+    "controls": 14,
+    "canvases": []
+  },
+  "1920": {
+    "frames": [
+      "loop",
+      "loop"
+    ],
+    "contexts": [],
+    "text": 1699,
+    "scroll": 1905,
+    "controls": 16,
+    "canvases": []
+  },
+  "3840": {
+    "frames": [
+      "loop",
+      "loop"
+    ],
+    "contexts": [],
+    "text": 1699,
+    "scroll": 3825,
+    "controls": 16,
+    "canvases": []
+  },
+  "id": "principiile-mecanicii-newtoniene",
+  "errors": [],
+  "http": [],
+  "console": [],
+  "status": 200,
+  "path": "/simulari/principiile-mecanicii-newtoniene/index.html",
+  "hide": {
+    "stopped": [
+      "loop",
+      "loop"
+    ],
+    "afterShow": [
+      "loop",
+      "loop"
+    ]
+  },
+  "resume": {
+    "frames": [
+      "loop",
+      "loop"
+    ],
+    "contexts": [],
+    "text": 1699,
+    "scroll": 1905,
+    "controls": 16,
+    "canvases": []
+  }
+}

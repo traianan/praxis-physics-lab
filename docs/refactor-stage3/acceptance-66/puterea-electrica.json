@@ -1,0 +1,64 @@
+{
+  "390": {
+    "frames": [
+      "loop"
+    ],
+    "contexts": [],
+    "text": 2428,
+    "scroll": 375,
+    "controls": 37,
+    "canvases": []
+  },
+  "1024": {
+    "frames": [
+      "loop"
+    ],
+    "contexts": [],
+    "text": 2493,
+    "scroll": 1009,
+    "controls": 37,
+    "canvases": []
+  },
+  "1920": {
+    "frames": [
+      "loop"
+    ],
+    "contexts": [],
+    "text": 2583,
+    "scroll": 1905,
+    "controls": 40,
+    "canvases": []
+  },
+  "3840": {
+    "frames": [
+      "loop"
+    ],
+    "contexts": [],
+    "text": 2583,
+    "scroll": 3825,
+    "controls": 40,
+    "canvases": []
+  },
+  "id": "puterea-electrica",
+  "errors": [],
+  "http": [],
+  "console": [],
+  "status": 200,
+  "path": "/simulari/puterea-electrica/index.html",
+  "hide": {
+    "stopped": [],
+    "afterShow": [
+      "loop"
+    ]
+  },
+  "resume": {
+    "frames": [
+      "loop"
+    ],
+    "contexts": [],
+    "text": 2583,
+    "scroll": 1905,
+    "controls": 40,
+    "canvases": []
+  }
+}

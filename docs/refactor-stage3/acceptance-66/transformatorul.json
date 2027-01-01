@@ -1,0 +1,102 @@
+{
+  "390": {
+    "frames": [],
+    "contexts": [
+      "2d"
+    ],
+    "text": 1208,
+    "scroll": 375,
+    "controls": 8,
+    "canvases": [
+      [
+        0,
+        0,
+        300,
+        180,
+        "block"
+      ]
+    ]
+  },
+  "1024": {
+    "frames": [],
+    "contexts": [
+      "2d"
+    ],
+    "text": 1291,
+    "scroll": 1009,
+    "controls": 8,
+    "canvases": [
+      [
+        0,
+        0,
+        300,
+        180,
+        "block"
+      ]
+    ]
+  },
+  "1920": {
+    "frames": [],
+    "contexts": [
+      "2d"
+    ],
+    "text": 1295,
+    "scroll": 1920,
+    "controls": 8,
+    "canvases": [
+      [
+        0,
+        0,
+        300,
+        180,
+        "block"
+      ]
+    ]
+  },
+  "3840": {
+    "frames": [],
+    "contexts": [
+      "2d"
+    ],
+    "text": 1295,
+    "scroll": 3840,
+    "controls": 8,
+    "canvases": [
+      [
+        0,
+        0,
+        300,
+        180,
+        "block"
+      ]
+    ]
+  },
+  "id": "transformatorul",
+  "errors": [],
+  "http": [],
+  "console": [],
+  "status": 200,
+  "path": "/simulari/transformatorul/index.html",
+  "hide": {
+    "stopped": [],
+    "afterShow": []
+  },
+  "resume": {
+    "frames": [],
+    "contexts": [
+      "2d"
+    ],
+    "text": 1295,
+    "scroll": 1905,
+    "controls": 8,
+    "canvases": [
+      [
+        0,
+        0,
+        300,
+        180,
+        "block"
+      ]
+    ]
+  }
+}

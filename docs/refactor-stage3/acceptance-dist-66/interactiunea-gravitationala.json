@@ -1,0 +1,236 @@
+{
+  "390": {
+    "frames": [
+      "tick"
+    ],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 701,
+    "scroll": 375,
+    "controls": 14,
+    "canvases": [
+      [
+        341,
+        230,
+        682,
+        460,
+        "block"
+      ],
+      [
+        341,
+        230,
+        682,
+        460,
+        "block"
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        "block"
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        "block"
+      ]
+    ]
+  },
+  "1024": {
+    "frames": [
+      "tick"
+    ],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 707,
+    "scroll": 1009,
+    "controls": 21,
+    "canvases": [
+      [
+        510,
+        180,
+        1019,
+        360,
+        "block"
+      ],
+      [
+        510,
+        120,
+        1019,
+        240,
+        "block"
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        "block"
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        "block"
+      ]
+    ]
+  },
+  "1920": {
+    "frames": [
+      "tick"
+    ],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 790,
+    "scroll": 1905,
+    "controls": 23,
+    "canvases": [
+      [
+        658,
+        180,
+        1315,
+        360,
+        "block"
+      ],
+      [
+        658,
+        120,
+        1315,
+        240,
+        "block"
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        "block"
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        "block"
+      ]
+    ]
+  },
+  "3840": {
+    "frames": [
+      "tick"
+    ],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 790,
+    "scroll": 3825,
+    "controls": 23,
+    "canvases": [
+      [
+        658,
+        180,
+        1315,
+        360,
+        "block"
+      ],
+      [
+        658,
+        120,
+        1315,
+        240,
+        "block"
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        "block"
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        "block"
+      ]
+    ]
+  },
+  "id": "interactiunea-gravitationala",
+  "errors": [],
+  "http": [],
+  "console": [],
+  "status": 200,
+  "path": "/simulari/interactiunea-gravitationala/index.html",
+  "hide": {
+    "stopped": [
+      "tick"
+    ],
+    "afterShow": [
+      "tick"
+    ]
+  },
+  "resume": {
+    "frames": [
+      "tick"
+    ],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 790,
+    "scroll": 1905,
+    "controls": 23,
+    "canvases": [
+      [
+        658,
+        180,
+        1315,
+        360,
+        "block"
+      ],
+      [
+        658,
+        120,
+        1315,
+        240,
+        "block"
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        "block"
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        "block"
+      ]
+    ]
+  }
+}

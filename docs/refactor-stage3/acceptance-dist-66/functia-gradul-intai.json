@@ -1,0 +1,182 @@
+{
+  "390": {
+    "frames": [],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 832,
+    "scroll": 375,
+    "controls": 15,
+    "canvases": [
+      [
+        289,
+        230,
+        578,
+        460,
+        "block"
+      ],
+      [
+        0,
+        0,
+        480,
+        360,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ]
+    ]
+  },
+  "1024": {
+    "frames": [],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 838,
+    "scroll": 1009,
+    "controls": 20,
+    "canvases": [
+      [
+        345,
+        380,
+        690,
+        760,
+        "block"
+      ],
+      [
+        0,
+        0,
+        480,
+        360,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ]
+    ]
+  },
+  "1920": {
+    "frames": [],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 921,
+    "scroll": 1905,
+    "controls": 22,
+    "canvases": [
+      [
+        561,
+        380,
+        1122,
+        760,
+        "block"
+      ],
+      [
+        0,
+        0,
+        480,
+        360,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ]
+    ]
+  },
+  "3840": {
+    "frames": [],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 921,
+    "scroll": 3825,
+    "controls": 22,
+    "canvases": [
+      [
+        561,
+        380,
+        1122,
+        760,
+        "block"
+      ],
+      [
+        0,
+        0,
+        480,
+        360,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ]
+    ]
+  },
+  "id": "functia-gradul-intai",
+  "errors": [],
+  "http": [],
+  "console": [],
+  "status": 200,
+  "path": "/simulari/functia-gradul-intai/index.html",
+  "hide": {
+    "stopped": [],
+    "afterShow": []
+  },
+  "resume": {
+    "frames": [],
+    "contexts": [
+      "2d",
+      "2d",
+      "2d"
+    ],
+    "text": 921,
+    "scroll": 1905,
+    "controls": 22,
+    "canvases": [
+      [
+        561,
+        380,
+        1122,
+        760,
+        "block"
+      ],
+      [
+        0,
+        0,
+        480,
+        360,
+        "block"
+      ],
+      [
+        0,
+        0,
+        300,
+        150,
+        "block"
+      ]
+    ]
+  }
+}

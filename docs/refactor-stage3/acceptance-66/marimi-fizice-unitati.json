@@ -1,0 +1,52 @@
+{
+  "390": {
+    "frames": [],
+    "contexts": [],
+    "text": 1708,
+    "scroll": 375,
+    "controls": 15,
+    "canvases": []
+  },
+  "1024": {
+    "frames": [],
+    "contexts": [],
+    "text": 1796,
+    "scroll": 1009,
+    "controls": 20,
+    "canvases": []
+  },
+  "1920": {
+    "frames": [],
+    "contexts": [],
+    "text": 1800,
+    "scroll": 1905,
+    "controls": 20,
+    "canvases": []
+  },
+  "3840": {
+    "frames": [],
+    "contexts": [],
+    "text": 1800,
+    "scroll": 3825,
+    "controls": 20,
+    "canvases": []
+  },
+  "id": "marimi-fizice-unitati",
+  "errors": [],
+  "http": [],
+  "console": [],
+  "status": 200,
+  "path": "/simulari/marimi-fizice-unitati/index.html",
+  "hide": {
+    "stopped": [],
+    "afterShow": []
+  },
+  "resume": {
+    "frames": [],
+    "contexts": [],
+    "text": 1800,
+    "scroll": 1905,
+    "controls": 20,
+    "canvases": []
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "390": {
+    "frames": [
+      "frame"
+    ],
+    "contexts": [
+      "2d"
+    ],
+    "text": 1757,
+    "scroll": 375,
+    "controls": 30,
+    "canvases": [
+      [
+        339,
+        339,
+        678,
+        678,
+        "block"
+      ]
+    ]
+  },
+  "1024": {
+    "frames": [
+      "frame"
+    ],
+    "contexts": [
+      "2d"
+    ],
+    "text": 1763,
+    "scroll": 1009,
+    "controls": 32,
+    "canvases": [
+      [
+        428,
+        428,
+        856,
+        856,
+        "block"
+      ]
+    ]
+  },
+  "1920": {
+    "frames": [
+      "frame"
+    ],
+    "contexts": [
+      "2d"
+    ],
+    "text": 1846,
+    "scroll": 1905,
+    "controls": 34,
+    "canvases": [
+      [
+        428,
+        428,
+        856,
+        856,
+        "block"
+      ]
+    ]
+  },
+  "3840": {
+    "frames": [
+      "frame"
+    ],
+    "contexts": [
+      "2d"
+    ],
+    "text": 1846,
+    "scroll": 3825,
+    "controls": 34,
+    "canvases": [
+      [
+        428,
+        428,
+        856,
+        856,
+        "block"
+      ]
+    ]
+  },
+  "id": "figuri-chladni",
+  "errors": [],
+  "http": [],
+  "console": [],
+  "status": 200,
+  "path": "/simulari/figuri-chladni/index.html",
+  "hide": {
+    "stopped": [
+      "frame"
+    ],
+    "afterShow": [
+      "frame"
+    ]
+  },
+  "resume": {
+    "frames": [
+      "frame"
+    ],
+    "contexts": [
+      "2d"
+    ],
+    "text": 1846,
+    "scroll": 1905,
+    "controls": 34,
+    "canvases": [
+      [
+        428,
+        428,
+        856,
+        856,
+        "block"
+      ]
+    ]
+  }
+}

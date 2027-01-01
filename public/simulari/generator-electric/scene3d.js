@@ -4,15 +4,17 @@ import {CONTACTS,circuitRoutes,loadWindingPoints} from './assembly-geometry.js';
 const tr=s=>window.PraxisI18n?.tr(s)||s;
 const vec=a=>new THREE.Vector3(...a);
 export function mountGeneratorScene(host){
+ host.classList.add('praxis-webgl-host');
  const scene=new THREE.Scene();scene.background=new THREE.Color('#f7f5ee');
  const camera=new THREE.OrthographicCamera(-8,8,5,-5,.1,100);camera.position.set(10,5.5,14);camera.lookAt(.5,-.5,0);
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.max(2,(window.devicePixelRatio||1)*1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.45;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
  renderer.domElement.setAttribute('aria-hidden','true');host.append(renderer.domElement);
+ const fallback=document.createElement('p');fallback.className='praxis-webgl-fallback';fallback.setAttribute('role','status');fallback.setAttribute('aria-live','polite');fallback.hidden=true;fallback.textContent=window.PraxisI18n?.language==='en'?'3D rendering is temporarily unavailable. Data and controls remain active; retrying automatically.':'Randarea 3D este temporar indisponibilă. Datele și controalele rămân active; se reîncearcă automat.';host.append(fallback);
  scene.add(new THREE.HemisphereLight('#fffefa','#b8b6a5',2.5));
  const key=new THREE.DirectionalLight('#ffffff',4);key.position.set(0,10,8);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-9;key.shadow.camera.right=9;key.shadow.camera.top=7;key.shadow.camera.bottom=-7;key.shadow.normalBias=.04;scene.add(key);
  const rim=new THREE.DirectionalLight('#d4e9ed',2);rim.position.set(-6,4,-7);scene.add(rim);
  const mat=(color,metalness=.2,roughness=.5)=>new THREE.MeshStandardMaterial({color,metalness,roughness});
- const steel=mat('#8e9a99',.75,.38),darkSteel=mat('#526260',.6,.45),copper=mat('#bf783e',.75,.33),brass=mat('#d8aa48',.7,.3),graphite=mat('#344542',.15,.8),ivory=mat('#eeeade',.1,.55),red=mat('#b54d45',.25,.45),blue=mat('#487ca2',.25,.45),green=mat('#43876f',.1,.45);
+ const steel=mat('#8e9a99',.75,.38),darkSteel=mat('#526260',.6,.45),copper=mat('#bf783e',.75,.33),brass=mat('#d8aa48',.7,.3),graphite=mat('#344542',.15,.8),ivory=mat('#eeeade',.1,.55),red=mat('#b54d45',.25,.45),blue=mat('#487ca2',.25,.45);
  const mesh=(geometry,material,parent=scene)=>{const m=new THREE.Mesh(geometry,material);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;};
  const box=(size,pos,material,parent)=>{const m=mesh(new THREE.BoxGeometry(...size),material,parent);m.position.copy(vec(pos));return m;};
  const cylinder=(radius,length,pos,material,parent)=>{const m=mesh(new THREE.CylinderGeometry(radius,radius,length,32),material,parent);m.rotation.z=Math.PI/2;m.position.copy(vec(pos));return m;};
@@ -65,12 +67,14 @@ export function mountGeneratorScene(host){
  const labels=[['north','Pol N',[-1.6,2.5,1.0]],['south','Pol S',[-2,-2.0,1.5]],['coil','Bobină',[.3,.126,1.18]],['shaft','Arbore',[-4.5,.15,0]],['rings','Inele colectoare',[3.85,.43,0]],['brushes','Perii',[3.08,.1,.8]],['load','Rezistor R',[-1.85,-1.25,2.55]],['switch','Întrerupător',[4.7,-1.91,1.2]],['ammeter','Ampermetru',[.7,-1.55,2.8]],['voltmeter','Voltmetru',[3.5,-2.1,3.1]]];
  const legend=document.createElement('ol');legend.className='generator-component-key';legend.setAttribute('aria-label',tr('Componentele dispozitivului'));legend.setAttribute('data-no-i18n','');host.after(legend);
  const nodes=labels.map(([id,text,point],index)=>{const node=document.createElement('span');node.className='component-marker marker-'+id;node.textContent=String(index+1);overlays.append(node);const item=document.createElement('li'),number=document.createElement('span'),name=document.createElement('span');number.className='component-key-number';number.textContent=String(index+1);name.textContent=tr(text);item.append(number,name);legend.append(item);const value=id==='ammeter'||id==='voltmeter'?document.createElement('strong'):null;if(value)item.append(value);return {id,node,text,point:vec(point),name,value};});
- const detail=document.createElement('div');detail.className='technical-detail';detail.innerHTML='<strong></strong><span></span>';const toolbar=host.previousElementSibling;if(toolbar?.matches('.generator-scene-toolbar')&&toolbar.querySelector('span'))toolbar.querySelector('span').replaceWith(detail);else overlays.append(detail);
+ const detail=document.createElement('div');detail.className='technical-detail';detail.innerHTML='<strong></strong><span></span>';const toolbar=host.previousElementSibling;
+ const placeholder=toolbar?.matches('.generator-scene-toolbar') && toolbar.querySelector('span');
+ if(placeholder)placeholder.replaceWith(detail);else overlays.append(detail);
  let terminalSigns=['0','0'];
  // A finite, paused HyperFrames timeline: exactly one turn per composition second.
  const phase={theta:0};const timeline=gsap.timeline({paused:true});timeline.fromTo(phase,{theta:0},{theta:Math.PI*2,duration:1,ease:'none',immediateRender:true},0);
  window.__timelines=window.__timelines||{};window.__timelines['generator-assembly']=timeline;
- let lastState,lastP,view='perspective',lastWidth=0,lastHeight=0,lastDpr=0,lastPalette='';
+ let lastState,lastP,lastWidth=0,lastHeight=0,lastDpr=0,lastPalette='';
  const projected=(point)=>{const p=point.clone().project(camera);return{x:(p.x+1)*host.clientWidth/2,y:(1-p.y)*host.clientHeight/2};};
  function draw(s,p){
   lastState=s;lastP=p;const width=host.clientWidth,height=host.clientHeight;if(!width||!height)return;
@@ -88,7 +92,36 @@ export function mountGeneratorScene(host){
   legend.setAttribute('aria-label',tr('Componentele dispozitivului'));
   renderer.render(scene,camera);
  }
- host.addEventListener('hf-seek',event=>draw(event.detail.state,event.detail.parameters));
- const resize=new ResizeObserver(()=>{if(lastState)draw(lastState,lastP);});resize.observe(host);
- return {seek(s,p){host.dispatchEvent(new CustomEvent('hf-seek',{detail:{time:s.t,state:s,parameters:p}}));},snapshot(){let transparentParts=0;scene.traverse(o=>{if(o.isMesh&&o.material?.transparent&&o.material.opacity<1)transparentParts++;});return {rotorAngle:rotor.rotation.x,normal:new THREE.Vector3(0,-1,0).applyQuaternion(rotor.quaternion).toArray(),ringCount:ringX.length,brushPositions:brushes.map(b=>b.position.toArray()),timelinePaused:timeline.paused(),polarity:terminalSigns.map((sign,index)=>(index===0?'a ':'b ')+sign),transparentParts,loadWindingSamples:loadPoints.length,conductorRoutes:routes.map(r=>({from:r.from,to:r.to}))};},setView(value){view=value;if(view==='front')camera.position.set(0,3.8,14);else camera.position.set(10,5.5,14);camera.lookAt(.5,-.5,0);if(lastState)draw(lastState,lastP);},dispose(){resize.disconnect();timeline.kill();renderer.dispose();}};
+ const onSeek=event=>draw(event.detail.state,event.detail.parameters);
+ const contextLost=()=>{fallback.hidden=false;};
+ const redraw=()=>{fallback.hidden=true;if(lastState)draw(lastState,lastP);};
+ host.addEventListener('hf-seek',onSeek);
+ renderer.domElement.addEventListener('webglcontextlost',contextLost);renderer.domElement.addEventListener('webglcontextrestored',redraw);
+ const resize=new ResizeObserver(redraw);
+ resize.observe(host);
+ function dispose(){
+  resize.disconnect();
+  host.removeEventListener('hf-seek',onSeek);
+  renderer.domElement.removeEventListener('webglcontextlost',contextLost);renderer.domElement.removeEventListener('webglcontextrestored',redraw);fallback.remove();
+  timeline.kill();
+  if(window.__timelines['generator-assembly']===timeline)delete window.__timelines['generator-assembly'];
+  const resources=new Set();
+  scene.traverse(object=>{
+   if(object.geometry)resources.add(object.geometry);
+   if(object.material)for(const material of [object.material].flat())resources.add(material);
+  });
+  for(const resource of resources)resource.dispose();
+  for(const {texture,canvas} of meters){
+   texture.dispose();
+   canvas.width=canvas.height=0;
+  }
+  key.shadow.dispose();
+  renderer.dispose();
+  renderer.domElement.remove();
+  overlays.remove();
+  legend.remove();
+  if(placeholder)detail.replaceWith(placeholder);
+  lastState=lastP=null;
+ }
+ return {seek(s,p){host.dispatchEvent(new CustomEvent('hf-seek',{detail:{time:s.t,state:s,parameters:p}}));},snapshot(){let transparentParts=0;scene.traverse(o=>{if(o.isMesh&&o.material?.transparent&&o.material.opacity<1)transparentParts++;});return {rotorAngle:rotor.rotation.x,normal:new THREE.Vector3(0,-1,0).applyQuaternion(rotor.quaternion).toArray(),ringCount:ringX.length,brushPositions:brushes.map(b=>b.position.toArray()),timelinePaused:timeline.paused(),polarity:terminalSigns.map((sign,index)=>(index===0?'a ':'b ')+sign),transparentParts,loadWindingSamples:loadPoints.length,conductorRoutes:routes.map(r=>({from:r.from,to:r.to}))};},setView(value){if(value==='front')camera.position.set(0,3.8,14);else camera.position.set(10,5.5,14);camera.lookAt(.5,-.5,0);if(lastState)draw(lastState,lastP);},dispose};
 }
